@@ -123,6 +123,17 @@
    "versao": "5537b1037b2f"
   },
   {
+   "id": "ifrn-2016-canguaretama",
+   "arquivo": "ifrn-2016-canguaretama.json",
+   "nome": "IFRN 2016 — Canguaretama (complementar)",
+   "ano": 2016,
+   "instituicao": "IFRN",
+   "banca": "Funcern",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "49c18c697dd2"
+  },
+  {
    "id": "ifrn-2015",
    "arquivo": "ifrn-2015.json",
    "nome": "IFRN 2015 — Técnico Integrado",
