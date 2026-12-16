@@ -227,7 +227,7 @@
       .filter-body { padding:18px clamp(18px,3vw,28px) clamp(18px,3vw,28px); display:grid; gap:18px; }
       .filter-form { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px 14px; }
       .field-block { display:grid; gap:7px; align-content:start; min-width:0; }
-      .col-4 { grid-column:span 4; } .col-3 { grid-column:span 3; }
+      .col-6 { grid-column:span 6; } .col-4 { grid-column:span 4; } .col-3 { grid-column:span 3; }
       .col-2 { grid-column:span 2; } .col-1 { grid-column:span 1; }
       .field-label { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; font-weight:850; font-size:.94rem; }
       .field-label small { color:var(--muted); font-weight:600; font-size:.82rem; }
@@ -260,6 +260,33 @@
       .combo-option .n { flex:0 0 auto; background:var(--surface-2); color:var(--muted); border-radius:999px; padding:1px 8px; font-size:.8rem; font-weight:900; }
       .combo-option.zero .opt-label, .combo-option.zero .n { opacity:.55; }
       .combo-empty { margin:0; padding:10px; color:var(--muted); font-size:.92rem; }
+      /* Assunto: hierarquiazinha em árvore dentro da listinha do campo
+         único — setinha abre os subassuntos indentados, caixinha marca
+         o nó e tudo abaixo dele; filho de nó marcado aparece coberto. */
+      .combo-list.topic-tree-list { max-height:min(360px,58vh); }
+      .topic-group-head { padding:10px 10px 4px; color:var(--muted); font-size:.8rem; font-weight:900; letter-spacing:.04em; text-transform:uppercase; }
+      .topic-row { display:flex; align-items:center; gap:2px; padding-left:calc(var(--depth,0) * 20px); border-radius:10px; }
+      .topic-expand { flex:0 0 30px; width:30px; height:38px; min-height:38px; border:0; background:transparent; color:var(--muted); border-radius:8px; font-size:.8rem; line-height:1; padding:0; transition:transform .15s ease; }
+      .topic-expand[aria-expanded="true"] { transform:rotate(90deg); }
+      .topic-expand-spacer { flex:0 0 30px; }
+      .topic-toggle { flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:10px; text-align:left; border:0; background:transparent; color:var(--ink); border-radius:10px; padding:8px 10px 8px 4px; min-height:2.75rem; }
+      .topic-row:hover .topic-toggle, .topic-row.active .topic-toggle { background:var(--brand-soft); }
+      .topic-toggle .check { flex:0 0 20px; width:20px; height:20px; display:grid; place-items:center; border:1.5px solid var(--line); border-radius:6px; color:transparent; font-size:.8rem; font-weight:900; line-height:1; }
+      .topic-row.selected .check { background:var(--brand); border-color:var(--brand); color:#fff; }
+      @media (prefers-color-scheme: dark) { .topic-row.selected .check { color:#07130f; } }
+      .topic-row.covered .check { background:var(--brand-soft); border-color:color-mix(in srgb, var(--brand) 55%, transparent); color:var(--brand-strong); }
+      .topic-row.covered .opt-label { color:var(--muted); }
+      .topic-toggle .opt-main { flex:1 1 auto; min-width:0; }
+      .topic-toggle .opt-label { display:block; font-weight:700; line-height:1.3; overflow-wrap:anywhere; }
+      .topic-row.depth-0 .opt-label { font-weight:850; }
+      .topic-toggle .opt-meta { display:block; color:var(--muted); font-size:.82rem; line-height:1.3; overflow-wrap:anywhere; }
+      .topic-toggle .n { flex:0 0 auto; background:var(--surface-2); color:var(--muted); border-radius:999px; padding:1px 8px; font-size:.8rem; font-weight:900; }
+      .topic-row.zero .opt-label, .topic-row.zero .n { opacity:.55; }
+      @media (max-width:560px){
+        .topic-row{padding-left:calc(var(--depth,0) * 14px);}
+        .combo-list.topic-tree-list{max-height:min(300px,48vh);}
+      }
+      @media (prefers-reduced-motion: reduce){ .topic-expand{transition:none;} }
       .selected-chips { display:flex; flex-wrap:wrap; gap:6px; }
       .selected-chips:empty { display:none; }
       .sel-chip { display:inline-flex; align-items:center; gap:4px; max-width:100%; background:var(--brand-soft); color:var(--brand-strong); border:1px solid color-mix(in srgb, var(--brand) 45%, transparent); border-radius:999px; padding:4px 5px 4px 11px; font-weight:800; font-size:.88rem; line-height:1.3; }
@@ -303,7 +330,7 @@
       .filter-foot .btn-primary { padding:13px 24px; font-size:1.02rem; }
       @media (max-width:900px){
         .filter-form{grid-template-columns:repeat(2,minmax(0,1fr));}
-        .col-4,.col-3{grid-column:span 2;}
+        .col-6,.col-4,.col-3{grid-column:span 2;}
         .col-2,.col-1{grid-column:span 1;}
         .col-order{grid-column:span 2;}
       }
@@ -311,7 +338,7 @@
         .filter-head{padding:18px 16px 0;} .filter-body{padding:16px;} .filter-foot{padding:14px 16px;}
         .filter-count{min-width:96px;padding:8px 10px;} .filter-count b{font-size:1.35rem;}
         .filter-form{grid-template-columns:minmax(0,1fr);}
-        .col-4,.col-3,.col-2,.col-1,.col-order{grid-column:span 1;}
+        .col-6,.col-4,.col-3,.col-2,.col-1,.col-order{grid-column:span 1;}
         .combo-list{max-height:min(300px,48vh);}
         .filter-foot .actions{width:100%; display:grid; grid-template-columns:1fr 1.5fr;} .filter-foot .btn{padding:12px 10px;}
         .save-filter-form .btn{flex:1 1 auto;}
@@ -768,27 +795,15 @@
                   </div>
                 </div>
 
-                <div class="field-block col-2">
-                  <label class="field-label" for="comboTopicInput">Assunto <small>inclui os subassuntos</small></label>
+                <div class="field-block col-6">
+                  <label class="field-label" for="comboTopicInput">Assunto <small>marque na hierarquia — inclui tudo abaixo dele</small></label>
                   <div class="combo" data-combo="topic">
                     <div class="combo-input-wrap">
-                      <input id="comboTopicInput" type="text" data-combo-input="topic" placeholder="Pesquisar assunto…" role="combobox" aria-expanded="false" aria-controls="comboTopicList" aria-autocomplete="list" />
+                      <input id="comboTopicInput" type="text" data-combo-input="topic" placeholder="Pesquisar assunto… ex.: geometria plana" role="combobox" aria-expanded="false" aria-controls="comboTopicList" aria-autocomplete="list" />
                       <span class="combo-chev" aria-hidden="true">▾</span>
-                      <div class="combo-list" id="comboTopicList" data-combo-list="topic" role="listbox" aria-label="Assuntos" hidden></div>
+                      <div class="combo-list topic-tree-list" id="comboTopicList" data-combo-list="topic" role="tree" aria-label="Assuntos em hierarquia" hidden></div>
                     </div>
                     <div class="selected-chips" data-combo-chips="topic"></div>
-                  </div>
-                </div>
-
-                <div class="field-block col-4">
-                  <label class="field-label" for="comboSubtopicInput">Subassunto <small>respeita a matéria e o assunto escolhidos</small></label>
-                  <div class="combo" data-combo="subtopic">
-                    <div class="combo-input-wrap">
-                      <input id="comboSubtopicInput" type="text" data-combo-input="subtopic" placeholder="Pesquisar subassunto… ex.: Geometria plana" role="combobox" aria-expanded="false" aria-controls="comboSubtopicList" aria-autocomplete="list" />
-                      <span class="combo-chev" aria-hidden="true">▾</span>
-                      <div class="combo-list" id="comboSubtopicList" data-combo-list="subtopic" role="listbox" aria-label="Subassuntos" hidden></div>
-                    </div>
-                    <div class="selected-chips" data-combo-chips="subtopic"></div>
                   </div>
                 </div>
 
@@ -1237,9 +1252,10 @@
         var loadingPersisted = false;
 
         // Filtro profissional: vários itens por campo (OU dentro do campo,
-        // E entre campos). Assunto é o nível 1 do caminhoAssunto e inclui
-        // os descendentes; subassunto é um ramo abaixo dele.
-        var filters = { search: "", subjects: [], topics: [], subtopics: [], packs: [], years: [], institutions: [], difficulties: [], modes: [], excludeAnnulled: false, contents: [], qty: "all", order: "original" };
+        // E entre campos). Assunto é um campo só, em árvore: cada seleção
+        // é um nó {subject, path} do caminhoAssunto e inclui tudo abaixo
+        // dele; nós de ramos diferentes combinam com OU.
+        var filters = { search: "", subjects: [], topicNodes: [], packs: [], years: [], institutions: [], difficulties: [], modes: [], excludeAnnulled: false, contents: [], qty: "all", order: "original" };
         var difficultyMeta = {
           facil: { label: "Fácil", level: 1 },
           medio: { label: "Médio", level: 2 },
@@ -1759,7 +1775,7 @@
 
         function defaultFilters() {
           return {
-            search: "", subjects: [], topics: [], subtopics: [], packs: [],
+            search: "", subjects: [], topicNodes: [], packs: [],
             years: [], institutions: [], difficulties: [], modes: [],
             excludeAnnulled: false, contents: [], qty: "all", order: "original"
           };
@@ -1769,8 +1785,34 @@
           return unique(value.map(function (item) { return String(item == null ? "" : item).trim(); })
             .filter(function (item) { return !!item; }));
         }
-        function topicKey(subject, name) { return JSON.stringify([subject, name]); }
-        function subtopicKey(subject, path) { return JSON.stringify([subject].concat(path)); }
+        function topicNodeKey(subject, path) { return JSON.stringify([subject].concat(path)); }
+        // O nó ancestral cobre o outro quando é ele mesmo ou um pai dele
+        // na árvore (mesma matéria, caminho é o começo do outro caminho).
+        function topicNodeCovers(ancestor, node) {
+          return ancestor.subject === node.subject &&
+            ancestor.path.length <= node.path.length &&
+            ancestor.path.every(function (part, i) { return node.path[i] === part; });
+        }
+        // Limpa a seleção de assuntos: tira inválidos e repetidos, e o
+        // descendente de um nó já marcado sai (ele aparece coberto).
+        function normalizeTopicNodes(nodes) {
+          var seen = {}, out = [];
+          (Array.isArray(nodes) ? nodes : []).forEach(function (node) {
+            if (!node || typeof node.subject !== "string" || !node.subject.trim()) return;
+            if (!Array.isArray(node.path) || !node.path.length) return;
+            if (!node.path.every(function (part) { return typeof part === "string" && !!part.trim(); })) return;
+            var clean = { subject: node.subject, path: node.path.slice() };
+            var key = topicNodeKey(clean.subject, clean.path);
+            if (seen[key]) return;
+            seen[key] = true;
+            out.push(clean);
+          });
+          return out.filter(function (node, i) {
+            return !out.some(function (other, j) {
+              return j !== i && other.path.length < node.path.length && topicNodeCovers(other, node);
+            });
+          });
+        }
         function sanitizeFilters(raw) {
           var out = defaultFilters();
           if (!raw || typeof raw !== "object") return out;
@@ -1787,25 +1829,32 @@
             return CONTENT_OPTIONS.some(function (item) { return item.value === key; });
           });
           out.excludeAnnulled = raw.excludeAnnulled === true;
-          var seenTopics = {};
-          out.topics = (Array.isArray(raw.topics) ? raw.topics : []).filter(function (topic) {
-            if (!topic || typeof topic.subject !== "string" || typeof topic.name !== "string") return false;
-            if (!topic.subject.trim() || !topic.name.trim()) return false;
-            var key = topicKey(topic.subject, topic.name);
-            if (seenTopics[key]) return false;
-            seenTopics[key] = true;
-            return true;
-          }).map(function (topic) { return { subject: topic.subject, name: topic.name }; });
-          var seenSubtopics = {};
-          out.subtopics = (Array.isArray(raw.subtopics) ? raw.subtopics : []).filter(function (sub) {
-            if (!sub || typeof sub.subject !== "string" || !sub.subject.trim()) return false;
-            if (!Array.isArray(sub.path) || sub.path.length < 2) return false;
-            if (!sub.path.every(function (part) { return typeof part === "string" && !!part.trim(); })) return false;
-            var key = subtopicKey(sub.subject, sub.path);
-            if (seenSubtopics[key]) return false;
-            seenSubtopics[key] = true;
-            return true;
-          }).map(function (sub) { return { subject: sub.subject, path: sub.path.slice() }; });
+          // Assunto é seleção única na árvore (topicNodes). Filtro salvo
+          // antigo tinha Assunto e Subassunto em campos separados, com E
+          // entre eles: migra intersectando os dois — entram os
+          // subassuntos que estão dentro de um assunto selecionado (sem
+          // assunto antigo, entram os subassuntos; sem subassunto, os
+          // assuntos principais como nós raiz). Combinação antiga sem
+          // interseção nenhuma (só via save importado) cai nos assuntos
+          // principais, em vez de liberar um ramo que estava barrado.
+          if (Array.isArray(raw.topicNodes) && raw.topicNodes.length) {
+            out.topicNodes = normalizeTopicNodes(raw.topicNodes);
+          } else {
+            var legacyTopics = (Array.isArray(raw.topics) ? raw.topics : [])
+              .filter(function (topic) { return topic && typeof topic.name === "string"; })
+              .map(function (topic) { return { subject: topic.subject, path: [topic.name] }; });
+            var legacySubtopics = normalizeTopicNodes(raw.subtopics);
+            if (legacySubtopics.length && legacyTopics.length) {
+              var intersected = legacySubtopics.filter(function (sub) {
+                return legacyTopics.some(function (topic) { return topicNodeCovers(topic, sub); });
+              });
+              out.topicNodes = intersected.length ? intersected : normalizeTopicNodes(legacyTopics);
+            } else if (legacySubtopics.length) {
+              out.topicNodes = legacySubtopics;
+            } else {
+              out.topicNodes = normalizeTopicNodes(legacyTopics);
+            }
+          }
           out.qty = ["all", "5", "10", "15", "20"].indexOf(String(raw.qty)) >= 0 ? String(raw.qty) : "all";
           out.order = ["original", "shuffle", "easy-first", "hard-first"].indexOf(raw.order) >= 0 ? raw.order : "original";
           return out;
@@ -1849,57 +1898,55 @@
           return unique(state.questions.map(institutionOf).filter(Boolean))
             .sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
         }
-        function allTopics() {
-          var map = {};
+        // Árvore de assuntos por matéria, montada dos caminhos das
+        // questões: raiz = assunto principal, filhos = subassuntos e
+        // detalhes, na profundidade que o caminho tiver.
+        function buildTopicTree() {
+          var bySubject = {}, subjectOrder = [];
           state.questions.forEach(function (q) {
             var path = topicPathOf(q);
-            if (!path.length || !q.subject) return;
-            map[topicKey(q.subject, path[0])] = { subject: q.subject, name: path[0] };
+            if (!q.subject || !path.length) return;
+            if (!bySubject[q.subject]) { bySubject[q.subject] = {}; subjectOrder.push(q.subject); }
+            var level = bySubject[q.subject], prefix = [];
+            path.forEach(function (part) {
+              prefix = prefix.concat(part);
+              if (!level[part]) {
+                level[part] = { subject: q.subject, name: part, path: prefix.slice(), childrenMap: {} };
+              }
+              level = level[part].childrenMap;
+            });
           });
-          return Object.keys(map).map(function (key) { return map[key]; }).sort(function (a, b) {
-            return a.subject.localeCompare(b.subject, "pt-BR") || a.name.localeCompare(b.name, "pt-BR");
-          });
-        }
-        function allSubtopics() {
-          var map = {};
-          state.questions.forEach(function (q) {
-            var path = topicPathOf(q);
-            if (!q.subject || path.length < 2) return;
-            for (var depth = 2; depth <= path.length; depth++) {
-              var prefix = path.slice(0, depth);
-              map[subtopicKey(q.subject, prefix)] = { subject: q.subject, path: prefix };
-            }
-          });
-          return Object.keys(map).map(function (key) { return map[key]; }).sort(function (a, b) {
-            return a.subject.localeCompare(b.subject, "pt-BR") ||
-              topicPathLabel(a.path).localeCompare(topicPathLabel(b.path), "pt-BR");
-          });
+          function toArray(map) {
+            return Object.keys(map).map(function (name) {
+              var node = map[name];
+              return { subject: node.subject, name: node.name, path: node.path, children: toArray(node.childrenMap) };
+            }).sort(function (a, b) { return a.name.localeCompare(b.name, "pt-BR"); });
+          }
+          return subjectOrder.sort(function (a, b) { return a.localeCompare(b, "pt-BR"); })
+            .map(function (subject) { return { subject: subject, roots: toArray(bySubject[subject]) }; });
         }
         // Tira seleção que não existe mais no banco e resolve dependência:
-        // assunto fora das matérias escolhidas sai; subassunto fora da
-        // matéria/assunto escolhidos sai. Assim o filtro nunca fica preso
-        // numa combinação impossível por causa de um campo dependente.
+        // nó de assunto fora das matérias escolhidas sai. Assim o filtro
+        // nunca fica preso numa combinação impossível por causa de um
+        // campo dependente.
         function pruneFilters() {
           var subjects = allSubjects(), packs = sortedPacks(), years = allYears(), institutions = allInstitutions();
           filters.subjects = filters.subjects.filter(function (value) { return subjects.indexOf(value) >= 0; });
           filters.packs = filters.packs.filter(function (value) { return packs.indexOf(value) >= 0; });
           filters.years = filters.years.filter(function (value) { return years.indexOf(value) >= 0; });
           filters.institutions = filters.institutions.filter(function (value) { return institutions.indexOf(value) >= 0; });
-          var topicKeys = {};
-          allTopics().forEach(function (topic) { topicKeys[topicKey(topic.subject, topic.name)] = true; });
-          filters.topics = filters.topics.filter(function (topic) {
-            if (!topicKeys[topicKey(topic.subject, topic.name)]) return false;
-            return !filters.subjects.length || filters.subjects.indexOf(topic.subject) >= 0;
+          var nodeKeys = {};
+          buildTopicTree().forEach(function (group) {
+            (function walk(nodes) {
+              nodes.forEach(function (node) {
+                nodeKeys[topicNodeKey(node.subject, node.path)] = true;
+                walk(node.children);
+              });
+            })(group.roots);
           });
-          var subtopicKeys = {};
-          allSubtopics().forEach(function (sub) { subtopicKeys[subtopicKey(sub.subject, sub.path)] = true; });
-          filters.subtopics = filters.subtopics.filter(function (sub) {
-            if (!subtopicKeys[subtopicKey(sub.subject, sub.path)]) return false;
-            if (filters.subjects.length && filters.subjects.indexOf(sub.subject) < 0) return false;
-            if (filters.topics.length && !filters.topics.some(function (topic) {
-              return topic.subject === sub.subject && topic.name === sub.path[0];
-            })) return false;
-            return true;
+          filters.topicNodes = normalizeTopicNodes(filters.topicNodes).filter(function (node) {
+            if (!nodeKeys[topicNodeKey(node.subject, node.path)]) return false;
+            return !filters.subjects.length || filters.subjects.indexOf(node.subject) >= 0;
           });
         }
 
@@ -1908,17 +1955,11 @@
         // contagem respeitando todos os outros campos, sem se filtrar.
         function passesFilters(q, exclude) {
           if (exclude !== "subject" && filters.subjects.length && filters.subjects.indexOf(q.subject) < 0) return false;
-          if (exclude !== "topic" && filters.topics.length) {
+          if (exclude !== "topic" && filters.topicNodes.length) {
             var topicPath = topicPathOf(q);
-            if (!topicPath.length || !filters.topics.some(function (topic) {
-              return topic.subject === q.subject && topic.name === topicPath[0];
-            })) return false;
-          }
-          if (exclude !== "subtopic" && filters.subtopics.length) {
-            var subPath = topicPathOf(q);
-            if (!filters.subtopics.some(function (sub) {
-              return sub.subject === q.subject && sub.path.length <= subPath.length &&
-                sub.path.every(function (part, i) { return subPath[i] === part; });
+            if (!topicPath.length || !filters.topicNodes.some(function (node) {
+              return node.subject === q.subject && node.path.length <= topicPath.length &&
+                node.path.every(function (part, i) { return topicPath[i] === part; });
             })) return false;
           }
           if (exclude !== "pack" && filters.packs.length && filters.packs.indexOf(q.pack) < 0) return false;
@@ -1940,10 +1981,11 @@
           return state.questions.filter(function (q) { return passesFilters(q, null); });
         }
 
-        var COMBO_FIELDS = ["subject", "topic", "subtopic", "pack", "year", "institution"];
+        var COMBO_FIELDS = ["subject", "topic", "pack", "year", "institution"];
         var openComboField = null;
         var comboActiveIndex = 0;
         var comboRenderedOptions = {};
+        var topicExpanded = {}; // nós abertos da árvore de assuntos (chave -> true)
         function comboEls(field) {
           var root = els.filterPanel.querySelector('[data-combo="' + field + '"]');
           return {
@@ -1965,46 +2007,7 @@
               };
             });
           }
-          if (field === "topic") {
-            return allTopics()
-              .filter(function (topic) { return !filters.subjects.length || filters.subjects.indexOf(topic.subject) >= 0; })
-              .map(function (topic) {
-                return {
-                  key: topicKey(topic.subject, topic.name), label: topic.name, meta: topic.subject,
-                  count: countWhereOption(function (q) {
-                    var path = topicPathOf(q);
-                    return q.subject === topic.subject && path.length && path[0] === topic.name;
-                  }),
-                  selected: filters.topics.some(function (item) {
-                    return item.subject === topic.subject && item.name === topic.name;
-                  })
-                };
-              });
-          }
-          if (field === "subtopic") {
-            return allSubtopics()
-              .filter(function (sub) {
-                if (filters.subjects.length && filters.subjects.indexOf(sub.subject) < 0) return false;
-                if (filters.topics.length && !filters.topics.some(function (topic) {
-                  return topic.subject === sub.subject && topic.name === sub.path[0];
-                })) return false;
-                return true;
-              })
-              .map(function (sub) {
-                return {
-                  key: subtopicKey(sub.subject, sub.path),
-                  label: topicPathLabel(sub.path), meta: sub.subject,
-                  count: countWhereOption(function (q) {
-                    var path = topicPathOf(q);
-                    return q.subject === sub.subject && sub.path.length <= path.length &&
-                      sub.path.every(function (part, i) { return path[i] === part; });
-                  }),
-                  selected: filters.subtopics.some(function (item) {
-                    return item.subject === sub.subject && sameTopicPath(item.path, sub.path);
-                  })
-                };
-              });
-          }
+          if (field === "topic") return []; // árvore própria: renderTopicTreeList
           if (field === "pack") {
             return sortedPacks().map(function (pack) {
               var subjects = unique(state.questions.filter(function (q) { return q.pack === pack; })
@@ -2038,11 +2041,8 @@
           if (field === "pack") return filters.packs.map(function (value) { return { key: value, label: value }; });
           if (field === "year") return filters.years.map(function (value) { return { key: value, label: value }; });
           if (field === "institution") return filters.institutions.map(function (value) { return { key: value, label: value }; });
-          if (field === "topic") return filters.topics.map(function (topic) {
-            return { key: topicKey(topic.subject, topic.name), label: topic.name, title: topic.subject + " › " + topic.name };
-          });
-          return filters.subtopics.map(function (sub) {
-            return { key: subtopicKey(sub.subject, sub.path), label: topicPathLabel(sub.path), title: sub.subject + " › " + topicPathLabel(sub.path) };
+          return filters.topicNodes.map(function (node) {
+            return { key: topicNodeKey(node.subject, node.path), label: topicPathLabel(node.path), title: node.subject + " › " + topicPathLabel(node.path) };
           });
         }
         function toggleComboSelection(field, key) {
@@ -2055,65 +2055,221 @@
           else if (field === "year") toggleString(filters.years);
           else if (field === "institution") toggleString(filters.institutions);
           else if (field === "topic") {
-            var topicParts = JSON.parse(key);
-            var topicIndex = -1;
-            filters.topics.forEach(function (topic, i) {
-              if (topic.subject === topicParts[0] && topic.name === topicParts[1]) topicIndex = i;
+            var nodeParts = JSON.parse(key);
+            var node = { subject: nodeParts[0], path: nodeParts.slice(1) };
+            var nodeIndex = -1;
+            filters.topicNodes.forEach(function (item, i) {
+              if (item.subject === node.subject && sameTopicPath(item.path, node.path)) nodeIndex = i;
             });
-            if (topicIndex >= 0) filters.topics.splice(topicIndex, 1);
-            else filters.topics.push({ subject: topicParts[0], name: topicParts[1] });
-          } else if (field === "subtopic") {
-            var subParts = JSON.parse(key);
-            var subSubject = subParts[0], subPath = subParts.slice(1);
-            var subIndex = -1;
-            filters.subtopics.forEach(function (sub, i) {
-              if (sub.subject === subSubject && sameTopicPath(sub.path, subPath)) subIndex = i;
-            });
-            if (subIndex >= 0) filters.subtopics.splice(subIndex, 1);
-            else filters.subtopics.push({ subject: subSubject, path: subPath });
+            if (nodeIndex >= 0) filters.topicNodes.splice(nodeIndex, 1);
+            else if (!filters.topicNodes.some(function (item) { return topicNodeCovers(item, node); })) {
+              filters.topicNodes.push(node);
+            }
+            // Filho coberto pelo pai marcado não entra de novo: para
+            // escolher só um pedaço, desmarque o pai primeiro. Os
+            // descendentes redundantes de um nó novo saem no prune.
           }
           renderFilters();
         }
-        function renderComboList(field) {
+        // --- Árvore de assuntos (campo único) ---
+        // Estado do nó: "selected" (marcado), "covered" (pai marcado já
+        // inclui ele) ou "" (livre para marcar).
+        function topicSelectionState(node) {
+          var covered = false;
+          for (var i = 0; i < filters.topicNodes.length; i++) {
+            var sel = filters.topicNodes[i];
+            if (sel.subject === node.subject && sameTopicPath(sel.path, node.path)) return "selected";
+            if (topicNodeCovers(sel, node)) covered = true;
+          }
+          return covered ? "covered" : "";
+        }
+        function expandTopicAncestors(subject, path) {
+          for (var depth = 1; depth < path.length; depth++) {
+            topicExpanded[topicNodeKey(subject, path.slice(0, depth))] = true;
+          }
+        }
+        function expandSelectedTopicAncestors() {
+          filters.topicNodes.forEach(function (node) { expandTopicAncestors(node.subject, node.path); });
+        }
+        // Ao pesquisar, abre o caminho até cada nó que casa pelo nome,
+        // para o resultado aparecer já com os pais como contexto.
+        function autoExpandTopicSearch() {
+          var query = normalizeText(comboEls("topic").input.value);
+          if (!query) return;
+          buildTopicTree().forEach(function (group) {
+            (function walk(nodes) {
+              nodes.forEach(function (node) {
+                if (normalizeText(node.name).indexOf(query) >= 0) {
+                  expandTopicAncestors(node.subject, node.path);
+                }
+                walk(node.children);
+              });
+            })(group.roots);
+          });
+        }
+        function renderTopicTreeList(parts) {
+          var query = normalizeText(parts.input.value);
+          // Contagem de cada nó (ele + descendentes) respeitando os
+          // outros campos, sem o próprio campo Assunto se filtrar.
+          var counts = {};
+          state.questions.forEach(function (q) {
+            if (!passesFilters(q, "topic")) return;
+            var path = topicPathOf(q);
+            if (!q.subject || !path.length) return;
+            for (var d = 1; d <= path.length; d++) {
+              var k = topicNodeKey(q.subject, path.slice(0, d));
+              counts[k] = (counts[k] || 0) + 1;
+            }
+          });
+          var tree = buildTopicTree().filter(function (group) {
+            return !filters.subjects.length || filters.subjects.indexOf(group.subject) >= 0;
+          });
+          // Na busca, aparecem os nós que casam pelo nome e os pais
+          // deles; expandir um nó que casou revela os filhos dele.
+          var shown = null;
+          if (query) {
+            shown = {};
+            tree.forEach(function (group) {
+              (function walk(nodes) {
+                nodes.forEach(function (node) {
+                  if (normalizeText(node.name).indexOf(query) >= 0) {
+                    shown[topicNodeKey(node.subject, node.path)] = true;
+                    for (var d = 1; d < node.path.length; d++) {
+                      shown[topicNodeKey(node.subject, node.path.slice(0, d))] = true;
+                    }
+                  }
+                  walk(node.children);
+                });
+              })(group.roots);
+            });
+          }
+          var visible = [];
+          tree.forEach(function (group) {
+            (function walk(nodes, depth, browse) {
+              nodes.forEach(function (node) {
+                var key = topicNodeKey(node.subject, node.path);
+                if (query && !browse && !shown[key]) return;
+                visible.push({ node: node, depth: depth, key: key });
+                if (node.children.length && topicExpanded[key]) {
+                  walk(node.children, depth + 1,
+                    browse || (!!query && normalizeText(node.name).indexOf(query) >= 0));
+                }
+              });
+            })(group.roots, 0, false);
+          });
+          if (comboActiveIndex >= visible.length) comboActiveIndex = Math.max(0, visible.length - 1);
+          if (comboActiveIndex < 0) comboActiveIndex = 0;
+          comboRenderedOptions.topic = visible.map(function (row) {
+            return {
+              key: row.key,
+              covered: topicSelectionState(row.node) === "covered",
+              hasChildren: row.node.children.length > 0,
+              expanded: !!topicExpanded[row.key]
+            };
+          });
+          var showSubjectHeads = filters.subjects.length !== 1;
+          var lastSubject = null;
+          var body = visible.map(function (row, i) {
+            var node = row.node;
+            var hasChildren = node.children.length > 0;
+            var expanded = !!topicExpanded[row.key];
+            var selState = topicSelectionState(node);
+            var count = counts[row.key] || 0;
+            var head = "";
+            if (showSubjectHeads && node.subject !== lastSubject) {
+              head = '<div class="topic-group-head">' + esc(node.subject) + "</div>";
+              lastSubject = node.subject;
+            }
+            return head +
+              '<div class="topic-row depth-' + row.depth + (selState ? " " + selState : "") +
+              (count ? "" : " zero") + (i === comboActiveIndex ? " active" : "") +
+              '" style="--depth:' + row.depth + '" role="treeitem" aria-selected="' + (selState !== "") + '"' +
+              (hasChildren ? ' aria-expanded="' + expanded + '"' : "") + ">" +
+              (hasChildren
+                ? '<button class="topic-expand" type="button" tabindex="-1" data-topic-expand="' + esc(row.key) +
+                  '" aria-expanded="' + expanded + '" aria-label="' + (expanded ? "Fechar" : "Abrir") +
+                  " subassuntos de " + esc(node.name) + '">▸</button>'
+                : '<span class="topic-expand-spacer" aria-hidden="true"></span>') +
+              '<button class="topic-toggle" type="button" tabindex="-1" data-combo-option="topic" data-key="' +
+              esc(row.key) + '" data-covered="' + (selState === "covered") + '" data-has-children="' + hasChildren +
+              '" aria-pressed="' + (selState !== "") + '" aria-label="' +
+              esc(node.subject + " › " + topicPathLabel(node.path)) + ", " + count +
+              (count === 1 ? " questão" : " questões") +
+              (hasChildren ? ", inclui os subassuntos" : "") +
+              (selState === "covered" ? ", já incluído pelo assunto acima" : "") + '">' +
+              '<span class="check" aria-hidden="true">✓</span>' +
+              '<span class="opt-main"><span class="opt-label">' + esc(node.name) + "</span>" +
+              (row.depth > 0 ? '<span class="opt-meta">' + esc(topicPathLabel(node.path.slice(0, -1))) + "</span>" : "") +
+              "</span>" +
+              '<span class="n">' + count + "</span></button></div>";
+          }).join("");
+          return '<div class="combo-list-head"><span>Marque um ou mais — marcar inclui tudo abaixo dele</span>' +
+            '<button class="combo-close" type="button" data-close-combo="1">Fechar</button></div>' +
+            (visible.length ? body
+              : '<p class="combo-empty">' + (query ? "Nenhum assunto com esse nome." : "Nenhum assunto neste recorte.") + "</p>");
+        }
+        // Depois de marcar/abrir na árvore, o foco volta para a mesma
+        // linha (a lista é redesenhada) sem pular a rolagem da página.
+        function focusTopicRowButton(key, selector) {
+          var buttons = comboEls("topic").list.querySelectorAll(selector);
+          for (var i = 0; i < buttons.length; i++) {
+            var btnKey = selector === "[data-topic-expand]" ? buttons[i].dataset.topicExpand : buttons[i].dataset.key;
+            if (btnKey === key) { buttons[i].focus({ preventScroll: true }); return true; }
+          }
+          return false;
+        }
+        function renderComboList(field, opts) {
+          if (!opts || typeof opts !== "object") opts = {};
           var parts = comboEls(field);
           var isOpen = openComboField === field;
           parts.input.setAttribute("aria-expanded", isOpen ? "true" : "false");
           parts.list.hidden = !isOpen;
           if (!isOpen) { comboRenderedOptions[field] = []; return; }
-          var query = normalizeText(parts.input.value);
-          var options = comboOptions(field).filter(function (option) {
-            return !query || normalizeText(option.label + " " + option.meta).indexOf(query) >= 0;
-          });
-          if (query) {
-            options = options.filter(function (option) { return normalizeText(option.label).indexOf(query) === 0; })
-              .concat(options.filter(function (option) { return normalizeText(option.label).indexOf(query) !== 0; }));
+          var prevScroll = parts.list.scrollTop;
+          if (field === "topic") {
+            parts.list.innerHTML = renderTopicTreeList(parts);
+          } else {
+            var query = normalizeText(parts.input.value);
+            var options = comboOptions(field).filter(function (option) {
+              return !query || normalizeText(option.label + " " + option.meta).indexOf(query) >= 0;
+            });
+            if (query) {
+              options = options.filter(function (option) { return normalizeText(option.label).indexOf(query) === 0; })
+                .concat(options.filter(function (option) { return normalizeText(option.label).indexOf(query) !== 0; }));
+            }
+            comboRenderedOptions[field] = options;
+            if (comboActiveIndex >= options.length) comboActiveIndex = Math.max(0, options.length - 1);
+            if (comboActiveIndex < 0) comboActiveIndex = 0;
+            parts.list.innerHTML =
+              '<div class="combo-list-head"><span>Selecione um ou mais</span>' +
+              '<button class="combo-close" type="button" data-close-combo="1">Fechar</button></div>' +
+              (options.length ? options.map(function (option, i) {
+                return '<button class="combo-option' + (i === comboActiveIndex ? " active" : "") +
+                  (option.count ? "" : " zero") + '" type="button" tabindex="-1" role="option" ' +
+                  'aria-selected="' + option.selected + '" data-combo-option="' + field + '" data-key="' + esc(option.key) + '">' +
+                  '<span class="check" aria-hidden="true">✓</span>' +
+                  '<span class="opt-main"><span class="opt-label">' + esc(option.label) + "</span>" +
+                  (option.meta ? '<span class="opt-meta">' + esc(option.meta) + "</span>" : "") + "</span>" +
+                  '<span class="n">' + option.count + "</span></button>";
+              }).join("")
+              : '<p class="combo-empty">Nada encontrado com esse nome neste campo.</p>');
           }
-          comboRenderedOptions[field] = options;
-          if (comboActiveIndex >= options.length) comboActiveIndex = Math.max(0, options.length - 1);
-          if (comboActiveIndex < 0) comboActiveIndex = 0;
-          parts.list.innerHTML =
-            '<div class="combo-list-head"><span>Selecione um ou mais</span>' +
-            '<button class="combo-close" type="button" data-close-combo="1">Fechar</button></div>' +
-            (options.length ? options.map(function (option, i) {
-              return '<button class="combo-option' + (i === comboActiveIndex ? " active" : "") +
-                (option.count ? "" : " zero") + '" type="button" tabindex="-1" role="option" ' +
-                'aria-selected="' + option.selected + '" data-combo-option="' + field + '" data-key="' + esc(option.key) + '">' +
-                '<span class="check" aria-hidden="true">✓</span>' +
-                '<span class="opt-main"><span class="opt-label">' + esc(option.label) + "</span>" +
-                (option.meta ? '<span class="opt-meta">' + esc(option.meta) + "</span>" : "") + "</span>" +
-                '<span class="n">' + option.count + "</span></button>";
-            }).join("")
-            : '<p class="combo-empty">Nada encontrado com esse nome neste campo.</p>');
-          // Se não couber embaixo (menu inferior do celular), abre para cima.
+          // Marcar/abrir na árvore não pode fazer a listinha pular; só a
+          // navegação por teclado e a pesquisa nova mexem na rolagem.
+          parts.list.scrollTop = opts.resetScroll ? 0 : prevScroll;
+          // Se não couber embaixo (menu inferior do celular), abre para
+          // cima — a árvore rola dentro da listinha, nunca atrás do menu.
           parts.list.classList.remove("drop-up");
           var rect = parts.input.getBoundingClientRect();
-          var listHeight = Math.min(parts.list.scrollHeight, 330);
+          var listHeight = parts.list.offsetHeight;
           var bottomLimit = window.innerHeight - (window.matchMedia("(max-width: 820px)").matches ? 104 : 12);
           if (rect.bottom + 6 + listHeight > bottomLimit && rect.top > listHeight + 12) {
             parts.list.classList.add("drop-up");
           }
-          var activeOption = parts.list.querySelector(".combo-option.active");
-          if (activeOption) activeOption.scrollIntoView({ block: "nearest" });
+          if (opts.scrollActive) {
+            var activeOption = parts.list.querySelector(".combo-option.active, .topic-row.active .topic-toggle");
+            if (activeOption) activeOption.scrollIntoView({ block: "nearest" });
+          }
         }
         function renderComboField(field) {
           var parts = comboEls(field);
@@ -2164,7 +2320,7 @@
             items.push({ label: "Palavra-chave: “" + filters.search.trim() + "”", kind: "search", key: "" });
           }
           COMBO_FIELDS.forEach(function (field) {
-            var fieldLabel = { subject: "Matéria", topic: "Assunto", subtopic: "Subassunto", pack: "Prova", year: "Ano", institution: "Instituição" }[field];
+            var fieldLabel = { subject: "Matéria", topic: "Assunto", pack: "Prova", year: "Ano", institution: "Instituição" }[field];
             selectedComboItems(field).forEach(function (item) {
               items.push({ label: fieldLabel + ": " + item.label, kind: "combo", field: field, key: item.key });
             });
@@ -2240,6 +2396,7 @@
         }
         function clearFilters() {
           filters = defaultFilters();
+          topicExpanded = {};
           openComboField = null;
           COMBO_FIELDS.forEach(function (field) { comboEls(field).input.value = ""; });
           els.searchFilter.value = "";
@@ -2252,10 +2409,7 @@
           if (partial.pack && partial.pack !== "all") next.packs = [partial.pack];
           if (partial.subject && partial.subject !== "all") next.subjects = [partial.subject];
           if (Array.isArray(partial.topicPath) && partial.topicPath.length >= 2) {
-            next.topics = [{ subject: partial.topicPath[0], name: partial.topicPath[1] }];
-            if (partial.topicPath.length > 2) {
-              next.subtopics = [{ subject: partial.topicPath[0], path: partial.topicPath.slice(1) }];
-            }
+            next.topicNodes = [{ subject: partial.topicPath[0], path: partial.topicPath.slice(1) }];
           }
           if (partial.mode && partial.mode !== "all") next.modes = [partial.mode];
           if (partial.content && partial.content !== "all") next.contents = [partial.content];
@@ -2263,6 +2417,7 @@
             if (Object.prototype.hasOwnProperty.call(partial, key)) next[key] = partial[key];
           });
           filters = sanitizeFilters(next);
+          expandSelectedTopicAncestors();
           openComboField = null;
           COMBO_FIELDS.forEach(function (field) { comboEls(field).input.value = ""; });
           els.searchFilter.value = filters.search;
@@ -2298,7 +2453,8 @@
             input.addEventListener("input", function () {
               openComboField = field;
               comboActiveIndex = 0;
-              renderComboList(field);
+              if (field === "topic") autoExpandTopicSearch();
+              renderComboList(field, { resetScroll: true });
             });
             input.addEventListener("keydown", function (event) {
               var options = comboRenderedOptions[field] || [];
@@ -2308,11 +2464,24 @@
                 else comboActiveIndex += event.key === "ArrowDown" ? 1 : -1;
                 if (comboActiveIndex < 0) comboActiveIndex = 0;
                 if (options.length && comboActiveIndex >= options.length) comboActiveIndex = options.length - 1;
-                renderComboList(field);
+                renderComboList(field, { scrollActive: true });
+              } else if (field === "topic" && (event.key === "ArrowRight" || event.key === "ArrowLeft") &&
+                         openComboField === field && options[comboActiveIndex] && options[comboActiveIndex].hasChildren) {
+                event.preventDefault();
+                if (event.key === "ArrowRight") topicExpanded[options[comboActiveIndex].key] = true;
+                else delete topicExpanded[options[comboActiveIndex].key];
+                renderComboList(field, { scrollActive: true });
               } else if (event.key === "Enter") {
                 event.preventDefault();
                 if (openComboField === field && options[comboActiveIndex]) {
-                  toggleComboSelection(field, options[comboActiveIndex].key);
+                  var activeRow = options[comboActiveIndex];
+                  if (field === "topic" && activeRow.covered && activeRow.hasChildren) {
+                    if (topicExpanded[activeRow.key]) delete topicExpanded[activeRow.key];
+                    else topicExpanded[activeRow.key] = true;
+                    renderComboList(field, { scrollActive: true });
+                  } else {
+                    toggleComboSelection(field, activeRow.key);
+                  }
                 }
               } else if (event.key === "Escape") {
                 closeCombos();
@@ -2323,9 +2492,43 @@
             if (openComboField && !event.target.closest(".combo")) closeCombos();
           });
           els.filterPanel.addEventListener("click", function (event) {
+            var expandBtn = event.target.closest("[data-topic-expand]");
+            if (expandBtn) {
+              var expandKey = expandBtn.dataset.topicExpand;
+              (comboRenderedOptions.topic || []).forEach(function (row, i) {
+                if (row.key === expandKey) comboActiveIndex = i;
+              });
+              if (topicExpanded[expandKey]) delete topicExpanded[expandKey];
+              else topicExpanded[expandKey] = true;
+              renderComboList("topic");
+              focusTopicRowButton(expandKey, "[data-topic-expand]");
+              return;
+            }
             var optionBtn = event.target.closest("[data-combo-option]");
             if (optionBtn) {
               var field = optionBtn.dataset.comboOption;
+              if (field === "topic") {
+                var topicKeyClicked = optionBtn.dataset.key;
+                (comboRenderedOptions.topic || []).forEach(function (row, i) {
+                  if (row.key === topicKeyClicked) comboActiveIndex = i;
+                });
+                if (optionBtn.dataset.covered === "true") {
+                  // Já incluído pelo pai: tocar abre/fecha os filhos em
+                  // vez de marcar de novo.
+                  if (optionBtn.dataset.hasChildren === "true") {
+                    if (topicExpanded[topicKeyClicked]) delete topicExpanded[topicKeyClicked];
+                    else topicExpanded[topicKeyClicked] = true;
+                    renderComboList("topic");
+                    focusTopicRowButton(topicKeyClicked, ".topic-toggle");
+                  }
+                  return;
+                }
+                toggleComboSelection(field, topicKeyClicked);
+                if (!focusTopicRowButton(topicKeyClicked, ".topic-toggle")) {
+                  comboEls(field).input.focus({ preventScroll: true });
+                }
+                return;
+              }
               toggleComboSelection(field, optionBtn.dataset.key);
               comboEls(field).input.focus({ preventScroll: true });
               return;
@@ -2365,6 +2568,7 @@
               var saved = state.savedFilters[Number(applyBtn.dataset.savedApply)];
               if (saved) {
                 filters = sanitizeFilters(clone(saved.filters));
+                expandSelectedTopicAncestors();
                 openComboField = null;
                 COMBO_FIELDS.forEach(function (comboField) { comboEls(comboField).input.value = ""; });
                 els.searchFilter.value = filters.search;
