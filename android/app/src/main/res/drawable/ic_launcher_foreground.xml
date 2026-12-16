@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícone simples: ponto de interrogação branco sobre o verde do app.
+     Desenhado em vetor, sem baixar imagem nenhuma. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- arco do "?" -->
+    <path
+        android:pathData="M54,26 a15,15 0 1,1 10.6,25.6 c-3,2.4 -4.6,4.2 -4.6,8.4"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="9"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <!-- ponto do "?" -->
+    <path
+        android:pathData="M54,76 m-5.5,0 a5.5,5.5 0 1,0 11,0 a5.5,5.5 0 1,0 -11,0"
+        android:fillColor="#FFFFFF" />
+</vector>

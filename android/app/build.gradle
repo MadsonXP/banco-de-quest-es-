@@ -1,0 +1,28 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.madson.bancodequestoes'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.madson.bancodequestoes'
+        minSdk 26
+        targetSdk 34
+        // O workflow passa -PversionCode=<número da execução> para cada APK novo
+        // instalar por cima do anterior sem apagar o progresso.
+        versionCode (project.findProperty('versionCode') ?: '1').toInteger()
+        versionName '1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
