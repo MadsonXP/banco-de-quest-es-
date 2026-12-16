@@ -211,28 +211,67 @@
       .btn:disabled { opacity: .48; cursor: not-allowed; }
       .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 
-      .filter-panel { padding:0; overflow:hidden; }
+      /* Filtro em formulário, no estilo dos bancos de questões
+         profissionais: cada campo é pesquisável, a listinha abre embaixo,
+         vários itens por campo viram chips removíveis e os critérios
+         combinam (E entre campos, OU dentro do campo). */
+      .filter-panel { padding:0; overflow:visible; }
       .filter-head { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; padding:clamp(18px,3vw,28px) clamp(18px,3vw,28px) 0; }
       .filter-head h2 { display:flex; align-items:center; gap:10px; }
       .filter-icon { width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:var(--brand); color:#fff; flex:0 0 auto; }
       @media (prefers-color-scheme: dark) { .filter-icon { color:#07130f; } }
       .filter-icon svg { width:20px; height:20px; }
-      .filter-count { text-align:center; background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius:16px; padding:10px 16px; min-width:118px; }
+      .filter-count { text-align:center; background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius:16px; padding:10px 16px; min-width:132px; flex:0 0 auto; }
       .filter-count b { display:block; font-size:1.7rem; line-height:1; letter-spacing:-.03em; }
       .filter-count span { color:var(--muted); font-size:.82rem; font-weight:750; }
-      .filter-body { padding:18px clamp(18px,3vw,28px) clamp(18px,3vw,28px); display:grid; gap:20px; }
-      .filter-group { display:grid; gap:9px; }
-      .filter-label { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; font-weight:850; font-size:.95rem; }
-      .filter-label small { color:var(--muted); font-weight:600; }
-      .filter-chips { display:flex; flex-wrap:wrap; gap:8px; }
-      .fchip { border:1.5px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:9px 14px; font-weight:800; display:inline-flex; align-items:center; gap:8px; min-height:2.75rem; }
+      .filter-body { padding:18px clamp(18px,3vw,28px) clamp(18px,3vw,28px); display:grid; gap:18px; }
+      .filter-form { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px 14px; }
+      .field-block { display:grid; gap:7px; align-content:start; min-width:0; }
+      .col-4 { grid-column:span 4; } .col-3 { grid-column:span 3; }
+      .col-2 { grid-column:span 2; } .col-1 { grid-column:span 1; }
+      .field-label { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; font-weight:850; font-size:.94rem; }
+      .field-label small { color:var(--muted); font-weight:600; font-size:.82rem; }
+      .combo { display:grid; gap:7px; min-width:0; }
+      .combo-input-wrap { position:relative; min-width:0; }
+      .combo-input-wrap input { width:100%; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); padding:11px 38px 11px 12px; }
+      .combo-input-wrap input::placeholder { color:var(--muted); opacity:.85; }
+      .combo-chev { position:absolute; right:12px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; font-size:.85rem; line-height:1; }
+      .combo-list {
+        position:absolute; left:0; right:0; top:calc(100% + 6px); z-index:35;
+        max-height:min(330px,55vh); overflow-y:auto; overscroll-behavior:contain;
+        background:var(--surface); border:1px solid var(--line); border-radius:14px;
+        box-shadow:0 22px 50px rgba(13,60,48,.20); padding:6px;
+      }
+      .combo-list.drop-up { top:auto; bottom:calc(100% + 6px); box-shadow:0 -18px 50px rgba(13,60,48,.20); }
+      .combo-list-head { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:6px 8px 8px; color:var(--muted); font-size:.82rem; font-weight:750; }
+      .combo-close { border:0; background:var(--surface-2); color:var(--ink); border-radius:999px; min-height:2rem; padding:4px 12px; font-weight:800; font-size:.82rem; }
+      .combo-option {
+        width:100%; display:flex; align-items:center; gap:10px; text-align:left;
+        border:0; background:transparent; color:var(--ink); border-radius:10px;
+        padding:9px 10px; min-height:2.75rem;
+      }
+      .combo-option:hover, .combo-option.active { background:var(--brand-soft); }
+      .combo-option .check { flex:0 0 20px; width:20px; height:20px; display:grid; place-items:center; border:1.5px solid var(--line); border-radius:6px; color:transparent; font-size:.8rem; font-weight:900; line-height:1; }
+      .combo-option[aria-selected="true"] .check { background:var(--brand); border-color:var(--brand); color:#fff; }
+      @media (prefers-color-scheme: dark) { .combo-option[aria-selected="true"] .check { color:#07130f; } }
+      .combo-option .opt-main { flex:1 1 auto; min-width:0; }
+      .combo-option .opt-label { display:block; font-weight:750; line-height:1.3; overflow-wrap:anywhere; }
+      .combo-option .opt-meta { display:block; color:var(--muted); font-size:.82rem; line-height:1.3; overflow-wrap:anywhere; }
+      .combo-option .n { flex:0 0 auto; background:var(--surface-2); color:var(--muted); border-radius:999px; padding:1px 8px; font-size:.8rem; font-weight:900; }
+      .combo-option.zero .opt-label, .combo-option.zero .n { opacity:.55; }
+      .combo-empty { margin:0; padding:10px; color:var(--muted); font-size:.92rem; }
+      .selected-chips { display:flex; flex-wrap:wrap; gap:6px; }
+      .selected-chips:empty { display:none; }
+      .sel-chip { display:inline-flex; align-items:center; gap:4px; max-width:100%; background:var(--brand-soft); color:var(--brand-strong); border:1px solid color-mix(in srgb, var(--brand) 45%, transparent); border-radius:999px; padding:4px 5px 4px 11px; font-weight:800; font-size:.88rem; line-height:1.3; }
+      .sel-chip .sel-label { overflow-wrap:anywhere; }
+      .sel-chip button { flex:0 0 auto; width:24px; height:24px; min-height:24px; border:0; border-radius:50%; background:color-mix(in srgb, var(--brand) 22%, transparent); color:inherit; font-weight:900; line-height:1; padding:0; }
+      .toggle-chips { display:flex; flex-wrap:wrap; gap:8px; }
+      .fchip { border:1.5px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:8px 13px; font-weight:800; display:inline-flex; align-items:center; gap:8px; min-height:2.75rem; }
       .fchip .n { background:var(--surface-2); color:var(--muted); border-radius:999px; padding:1px 8px; font-size:.8rem; font-weight:900; }
       .fchip[aria-pressed="true"] { background:var(--brand); border-color:var(--brand); color:#fff; }
       @media (prefers-color-scheme: dark) { .fchip[aria-pressed="true"] { color:#07130f; } }
       .fchip[aria-pressed="true"] .n { background:rgba(255,255,255,.25); color:inherit; }
-      .pack-chips .fchip { border-radius:16px; padding:12px 16px; text-align:left; }
-      .pack-chips .fchip .pack-name { display:block; line-height:1.2; }
-      .pack-chips .fchip .pack-sub { display:block; font-size:.8rem; font-weight:650; opacity:.75; margin-top:2px; }
+      .fchip.exclude-chip { border-style:dashed; }
       .diff-bars { display:inline-flex; align-items:flex-end; gap:2.5px; height:14px; }
       .diff-bars i { width:4px; border-radius:2px; background:currentColor; opacity:.22; display:block; }
       .diff-bars i:nth-child(1){height:5px}.diff-bars i:nth-child(2){height:9px}.diff-bars i:nth-child(3){height:14px}
@@ -241,48 +280,41 @@
       .chip.diff-medio { background:var(--accent-soft); color:#7a4a00; }
       @media (prefers-color-scheme: dark) { .chip.diff-medio { color:var(--accent); } }
       .chip.diff-dificil { background:var(--danger-soft); color:var(--danger); }
-      /* Assuntos em hierarquia (matéria › assunto › subassunto › detalhe):
-         os principais ficam como chips; tocar num abre a gaveta com os
-         subassuntos dele, e assim por diante, sem limite de profundidade. */
-      .topic-tree { display:grid; gap:12px; }
-      .topic-subject { display:grid; gap:8px; }
-      .topic-subject-name { display:flex; align-items:baseline; gap:8px; font-weight:850; color:var(--muted); font-size:.94rem; }
-      .topic-subject-name .n { background:var(--surface-2); border-radius:999px; padding:1px 8px; font-size:.8rem; font-weight:900; }
-      .topic-chips { display:flex; flex-wrap:wrap; gap:8px; }
-      .fchip .chev { opacity:.65; font-size:.85em; line-height:1; }
-      .fchip.ancestor { background:var(--brand-soft); border-color:var(--brand); color:var(--brand-strong); }
-      .fchip.ancestor .n { background:var(--surface); color:var(--brand-strong); }
-      .topic-drawer { border:1px solid var(--line); background:var(--surface-2); border-radius:16px; padding:14px 16px; display:grid; gap:10px; }
-      .topic-crumbs { display:flex; flex-wrap:wrap; align-items:center; gap:2px; }
-      .crumb { border:0; background:transparent; color:var(--brand-strong); font-weight:850; padding:6px 8px; border-radius:8px; }
-      .crumb:hover { background:var(--brand-soft); }
-      .crumb.current { color:var(--ink); padding:6px 8px; font-weight:900; }
-      .crumb-sep { color:var(--muted); font-weight:800; }
-      .topic-drawer-meta { margin:0; color:var(--muted); font-size:.94rem; }
-      .topic-drawer-meta strong { color:var(--ink); }
-      .topic-children-label { font-weight:850; font-size:.92rem; }
-      .topic-actions { display:flex; flex-wrap:wrap; gap:8px; }
-      .topic-actions .btn { padding:9px 14px; }
-      .topic-empty { margin:0; color:var(--muted); font-size:.94rem; }
-      @media (max-width:560px){ .topic-drawer{padding:12px;} }
-      .filter-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-      .filter-grid .field-wide { grid-column:1 / -1; }
-      .search-wrap { position:relative; }
+      .search-wrap { position:relative; display:block; }
       .search-wrap svg { position:absolute; left:12px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--muted); pointer-events:none; }
       .search-wrap input[type="search"] { padding-left:38px; }
       input[type="search"] { width:100%; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); padding:11px 12px; }
-      .filter-foot { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; background:var(--surface-2); border-top:1px solid var(--line); padding:16px clamp(18px,3vw,28px); }
+      .filter-applied, .saved-filters { border-top:1px solid var(--line); padding-top:14px; display:grid; gap:9px; }
+      .filter-applied-head, .saved-filters-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+      .filter-applied-head strong, .saved-filters-head strong { font-size:.95rem; }
+      .active-chips, .saved-chips { display:flex; flex-wrap:wrap; gap:7px; align-items:center; }
+      .active-none, .saved-none { color:var(--muted); font-size:.92rem; }
+      .saved-chip { display:inline-flex; align-items:stretch; max-width:100%; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:var(--surface); }
+      .saved-chip .saved-apply { border:0; background:transparent; color:var(--brand-strong); font-weight:850; padding:7px 6px 7px 13px; min-height:2.5rem; overflow-wrap:anywhere; text-align:left; }
+      .saved-chip .saved-delete { border:0; background:transparent; color:var(--muted); font-weight:900; padding:7px 11px 7px 5px; min-height:2.5rem; }
+      .saved-chip .saved-delete:hover { color:var(--danger); }
+      .save-filter-form { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+      .save-filter-form input { flex:1 1 220px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); padding:11px 12px; }
+      .save-filter-form .btn { padding:10px 16px; }
+      .filter-foot { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; background:var(--surface-2); border-top:1px solid var(--line); border-radius:0 0 var(--radius) var(--radius); padding:16px clamp(18px,3vw,28px); }
       .filter-summary { color:var(--muted); font-size:.94rem; flex:1 1 260px; }
       .filter-summary strong { color:var(--ink); }
       .filter-foot .actions { margin:0; }
-      .filter-foot .btn-primary { padding:13px 26px; font-size:1.02rem; }
-      @media (max-width:820px){ .filter-grid{grid-template-columns:1fr 1fr;} }
+      .filter-foot .btn-primary { padding:13px 24px; font-size:1.02rem; }
+      @media (max-width:900px){
+        .filter-form{grid-template-columns:repeat(2,minmax(0,1fr));}
+        .col-4,.col-3{grid-column:span 2;}
+        .col-2,.col-1{grid-column:span 1;}
+        .col-order{grid-column:span 2;}
+      }
       @media (max-width:560px){
         .filter-head{padding:18px 16px 0;} .filter-body{padding:16px;} .filter-foot{padding:14px 16px;}
-        .filter-count{min-width:92px;padding:8px 10px;} .filter-count b{font-size:1.35rem;}
-        .filter-grid{grid-template-columns:1fr 1fr;} .filter-grid .field-wide{grid-column:1/-1;}
-        .pack-chips .fchip{flex:1 1 calc(50% - 4px); justify-content:flex-start;}
-        .filter-foot .actions{width:100%; display:grid; grid-template-columns:1fr 1.35fr;} .filter-foot .btn{padding:12px 10px;}
+        .filter-count{min-width:96px;padding:8px 10px;} .filter-count b{font-size:1.35rem;}
+        .filter-form{grid-template-columns:minmax(0,1fr);}
+        .col-4,.col-3,.col-2,.col-1,.col-order{grid-column:span 1;}
+        .combo-list{max-height:min(300px,48vh);}
+        .filter-foot .actions{width:100%; display:grid; grid-template-columns:1fr 1.5fr;} .filter-foot .btn{padding:12px 10px;}
+        .save-filter-form .btn{flex:1 1 auto;}
       }
       .session-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
       .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -706,74 +738,156 @@
 
       <main>
         <section id="view-practice" class="view active" aria-labelledby="practiceTitle">
-          <div class="panel filter-panel">
+          <div class="panel filter-panel" id="filterPanel">
             <div class="filter-head">
               <div>
-                <h2 id="practiceTitle"><span class="filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 5h16M7 12h10M10 19h4"/></svg></span>Montar uma sessão</h2>
-                <p class="muted" style="margin:0">Monte do seu jeito: por pacote, matéria, assunto, dificuldade e mais. As questões aparecem <strong>10 por página</strong>, uma embaixo da outra — tocou numa alternativa, a correção aparece ali mesmo, e você vai descendo. Não é simulado: sem relógio e sem gabarito escondido.</p>
+                <h2 id="practiceTitle"><span class="filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 5h16M7 12h10M10 19h4"/></svg></span>Filtrar questões</h2>
+                <p class="muted" style="margin:0">Como nos bancos profissionais: digite em cada campo, escolha na listinha e combine os critérios — pode marcar vários por campo. As questões aparecem <strong>10 por página</strong>, com correção na hora, sem relógio.</p>
               </div>
-              <div class="filter-count" aria-live="polite"><b id="filterCount">0</b><span>questões<br />no filtro</span></div>
+              <div class="filter-count" aria-live="polite"><b id="filterCount">0</b><span>questões<br />encontradas</span></div>
             </div>
             <div class="filter-body">
-              <div class="filter-group">
-                <span class="filter-label" id="packLabel">Pacote <small>pratique uma prova sem ser simulado</small></span>
-                <div class="filter-chips pack-chips" id="packChips" role="group" aria-labelledby="packLabel"></div>
-              </div>
-              <div class="filter-group">
-                <span class="filter-label" id="subjectLabel">Matéria</span>
-                <div class="filter-chips" id="subjectChips" role="group" aria-labelledby="subjectLabel"></div>
-              </div>
-              <div class="filter-group">
-                <span class="filter-label" id="topicLabel">Assunto <small>escolher um assunto inclui tudo que está dentro dele — toque para abrir os subassuntos</small></span>
-                <div class="topic-tree" id="topicTree" role="group" aria-labelledby="topicLabel"></div>
-              </div>
-              <div class="filter-group">
-                <span class="filter-label" id="difficultyLabel">Nível de dificuldade <small>pode marcar mais de um</small></span>
-                <div class="filter-chips" id="difficultyChips" role="group" aria-labelledby="difficultyLabel"></div>
-              </div>
-              <div class="filter-group">
-                <span class="filter-label" id="modeLabel">Situação</span>
-                <div class="filter-chips" id="modeChips" role="group" aria-labelledby="modeLabel"></div>
-              </div>
-              <div class="filter-grid">
-                <label class="field">Conteúdo
-                  <select id="contentFilter">
-                    <option value="all">Tudo</option>
-                    <option value="image">Só com imagem</option>
-                    <option value="text">Só com texto ou trecho</option>
-                    <option value="plain">Sem imagem, texto ou trecho</option>
-                  </select>
-                </label>
-                <label class="field">Quantidade na sessão
+              <form class="filter-form" id="filterForm" autocomplete="off">
+                <div class="field-block col-4">
+                  <label class="field-label" for="searchFilter">Palavra-chave <small>busca no enunciado e no assunto</small></label>
+                  <span class="search-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <input id="searchFilter" type="search" placeholder="Ex.: frações, geometria, interpretação…" autocomplete="off" />
+                  </span>
+                </div>
+
+                <div class="field-block col-2">
+                  <label class="field-label" for="comboSubjectInput">Matéria</label>
+                  <div class="combo" data-combo="subject">
+                    <div class="combo-input-wrap">
+                      <input id="comboSubjectInput" type="text" data-combo-input="subject" placeholder="Pesquisar matéria…" role="combobox" aria-expanded="false" aria-controls="comboSubjectList" aria-autocomplete="list" />
+                      <span class="combo-chev" aria-hidden="true">▾</span>
+                      <div class="combo-list" id="comboSubjectList" data-combo-list="subject" role="listbox" aria-label="Matérias" hidden></div>
+                    </div>
+                    <div class="selected-chips" data-combo-chips="subject"></div>
+                  </div>
+                </div>
+
+                <div class="field-block col-2">
+                  <label class="field-label" for="comboTopicInput">Assunto <small>inclui os subassuntos</small></label>
+                  <div class="combo" data-combo="topic">
+                    <div class="combo-input-wrap">
+                      <input id="comboTopicInput" type="text" data-combo-input="topic" placeholder="Pesquisar assunto…" role="combobox" aria-expanded="false" aria-controls="comboTopicList" aria-autocomplete="list" />
+                      <span class="combo-chev" aria-hidden="true">▾</span>
+                      <div class="combo-list" id="comboTopicList" data-combo-list="topic" role="listbox" aria-label="Assuntos" hidden></div>
+                    </div>
+                    <div class="selected-chips" data-combo-chips="topic"></div>
+                  </div>
+                </div>
+
+                <div class="field-block col-4">
+                  <label class="field-label" for="comboSubtopicInput">Subassunto <small>respeita a matéria e o assunto escolhidos</small></label>
+                  <div class="combo" data-combo="subtopic">
+                    <div class="combo-input-wrap">
+                      <input id="comboSubtopicInput" type="text" data-combo-input="subtopic" placeholder="Pesquisar subassunto… ex.: Geometria plana" role="combobox" aria-expanded="false" aria-controls="comboSubtopicList" aria-autocomplete="list" />
+                      <span class="combo-chev" aria-hidden="true">▾</span>
+                      <div class="combo-list" id="comboSubtopicList" data-combo-list="subtopic" role="listbox" aria-label="Subassuntos" hidden></div>
+                    </div>
+                    <div class="selected-chips" data-combo-chips="subtopic"></div>
+                  </div>
+                </div>
+
+                <div class="field-block col-3">
+                  <label class="field-label" for="comboPackInput">Prova / Pacote</label>
+                  <div class="combo" data-combo="pack">
+                    <div class="combo-input-wrap">
+                      <input id="comboPackInput" type="text" data-combo-input="pack" placeholder="Pesquisar prova…" role="combobox" aria-expanded="false" aria-controls="comboPackList" aria-autocomplete="list" />
+                      <span class="combo-chev" aria-hidden="true">▾</span>
+                      <div class="combo-list" id="comboPackList" data-combo-list="pack" role="listbox" aria-label="Provas e pacotes" hidden></div>
+                    </div>
+                    <div class="selected-chips" data-combo-chips="pack"></div>
+                  </div>
+                </div>
+
+                <div class="field-block col-1">
+                  <label class="field-label" for="comboYearInput">Ano</label>
+                  <div class="combo" data-combo="year">
+                    <div class="combo-input-wrap">
+                      <input id="comboYearInput" type="text" inputmode="numeric" data-combo-input="year" placeholder="Ano…" role="combobox" aria-expanded="false" aria-controls="comboYearList" aria-autocomplete="list" />
+                      <span class="combo-chev" aria-hidden="true">▾</span>
+                      <div class="combo-list" id="comboYearList" data-combo-list="year" role="listbox" aria-label="Anos" hidden></div>
+                    </div>
+                    <div class="selected-chips" data-combo-chips="year"></div>
+                  </div>
+                </div>
+
+                <div class="field-block col-2">
+                  <label class="field-label" for="comboInstitutionInput">Instituição / Banca</label>
+                  <div class="combo" data-combo="institution">
+                    <div class="combo-input-wrap">
+                      <input id="comboInstitutionInput" type="text" data-combo-input="institution" placeholder="Pesquisar instituição…" role="combobox" aria-expanded="false" aria-controls="comboInstitutionList" aria-autocomplete="list" />
+                      <span class="combo-chev" aria-hidden="true">▾</span>
+                      <div class="combo-list" id="comboInstitutionList" data-combo-list="institution" role="listbox" aria-label="Instituições e bancas" hidden></div>
+                    </div>
+                    <div class="selected-chips" data-combo-chips="institution"></div>
+                  </div>
+                </div>
+
+                <div class="field-block col-2">
+                  <span class="field-label" id="difficultyLabel">Dificuldade <small>pode marcar mais de uma</small></span>
+                  <div class="toggle-chips" id="difficultyChips" role="group" aria-labelledby="difficultyLabel"></div>
+                </div>
+
+                <div class="field-block col-4">
+                  <span class="field-label" id="modeLabel">Situação</span>
+                  <div class="toggle-chips" id="modeChips" role="group" aria-labelledby="modeLabel"></div>
+                </div>
+
+                <div class="field-block col-2">
+                  <span class="field-label" id="contentLabel">Conteúdo</span>
+                  <div class="toggle-chips" id="contentChips" role="group" aria-labelledby="contentLabel"></div>
+                </div>
+
+                <div class="field-block col-2">
+                  <label class="field-label" for="qtyFilter">Quantidade na sessão</label>
                   <select id="qtyFilter">
-                    <option value="all">Todas do filtro</option>
+                    <option value="all">Todas as encontradas</option>
                     <option value="5">5 questões</option>
                     <option value="10">10 questões</option>
                     <option value="15">15 questões</option>
                     <option value="20">20 questões</option>
                   </select>
-                </label>
-                <label class="field">Ordem
+                </div>
+
+                <div class="field-block col-2 col-order">
+                  <label class="field-label" for="orderFilter">Ordem</label>
                   <select id="orderFilter">
                     <option value="original">Ordem do pacote</option>
                     <option value="shuffle">Embaralhar</option>
                     <option value="easy-first">Da fácil para a difícil</option>
                     <option value="hard-first">Da difícil para a fácil</option>
                   </select>
-                </label>
-                <label class="field field-wide">Buscar no enunciado ou assunto
-                  <span class="search-wrap">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                    <input id="searchFilter" type="search" placeholder="Ex.: frações, geometria, interpretação…" autocomplete="off" />
-                  </span>
-                </label>
+                </div>
+              </form>
+
+              <div class="filter-applied">
+                <div class="filter-applied-head"><strong>Filtros aplicados</strong></div>
+                <div class="active-chips" id="activeFilterChips" aria-live="polite"></div>
+              </div>
+
+              <div class="saved-filters">
+                <div class="saved-filters-head">
+                  <strong>Filtros salvos</strong>
+                  <button id="saveFilterBtn" class="btn btn-secondary" type="button">Salvar filtro atual</button>
+                </div>
+                <div class="save-filter-form" id="saveFilterForm" hidden>
+                  <input id="saveFilterName" type="text" placeholder="Nome do filtro… ex.: Geometria difícil" maxlength="60" autocomplete="off" aria-label="Nome do filtro" />
+                  <button id="confirmSaveFilter" class="btn btn-primary" type="button">Salvar</button>
+                  <button id="cancelSaveFilter" class="btn btn-secondary" type="button">Cancelar</button>
+                </div>
+                <div class="saved-chips" id="savedFilterChips"></div>
               </div>
             </div>
             <div class="filter-foot">
               <p class="filter-summary" id="filterSummary" style="margin:0"></p>
               <div class="actions">
-                <button id="clearFilters" class="btn btn-secondary" type="button">Limpar filtros</button>
-                <button id="startSession" class="btn btn-primary" type="button">Começar sessão</button>
+                <button id="clearFilters" class="btn btn-secondary" type="button">Limpar tudo</button>
+                <button id="startSession" class="btn btn-primary" type="button">Praticar com este filtro</button>
               </div>
             </div>
           </div>
@@ -1048,6 +1162,7 @@
           simulados: [],
           pausedSims: {},
           settings: { autoBackup: true, intervalDays: 2 },
+          savedFilters: [],
           mainSave: null,
           snapshots: [],
           lastAutoBackupAt: null,
@@ -1076,10 +1191,10 @@
         var persistTimer = null;
         var loadingPersisted = false;
 
-        // topicPath é o caminho selecionado na hierarquia de assuntos:
-        // [matéria, assunto, subassunto, detalhe...]. Vazio = todos.
-        // Selecionar um nó traz ele e todos os descendentes.
-        var filters = { pack: "all", subject: "all", topicPath: [], difficulties: [], mode: "all", content: "all", qty: "all", order: "original", search: "" };
+        // Filtro profissional: vários itens por campo (OU dentro do campo,
+        // E entre campos). Assunto é o nível 1 do caminhoAssunto e inclui
+        // os descendentes; subassunto é um ramo abaixo dele.
+        var filters = { search: "", subjects: [], topics: [], subtopics: [], packs: [], years: [], institutions: [], difficulties: [], modes: [], excludeAnnulled: false, contents: [], qty: "all", order: "original" };
         var difficultyMeta = {
           facil: { label: "Fácil", level: 1 },
           medio: { label: "Médio", level: 2 },
@@ -1144,7 +1259,7 @@
         }
 
         var els = {};
-        ["statQuestions","statAnswered","statAccuracy","statReview","packChips","subjectChips","difficultyChips","modeChips","topicTree","contentFilter","qtyFilter","orderFilter","searchFilter","filterCount","filterSummary","clearFilters","startSession","sessionPanel","simTime","examList","simPanel","weekChart","chartDesc","chartPeriodSelect","chartSummary","chartDetail","subjectChart","simHistory","journeySummary","reviewWrong","saveTab","saveTabBadge","autoBackupNotice","autoBackupNoticeText","autoBackupSaveNow","saveSlot","saveGame","loadSave","saveFileStatus","storageStatus","autoBackupToggle","autoBackupStatus","backupInterval","lastBackup","backupNow","backupFile","snapshotList","toast","confirmDialog","confirmTitle","confirmText","confirmYes","confirmNo","imageDialog","imageDialogImg","imageDialogCaption","imageDialogClose","simListPanel","updateApp"].forEach(function (id) {
+        ["statQuestions","statAnswered","statAccuracy","statReview","filterPanel","filterForm","difficultyChips","modeChips","contentChips","qtyFilter","orderFilter","searchFilter","activeFilterChips","savedFilterChips","saveFilterBtn","saveFilterForm","saveFilterName","confirmSaveFilter","cancelSaveFilter","filterCount","filterSummary","clearFilters","startSession","sessionPanel","simTime","examList","simPanel","weekChart","chartDesc","chartPeriodSelect","chartSummary","chartDetail","subjectChart","simHistory","journeySummary","reviewWrong","saveTab","saveTabBadge","autoBackupNotice","autoBackupNoticeText","autoBackupSaveNow","saveSlot","saveGame","loadSave","saveFileStatus","storageStatus","autoBackupToggle","autoBackupStatus","backupInterval","lastBackup","backupNow","backupFile","snapshotList","toast","confirmDialog","confirmTitle","confirmText","confirmYes","confirmNo","imageDialog","imageDialogImg","imageDialogCaption","imageDialogClose","simListPanel","updateApp"].forEach(function (id) {
           els[id] = document.getElementById(id);
         });
 
@@ -1480,7 +1595,7 @@
         var suppressClickUntil = 0;
         function swipeBlockedTarget(target) {
           if (!target || !target.closest) return true;
-          if (target.closest(".tabs, input, select, textarea, summary, .filter-chips, .answer-map, .chart, .modal-backdrop, [data-no-swipe]")) return true;
+          if (target.closest(".tabs, input, select, textarea, summary, .combo, .toggle-chips, .active-chips, .saved-chips, .answer-map, .chart, .modal-backdrop, [data-no-swipe]")) return true;
           for (var el = target; el && el !== document.body; el = el.parentElement) {
             if (el.scrollWidth > el.clientWidth + 4) {
               var overflowX = window.getComputedStyle(el).overflowX;
@@ -1554,8 +1669,9 @@
         }
 
         function countWhere(fn) { return state.questions.filter(fn).length; }
-        function chipHtml(value, label, count, pressed, extra) {
-          return '<button class="fchip" type="button" data-value="' + esc(value) + '" aria-pressed="' + (pressed ? "true" : "false") + '">' +
+        function chipHtml(value, label, count, pressed, extra, attrs) {
+          return '<button class="fchip" type="button" data-value="' + esc(value) + '" ' + (attrs || "") +
+            ' aria-pressed="' + (pressed ? "true" : "false") + '">' +
             (extra || "") + "<span>" + esc(label) + '</span><span class="n">' + count + "</span></button>";
         }
         function modeMatches(q, modeValue) {
@@ -1565,24 +1681,212 @@
           if (modeValue === "correct") return !!latest && latest.correct;
           return true;
         }
-        // A questão passa nos filtros? "exclude" pula um grupo — é assim
-        // que cada grupo mostra contagens respeitando todos os outros
-        // filtros (pacote, matéria, assunto, dificuldade, situação,
-        // conteúdo e busca), sem se filtrar a si mesmo.
+        var MODE_OPTIONS = [
+          { value: "new", label: "Não feitas" },
+          { value: "wrong", label: "Errei (revisar)" },
+          { value: "correct", label: "Já acertei" }
+        ];
+        var CONTENT_OPTIONS = [
+          { value: "image", label: "Com imagem" },
+          { value: "text", label: "Com texto motivador ou trecho" },
+          { value: "plain", label: "Sem imagem nem texto" }
+        ];
+        function contentMatches(q, value) {
+          if (value === "image") return !!(q.image && q.image.src);
+          if (value === "text") return !!q.textId || !!q.excerpt;
+          if (value === "plain") return !(q.image && q.image.src) && !q.textId && !q.excerpt;
+          return true;
+        }
+        // Ano e instituição/banca derivados do pacote (sem inventar opção
+        // sem questão): ano sai do nome da prova; IFRN é prova da Funcern.
+        // Pacote futuro pode trazer year/ano e institution/instituicao/banca.
+        function packYearOf(q) {
+          if (q && (q.year || q.ano)) return String(q.year || q.ano);
+          var match = String((q && q.pack) || "").match(/(20\d{2})/);
+          return match ? match[1] : "";
+        }
+        function institutionOf(q) {
+          if (!q) return "";
+          if (q.institution || q.instituicao || q.banca) return String(q.institution || q.instituicao || q.banca);
+          if (/\bIFRN\b/i.test(q.pack || "")) return "IFRN — Funcern";
+          return "";
+        }
+
+        function defaultFilters() {
+          return {
+            search: "", subjects: [], topics: [], subtopics: [], packs: [],
+            years: [], institutions: [], difficulties: [], modes: [],
+            excludeAnnulled: false, contents: [], qty: "all", order: "original"
+          };
+        }
+        function sanitizeStringArray(value) {
+          if (!Array.isArray(value)) return [];
+          return unique(value.map(function (item) { return String(item == null ? "" : item).trim(); })
+            .filter(function (item) { return !!item; }));
+        }
+        function topicKey(subject, name) { return JSON.stringify([subject, name]); }
+        function subtopicKey(subject, path) { return JSON.stringify([subject].concat(path)); }
+        function sanitizeFilters(raw) {
+          var out = defaultFilters();
+          if (!raw || typeof raw !== "object") return out;
+          out.search = typeof raw.search === "string" ? raw.search : "";
+          out.subjects = sanitizeStringArray(raw.subjects);
+          out.packs = sanitizeStringArray(raw.packs);
+          out.years = sanitizeStringArray(raw.years);
+          out.institutions = sanitizeStringArray(raw.institutions);
+          out.difficulties = sanitizeStringArray(raw.difficulties).filter(function (key) { return !!difficultyMeta[key]; });
+          out.modes = sanitizeStringArray(raw.modes).filter(function (key) {
+            return MODE_OPTIONS.some(function (mode) { return mode.value === key; });
+          });
+          out.contents = sanitizeStringArray(raw.contents).filter(function (key) {
+            return CONTENT_OPTIONS.some(function (item) { return item.value === key; });
+          });
+          out.excludeAnnulled = raw.excludeAnnulled === true;
+          var seenTopics = {};
+          out.topics = (Array.isArray(raw.topics) ? raw.topics : []).filter(function (topic) {
+            if (!topic || typeof topic.subject !== "string" || typeof topic.name !== "string") return false;
+            if (!topic.subject.trim() || !topic.name.trim()) return false;
+            var key = topicKey(topic.subject, topic.name);
+            if (seenTopics[key]) return false;
+            seenTopics[key] = true;
+            return true;
+          }).map(function (topic) { return { subject: topic.subject, name: topic.name }; });
+          var seenSubtopics = {};
+          out.subtopics = (Array.isArray(raw.subtopics) ? raw.subtopics : []).filter(function (sub) {
+            if (!sub || typeof sub.subject !== "string" || !sub.subject.trim()) return false;
+            if (!Array.isArray(sub.path) || sub.path.length < 2) return false;
+            if (!sub.path.every(function (part) { return typeof part === "string" && !!part.trim(); })) return false;
+            var key = subtopicKey(sub.subject, sub.path);
+            if (seenSubtopics[key]) return false;
+            seenSubtopics[key] = true;
+            return true;
+          }).map(function (sub) { return { subject: sub.subject, path: sub.path.slice() }; });
+          out.qty = ["all", "5", "10", "15", "20"].indexOf(String(raw.qty)) >= 0 ? String(raw.qty) : "all";
+          out.order = ["original", "shuffle", "easy-first", "hard-first"].indexOf(raw.order) >= 0 ? raw.order : "original";
+          return out;
+        }
+        function sanitizeSavedFilters(raw) {
+          if (!Array.isArray(raw)) return [];
+          var seen = {};
+          return raw.filter(function (item) {
+            if (!item || typeof item.name !== "string" || !item.name.trim()) return false;
+            var key = normalizeText(item.name);
+            if (seen[key]) return false;
+            seen[key] = true;
+            return true;
+          }).slice(0, 30).map(function (item) {
+            return {
+              name: item.name.trim().slice(0, 60),
+              filters: sanitizeFilters(item.filters),
+              savedAt: typeof item.savedAt === "string" ? item.savedAt : null
+            };
+          });
+        }
+
+        function sortedPacks() {
+          return unique(state.questions.map(function (q) { return q.pack; }).filter(Boolean)).sort(function (a, b) {
+            var ya = (a.match(/(20\d{2})/) || [])[1], yb = (b.match(/(20\d{2})/) || [])[1];
+            if (ya && yb && ya !== yb) return Number(yb) - Number(ya);
+            if (ya && !yb) return -1;
+            if (!ya && yb) return 1;
+            return a.localeCompare(b, "pt-BR");
+          });
+        }
+        function allSubjects() {
+          return unique(state.questions.map(function (q) { return q.subject; }).filter(Boolean))
+            .sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
+        }
+        function allYears() {
+          return unique(state.questions.map(packYearOf).filter(Boolean))
+            .sort(function (a, b) { return Number(b) - Number(a); });
+        }
+        function allInstitutions() {
+          return unique(state.questions.map(institutionOf).filter(Boolean))
+            .sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
+        }
+        function allTopics() {
+          var map = {};
+          state.questions.forEach(function (q) {
+            var path = topicPathOf(q);
+            if (!path.length || !q.subject) return;
+            map[topicKey(q.subject, path[0])] = { subject: q.subject, name: path[0] };
+          });
+          return Object.keys(map).map(function (key) { return map[key]; }).sort(function (a, b) {
+            return a.subject.localeCompare(b.subject, "pt-BR") || a.name.localeCompare(b.name, "pt-BR");
+          });
+        }
+        function allSubtopics() {
+          var map = {};
+          state.questions.forEach(function (q) {
+            var path = topicPathOf(q);
+            if (!q.subject || path.length < 2) return;
+            for (var depth = 2; depth <= path.length; depth++) {
+              var prefix = path.slice(0, depth);
+              map[subtopicKey(q.subject, prefix)] = { subject: q.subject, path: prefix };
+            }
+          });
+          return Object.keys(map).map(function (key) { return map[key]; }).sort(function (a, b) {
+            return a.subject.localeCompare(b.subject, "pt-BR") ||
+              topicPathLabel(a.path).localeCompare(topicPathLabel(b.path), "pt-BR");
+          });
+        }
+        // Tira seleção que não existe mais no banco e resolve dependência:
+        // assunto fora das matérias escolhidas sai; subassunto fora da
+        // matéria/assunto escolhidos sai. Assim o filtro nunca fica preso
+        // numa combinação impossível por causa de um campo dependente.
+        function pruneFilters() {
+          var subjects = allSubjects(), packs = sortedPacks(), years = allYears(), institutions = allInstitutions();
+          filters.subjects = filters.subjects.filter(function (value) { return subjects.indexOf(value) >= 0; });
+          filters.packs = filters.packs.filter(function (value) { return packs.indexOf(value) >= 0; });
+          filters.years = filters.years.filter(function (value) { return years.indexOf(value) >= 0; });
+          filters.institutions = filters.institutions.filter(function (value) { return institutions.indexOf(value) >= 0; });
+          var topicKeys = {};
+          allTopics().forEach(function (topic) { topicKeys[topicKey(topic.subject, topic.name)] = true; });
+          filters.topics = filters.topics.filter(function (topic) {
+            if (!topicKeys[topicKey(topic.subject, topic.name)]) return false;
+            return !filters.subjects.length || filters.subjects.indexOf(topic.subject) >= 0;
+          });
+          var subtopicKeys = {};
+          allSubtopics().forEach(function (sub) { subtopicKeys[subtopicKey(sub.subject, sub.path)] = true; });
+          filters.subtopics = filters.subtopics.filter(function (sub) {
+            if (!subtopicKeys[subtopicKey(sub.subject, sub.path)]) return false;
+            if (filters.subjects.length && filters.subjects.indexOf(sub.subject) < 0) return false;
+            if (filters.topics.length && !filters.topics.some(function (topic) {
+              return topic.subject === sub.subject && topic.name === sub.path[0];
+            })) return false;
+            return true;
+          });
+        }
+
+        // A questão passa nos filtros? E entre campos, OU dentro do campo.
+        // "exclude" pula um campo — é assim que cada listinha mostra a
+        // contagem respeitando todos os outros campos, sem se filtrar.
         function passesFilters(q, exclude) {
-          if (exclude !== "pack" && filters.pack !== "all" && q.pack !== filters.pack) return false;
-          if (exclude !== "subject" && filters.subject !== "all" && q.subject !== filters.subject) return false;
-          if (exclude !== "topic" && !questionInTopicPath(q, filters.topicPath)) return false;
-          if (exclude !== "difficulty" && filters.difficulties.length && filters.difficulties.indexOf(difficultyOf(q)) < 0) return false;
-          if (exclude !== "content") {
-            if (filters.content === "image" && !(q.image && q.image.src)) return false;
-            if (filters.content === "text" && !q.textId && !q.excerpt) return false;
-            if (filters.content === "plain" && ((q.image && q.image.src) || q.textId || q.excerpt)) return false;
+          if (exclude !== "subject" && filters.subjects.length && filters.subjects.indexOf(q.subject) < 0) return false;
+          if (exclude !== "topic" && filters.topics.length) {
+            var topicPath = topicPathOf(q);
+            if (!topicPath.length || !filters.topics.some(function (topic) {
+              return topic.subject === q.subject && topic.name === topicPath[0];
+            })) return false;
           }
-          if (exclude !== "mode" && !modeMatches(q, filters.mode)) return false;
+          if (exclude !== "subtopic" && filters.subtopics.length) {
+            var subPath = topicPathOf(q);
+            if (!filters.subtopics.some(function (sub) {
+              return sub.subject === q.subject && sub.path.length <= subPath.length &&
+                sub.path.every(function (part, i) { return subPath[i] === part; });
+            })) return false;
+          }
+          if (exclude !== "pack" && filters.packs.length && filters.packs.indexOf(q.pack) < 0) return false;
+          if (exclude !== "year" && filters.years.length && filters.years.indexOf(packYearOf(q)) < 0) return false;
+          if (exclude !== "institution" && filters.institutions.length && filters.institutions.indexOf(institutionOf(q)) < 0) return false;
+          if (exclude !== "difficulty" && filters.difficulties.length && filters.difficulties.indexOf(difficultyOf(q)) < 0) return false;
+          if (exclude !== "mode" && filters.modes.length && !filters.modes.some(function (mode) { return modeMatches(q, mode); })) return false;
+          if (exclude !== "annulled" && filters.excludeAnnulled && isAnnulled(q)) return false;
+          if (exclude !== "content" && filters.contents.length && !filters.contents.some(function (value) { return contentMatches(q, value); })) return false;
           if (exclude !== "search" && filters.search.trim()) {
-            // Busca encontra por qualquer nível do caminho do assunto.
-            var hay = normalizeText([q.text, q.excerpt || "", q.topic || "", topicPathOf(q).join(" "), q.subject, q.pack].concat(q.options.map(optionText)).join(" "));
+            var hay = normalizeText([q.text, q.excerpt || "", q.topic || "", topicPathOf(q).join(" "),
+              q.subject, q.pack, packYearOf(q), institutionOf(q)]
+              .concat(q.options.map(optionText)).join(" "));
             if (hay.indexOf(normalizeText(filters.search)) < 0) return false;
           }
           return true;
@@ -1591,274 +1895,492 @@
           return state.questions.filter(function (q) { return passesFilters(q, null); });
         }
 
-        // Árvore de assuntos montada das questões que passam nos outros
-        // filtros: cada nó conta ele + todos os descendentes, e "direct"
-        // conta só as questões daquele nível exato.
-        function buildTopicTree(baseQuestions) {
-          var roots = {};
-          baseQuestions.forEach(function (q) {
-            var full = fullTopicPathOf(q);
-            if (full.length < 2) return;
-            var level = roots;
-            var path = [];
-            full.forEach(function (name, idx) {
-              path = path.concat(name);
-              if (!level[name]) level[name] = { name: name, path: path.slice(), count: 0, direct: 0, children: {} };
-              var node = level[name];
-              node.count++;
-              if (idx === full.length - 1) node.direct++;
-              level = node.children;
+        var COMBO_FIELDS = ["subject", "topic", "subtopic", "pack", "year", "institution"];
+        var openComboField = null;
+        var comboActiveIndex = 0;
+        var comboRenderedOptions = {};
+        function comboEls(field) {
+          var root = els.filterPanel.querySelector('[data-combo="' + field + '"]');
+          return {
+            root: root,
+            input: root.querySelector("[data-combo-input]"),
+            list: root.querySelector("[data-combo-list]"),
+            chips: root.querySelector("[data-combo-chips]")
+          };
+        }
+        function comboOptions(field) {
+          var base = state.questions.filter(function (q) { return passesFilters(q, field); });
+          function countWhereOption(fn) { return base.filter(fn).length; }
+          if (field === "subject") {
+            return allSubjects().map(function (subject) {
+              return {
+                key: subject, label: subject, meta: "",
+                count: countWhereOption(function (q) { return q.subject === subject; }),
+                selected: filters.subjects.indexOf(subject) >= 0
+              };
             });
-          });
-          return roots;
-        }
-        function sortedTopicNodes(map) {
-          return Object.keys(map).map(function (key) { return map[key]; })
-            .sort(function (a, b) { return a.name.localeCompare(b.name, "pt-BR"); });
-        }
-        function findTopicNode(roots, path) {
-          var level = roots;
-          var node = null;
-          for (var i = 0; i < path.length; i++) {
-            if (!level[path[i]]) return null;
-            node = level[path[i]];
-            level = node.children;
           }
-          return node;
-        }
-        function topicNodeChipHtml(node, selectedPath) {
-          var exact = sameTopicPath(node.path, selectedPath);
-          var ancestor = !exact && selectedPath.length > node.path.length &&
-            sameTopicPath(selectedPath.slice(0, node.path.length), node.path);
-          var hasChildren = Object.keys(node.children).length > 0;
-          return '<button class="fchip' + (ancestor ? " ancestor" : "") + '" type="button" data-topic-path="' +
-            esc(JSON.stringify(node.path)) + '" aria-pressed="' + exact + '">' +
-            "<span>" + esc(node.name) + "</span>" +
-            (hasChildren ? '<span class="chev" aria-hidden="true">▾</span>' : "") +
-            '<span class="n">' + node.count + "</span></button>";
-        }
-        function renderTopicTree() {
-          var base = state.questions.filter(function (q) { return passesFilters(q, "topic"); });
-          var roots = buildTopicTree(base);
-          var selected = filters.topicPath || [];
-          var html = '<div class="topic-chips">' +
-            '<button class="fchip" type="button" data-topic-clear="1" aria-pressed="' + (!selected.length) + '">' +
-            '<span>Todos os assuntos</span><span class="n">' + base.length + "</span></button></div>";
-
-          var subjectNodes = sortedTopicNodes(roots);
-          if (!subjectNodes.length) {
-            html += '<p class="topic-empty">Nenhum assunto com essa combinação de filtros. Tire um filtro para os assuntos voltarem.</p>';
-          } else {
-            html += subjectNodes.map(function (subjectNode) {
-              var heading = filters.subject === "all"
-                ? '<span class="topic-subject-name">' + esc(subjectNode.name) + '<span class="n">' + subjectNode.count + "</span></span>"
-                : "";
-              return '<div class="topic-subject">' + heading + '<div class="topic-chips">' +
-                sortedTopicNodes(subjectNode.children).map(function (node) { return topicNodeChipHtml(node, selected); }).join("") +
-                "</div></div>";
-            }).join("");
+          if (field === "topic") {
+            return allTopics()
+              .filter(function (topic) { return !filters.subjects.length || filters.subjects.indexOf(topic.subject) >= 0; })
+              .map(function (topic) {
+                return {
+                  key: topicKey(topic.subject, topic.name), label: topic.name, meta: topic.subject,
+                  count: countWhereOption(function (q) {
+                    var path = topicPathOf(q);
+                    return q.subject === topic.subject && path.length && path[0] === topic.name;
+                  }),
+                  selected: filters.topics.some(function (item) {
+                    return item.subject === topic.subject && item.name === topic.name;
+                  })
+                };
+              });
           }
-
-          if (selected.length >= 2) {
-            var node = findTopicNode(roots, selected);
-            var count = node ? node.count : 0;
-            var direct = node ? node.direct : 0;
-            var children = node ? sortedTopicNodes(node.children) : [];
-            var crumbs = selected.map(function (part, i) {
-              if (i === selected.length - 1) return '<span class="crumb current" aria-current="true">' + esc(part) + "</span>";
-              return '<button class="crumb" type="button" data-crumb="' + i + '">' + esc(part) + "</button>";
-            }).join('<span class="crumb-sep" aria-hidden="true">›</span>');
-            var meta;
-            if (!count) {
-              meta = "<strong>Nenhuma questão</strong> neste assunto com os outros filtros atuais. Volte um nível ou limpe o assunto.";
-            } else if (children.length) {
-              meta = "<strong>" + count + " questão(ões)</strong> neste assunto, incluindo os subassuntos." +
-                (direct ? " " + direct + " direto aqui; o resto está nos subassuntos abaixo." : " Todas estão nos subassuntos abaixo.");
-            } else {
-              meta = "<strong>" + count + " questão(ões)</strong> neste assunto. Sem subassunto abaixo — é o nível mais específico aqui.";
-            }
-            html += '<div class="topic-drawer">' +
-              '<nav class="topic-crumbs" aria-label="Caminho do assunto selecionado">' + crumbs + "</nav>" +
-              '<p class="topic-drawer-meta">' + meta + "</p>" +
-              (children.length
-                ? '<span class="topic-children-label">Subassuntos de ' + esc(selected[selected.length - 1]) + "</span>" +
-                  '<div class="topic-chips">' + children.map(function (child) { return topicNodeChipHtml(child, selected); }).join("") + "</div>"
-                : "") +
-              '<div class="topic-actions">' +
-                '<button class="btn btn-secondary" type="button" data-topic-back="1">← Voltar um nível</button>' +
-                '<button class="btn btn-secondary" type="button" data-topic-clear="1">Limpar assunto</button>' +
-              "</div></div>";
+          if (field === "subtopic") {
+            return allSubtopics()
+              .filter(function (sub) {
+                if (filters.subjects.length && filters.subjects.indexOf(sub.subject) < 0) return false;
+                if (filters.topics.length && !filters.topics.some(function (topic) {
+                  return topic.subject === sub.subject && topic.name === sub.path[0];
+                })) return false;
+                return true;
+              })
+              .map(function (sub) {
+                return {
+                  key: subtopicKey(sub.subject, sub.path),
+                  label: topicPathLabel(sub.path), meta: sub.subject,
+                  count: countWhereOption(function (q) {
+                    var path = topicPathOf(q);
+                    return q.subject === sub.subject && sub.path.length <= path.length &&
+                      sub.path.every(function (part, i) { return path[i] === part; });
+                  }),
+                  selected: filters.subtopics.some(function (item) {
+                    return item.subject === sub.subject && sameTopicPath(item.path, sub.path);
+                  })
+                };
+              });
           }
-
-          els.topicTree.innerHTML = html;
-          els.topicTree.querySelectorAll("[data-topic-path]").forEach(function (btn) {
-            btn.addEventListener("click", function () {
-              try { filters.topicPath = JSON.parse(btn.dataset.topicPath); } catch (e) { filters.topicPath = []; }
-              renderFilters();
+          if (field === "pack") {
+            return sortedPacks().map(function (pack) {
+              var subjects = unique(state.questions.filter(function (q) { return q.pack === pack; })
+                .map(function (q) { return q.subject; })).join(" · ");
+              return {
+                key: pack, label: pack, meta: subjects,
+                count: countWhereOption(function (q) { return q.pack === pack; }),
+                selected: filters.packs.indexOf(pack) >= 0
+              };
             });
-          });
-          els.topicTree.querySelectorAll("[data-topic-clear]").forEach(function (btn) {
-            btn.addEventListener("click", function () { filters.topicPath = []; renderFilters(); });
-          });
-          els.topicTree.querySelectorAll("[data-topic-back]").forEach(function (btn) {
-            btn.addEventListener("click", function () {
-              filters.topicPath = selected.length > 2 ? selected.slice(0, -1) : [];
-              renderFilters();
+          }
+          if (field === "year") {
+            return allYears().map(function (year) {
+              return {
+                key: year, label: year, meta: "ano da prova",
+                count: countWhereOption(function (q) { return packYearOf(q) === year; }),
+                selected: filters.years.indexOf(year) >= 0
+              };
             });
-          });
-          els.topicTree.querySelectorAll("[data-crumb]").forEach(function (btn) {
-            btn.addEventListener("click", function () {
-              var i = Number(btn.dataset.crumb);
-              if (i === 0) {
-                // Clicar na matéria do caminho filtra por ela e limpa o assunto.
-                filters.subject = selected[0];
-                filters.topicPath = [];
-              } else {
-                filters.topicPath = selected.slice(0, i + 1);
-              }
-              renderFilters();
-            });
+          }
+          return allInstitutions().map(function (institution) {
+            return {
+              key: institution, label: institution, meta: "instituição / banca",
+              count: countWhereOption(function (q) { return institutionOf(q) === institution; }),
+              selected: filters.institutions.indexOf(institution) >= 0
+            };
           });
         }
-
-        function renderFilters() {
-          // Pacotes (contagem respeitando os outros filtros)
-          var packs = unique(state.questions.map(function (q) { return q.pack; })).sort(function (a, b) {
-            var ya = (a.match(/(20\d{2})/) || [])[1], yb = (b.match(/(20\d{2})/) || [])[1];
-            if (ya && yb && ya !== yb) return Number(yb) - Number(ya);
-            if (ya && !yb) return -1;
-            if (!ya && yb) return 1;
-            return a.localeCompare(b, "pt-BR");
+        function selectedComboItems(field) {
+          if (field === "subject") return filters.subjects.map(function (value) { return { key: value, label: value }; });
+          if (field === "pack") return filters.packs.map(function (value) { return { key: value, label: value }; });
+          if (field === "year") return filters.years.map(function (value) { return { key: value, label: value }; });
+          if (field === "institution") return filters.institutions.map(function (value) { return { key: value, label: value }; });
+          if (field === "topic") return filters.topics.map(function (topic) {
+            return { key: topicKey(topic.subject, topic.name), label: topic.name, title: topic.subject + " › " + topic.name };
           });
-          if (filters.pack !== "all" && packs.indexOf(filters.pack) < 0) filters.pack = "all";
-          var packBase = state.questions.filter(function (q) { return passesFilters(q, "pack"); });
-          els.packChips.innerHTML =
-            '<button class="fchip" type="button" data-value="all" aria-pressed="' + (filters.pack === "all") + '"><span><span class="pack-name">Todos os pacotes</span><span class="pack-sub">mistura tudo</span></span><span class="n">' + packBase.length + "</span></button>" +
-            packs.map(function (pack) {
-              var qs = state.questions.filter(function (q) { return q.pack === pack; });
-              var subs = unique(qs.map(function (q) { return q.subject; })).join(" · ");
-              var n = packBase.filter(function (q) { return q.pack === pack; }).length;
-              return '<button class="fchip" type="button" data-value="' + esc(pack) + '" aria-pressed="' + (filters.pack === pack) + '"><span><span class="pack-name">' + esc(pack) + '</span><span class="pack-sub">' + esc(subs) + '</span></span><span class="n">' + n + "</span></button>";
-            }).join("");
-          els.packChips.querySelectorAll("[data-value]").forEach(function (btn) {
-            btn.addEventListener("click", function () {
-              // O assunto escolhido fica: as contagens recalculam no novo
-              // pacote (e a gaveta avisa se zerar, com voltar/limpar).
-              filters.pack = btn.dataset.value;
-              renderFilters();
+          return filters.subtopics.map(function (sub) {
+            return { key: subtopicKey(sub.subject, sub.path), label: topicPathLabel(sub.path), title: sub.subject + " › " + topicPathLabel(sub.path) };
+          });
+        }
+        function toggleComboSelection(field, key) {
+          function toggleString(list) {
+            var i = list.indexOf(key);
+            if (i >= 0) list.splice(i, 1); else list.push(key);
+          }
+          if (field === "subject") toggleString(filters.subjects);
+          else if (field === "pack") toggleString(filters.packs);
+          else if (field === "year") toggleString(filters.years);
+          else if (field === "institution") toggleString(filters.institutions);
+          else if (field === "topic") {
+            var topicParts = JSON.parse(key);
+            var topicIndex = -1;
+            filters.topics.forEach(function (topic, i) {
+              if (topic.subject === topicParts[0] && topic.name === topicParts[1]) topicIndex = i;
             });
-          });
-
-          // Matérias (chips das matérias do pacote; contagem respeitando
-          // os outros filtros)
-          var inPack = state.questions.filter(function (q) { return filters.pack === "all" || q.pack === filters.pack; });
-          var subjects = unique(inPack.map(function (q) { return q.subject; })).sort();
-          if (filters.subject !== "all" && subjects.indexOf(filters.subject) < 0) filters.subject = "all";
-          var subjectBase = state.questions.filter(function (q) { return passesFilters(q, "subject"); });
-          els.subjectChips.innerHTML = chipHtml("all", "Todas", subjectBase.length, filters.subject === "all") +
-            subjects.map(function (subject) {
-              return chipHtml(subject, subject, subjectBase.filter(function (q) { return q.subject === subject; }).length, filters.subject === subject);
-            }).join("");
-          els.subjectChips.querySelectorAll("[data-value]").forEach(function (btn) {
-            btn.addEventListener("click", function () {
-              filters.subject = btn.dataset.value;
-              // Assunto de outra matéria não combina: limpa. Da mesma
-              // matéria (ou "Todas"), o caminho escolhido fica.
-              if (filters.topicPath.length && filters.subject !== "all" && filters.topicPath[0] !== filters.subject) {
-                filters.topicPath = [];
-              }
-              renderFilters();
+            if (topicIndex >= 0) filters.topics.splice(topicIndex, 1);
+            else filters.topics.push({ subject: topicParts[0], name: topicParts[1] });
+          } else if (field === "subtopic") {
+            var subParts = JSON.parse(key);
+            var subSubject = subParts[0], subPath = subParts.slice(1);
+            var subIndex = -1;
+            filters.subtopics.forEach(function (sub, i) {
+              if (sub.subject === subSubject && sameTopicPath(sub.path, subPath)) subIndex = i;
             });
+            if (subIndex >= 0) filters.subtopics.splice(subIndex, 1);
+            else filters.subtopics.push({ subject: subSubject, path: subPath });
+          }
+          renderFilters();
+        }
+        function renderComboList(field) {
+          var parts = comboEls(field);
+          var isOpen = openComboField === field;
+          parts.input.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          parts.list.hidden = !isOpen;
+          if (!isOpen) { comboRenderedOptions[field] = []; return; }
+          var query = normalizeText(parts.input.value);
+          var options = comboOptions(field).filter(function (option) {
+            return !query || normalizeText(option.label + " " + option.meta).indexOf(query) >= 0;
           });
-
-          // Assuntos em hierarquia (gavetas), contando com os outros filtros
-          renderTopicTree();
-
-          // Dificuldade (várias ao mesmo tempo; nenhuma marcada = todas)
+          if (query) {
+            options = options.filter(function (option) { return normalizeText(option.label).indexOf(query) === 0; })
+              .concat(options.filter(function (option) { return normalizeText(option.label).indexOf(query) !== 0; }));
+          }
+          comboRenderedOptions[field] = options;
+          if (comboActiveIndex >= options.length) comboActiveIndex = Math.max(0, options.length - 1);
+          if (comboActiveIndex < 0) comboActiveIndex = 0;
+          parts.list.innerHTML =
+            '<div class="combo-list-head"><span>Selecione um ou mais</span>' +
+            '<button class="combo-close" type="button" data-close-combo="1">Fechar</button></div>' +
+            (options.length ? options.map(function (option, i) {
+              return '<button class="combo-option' + (i === comboActiveIndex ? " active" : "") +
+                (option.count ? "" : " zero") + '" type="button" tabindex="-1" role="option" ' +
+                'aria-selected="' + option.selected + '" data-combo-option="' + field + '" data-key="' + esc(option.key) + '">' +
+                '<span class="check" aria-hidden="true">✓</span>' +
+                '<span class="opt-main"><span class="opt-label">' + esc(option.label) + "</span>" +
+                (option.meta ? '<span class="opt-meta">' + esc(option.meta) + "</span>" : "") + "</span>" +
+                '<span class="n">' + option.count + "</span></button>";
+            }).join("")
+            : '<p class="combo-empty">Nada encontrado com esse nome neste campo.</p>');
+          // Se não couber embaixo (menu inferior do celular), abre para cima.
+          parts.list.classList.remove("drop-up");
+          var rect = parts.input.getBoundingClientRect();
+          var listHeight = Math.min(parts.list.scrollHeight, 330);
+          var bottomLimit = window.innerHeight - (window.matchMedia("(max-width: 820px)").matches ? 104 : 12);
+          if (rect.bottom + 6 + listHeight > bottomLimit && rect.top > listHeight + 12) {
+            parts.list.classList.add("drop-up");
+          }
+          var activeOption = parts.list.querySelector(".combo-option.active");
+          if (activeOption) activeOption.scrollIntoView({ block: "nearest" });
+        }
+        function renderComboField(field) {
+          var parts = comboEls(field);
+          parts.chips.innerHTML = selectedComboItems(field).map(function (item) {
+            return '<span class="sel-chip"' + (item.title ? ' title="' + esc(item.title) + '"' : "") + ">" +
+              '<span class="sel-label">' + esc(item.label) + "</span>" +
+              '<button type="button" data-remove-selection="' + field + '" data-key="' + esc(item.key) +
+              '" aria-label="Remover ' + esc(item.title || item.label) + '">×</button></span>';
+          }).join("");
+          renderComboList(field);
+        }
+        function closeCombos() {
+          if (!openComboField) return;
+          openComboField = null;
+          COMBO_FIELDS.forEach(renderComboList);
+        }
+        function renderToggleChips() {
           els.difficultyChips.innerHTML = Object.keys(difficultyMeta).map(function (key) {
             var n = countWhere(function (q) {
               return passesFilters(q, "difficulty") && difficultyOf(q) === key;
             });
-            return chipHtml(key, difficultyMeta[key].label, n, filters.difficulties.indexOf(key) >= 0, diffBarsHtml(key));
+            return chipHtml(key, difficultyMeta[key].label, n,
+              filters.difficulties.indexOf(key) >= 0, diffBarsHtml(key), 'data-toggle-group="difficulties"');
           }).join("");
-          els.difficultyChips.querySelectorAll("[data-value]").forEach(function (btn) {
-            btn.addEventListener("click", function () {
-              var key = btn.dataset.value;
-              var i = filters.difficulties.indexOf(key);
-              if (i >= 0) filters.difficulties.splice(i, 1); else filters.difficulties.push(key);
-              renderFilters();
-            });
+          var annulledCount = countWhere(function (q) {
+            return passesFilters(q, "annulled") && isAnnulled(q);
           });
-
-          // Situação
-          var modes = [
-            { value: "all", label: "Todas" },
-            { value: "new", label: "Ainda não fiz" },
-            { value: "wrong", label: "Só as que errei" },
-            { value: "correct", label: "Já acertei" }
-          ];
-          els.modeChips.innerHTML = modes.map(function (mode) {
+          els.modeChips.innerHTML = MODE_OPTIONS.map(function (mode) {
             var n = countWhere(function (q) {
               return passesFilters(q, "mode") && modeMatches(q, mode.value);
             });
-            return chipHtml(mode.value, mode.label, n, filters.mode === mode.value);
+            return chipHtml(mode.value, mode.label, n,
+              filters.modes.indexOf(mode.value) >= 0, "", 'data-toggle-group="modes"');
+          }).join("") +
+            '<button class="fchip exclude-chip" type="button" data-toggle-annulled="1" aria-pressed="' +
+            filters.excludeAnnulled + '"><span>Excluir anuladas</span><span class="n">' + annulledCount + "</span></button>";
+          els.contentChips.innerHTML = CONTENT_OPTIONS.map(function (item) {
+            var n = countWhere(function (q) {
+              return passesFilters(q, "content") && contentMatches(q, item.value);
+            });
+            return chipHtml(item.value, item.label, n,
+              filters.contents.indexOf(item.value) >= 0, "", 'data-toggle-group="contents"');
           }).join("");
-          els.modeChips.querySelectorAll("[data-value]").forEach(function (btn) {
-            btn.addEventListener("click", function () { filters.mode = btn.dataset.value; renderFilters(); });
-          });
-
-          updateFilterSummary();
         }
-        function activeFilterLabels() {
-          var labels = [];
-          if (filters.pack !== "all") labels.push(filters.pack);
-          if (filters.subject !== "all") labels.push(filters.subject);
-          if (filters.topicPath.length) {
-            // Caminho completo do assunto; se a matéria já está no filtro,
-            // não repete (Matemática · Geometria › Geometria plana).
-            labels.push(topicPathLabel(
-              filters.subject === filters.topicPath[0] ? filters.topicPath.slice(1) : filters.topicPath
-            ));
+        function activeFilterItems() {
+          var items = [];
+          if (filters.search.trim()) {
+            items.push({ label: "Palavra-chave: “" + filters.search.trim() + "”", kind: "search", key: "" });
           }
-          filters.difficulties.forEach(function (key) { labels.push(difficultyMeta[key].label); });
-          if (filters.mode === "new") labels.push("ainda não fiz");
-          if (filters.mode === "wrong") labels.push("só as que errei");
-          if (filters.mode === "correct") labels.push("já acertei");
-          if (filters.content === "image") labels.push("com imagem");
-          if (filters.content === "text") labels.push("com texto ou trecho");
-          if (filters.content === "plain") labels.push("sem imagem, texto ou trecho");
-          if (filters.search.trim()) labels.push("busca: “" + filters.search.trim() + "”");
-          return labels;
+          COMBO_FIELDS.forEach(function (field) {
+            var fieldLabel = { subject: "Matéria", topic: "Assunto", subtopic: "Subassunto", pack: "Prova", year: "Ano", institution: "Instituição" }[field];
+            selectedComboItems(field).forEach(function (item) {
+              items.push({ label: fieldLabel + ": " + item.label, kind: "combo", field: field, key: item.key });
+            });
+          });
+          filters.difficulties.forEach(function (key) {
+            items.push({ label: "Dificuldade: " + difficultyMeta[key].label, kind: "group", group: "difficulties", key: key });
+          });
+          filters.modes.forEach(function (key) {
+            var mode = MODE_OPTIONS.filter(function (item) { return item.value === key; })[0];
+            items.push({ label: "Situação: " + (mode ? mode.label : key), kind: "group", group: "modes", key: key });
+          });
+          if (filters.excludeAnnulled) items.push({ label: "Excluir anuladas", kind: "annulled", key: "" });
+          filters.contents.forEach(function (key) {
+            var content = CONTENT_OPTIONS.filter(function (item) { return item.value === key; })[0];
+            items.push({ label: "Conteúdo: " + (content ? content.label : key), kind: "group", group: "contents", key: key });
+          });
+          return items;
+        }
+        function renderActiveFilterChips() {
+          var items = activeFilterItems();
+          els.activeFilterChips.innerHTML = items.length ? items.map(function (item) {
+            return '<span class="sel-chip"><span class="sel-label">' + esc(item.label) + "</span>" +
+              '<button type="button" data-active-remove="' + item.kind + '"' +
+              (item.field ? ' data-field="' + item.field + '"' : "") +
+              (item.group ? ' data-group="' + item.group + '"' : "") +
+              ' data-key="' + esc(item.key) + '" aria-label="Remover filtro ' + esc(item.label) + '">×</button></span>';
+          }).join("")
+          : '<span class="active-none">Nenhum filtro aplicado — mostrando o banco inteiro.</span>';
+        }
+        function renderSavedFilters() {
+          var saved = sanitizeSavedFilters(state.savedFilters);
+          state.savedFilters = saved;
+          els.savedFilterChips.innerHTML = saved.length ? saved.map(function (item, i) {
+            return '<span class="saved-chip">' +
+              '<button class="saved-apply" type="button" data-saved-apply="' + i + '">' + esc(item.name) + "</button>" +
+              '<button class="saved-delete" type="button" data-saved-delete="' + i +
+              '" aria-label="Apagar filtro salvo ' + esc(item.name) + '">×</button></span>';
+          }).join("")
+          : '<span class="saved-none">Nenhum filtro salvo ainda. Monte um filtro e toque em “Salvar filtro atual”.</span>';
+        }
+        function syncFilterControls() {
+          if (document.activeElement !== els.searchFilter) els.searchFilter.value = filters.search;
+          els.qtyFilter.value = filters.qty;
+          els.orderFilter.value = filters.order;
+        }
+        function renderFilters() {
+          pruneFilters();
+          COMBO_FIELDS.forEach(renderComboField);
+          renderToggleChips();
+          renderActiveFilterChips();
+          renderSavedFilters();
+          syncFilterControls();
+          updateFilterSummary();
         }
         function updateFilterSummary() {
           var found = filteredQuestions();
           els.filterCount.textContent = found.length;
-          var labels = activeFilterLabels();
           var sessionSize = filters.qty === "all" ? found.length : Math.min(Number(filters.qty), found.length);
           var pageCount = Math.max(1, Math.ceil(sessionSize / 10));
           var paging = pageCount > 1 ? ", em <strong>" + pageCount + " páginas de até 10</strong>" : ", numa página só";
+          var orderNote = filters.order === "shuffle" ? ", embaralhadas"
+            : filters.order === "easy-first" ? ", da fácil para a difícil"
+            : filters.order === "hard-first" ? ", da difícil para a fácil" : "";
           if (!found.length) {
-            els.filterSummary.innerHTML = "<strong>Nenhuma questão</strong> com essa combinação. Tire um filtro ou limpe tudo para voltar.";
-          } else if (!labels.length) {
-            els.filterSummary.innerHTML = "Sem filtro: a sessão pega <strong>" + sessionSize + " questão(ões)</strong> do banco inteiro" + (filters.order === "shuffle" ? ", embaralhadas" : "") + paging + ".";
+            els.filterSummary.innerHTML = "<strong>Nenhuma questão encontrada</strong> com essa combinação. Remova um filtro nos chips acima ou limpe tudo.";
           } else {
-            els.filterSummary.innerHTML = "Filtro: <strong>" + esc(labels.join(" · ")) + "</strong> — a sessão terá <strong>" + sessionSize + " questão(ões)</strong>" + (filters.order === "shuffle" ? ", embaralhadas" : "") + paging + ".";
+            els.filterSummary.innerHTML = "<strong>" + found.length + (found.length === 1 ? " questão encontrada" : " questões encontradas") +
+              "</strong> — a prática terá <strong>" + sessionSize + (sessionSize === 1 ? " questão" : " questões") + "</strong>" +
+              orderNote + paging + ".";
           }
           els.startSession.disabled = !found.length;
-          els.startSession.textContent = found.length ? "Começar sessão (" + sessionSize + ")" : "Começar sessão";
+          els.startSession.textContent = found.length ? "Praticar com este filtro (" + sessionSize + ")" : "Praticar com este filtro";
         }
         function clearFilters() {
-          filters = { pack: "all", subject: "all", topicPath: [], difficulties: [], mode: "all", content: "all", qty: "all", order: "original", search: "" };
-          els.contentFilter.value = "all";
-          els.qtyFilter.value = "all";
-          els.orderFilter.value = "original";
+          filters = defaultFilters();
+          openComboField = null;
+          COMBO_FIELDS.forEach(function (field) { comboEls(field).input.value = ""; });
           els.searchFilter.value = "";
           renderFilters();
         }
         function setPracticeFilter(partial) {
-          clearFilters();
-          Object.keys(partial || {}).forEach(function (key) { filters[key] = partial[key]; });
+          partial = partial || {};
+          var next = defaultFilters();
+          // Compatibilidade com chamadas antigas ({pack, subject, topicPath, mode, content}).
+          if (partial.pack && partial.pack !== "all") next.packs = [partial.pack];
+          if (partial.subject && partial.subject !== "all") next.subjects = [partial.subject];
+          if (Array.isArray(partial.topicPath) && partial.topicPath.length >= 2) {
+            next.topics = [{ subject: partial.topicPath[0], name: partial.topicPath[1] }];
+            if (partial.topicPath.length > 2) {
+              next.subtopics = [{ subject: partial.topicPath[0], path: partial.topicPath.slice(1) }];
+            }
+          }
+          if (partial.mode && partial.mode !== "all") next.modes = [partial.mode];
+          if (partial.content && partial.content !== "all") next.contents = [partial.content];
+          Object.keys(next).forEach(function (key) {
+            if (Object.prototype.hasOwnProperty.call(partial, key)) next[key] = partial[key];
+          });
+          filters = sanitizeFilters(next);
+          openComboField = null;
+          COMBO_FIELDS.forEach(function (field) { comboEls(field).input.value = ""; });
+          els.searchFilter.value = filters.search;
           renderFilters();
+        }
+        function markSavedFiltersChanged() {
+          state.unsavedProgress = true;
+          schedulePersist();
+        }
+        function initFilterControls() {
+          els.filterForm.addEventListener("submit", function (event) { event.preventDefault(); });
+          COMBO_FIELDS.forEach(function (field) {
+            var input = comboEls(field).input;
+            input.addEventListener("focus", function () {
+              // No celular, traz o campo para cima do menu inferior antes
+              // de abrir a listinha, para ela nunca ficar atrás dele.
+              var rect = input.getBoundingClientRect();
+              var bottomLimit = window.innerHeight - (window.matchMedia("(max-width: 820px)").matches ? 150 : 16);
+              if (rect.bottom > bottomLimit || rect.top < 8) {
+                input.scrollIntoView({ block: "center" });
+              }
+              openComboField = field;
+              comboActiveIndex = 0;
+              COMBO_FIELDS.forEach(renderComboList);
+            });
+            input.addEventListener("click", function () {
+              if (openComboField !== field) {
+                openComboField = field;
+                comboActiveIndex = 0;
+                COMBO_FIELDS.forEach(renderComboList);
+              }
+            });
+            input.addEventListener("input", function () {
+              openComboField = field;
+              comboActiveIndex = 0;
+              renderComboList(field);
+            });
+            input.addEventListener("keydown", function (event) {
+              var options = comboRenderedOptions[field] || [];
+              if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                event.preventDefault();
+                if (openComboField !== field) { openComboField = field; comboActiveIndex = 0; }
+                else comboActiveIndex += event.key === "ArrowDown" ? 1 : -1;
+                if (comboActiveIndex < 0) comboActiveIndex = 0;
+                if (options.length && comboActiveIndex >= options.length) comboActiveIndex = options.length - 1;
+                renderComboList(field);
+              } else if (event.key === "Enter") {
+                event.preventDefault();
+                if (openComboField === field && options[comboActiveIndex]) {
+                  toggleComboSelection(field, options[comboActiveIndex].key);
+                }
+              } else if (event.key === "Escape") {
+                closeCombos();
+              }
+            });
+          });
+          document.addEventListener("pointerdown", function (event) {
+            if (openComboField && !event.target.closest(".combo")) closeCombos();
+          });
+          els.filterPanel.addEventListener("click", function (event) {
+            var optionBtn = event.target.closest("[data-combo-option]");
+            if (optionBtn) {
+              var field = optionBtn.dataset.comboOption;
+              toggleComboSelection(field, optionBtn.dataset.key);
+              comboEls(field).input.focus({ preventScroll: true });
+              return;
+            }
+            if (event.target.closest("[data-close-combo]")) { closeCombos(); return; }
+            var removeBtn = event.target.closest("[data-remove-selection]");
+            if (removeBtn) { toggleComboSelection(removeBtn.dataset.removeSelection, removeBtn.dataset.key); return; }
+            var activeBtn = event.target.closest("[data-active-remove]");
+            if (activeBtn) {
+              var kind = activeBtn.dataset.activeRemove;
+              if (kind === "search") { filters.search = ""; els.searchFilter.value = ""; renderFilters(); }
+              else if (kind === "combo") toggleComboSelection(activeBtn.dataset.field, activeBtn.dataset.key);
+              else if (kind === "annulled") { filters.excludeAnnulled = false; renderFilters(); }
+              else if (kind === "group") {
+                var list = filters[activeBtn.dataset.group];
+                var idx = list.indexOf(activeBtn.dataset.key);
+                if (idx >= 0) list.splice(idx, 1);
+                renderFilters();
+              }
+              return;
+            }
+            var toggleBtn = event.target.closest("[data-toggle-group]");
+            if (toggleBtn) {
+              var groupList = filters[toggleBtn.dataset.toggleGroup];
+              var groupIdx = groupList.indexOf(toggleBtn.dataset.value);
+              if (groupIdx >= 0) groupList.splice(groupIdx, 1); else groupList.push(toggleBtn.dataset.value);
+              renderFilters();
+              return;
+            }
+            if (event.target.closest("[data-toggle-annulled]")) {
+              filters.excludeAnnulled = !filters.excludeAnnulled;
+              renderFilters();
+              return;
+            }
+            var applyBtn = event.target.closest("[data-saved-apply]");
+            if (applyBtn) {
+              var saved = state.savedFilters[Number(applyBtn.dataset.savedApply)];
+              if (saved) {
+                filters = sanitizeFilters(clone(saved.filters));
+                openComboField = null;
+                COMBO_FIELDS.forEach(function (comboField) { comboEls(comboField).input.value = ""; });
+                els.searchFilter.value = filters.search;
+                renderFilters();
+                toast("Filtro “" + saved.name + "” aplicado.");
+              }
+              return;
+            }
+            var deleteBtn = event.target.closest("[data-saved-delete]");
+            if (deleteBtn) {
+              var removed = state.savedFilters.splice(Number(deleteBtn.dataset.savedDelete), 1)[0];
+              markSavedFiltersChanged();
+              renderFilters();
+              if (removed) toast("Filtro salvo “" + removed.name + "” apagado.");
+            }
+          });
+          els.searchFilter.addEventListener("input", function () {
+            filters.search = els.searchFilter.value;
+            renderFilters();
+          });
+          els.qtyFilter.addEventListener("change", function () {
+            filters.qty = els.qtyFilter.value;
+            updateFilterSummary();
+          });
+          els.orderFilter.addEventListener("change", function () {
+            filters.order = els.orderFilter.value;
+            updateFilterSummary();
+          });
+          els.saveFilterBtn.addEventListener("click", function () {
+            els.saveFilterForm.hidden = false;
+            els.saveFilterName.focus();
+          });
+          els.cancelSaveFilter.addEventListener("click", function () {
+            els.saveFilterForm.hidden = true;
+            els.saveFilterName.value = "";
+          });
+          function confirmSaveFilter() {
+            var name = els.saveFilterName.value.trim().slice(0, 60);
+            if (!name) {
+              toast("Dê um nome para o filtro antes de salvar.");
+              els.saveFilterName.focus();
+              return;
+            }
+            var existing = -1;
+            state.savedFilters.forEach(function (item, i) {
+              if (normalizeText(item.name) === normalizeText(name)) existing = i;
+            });
+            var entry = { name: name, filters: clone(filters), savedAt: new Date().toISOString() };
+            if (existing >= 0) state.savedFilters[existing] = entry;
+            else state.savedFilters.push(entry);
+            markSavedFiltersChanged();
+            els.saveFilterForm.hidden = true;
+            els.saveFilterName.value = "";
+            renderFilters();
+            toast(existing >= 0 ? "Filtro “" + name + "” atualizado." : "Filtro “" + name + "” salvo neste aparelho.");
+          }
+          els.confirmSaveFilter.addEventListener("click", confirmSaveFilter);
+          els.saveFilterName.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") { event.preventDefault(); confirmSaveFilter(); }
+            if (event.key === "Escape") { els.saveFilterForm.hidden = true; }
+          });
         }
 
         function startSession(scrollToList) {
@@ -2094,13 +2616,8 @@
 
         els.startSession.addEventListener("click", function () { startSession(true); });
         els.clearFilters.addEventListener("click", function () { clearFilters(); toast("Filtros limpos."); });
-        // Conteúdo e busca também entram nas contagens dos chips e da
-        // árvore de assuntos, então redesenham os filtros inteiros
-        // (o campo de busca não é recriado: foco e texto ficam).
-        els.contentFilter.addEventListener("change", function () { filters.content = els.contentFilter.value; renderFilters(); });
-        els.qtyFilter.addEventListener("change", function () { filters.qty = els.qtyFilter.value; updateFilterSummary(); });
-        els.orderFilter.addEventListener("change", function () { filters.order = els.orderFilter.value; updateFilterSummary(); });
-        els.searchFilter.addEventListener("input", function () { filters.search = els.searchFilter.value; renderFilters(); });
+        // Campos pesquisáveis do filtro (listinhas, chips, filtros salvos).
+        initFilterControls();
         els.reviewWrong.addEventListener("click", function () {
           setPracticeFilter({ mode: "wrong" });
           switchView("practice");
@@ -2803,6 +3320,7 @@
             simulados: clone(state.simulados),
             pausedSims: paused,
             settings: clone(state.settings),
+            savedFilters: clone(state.savedFilters || []),
             autoBackup: {
               lastAt: state.lastAutoBackupAt || null,
               fileAt: state.lastAutoBackupFileAt || null
@@ -3226,6 +3744,7 @@
             state.settings.autoBackup = data.settings.autoBackup !== false;
             state.settings.intervalDays = [1,2,3,7].indexOf(Number(data.settings.intervalDays)) >= 0 ? Number(data.settings.intervalDays) : 2;
           }
+          state.savedFilters = sanitizeSavedFilters(data.savedFilters);
           state.lastAutoBackupAt = data.autoBackup && data.autoBackup.lastAt ? data.autoBackup.lastAt : null;
           state.lastAutoBackupFileAt = data.autoBackup && data.autoBackup.fileAt ? data.autoBackup.fileAt : null;
           state.autoBackupPending = null;
