@@ -31,8 +31,17 @@ jobs:
           echo "d56f5187479451eabf01fb78af6dfcb131a6481e" >> "$ANDROID_HOME/licenses/android-sdk-license"
           echo "84831b9409646a918e30573bab4c9c91346d8abd" > "$ANDROID_HOME/licenses/android-sdk-preview-license"
           echo "ANDROID_HOME=$ANDROID_HOME"; ls "$ANDROID_HOME"
+      - name: Preparar assinatura fixa do APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/banco-release.p12"
       - name: Gerar o Gradle Wrapper e compilar o APK
         working-directory: android
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/banco-release.p12
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           gradle wrapper --gradle-version 8.5
           chmod +x gradlew
