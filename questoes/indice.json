@@ -165,6 +165,50 @@
    "modalidade": "Técnico Integrado",
    "questoes": 40,
    "versao": "c5014e717c90"
+  },
+  {
+   "id": "ifal-2026-1-1-reaplicacao",
+   "arquivo": "ifal-2026-1-1-reaplicacao.json",
+   "nome": "IFAL 2026.1.1 reaplicação — Técnico Integrado",
+   "ano": 2026,
+   "instituicao": "IFAL",
+   "banca": "COPEVE/FUNDEPES",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "d0fe57eb4c4c"
+  },
+  {
+   "id": "ifal-2026-1-1",
+   "arquivo": "ifal-2026-1-1.json",
+   "nome": "IFAL 2026.1.1 — Técnico Integrado",
+   "ano": 2026,
+   "instituicao": "IFAL",
+   "banca": "COPEVE/FUNDEPES",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "d0c30f380f25"
+  },
+  {
+   "id": "ifal-2025-1-2",
+   "arquivo": "ifal-2025-1-2.json",
+   "nome": "IFAL 2025.1.2 — Técnico Integrado",
+   "ano": 2025,
+   "instituicao": "IFAL",
+   "banca": "COPEVE/FUNDEPES",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "4d0307f0ad3a"
+  },
+  {
+   "id": "ifal-2024-1-1-maceio",
+   "arquivo": "ifal-2024-1-1-maceio.json",
+   "nome": "IFAL 2024.1.1 Maceió — Técnico Integrado",
+   "ano": 2024,
+   "instituicao": "IFAL",
+   "banca": "COPEVE/FUNDEPES",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "e0cdfddab197"
   }
  ]
 }
