@@ -2,6 +2,10 @@ plugins {
     id 'com.android.application'
 }
 
+// O workflow passa -PversionCode=<número da execução> para cada APK novo
+// instalar por cima do anterior sem apagar o progresso.
+def codigoVersao = (project.findProperty('versionCode') ?: '1').toString().toInteger()
+
 android {
     namespace 'com.madson.bancodequestoes'
     compileSdk 34
@@ -10,9 +14,7 @@ android {
         applicationId 'com.madson.bancodequestoes'
         minSdk 26
         targetSdk 34
-        // O workflow passa -PversionCode=<número da execução> para cada APK novo
-        // instalar por cima do anterior sem apagar o progresso.
-        versionCode (project.findProperty('versionCode') ?: '1').toInteger()
+        versionCode codigoVersao
         versionName '1.0'
     }
 
