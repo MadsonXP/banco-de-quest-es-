@@ -242,6 +242,39 @@
    "modalidade": "Técnico Integrado",
    "questoes": 36,
    "versao": "70b3ee65ee8f"
+  },
+  {
+   "id": "ifpe-2026-1",
+   "arquivo": "ifpe-2026-1.json",
+   "nome": "IFPE 2026.1 — Técnico Integrado",
+   "ano": 2026,
+   "instituicao": "IFPE",
+   "banca": "FUNCERN",
+   "modalidade": "Técnico Integrado",
+   "questoes": 30,
+   "versao": "612512056ed8"
+  },
+  {
+   "id": "ifpe-2025-2",
+   "arquivo": "ifpe-2025-2.json",
+   "nome": "IFPE 2025.2 — Técnico Integrado",
+   "ano": 2025,
+   "instituicao": "IFPE",
+   "banca": "FUNCERN",
+   "modalidade": "Técnico Integrado",
+   "questoes": 30,
+   "versao": "ecedcd63db49"
+  },
+  {
+   "id": "ifpe-2025-1",
+   "arquivo": "ifpe-2025-1.json",
+   "nome": "IFPE 2025.1 — Técnico Integrado",
+   "ano": 2025,
+   "instituicao": "IFPE",
+   "banca": "FUNCERN",
+   "modalidade": "Técnico Integrado",
+   "questoes": 30,
+   "versao": "0e8e706b33b0"
   }
  ]
 }
