@@ -297,6 +297,28 @@
    "modalidade": "Técnico Integrado",
    "questoes": 45,
    "versao": "326cc590de99"
+  },
+  {
+   "id": "faetec-2026-1",
+   "arquivo": "faetec-2026-1.json",
+   "nome": "FAETEC 2026.1 — Técnico Integrado",
+   "ano": 2026,
+   "instituicao": "FAETEC",
+   "banca": "COSEAC/UFF",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "81f9db738a2e"
+  },
+  {
+   "id": "faetec-2025-1",
+   "arquivo": "faetec-2025-1.json",
+   "nome": "FAETEC 2025.1 — Técnico Integrado",
+   "ano": 2025,
+   "instituicao": "FAETEC",
+   "banca": "COSEAC/UFF",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "d33af4e6e192"
   }
  ]
 }
