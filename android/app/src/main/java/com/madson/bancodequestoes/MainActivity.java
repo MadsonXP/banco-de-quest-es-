@@ -69,7 +69,6 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
 
-        root.addView(buildUpdateButton());
 
         errorLayout = buildErrorLayout();
         errorLayout.setVisibility(View.GONE);
@@ -263,6 +262,11 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void atualizar() {
+            runOnUiThread(() -> updateApp());
+        }
+
+        @JavascriptInterface
         public void saveFailed() {
             runOnUiThread(() -> toast("Não foi possível salvar o arquivo."));
         }
@@ -352,34 +356,10 @@ public class MainActivity extends Activity {
     }
 
     /**
-     * Botão discreto "Atualizar" no canto inferior, acima da navegação do
-     * site: busca a versão mais nova (questões novas) sem reinstalar o APK.
+     * Chamado pelo botão "Atualizar" do cabeçalho do site (ponte JS):
+     * busca a versão mais nova sem reinstalar o APK e sem botão flutuando
+     * sobre a tela.
      */
-    private Button buildUpdateButton() {
-        float density = getResources().getDisplayMetrics().density;
-        Button button = new Button(this);
-        button.setText("⟳ Atualizar");
-        button.setTextSize(13);
-        button.setTextColor(0xFFFFFFFF);
-        button.setBackgroundColor(0xE60D6B57);
-        button.setAllCaps(false);
-        button.setMinWidth(0);
-        button.setMinimumWidth(0);
-        button.setPadding((int) (14 * density), (int) (6 * density),
-                (int) (14 * density), (int) (6 * density));
-        button.setElevation(6 * density);
-        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        params.gravity = Gravity.BOTTOM | Gravity.END;
-        params.rightMargin = (int) (12 * density);
-        // Acima da barra de abas do site, para não cobrir os botões dela.
-        params.bottomMargin = (int) (76 * density);
-        button.setLayoutParams(params);
-        button.setOnClickListener(v -> updateApp());
-        return button;
-    }
-
     private void updateApp() {
         updating = true;
         toast("Atualizando…");

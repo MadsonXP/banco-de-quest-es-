@@ -65,6 +65,27 @@
         outline-offset: 2px;
       }
       .app { width: min(1120px, 100%); margin: 0 auto; padding: 22px 18px 42px; }
+      .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+      .update-btn {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 2.5rem;
+        padding: 8px 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--brand-strong);
+        font-size: .9rem;
+        font-weight: 800;
+        box-shadow: 0 4px 14px rgba(13, 60, 48, .07);
+      }
+      .update-btn:hover { border-color: var(--brand); background: var(--brand-soft); }
+      .update-btn:disabled { opacity: .6; cursor: wait; }
+      .update-btn .update-icon { font-size: 1.05rem; line-height: 1; }
+      .update-btn.updating .update-icon { display: inline-block; animation: update-spin .8s linear infinite; }
+      @keyframes update-spin { to { transform: rotate(360deg); } }
       .hero {
         display: grid;
         grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr);
@@ -99,6 +120,9 @@
       .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
       .stat b { display: block; font-size: 1.65rem; line-height: 1; letter-spacing: -.03em; }
       .stat span { color: var(--muted); font-size: .9rem; }
+      /* Navegação principal em telas largas: em cima, no cabeçalho, como site.
+         Em telas estreitas (celular/APK) vira barra fixa embaixo — ver o
+         bloco @media (max-width: 820px) no fim do CSS. */
       .tabs {
         position: sticky;
         top: 10px;
@@ -106,7 +130,7 @@
         display: flex;
         gap: 6px;
         padding: 6px;
-        margin-bottom: 18px;
+        margin-bottom: 16px;
         background: color-mix(in srgb, var(--surface) 92%, transparent);
         border: 1px solid var(--line);
         border-radius: 18px;
@@ -139,9 +163,13 @@
       @media (prefers-color-scheme: dark) { .tab[aria-selected="true"] { color: #07130f; } }
       [hidden] { display: none !important; }
       body.sim-focus .hero, body.sim-focus .stats, body.sim-focus .tabs, body.sim-focus footer { display: none; }
-      body.sim-focus .app { padding-top: 14px; }
+      body.sim-focus .app { padding-top: 14px; padding-bottom: 42px; }
       .view { display: none; }
       .view.active { display: block; }
+      .view.slide-from-right { animation: view-from-right .28s ease both; }
+      .view.slide-from-left { animation: view-from-left .28s ease both; }
+      @keyframes view-from-right { from { opacity: .35; transform: translateX(34px); } to { opacity: 1; transform: translateX(0); } }
+      @keyframes view-from-left { from { opacity: .35; transform: translateX(-34px); } to { opacity: 1; transform: translateX(0); } }
       .panel {
         background: var(--surface);
         border: 1px solid var(--line);
@@ -317,7 +345,7 @@
       .session-result p { margin: 0; }
       .session-result .actions { justify-content: center; }
       @media (max-width: 560px) {
-        #sessionPanel { scroll-margin-top: 104px; }
+        #sessionPanel { scroll-margin-top: 14px; }
         .page-nav { grid-template-columns: 1fr 1fr; }
         .page-nav .page-info { grid-column: 1 / -1; order: -1; }
         .page-nav .page-prev, .page-nav .page-next { justify-self: stretch; }
@@ -511,10 +539,12 @@
         .grid-2 { grid-template-columns: 1fr; }
       }
       @media (max-width: 560px) {
-        .app { padding: 16px 13px 36px; }
-        .tabs { top: 6px; }
-        .tab { flex-direction: column; gap: 2px; font-size: .72rem; padding: 8px 2px; }
-        .tab svg { width: 20px; height: 20px; }
+        .app { padding: 16px 13px calc(118px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        body.sim-focus .app { padding-bottom: 36px; }
+        .tabs { padding-left: 8px; padding-right: 8px; }
+        .tab { gap: 2px; font-size: .74rem; padding: 7px 2px 6px; min-height: 3.45rem; }
+        .tab svg { width: 22px; height: 22px; }
+        .update-btn { padding: 7px 12px; font-size: .86rem; }
         .session-head { display: block; }
         .session-head .btn { margin-top: 12px; }
         .subject-row { grid-template-columns: 1fr auto; }
@@ -528,8 +558,53 @@
         .bar-value { font-size: .8rem; }
         .chart-summary span { font-size: .7rem; }
       }
+      /* Telas estreitas (celular e APK): navegação vira barra fixa embaixo,
+         estilo aplicativo, e o conteúdo ganha espaço para nada ficar
+         escondido atrás dela. Na tela do simulado ela continua escondida. */
+      @media (max-width: 820px) {
+        .app { padding-bottom: calc(122px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        body.sim-focus .app { padding-bottom: 42px; }
+        .tabs {
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          top: auto;
+          z-index: 40;
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 4px;
+          margin-bottom: 0;
+          padding: 8px max(12px, calc((100% - 720px) / 2)) calc(8px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+          background: color-mix(in srgb, var(--surface) 94%, transparent);
+          border: 0;
+          border-top: 1px solid var(--line);
+          border-radius: 0;
+          box-shadow: 0 -10px 30px rgba(0,0,0,.10);
+        }
+        .tab {
+          flex-direction: column;
+          gap: 2px;
+          font-size: .78rem;
+          padding: 7px 2px 6px;
+          min-height: 3.5rem;
+          border-radius: 16px;
+        }
+        .tab svg { width: 22px; height: 22px; }
+        .tab-badge { right: calc(50% - 26px); }
+        .tab[aria-selected="true"] { background: var(--brand-soft); color: var(--brand-strong); }
+        .tab[aria-selected="true"]::after {
+          content: "";
+          width: 22px;
+          height: 3px;
+          border-radius: 99px;
+          background: var(--brand);
+        }
+        .toast { bottom: calc(104px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        #sessionPanel { scroll-margin-top: 18px; scroll-margin-bottom: 120px; }
+      }
       @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+        *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
       }
     </style>
   </head>
@@ -537,7 +612,12 @@
     <div class="app">
       <header class="hero">
         <div>
-          <span class="eyebrow">Prática rápida</span>
+          <div class="hero-top">
+            <span class="eyebrow">Prática rápida</span>
+            <button id="updateApp" class="update-btn" type="button" aria-label="Atualizar o app e buscar questões novas">
+              <span class="update-icon" aria-hidden="true">⟳</span> Atualizar
+            </button>
+          </div>
           <h1>Um pouco de questão, todo dia.</h1>
           <p>Escolha uma matéria, responda no seu ritmo e revise o que errou. Novos pacotes entram de uma vez, sem cadastrar questão por questão.</p>
         </div>
@@ -546,13 +626,6 @@
           <span>Questões originais de Português e Matemática, com dois simulados de exemplo no estilo IFRN — texto-base compartilhado e imagem inclusos. As provas reais entram depois, em pacotes.</span>
         </aside>
       </header>
-
-      <section class="stats" aria-label="Resumo">
-        <div class="stat"><b id="statQuestions">0</b><span>questões no banco</span></div>
-        <div class="stat"><b id="statAnswered">0</b><span>questões respondidas</span></div>
-        <div class="stat"><b id="statAccuracy">—</b><span>de acerto</span></div>
-        <div class="stat"><b id="statReview">0</b><span>para revisar</span></div>
-      </section>
 
       <nav class="tabs" aria-label="Áreas do banco">
         <button class="tab" type="button" data-view="practice" aria-selected="true">
@@ -573,6 +646,14 @@
           <span id="saveTabBadge" class="tab-badge" hidden aria-hidden="true">!</span>
         </button>
       </nav>
+
+      <section class="stats" aria-label="Resumo">
+        <div class="stat"><b id="statQuestions">0</b><span>questões no banco</span></div>
+        <div class="stat"><b id="statAnswered">0</b><span>questões respondidas</span></div>
+        <div class="stat"><b id="statAccuracy">—</b><span>de acerto</span></div>
+        <div class="stat"><b id="statReview">0</b><span>para revisar</span></div>
+      </section>
+
 
       <main>
         <section id="view-practice" class="view active" aria-labelledby="practiceTitle">
@@ -944,7 +1025,7 @@
         }
 
         var els = {};
-        ["statQuestions","statAnswered","statAccuracy","statReview","packChips","subjectChips","difficultyChips","modeChips","topicFilter","contentFilter","qtyFilter","orderFilter","searchFilter","filterCount","filterSummary","clearFilters","startSession","sessionPanel","simTime","examList","simPanel","weekChart","chartDesc","chartPeriodSelect","chartSummary","chartDetail","subjectChart","simHistory","journeySummary","reviewWrong","saveTab","saveTabBadge","autoBackupNotice","autoBackupNoticeText","autoBackupSaveNow","saveSlot","saveGame","loadSave","saveFileStatus","storageStatus","autoBackupToggle","autoBackupStatus","backupInterval","lastBackup","backupNow","backupFile","snapshotList","toast","confirmDialog","confirmTitle","confirmText","confirmYes","confirmNo","imageDialog","imageDialogImg","imageDialogCaption","imageDialogClose","simListPanel"].forEach(function (id) {
+        ["statQuestions","statAnswered","statAccuracy","statReview","packChips","subjectChips","difficultyChips","modeChips","topicFilter","contentFilter","qtyFilter","orderFilter","searchFilter","filterCount","filterSummary","clearFilters","startSession","sessionPanel","simTime","examList","simPanel","weekChart","chartDesc","chartPeriodSelect","chartSummary","chartDetail","subjectChart","simHistory","journeySummary","reviewWrong","saveTab","saveTabBadge","autoBackupNotice","autoBackupNoticeText","autoBackupSaveNow","saveSlot","saveGame","loadSave","saveFileStatus","storageStatus","autoBackupToggle","autoBackupStatus","backupInterval","lastBackup","backupNow","backupFile","snapshotList","toast","confirmDialog","confirmTitle","confirmText","confirmYes","confirmNo","imageDialog","imageDialogImg","imageDialogCaption","imageDialogClose","simListPanel","updateApp"].forEach(function (id) {
           els[id] = document.getElementById(id);
         });
 
@@ -1067,13 +1148,29 @@
           if (event.target === els.imageDialog) els.imageDialogClose.click();
         });
 
-        function switchView(name) {
+        var VIEW_ORDER = ["practice", "simulados", "progress", "backup"];
+        var currentView = "practice";
+        function switchView(name, direction) {
+          var nextIndex = VIEW_ORDER.indexOf(name);
+          if (nextIndex < 0) return;
+          var previousView = currentView;
+          if (typeof direction !== "number") {
+            direction = nextIndex > VIEW_ORDER.indexOf(previousView) ? 1 : (nextIndex < VIEW_ORDER.indexOf(previousView) ? -1 : 0);
+          }
           document.querySelectorAll(".tab").forEach(function (tab) {
             tab.setAttribute("aria-selected", tab.dataset.view === name ? "true" : "false");
           });
           document.querySelectorAll(".view").forEach(function (view) {
-            view.classList.toggle("active", view.id === "view-" + name);
+            var isActive = view.id === "view-" + name;
+            view.classList.toggle("active", isActive);
+            view.classList.remove("slide-from-right", "slide-from-left");
+            if (isActive && direction !== 0 && name !== previousView) {
+              // Força o navegador a reiniciar a animação de entrada
+              void view.offsetWidth;
+              view.classList.add(direction > 0 ? "slide-from-right" : "slide-from-left");
+            }
           });
+          currentView = name;
           if (name === "progress") renderProgress();
           if (name === "backup") renderBackup();
           if (name === "simulados") renderExamList();
@@ -1085,6 +1182,112 @@
         document.querySelectorAll("[data-go]").forEach(function (button) {
           button.addEventListener("click", function () { switchView(button.dataset.go); });
         });
+
+        // Botão Atualizar no cabeçalho (fora da área das questões):
+        // no APK chama a ponte Android, que busca a versão nova sem
+        // reinstalar; no navegador recarrega ignorando o cache. Nos dois
+        // casos o progresso guardado não é apagado.
+        var updatingApp = false;
+        function handleUpdateApp() {
+          if (updatingApp) return;
+          updatingApp = true;
+          if (els.updateApp) {
+            els.updateApp.disabled = true;
+            els.updateApp.classList.add("updating");
+          }
+          toast("Atualizando…");
+          try { persistNow(); } catch (e) { /* o progresso já estava guardado */ }
+          var bridge = window.AndroidSave;
+          var bridgeMethods = ["atualizar", "updateApp", "refreshApp", "reloadApp", "refresh", "reload", "update"];
+          if (bridge) {
+            for (var i = 0; i < bridgeMethods.length; i++) {
+              if (typeof bridge[bridgeMethods[i]] === "function") {
+                try {
+                  bridge[bridgeMethods[i]]();
+                  // Se a ponte não recarregar por algum motivo, libera o botão de novo
+                  setTimeout(function () {
+                    updatingApp = false;
+                    if (els.updateApp) {
+                      els.updateApp.disabled = false;
+                      els.updateApp.classList.remove("updating");
+                    }
+                  }, 5000);
+                  return;
+                } catch (e) { break; }
+              }
+            }
+          }
+          setTimeout(function () {
+            try {
+              var url = new URL(window.location.href);
+              url.searchParams.set("atualizado", String(Date.now()));
+              window.location.replace(url.toString());
+            } catch (e) {
+              window.location.reload();
+            }
+          }, 450);
+        }
+        if (els.updateApp) els.updateApp.addEventListener("click", handleUpdateApp);
+
+        // Arrastar para o lado troca de aba (Praticar ↔ Simulados ↔
+        // Evolução ↔ Save). Só vale nas telas principais: nunca durante um
+        // simulado em andamento, com janela aberta, nem a partir de campos,
+        // filtros, mapa de questões, gráfico ou algo que role na horizontal.
+        // E só quando o gesto é claramente horizontal, para não brigar com
+        // a rolagem vertical da página.
+        var swipeStart = null;
+        var suppressClickUntil = 0;
+        function swipeBlockedTarget(target) {
+          if (!target || !target.closest) return true;
+          if (target.closest(".tabs, input, select, textarea, summary, .filter-chips, .answer-map, .chart, .modal-backdrop, [data-no-swipe]")) return true;
+          for (var el = target; el && el !== document.body; el = el.parentElement) {
+            if (el.scrollWidth > el.clientWidth + 4) {
+              var overflowX = window.getComputedStyle(el).overflowX;
+              if (overflowX === "auto" || overflowX === "scroll") return true;
+            }
+          }
+          return false;
+        }
+        function swipeBlockedNow() {
+          // Arrastar para trocar de aba é gesto de celular: só em tela
+          // estreita, onde a navegação é a barra fixa embaixo. Em tela
+          // larga a navegação fica em cima, como site, sem swipe.
+          return !window.matchMedia("(max-width: 820px)").matches ||
+            document.body.classList.contains("sim-focus") ||
+            !!document.querySelector(".modal-backdrop.show");
+        }
+        document.addEventListener("touchstart", function (event) {
+          if (event.touches.length !== 1 || swipeBlockedNow() || swipeBlockedTarget(event.target)) {
+            swipeStart = null;
+            return;
+          }
+          var touch = event.touches[0];
+          swipeStart = { x: touch.clientX, y: touch.clientY, time: Date.now() };
+        }, { passive: true });
+        document.addEventListener("touchend", function (event) {
+          if (!swipeStart || event.changedTouches.length !== 1) { swipeStart = null; return; }
+          var touch = event.changedTouches[0];
+          var dx = touch.clientX - swipeStart.x;
+          var dy = touch.clientY - swipeStart.y;
+          var elapsed = Date.now() - swipeStart.time;
+          swipeStart = null;
+          if (swipeBlockedNow()) return;
+          if (elapsed > 900 || Math.abs(dx) < 72 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
+          var index = VIEW_ORDER.indexOf(currentView);
+          var nextIndex = index + (dx < 0 ? 1 : -1);
+          if (nextIndex < 0 || nextIndex >= VIEW_ORDER.length) return;
+          // O toque que termina o arrasto não pode virar clique no que
+          // estava embaixo do dedo (alternativa, botão etc.)
+          suppressClickUntil = Date.now() + 400;
+          switchView(VIEW_ORDER[nextIndex], dx < 0 ? 1 : -1);
+        }, { passive: true });
+        document.addEventListener("touchcancel", function () { swipeStart = null; }, { passive: true });
+        document.addEventListener("click", function (event) {
+          if (Date.now() < suppressClickUntil) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        }, true);
 
         function enterSimFocus() {
           document.body.classList.add("sim-focus");
