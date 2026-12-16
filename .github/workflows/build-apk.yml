@@ -1,0 +1,51 @@
+name: Gerar APK de teste
+
+# Roda sozinho a cada envio para o GitHub e também pelo botão "Run workflow" na aba Actions.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      # O repositório só tem arquivos de texto (sem o gradle-wrapper.jar binário),
+      # então o Gradle é instalado aqui e o wrapper é gerado na hora.
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.5'
+      # O ubuntu-latest já traz o Android SDK; só aceitamos as licenças para o Gradle poder baixar o que faltar.
+      - name: Aceitar licenças do Android SDK
+        run: |
+          mkdir -p "$ANDROID_HOME/licenses"
+          echo "24333f8a63b6825ea9c5514f83c2829b004d1fee" > "$ANDROID_HOME/licenses/android-sdk-license"
+          echo "8933bad161af4178b1185d1a37fbf41ea5269c55" >> "$ANDROID_HOME/licenses/android-sdk-license"
+          echo "d56f5187479451eabf01fb78af6dfcb131a6481e" >> "$ANDROID_HOME/licenses/android-sdk-license"
+          echo "84831b9409646a918e30573bab4c9c91346d8abd" > "$ANDROID_HOME/licenses/android-sdk-preview-license"
+          echo "ANDROID_HOME=$ANDROID_HOME"; ls "$ANDROID_HOME"
+      - name: Gerar o Gradle Wrapper e compilar o APK
+        working-directory: android
+        run: |
+          gradle wrapper --gradle-version 8.5
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace -PversionCode=${{ github.run_number }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: banco-de-questoes-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+      # Publica o APK na página "Releases" (lado direito da página inicial do repositório), sempre com o mesmo link.
+      - name: Publicar APK na página Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk Banco-de-Questoes.apk
+          gh release delete ultimo --cleanup-tag --yes || true
+          gh release create ultimo Banco-de-Questoes.apk --title "Banco de Questões - versão mais recente" --notes "APK de teste gerado automaticamente. Baixe o arquivo Banco-de-Questoes.apk abaixo e instale no celular. O app abre o site do Banco de Questões e o progresso fica guardado no celular." --target "${{ github.sha }}"
