@@ -285,6 +285,15 @@ public class MainActivity extends Activity {
             // Android 10+: grava em Downloads via MediaStore, sem permissão,
             // e o arquivo sobrevive a desinstalar o app.
             try {
+                // Sobrescreve o save anterior em vez de acumular cópias (1), (2)...
+                try {
+                    getContentResolver().delete(
+                            MediaStore.Downloads.EXTERNAL_CONTENT_URI,
+                            MediaStore.Downloads.DISPLAY_NAME + "=?",
+                            new String[]{filename});
+                } catch (Exception ignored) {
+                    // Se não der para apagar o antigo, grava mesmo assim.
+                }
                 ContentValues values = new ContentValues();
                 values.put(MediaStore.Downloads.DISPLAY_NAME, filename);
                 values.put(MediaStore.Downloads.MIME_TYPE, "application/json");

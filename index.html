@@ -839,7 +839,7 @@
               <ul>
                 <li><strong>No dia a dia:</strong> o progresso fica guardado automaticamente <strong>no navegador do celular</strong> — respostas, gráfico da Evolução, simulados feitos e até um simulado pausado. Fechou a página e abriu de novo, continua de onde parou, sem precisar salvar nada.</li>
                 <li><strong>A proteção de verdade é o arquivo:</strong> ao tocar em Salvar, o save vai para <strong>Downloads</strong> (ou para a pasta que você escolher), <strong>fora do app</strong>. Se você desinstalar, trocar de celular ou limpar os dados do navegador, o guardado interno some — mas o arquivo em <strong>Downloads/Documentos</strong> continua lá: abra o site, toque em Carregar save, escolha o arquivo e o progresso volta.</li>
-                <li><strong>O backup automático é do mesmo jeito:</strong> ele grava nesse mesmo arquivo, fora do app, então também sobrevive à desinstalação. Quando o navegador já tem o arquivo escolhido e a permissão liberada, ele grava sozinho, por cima, sem pedir nada. Quando o navegador não deixa gravar sozinho (comum no celular), ele prepara a cópia e avisa aqui para você tocar em <strong>Salvar</strong> — nunca baixa arquivo nem abre seletor por conta própria.</li>
+                <li><strong>O backup automático é do mesmo jeito:</strong> ele grava nesse mesmo arquivo, fora do app, então também sobrevive à desinstalação. No app, ele grava direto em Downloads, por cima, sem pedir nada. No navegador, quando já tem o arquivo escolhido e a permissão liberada, também grava sozinho; quando o navegador não deixa gravar sozinho, ele prepara a cópia e avisa aqui para você tocar em <strong>Salvar</strong> — nunca baixa arquivo nem abre seletor por conta própria.</li>
               </ul>
             </div>
           </div>
@@ -847,7 +847,7 @@
           <details class="panel copies">
             <summary>Backup automático e cópias de segurança <span class="muted">(usa o mesmo arquivo do save)</span></summary>
             <div class="copies-body">
-              <p class="muted">Quando o backup automático vence, ele tenta gravar por cima do mesmo arquivo do save, <strong>banco-de-questoes-save.json</strong>, fora do app em Downloads — igual ao Salvar manual, e também sobrevive à desinstalação. Se o navegador já tem esse arquivo escolhido e a permissão liberada, grava sozinho, sem pedir nada. Se o navegador não deixa gravar sozinho (comum no celular), ele prepara a cópia, mostra o aviso aqui em cima e um selo na aba Save, e um toque seu em <strong>Salvar</strong> grava no arquivo. Ele nunca baixa arquivo nem abre seletor sozinho.</p>
+              <p class="muted">Quando o backup automático vence, ele tenta gravar por cima do mesmo arquivo do save, <strong>banco-de-questoes-save.json</strong>, fora do app em Downloads — igual ao Salvar manual, e também sobrevive à desinstalação. No app, grava direto, sem pedir nada. No navegador, se já tem esse arquivo escolhido e a permissão liberada, também grava sozinho; se o navegador não deixa gravar sozinho, ele prepara a cópia, mostra o aviso aqui em cima e um selo na aba Save, e um toque seu em <strong>Salvar</strong> grava no arquivo. Ele nunca baixa arquivo nem abre seletor sozinho.</p>
               <p class="muted">Além disso, ficam até 3 cópias datadas guardadas neste navegador, como rede de segurança extra. O que vale como save continua sendo o arquivo de cima.</p>
 
               <div class="setting-row">
@@ -861,7 +861,7 @@
               <div class="setting-row">
                 <div>
                   <strong>Fazer a cada</strong>
-                  <p>É checado ao abrir o app e ao terminar uma sessão ou um simulado. Venceu e há progresso novo, ele grava no arquivo do save — ou prepara e pede um toque em Salvar, quando o navegador não deixa gravar sozinho.</p>
+                  <p>É checado ao abrir o app e ao terminar uma sessão ou um simulado. Venceu e há progresso novo, ele grava no arquivo do save — no navegador, quando ele não deixa gravar sozinho, prepara e pede um toque em Salvar.</p>
                 </div>
                 <label class="field" style="min-width:150px">
                   <span class="sr-only">Intervalo das cópias automáticas</span>
@@ -2475,7 +2475,48 @@
             : "Ainda não há tentativas registradas. Comece com uma sessão curta: cinco questões já mostram o caminho.";
         }
 
+        // Ponte nativa do APK: grava o arquivo direto em Downloads, fora
+        // do app. Na WebView do APK o showSaveFilePicker não tem interface
+        // e falha como se o usuário tivesse cancelado, e download de blob
+        // também não grava — por isso, com a ponte presente, Salvar usa só
+        // ela: sem seletor e sem download. Seletor/download ficam apenas
+        // como caminho do navegador comum.
+        function androidSaveBridge() {
+          try {
+            var bridge = window.AndroidSave;
+            return bridge && typeof bridge.saveBase64 === "function" ? bridge : null;
+          } catch (e) {
+            return null;
+          }
+        }
+        function jsonToBase64(data) {
+          var text = JSON.stringify(data, null, 2);
+          var bytes;
+          if (window.TextEncoder) {
+            bytes = new TextEncoder().encode(text);
+          } else {
+            var utf8 = unescape(encodeURIComponent(text));
+            bytes = new Uint8Array(utf8.length);
+            for (var i = 0; i < utf8.length; i++) bytes[i] = utf8.charCodeAt(i);
+          }
+          var binary = "";
+          for (var start = 0; start < bytes.length; start += 0x8000) {
+            binary += String.fromCharCode.apply(null, bytes.subarray(start, start + 0x8000));
+          }
+          return btoa(binary);
+        }
+        function saveViaAndroidBridge(filename, data) {
+          var bridge = androidSaveBridge();
+          if (!bridge) return false;
+          var result = bridge.saveBase64(filename, jsonToBase64(data));
+          if (result === false) throw new Error("A ponte do app recusou a gravação.");
+          return true;
+        }
         function downloadJson(filename, data) {
+          if (androidSaveBridge()) {
+            saveViaAndroidBridge(filename, data);
+            return;
+          }
           var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8" });
           var url = URL.createObjectURL(blob);
           var link = document.createElement("a");
@@ -2658,9 +2699,12 @@
           els.saveTabBadge.hidden = !pending;
           if (pending) {
             els.saveTab.setAttribute("aria-label", "Save — backup automático pronto, toque em Salvar para gravar no arquivo em Downloads");
-            els.autoBackupNoticeText.textContent = "Preparei a cópia automática em " + formatDate(pending.preparedAt) +
-              ", mas este navegador não deixa o app gravar sozinho no arquivo (isso é comum no celular). " +
-              "Um toque em Salvar grava por cima de " + SAVE_FILENAME + " em Downloads, fora do app — desinstalar não apaga esse arquivo.";
+            els.autoBackupNoticeText.textContent = androidSaveBridge()
+              ? "Preparei a cópia automática em " + formatDate(pending.preparedAt) +
+                ". Um toque em Salvar agora grava por cima de " + SAVE_FILENAME + " em Downloads, fora do app — desinstalar não apaga esse arquivo."
+              : "Preparei a cópia automática em " + formatDate(pending.preparedAt) +
+                ", mas este navegador não deixa o app gravar sozinho no arquivo (isso é comum no celular). " +
+                "Um toque em Salvar grava por cima de " + SAVE_FILENAME + " em Downloads, fora do app — desinstalar não apaga esse arquivo.";
           } else {
             els.saveTab.removeAttribute("aria-label");
           }
@@ -2684,7 +2728,9 @@
           renderStorageStatus();
         }
         function renderSaveFileStatus() {
-          if (saveFileHandle) {
+          if (androidSaveBridge()) {
+            els.saveFileStatus.textContent = "No app: Salvar grava direto em Downloads, por cima de " + SAVE_FILENAME + ", sem abrir seletor — igual save de jogo. O backup automático também grava nesse mesmo arquivo, fora do app.";
+          } else if (saveFileHandle) {
             els.saveFileStatus.textContent = "Arquivo do save: " + saveFileHandle.name + " — Salvar escreve por cima dele, igual save de emulador. Com a permissão liberada, o backup automático também grava nele sozinho.";
           } else if (window.showSaveFilePicker) {
             els.saveFileStatus.textContent = "Na primeira vez que tocar em Salvar, escolha onde guardar (Downloads ou Documentos) com o nome " + SAVE_FILENAME + ". Das próximas vezes, escreve por cima do mesmo arquivo, sem perguntar — e o backup automático passa a gravar nele sozinho.";
@@ -2706,16 +2752,45 @@
         }
         function saveToFile() {
           var data = backupData();
-          if (!window.showSaveFilePicker) {
-            downloadJson(SAVE_FILENAME, data);
+          // No APK, grava direto pela ponte nativa em Downloads — sem
+          // seletor (que na WebView falha como "cancelado") e sem download
+          // de blob. Erro aqui é erro de verdade, nunca "cancelado", e o
+          // aviso de backup pendente só some quando grava.
+          if (androidSaveBridge()) {
+            try {
+              saveViaAndroidBridge(SAVE_FILENAME, data);
+            } catch (err) {
+              toast("Não consegui gravar o save em Downloads. Nada foi gravado — toque em Salvar de novo.");
+              return;
+            }
             markSaved(data);
             toast("Save gravado em " + SAVE_FILENAME + " (Downloads).");
             return;
           }
-          var pick = saveFileHandle ? Promise.resolve(saveFileHandle) : window.showSaveFilePicker({
-            suggestedName: SAVE_FILENAME,
-            types: [{ description: "Save do Banco de Questões", accept: { "application/json": [".json"] } }]
-          });
+          function fallbackDownloadSave() {
+            try {
+              downloadJson(SAVE_FILENAME, data);
+            } catch (err) {
+              toast("Não consegui gravar o save. Nada foi gravado — tente de novo.");
+              return;
+            }
+            markSaved(data);
+            toast("Save gravado em " + SAVE_FILENAME + " (Downloads).");
+          }
+          if (!window.showSaveFilePicker) {
+            fallbackDownloadSave();
+            return;
+          }
+          var pick;
+          try {
+            pick = saveFileHandle ? Promise.resolve(saveFileHandle) : window.showSaveFilePicker({
+              suggestedName: SAVE_FILENAME,
+              types: [{ description: "Save do Banco de Questões", accept: { "application/json": [".json"] } }]
+            });
+          } catch (err) {
+            fallbackDownloadSave();
+            return;
+          }
           pick.then(function (handle) {
             return ensureWritePermission(handle).then(function (ok) {
               if (!ok) {
@@ -2730,14 +2805,15 @@
               });
             });
           }).catch(function (err) {
+            // "Cancelado" só quando a pessoa realmente fecha o seletor
+            // no navegador. Qualquer outro erro tenta o download e, se
+            // ele também falhar, mostra erro — nunca "cancelado".
             if (err && err.name === "AbortError") {
               toast("Salvar cancelado — nada foi gravado.");
               return;
             }
             saveFileHandle = null;
-            downloadJson(SAVE_FILENAME, data);
-            markSaved(data);
-            toast("Save gravado em " + SAVE_FILENAME + " (Downloads).");
+            fallbackDownloadSave();
           });
         }
         function importSaveData(data, handle) {
@@ -2755,14 +2831,23 @@
           });
         }
         function importSave() {
-          if (!window.showOpenFilePicker) {
+          // No APK o seletor do navegador também não tem interface na
+          // WebView: usa direto o seletor de arquivo do sistema.
+          if (androidSaveBridge() || !window.showOpenFilePicker) {
             els.backupFile.click();
             return;
           }
-          window.showOpenFilePicker({
-            types: [{ description: "Save do Banco de Questões", accept: { "application/json": [".json"] } }],
-            multiple: false
-          }).then(function (handles) {
+          var pick;
+          try {
+            pick = window.showOpenFilePicker({
+              types: [{ description: "Save do Banco de Questões", accept: { "application/json": [".json"] } }],
+              multiple: false
+            });
+          } catch (err) {
+            els.backupFile.click();
+            return;
+          }
+          pick.then(function (handles) {
             var handle = handles[0];
             return handle.getFile()
               .then(function (file) { return file.text(); })
@@ -2791,10 +2876,20 @@
           persistNow();
           return snapshot;
         }
-        // Gravação silenciosa do backup automático: só reutiliza o arquivo já
-        // escolhido e só escreve se a permissão já estiver liberada. Nunca
-        // pede permissão, nunca abre seletor e nunca baixa arquivo sozinho.
+        // Gravação silenciosa do backup automático: no APK grava direto
+        // pela ponte nativa em Downloads; no navegador só reutiliza o
+        // arquivo já escolhido e só escreve se a permissão já estiver
+        // liberada. Nunca pede permissão, nunca abre seletor e nunca
+        // baixa arquivo sozinho.
         function trySilentSaveWrite(data) {
+          if (androidSaveBridge()) {
+            try {
+              saveViaAndroidBridge(SAVE_FILENAME, data);
+              return Promise.resolve(true);
+            } catch (e) {
+              return Promise.resolve(false);
+            }
+          }
           if (!saveFileHandle || !saveFileHandle.queryPermission || !saveFileHandle.createWritable) {
             return Promise.resolve(false);
           }
@@ -2823,7 +2918,7 @@
             if (wroteToFile) {
               markSaved(snapshot.data);
               renderBackup();
-              toast("Backup automático gravado por cima do arquivo do save: " + saveFileHandle.name + ".");
+              toast("Backup automático gravado por cima do arquivo do save: " + (saveFileHandle ? saveFileHandle.name : SAVE_FILENAME) + ".");
             } else {
               state.lastAutoBackupFileAt = previousFileAt;
               state.autoBackupPending = { preparedAt: preparedAt, reason: reason };
@@ -2891,7 +2986,9 @@
           els.autoBackupToggle.setAttribute("aria-pressed", state.settings.autoBackup ? "true" : "false");
           els.autoBackupStatus.textContent = state.settings.autoBackup
             ? "Ligado · a cada " + state.settings.intervalDays + (state.settings.intervalDays === 1 ? " dia" : " dias") +
-              " · grava no arquivo do save quando o navegador deixa; senão, prepara e pede um toque em Salvar" +
+              (androidSaveBridge()
+                ? " · grava direto no arquivo do save em Downloads"
+                : " · grava no arquivo do save quando o navegador deixa; senão, prepara e pede um toque em Salvar") +
               (state.autoBackupPending ? " · aguardando seu toque em Salvar" : "")
             : "Desligado";
           els.backupInterval.value = String(state.settings.intervalDays);
@@ -2927,7 +3024,13 @@
           els.snapshotList.querySelectorAll("[data-download-snapshot]").forEach(function (button) {
             button.addEventListener("click", function () {
               var snapshot = state.snapshots[Number(button.dataset.downloadSnapshot)];
-              downloadJson(snapshotFilename(snapshot), snapshot.data);
+              var filename = snapshotFilename(snapshot);
+              try {
+                downloadJson(filename, snapshot.data);
+                toast("Cópia gravada em " + filename + " (Downloads).");
+              } catch (err) {
+                toast("Não consegui gravar essa cópia. Nada foi gravado — tente de novo.");
+              }
             });
           });
         }
