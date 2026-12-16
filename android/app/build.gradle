@@ -18,9 +18,33 @@ android {
         versionName '1.0'
     }
 
+    // Assinatura fixa (keystore guardada nos Secrets do GitHub): sem isso,
+    // cada build no Actions gerava uma assinatura de debug nova e o Android
+    // recusava instalar o APK novo por cima do antigo (conflito de pacote).
+    signingConfigs {
+        fixa {
+            def ks = System.getenv('KEYSTORE_FILE')
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+                storeType 'PKCS12'
+            }
+        }
+    }
+
     buildTypes {
+        debug {
+            if (System.getenv('KEYSTORE_FILE')) {
+                signingConfig signingConfigs.fixa
+            }
+        }
         release {
             minifyEnabled false
+            if (System.getenv('KEYSTORE_FILE')) {
+                signingConfig signingConfigs.fixa
+            }
         }
     }
     compileOptions {
