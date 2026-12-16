@@ -1,0 +1,2665 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Banco de Questões</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #eef3f1;
+        --surface: #ffffff;
+        --surface-2: #e3ece8;
+        --ink: #14201c;
+        --muted: #5d6f68;
+        --line: #cfddd6;
+        --brand: #0d6b57;
+        --brand-strong: #084c3e;
+        --brand-soft: #d9eee6;
+        --accent: #e9a13b;
+        --accent-soft: #fbeed3;
+        --danger: #b42318;
+        --danger-soft: #fde8e5;
+        --success: #137547;
+        --success-soft: #dcf2e4;
+        --shadow: 0 18px 45px rgba(13, 60, 48, .12);
+        --radius: 20px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1513;
+          --surface: #16211e;
+          --surface-2: #1e2d29;
+          --ink: #edf5f1;
+          --muted: #a9bcb4;
+          --line: #2c4039;
+          --brand: #35b48f;
+          --brand-strong: #7bd8bc;
+          --brand-soft: #173b31;
+          --accent: #f2b65c;
+          --accent-soft: #3d2d14;
+          --danger: #ff9a8f;
+          --danger-soft: #45211d;
+          --success: #75d6a4;
+          --success-soft: #173b2a;
+          --shadow: 0 18px 45px rgba(0, 0, 0, .35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        line-height: 1.5;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, select, input, textarea { font: inherit; }
+      button, select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      button { cursor: pointer; }
+      button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible, a:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .app { width: min(1120px, 100%); margin: 0 auto; padding: 22px 18px 42px; }
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr);
+        gap: 22px;
+        align-items: end;
+        margin: 8px 0 20px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--brand-strong);
+        font-size: .82rem;
+        font-weight: 800;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+      }
+      .eyebrow::before { content: ""; width: 26px; height: 3px; border-radius: 99px; background: var(--accent); }
+      h1 { margin: 8px 0 8px; font-size: clamp(2rem, 5vw, 3.7rem); line-height: 1.02; letter-spacing: -.045em; }
+      .hero p { margin: 0; color: var(--muted); font-size: 1.05rem; max-width: 42rem; }
+      .hero-card {
+        background: var(--brand);
+        color: #fff;
+        border-radius: var(--radius);
+        padding: 20px;
+        box-shadow: var(--shadow);
+      }
+      @media (prefers-color-scheme: dark) { .hero-card { color: #07130f; } }
+      .hero-card strong { display: block; font-size: 1.05rem; margin-bottom: 6px; }
+      .hero-card span { opacity: .88; }
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+      .stat b { display: block; font-size: 1.65rem; line-height: 1; letter-spacing: -.03em; }
+      .stat span { color: var(--muted); font-size: .9rem; }
+      .tabs {
+        position: sticky;
+        top: 10px;
+        z-index: 20;
+        display: flex;
+        gap: 6px;
+        padding: 6px;
+        margin-bottom: 18px;
+        background: color-mix(in srgb, var(--surface) 92%, transparent);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(0,0,0,.08);
+        backdrop-filter: blur(14px);
+      }
+      .tab {
+        position: relative;
+        flex: 1 1 0;
+        border: 0;
+        border-radius: 13px;
+        background: transparent;
+        color: var(--muted);
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 8px;
+      }
+      .tab svg { width: 19px; height: 19px; flex: 0 0 auto; }
+      .tab-badge {
+        position: absolute; top: 5px; right: 7px;
+        min-width: 20px; height: 20px; padding: 0 5px;
+        display: grid; place-items: center;
+        border-radius: 999px; background: var(--accent); color: #2b1a02;
+        font-size: .74rem; font-weight: 900; line-height: 1;
+      }
+      .tab[aria-selected="true"] { background: var(--brand); color: #fff; }
+      @media (prefers-color-scheme: dark) { .tab[aria-selected="true"] { color: #07130f; } }
+      [hidden] { display: none !important; }
+      body.sim-focus .hero, body.sim-focus .stats, body.sim-focus .tabs, body.sim-focus footer { display: none; }
+      body.sim-focus .app { padding-top: 14px; }
+      .view { display: none; }
+      .view.active { display: block; }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: clamp(18px, 3vw, 28px);
+        box-shadow: 0 8px 28px rgba(13, 60, 48, .06);
+      }
+      .panel + .panel { margin-top: 16px; }
+      .panel h2 { margin: 0 0 6px; font-size: 1.45rem; letter-spacing: -.025em; }
+      .panel h3 { margin: 0 0 8px; font-size: 1.08rem; }
+      .muted { color: var(--muted); }
+      .small { font-size: .92rem; }
+      label.field { display: grid; gap: 6px; font-weight: 750; font-size: .92rem; }
+      select, textarea, input[type="text"], input[type="url"], input[type="password"] {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+        color: var(--ink);
+        padding: 11px 12px;
+      }
+      textarea { min-height: 280px; resize: vertical; line-height: 1.45; }
+      .btn {
+        border: 1px solid transparent;
+        border-radius: 13px;
+        padding: 11px 18px;
+        font-weight: 850;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-decoration: none;
+      }
+      .btn-primary { background: var(--brand); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn-primary { color: #07130f; } }
+      .btn-secondary { background: var(--surface-2); color: var(--ink); border-color: var(--line); }
+      .btn-accent { background: var(--accent); color: #2b1a02; }
+      .btn-danger { background: var(--danger-soft); color: var(--danger); }
+      .btn:disabled { opacity: .48; cursor: not-allowed; }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+      .filter-panel { padding:0; overflow:hidden; }
+      .filter-head { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; padding:clamp(18px,3vw,28px) clamp(18px,3vw,28px) 0; }
+      .filter-head h2 { display:flex; align-items:center; gap:10px; }
+      .filter-icon { width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:var(--brand); color:#fff; flex:0 0 auto; }
+      @media (prefers-color-scheme: dark) { .filter-icon { color:#07130f; } }
+      .filter-icon svg { width:20px; height:20px; }
+      .filter-count { text-align:center; background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius:16px; padding:10px 16px; min-width:118px; }
+      .filter-count b { display:block; font-size:1.7rem; line-height:1; letter-spacing:-.03em; }
+      .filter-count span { color:var(--muted); font-size:.82rem; font-weight:750; }
+      .filter-body { padding:18px clamp(18px,3vw,28px) clamp(18px,3vw,28px); display:grid; gap:20px; }
+      .filter-group { display:grid; gap:9px; }
+      .filter-label { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; font-weight:850; font-size:.95rem; }
+      .filter-label small { color:var(--muted); font-weight:600; }
+      .filter-chips { display:flex; flex-wrap:wrap; gap:8px; }
+      .fchip { border:1.5px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:9px 14px; font-weight:800; display:inline-flex; align-items:center; gap:8px; min-height:2.75rem; }
+      .fchip .n { background:var(--surface-2); color:var(--muted); border-radius:999px; padding:1px 8px; font-size:.8rem; font-weight:900; }
+      .fchip[aria-pressed="true"] { background:var(--brand); border-color:var(--brand); color:#fff; }
+      @media (prefers-color-scheme: dark) { .fchip[aria-pressed="true"] { color:#07130f; } }
+      .fchip[aria-pressed="true"] .n { background:rgba(255,255,255,.25); color:inherit; }
+      .pack-chips .fchip { border-radius:16px; padding:12px 16px; text-align:left; }
+      .pack-chips .fchip .pack-name { display:block; line-height:1.2; }
+      .pack-chips .fchip .pack-sub { display:block; font-size:.8rem; font-weight:650; opacity:.75; margin-top:2px; }
+      .diff-bars { display:inline-flex; align-items:flex-end; gap:2.5px; height:14px; }
+      .diff-bars i { width:4px; border-radius:2px; background:currentColor; opacity:.22; display:block; }
+      .diff-bars i:nth-child(1){height:5px}.diff-bars i:nth-child(2){height:9px}.diff-bars i:nth-child(3){height:14px}
+      .diff-bars i.on { opacity:1; }
+      .chip.diff-facil { background:var(--success-soft); color:var(--success); }
+      .chip.diff-medio { background:var(--accent-soft); color:#7a4a00; }
+      @media (prefers-color-scheme: dark) { .chip.diff-medio { color:var(--accent); } }
+      .chip.diff-dificil { background:var(--danger-soft); color:var(--danger); }
+      .filter-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+      .filter-grid .field-wide { grid-column:span 2; }
+      .search-wrap { position:relative; }
+      .search-wrap svg { position:absolute; left:12px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--muted); pointer-events:none; }
+      .search-wrap input[type="search"] { padding-left:38px; }
+      input[type="search"] { width:100%; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); padding:11px 12px; }
+      .filter-foot { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; background:var(--surface-2); border-top:1px solid var(--line); padding:16px clamp(18px,3vw,28px); }
+      .filter-summary { color:var(--muted); font-size:.94rem; flex:1 1 260px; }
+      .filter-summary strong { color:var(--ink); }
+      .filter-foot .actions { margin:0; }
+      .filter-foot .btn-primary { padding:13px 26px; font-size:1.02rem; }
+      @media (max-width:820px){ .filter-grid{grid-template-columns:1fr 1fr;} }
+      @media (max-width:560px){
+        .filter-head{padding:18px 16px 0;} .filter-body{padding:16px;} .filter-foot{padding:14px 16px;}
+        .filter-count{min-width:92px;padding:8px 10px;} .filter-count b{font-size:1.35rem;}
+        .filter-grid{grid-template-columns:1fr 1fr;} .filter-grid .field-wide{grid-column:1/-1;}
+        .pack-chips .fchip{flex:1 1 calc(50% - 4px); justify-content:flex-start;}
+        .filter-foot .actions{width:100%; display:grid; grid-template-columns:1fr 1.35fr;} .filter-foot .btn{padding:12px 10px;}
+      }
+      .session-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 5px 10px;
+        background: var(--brand-soft);
+        color: var(--brand-strong);
+        font-size: .84rem;
+        font-weight: 800;
+      }
+      .chip.warn { background: var(--accent-soft); color: #7a4a00; }
+      @media (prefers-color-scheme: dark) { .chip.warn { color: var(--accent); } }
+      .progress-wrap { margin: 20px 0; }
+      .progress-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: .92rem; margin-bottom: 8px; }
+      .progress { height: 10px; overflow: hidden; border-radius: 999px; background: var(--surface-2); }
+      .progress-bar { height: 100%; width: 0; border-radius: inherit; background: var(--brand); transition: width .35s ease; }
+      .question-text { font-size: clamp(1.25rem, 3vw, 1.75rem); line-height: 1.35; font-weight: 750; letter-spacing: -.02em; margin: 8px 0 22px; white-space: pre-wrap; }
+      .options { display: grid; gap: 11px; }
+      .option {
+        width: 100%;
+        text-align: left;
+        display: grid;
+        grid-template-columns: 42px 1fr;
+        gap: 12px;
+        align-items: center;
+        padding: 13px;
+        border: 1.5px solid var(--line);
+        border-radius: 16px;
+        background: var(--surface);
+        color: var(--ink);
+      }
+      .option:hover { border-color: var(--brand); }
+      .option .letter {
+        width: 42px; height: 42px;
+        display: grid; place-items: center;
+        border-radius: 12px;
+        background: var(--surface-2);
+        font-weight: 900;
+      }
+      .option.selected { border-color: var(--brand); background: var(--brand-soft); }
+      .option.selected .letter { background: var(--brand); color: #fff; }
+      .option.correct { border-color: var(--success); background: var(--success-soft); }
+      .option.correct .letter { background: var(--success); color: #fff; }
+      .option.wrong { border-color: var(--danger); background: var(--danger-soft); }
+      .option.wrong .letter { background: var(--danger); color: #fff; }
+      .feedback { display: none; margin-top: 18px; border-radius: 16px; padding: 16px; }
+      .feedback.show { display: block; }
+      .feedback.good { background: var(--success-soft); }
+      .feedback.bad { background: var(--danger-soft); }
+      .feedback strong { display: block; margin-bottom: 4px; }
+      #sessionPanel { scroll-margin-top: 92px; }
+      .practice-list { margin-top: 6px; }
+      .q-item { padding: 26px 0 28px; border-top: 1px solid var(--line); }
+      .q-item:first-child { border-top: 0; padding-top: 10px; }
+      .q-item-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 6px; }
+      .q-num {
+        flex: 0 0 auto; width: 40px; height: 40px; display: grid; place-items: center;
+        border-radius: 13px; background: var(--brand); color: #fff; font-weight: 900; font-size: 1.05rem;
+      }
+      @media (prefers-color-scheme: dark) { .q-num { color: #07130f; } }
+      .q-item-head .chips { padding-top: 5px; }
+      .q-item .question-text { font-size: clamp(1.12rem, 2.6vw, 1.35rem); margin: 10px 0 18px; }
+      .q-item .base-text { margin: 12px 0 4px; }
+      .option:disabled { cursor: default; opacity: 1; color: inherit; }
+      .option:disabled:not(.correct):not(.wrong) { opacity: .72; }
+      .page-nav {
+        display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center;
+        padding: 16px 0; border-top: 1px solid var(--line);
+      }
+      .page-nav.top { border-top: 0; border-bottom: 1px solid var(--line); padding-top: 4px; }
+      .page-nav .btn { min-height: 3.1rem; }
+      .page-nav .page-prev { justify-self: start; }
+      .page-nav .page-next { justify-self: end; }
+      .page-nav .page-info { text-align: center; color: var(--muted); font-weight: 800; font-size: .94rem; }
+      .page-nav .page-info b { color: var(--ink); }
+      .session-result {
+        margin-top: 18px; border-radius: 16px; padding: 20px;
+        background: var(--success-soft); text-align: center;
+      }
+      .session-result h3 { margin: 0 0 4px; font-size: 1.3rem; }
+      .session-result p { margin: 0; }
+      .session-result .actions { justify-content: center; }
+      @media (max-width: 560px) {
+        #sessionPanel { scroll-margin-top: 104px; }
+        .page-nav { grid-template-columns: 1fr 1fr; }
+        .page-nav .page-info { grid-column: 1 / -1; order: -1; }
+        .page-nav .page-prev, .page-nav .page-next { justify-self: stretch; }
+        .q-item { padding: 22px 0 24px; }
+      }
+      .empty { text-align: center; padding: 34px 18px; }
+      .empty .big { font-size: 2.4rem; line-height: 1; margin-bottom: 10px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .chart-period { margin-top: 14px; max-width: 260px; }
+      .chart-period select { width: 100%; font-weight: 800; }
+      .chart-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+      .chart-summary div { background: var(--surface-2); border-radius: 12px; padding: 10px 6px; text-align: center; }
+      .chart-summary b { display: block; font-size: 1.2rem; line-height: 1.1; letter-spacing: -.02em; }
+      .chart-summary span { color: var(--muted); font-size: .78rem; font-weight: 700; }
+      .chart { display: grid; gap: 8px; align-items: end; min-height: 190px; margin-top: 18px; }
+      .bar-col { display: grid; gap: 7px; justify-items: center; align-content: end; height: 100%; border: 0; background: transparent; color: inherit; padding: 6px 1px 4px; border-radius: 12px; min-width: 0; }
+      .bar-col[aria-pressed="true"] { background: var(--brand-soft); }
+      .bar-col[aria-pressed="true"] .bar-label { color: var(--ink); font-weight: 850; }
+      .bar-value { font-weight: 900; font-size: .9rem; font-variant-numeric: tabular-nums; }
+      .bar-track { width: min(46px, 100%); height: 128px; display: flex; align-items: flex-end; background: var(--surface-2); border-radius: 12px 12px 6px 6px; overflow: hidden; }
+      .bar-col[aria-pressed="true"] .bar-track { background: var(--surface); }
+      .bar-fill { width: 100%; min-height: 4px; display: flex; flex-direction: column; border-radius: 12px 12px 0 0; overflow: hidden; background: var(--line); }
+      .bar-wrong { background: var(--accent); width: 100%; }
+      .bar-correct { background: var(--brand); width: 100%; flex: 1 1 auto; }
+      .bar-label { color: var(--muted); font-size: .8rem; line-height: 1.2; text-align: center; }
+      .bar-label small { display: block; font-size: .72rem; opacity: .85; }
+      .chart-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; color: var(--muted); font-size: .85rem; margin: 12px 0 0; }
+      .chart-legend .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 5px; vertical-align: -1px; }
+      .swatch.correct { background: var(--brand); }
+      .swatch.wrong { background: var(--accent); }
+      .chart-detail { margin-top: 12px; background: var(--brand-soft); border-radius: 12px; padding: 12px 14px; }
+      .chart-detail p { margin: 0; }
+      .chart-detail .small { margin-top: 4px; }
+      .subject-row { display: grid; grid-template-columns: minmax(110px, .8fr) 1fr auto; gap: 12px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--line); }
+      .subject-row:last-child { border-bottom: 0; }
+      .meter { height: 12px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+      .meter > div { height: 100%; background: var(--accent); border-radius: inherit; }
+      .snapshot-list { display: grid; gap: 10px; margin-top: 14px; }
+      .snapshot-item {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 13px 14px;
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        align-items: center;
+      }
+      .snapshot-item p { margin: 2px 0 0; color: var(--muted); font-size: .92rem; }
+      .save-slot {
+        border: 2px solid var(--brand);
+        background: var(--brand-soft);
+        border-radius: 16px;
+        padding: 16px;
+        margin-top: 14px;
+      }
+      .save-slot.empty { border-style: dashed; border-color: var(--line); background: transparent; }
+      .save-slot strong { font-size: 1.05rem; }
+      .save-slot p { margin: 3px 0 0; color: var(--muted); font-size: .94rem; }
+      .save-slot .save-meta { color: var(--ink); }
+      .save-file-status { margin-top: 12px; }
+      .auto-backup-notice {
+        margin-top: 16px; border-radius: 16px; padding: 16px 18px;
+        background: var(--accent-soft);
+        display: flex; gap: 14px; align-items: center; justify-content: space-between;
+      }
+      .auto-backup-notice strong { display: block; font-size: 1.02rem; }
+      .auto-backup-notice p { margin: 4px 0 0; color: var(--muted); font-size: .94rem; }
+      .auto-backup-notice .btn { flex: 0 0 auto; }
+      @media (max-width: 560px) {
+        .auto-backup-notice { flex-direction: column; align-items: stretch; }
+      }
+      .save-actions { display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; margin-top: 16px; }
+      .save-actions .btn { min-height: 3.4rem; font-size: 1.05rem; }
+      .save-where { margin-top: 18px; border-radius: 16px; background: var(--surface-2); padding: 16px 18px; }
+      .save-where h3 { margin: 0 0 8px; }
+      .save-where ul { margin: 0; padding-left: 20px; display: grid; gap: 7px; }
+      .save-where li::marker { color: var(--brand); }
+      details.copies { padding: 0; overflow: hidden; }
+      details.copies > summary { cursor: pointer; padding: 18px clamp(18px,3vw,28px); font-weight: 850; font-size: 1.02rem; list-style-position: inside; }
+      details.copies > summary .muted { font-weight: 600; font-size: .92rem; }
+      .copies-body { padding: 0 clamp(18px,3vw,28px) clamp(18px,3vw,28px); }
+      @media (max-width: 560px) { .save-actions { grid-template-columns: 1fr; } }
+      .notice { border-radius: 14px; padding: 14px 16px; margin-top: 14px; }
+      .notice.info { background: var(--brand-soft); }
+      .notice.warn { background: var(--accent-soft); }
+      .notice.error { background: var(--danger-soft); color: var(--danger); }
+      .notice ul { margin: 8px 0 0; padding-left: 20px; }
+      .setting-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: center;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .setting-row:last-child { border-bottom: 0; }
+      .setting-row p { margin: 3px 0 0; color: var(--muted); }
+      .switch {
+        width: 62px; height: 36px; min-height: 36px;
+        border: 0; border-radius: 999px;
+        background: var(--surface-2);
+        padding: 4px;
+        flex: 0 0 auto;
+      }
+      .switch span { display: block; width: 28px; height: 28px; border-radius: 50%; background: var(--surface); box-shadow: 0 2px 8px rgba(0,0,0,.2); transition: transform .2s ease; }
+      .switch[aria-pressed="true"] { background: var(--brand); }
+      .switch[aria-pressed="true"] span { transform: translateX(26px); }
+      .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translate(-50%, 24px);
+        z-index: 50;
+        max-width: min(92vw, 520px);
+        background: var(--ink);
+        color: var(--bg);
+        border-radius: 14px;
+        padding: 13px 17px;
+        font-weight: 750;
+        opacity: 0;
+        pointer-events: none;
+        transition: .25s ease;
+        box-shadow: var(--shadow);
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: none;
+        place-items: center;
+        padding: 18px;
+        background: rgba(5, 18, 14, .55);
+      }
+      .modal-backdrop.show { display: grid; }
+      .modal {
+        width: min(92vw, 460px);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--surface);
+        color: var(--ink);
+        padding: 24px;
+        box-shadow: var(--shadow);
+      }
+      .modal h2 { margin-top: 0; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+      footer { color: var(--muted); text-align: center; margin-top: 24px; font-size: .92rem; }
+      .exam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 18px; }
+      .exam-card { border: 1px solid var(--line); border-radius: 18px; padding: 18px; background: var(--surface); display: grid; gap: 10px; align-content: start; }
+      .exam-card h3 { margin: 0; font-size: 1.18rem; letter-spacing: -.02em; }
+      .exam-meta { display: flex; flex-wrap: wrap; gap: 7px; }
+      .exam-last { color: var(--muted); font-size: .92rem; }
+      .sim-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-top: 16px; }
+      .sim-toolbar .field { min-width: min(260px, 100%); }
+      .base-text { border: 1px solid var(--line); border-radius: 16px; background: var(--surface-2); margin: 18px 0; overflow: hidden; }
+      .base-text summary { cursor: pointer; padding: 13px 16px; font-weight: 850; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .base-text summary .chip { font-weight: 800; }
+      .base-text-body { padding: 0 18px 16px; white-space: pre-wrap; font-size: 1.02rem; }
+      .base-text-body p { margin: 0 0 12px; }
+      .q-figure { margin: 16px 0; }
+      .q-figure button { border: 0; padding: 0; background: transparent; display: block; width: 100%; min-height: 0; }
+      .q-figure img { display: block; max-width: 100%; max-height: 420px; width: auto; margin: 0 auto; border-radius: 14px; border: 1px solid var(--line); background: #fff; }
+      .q-figure figcaption { color: var(--muted); font-size: .9rem; text-align: center; margin-top: 8px; }
+      .option img { display: block; max-width: 100%; max-height: 180px; border-radius: 10px; margin-top: 8px; background: #fff; }
+      .sim-head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+      .timer { font-variant-numeric: tabular-nums; font-weight: 900; font-size: 1.15rem; background: var(--accent-soft); border-radius: 12px; padding: 8px 14px; }
+      .timer.low { background: var(--danger-soft); color: var(--danger); }
+      .answer-map { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0 4px; }
+      .map-btn { width: 42px; height: 42px; min-height: 42px; border-radius: 11px; border: 1.5px solid var(--line); background: var(--surface); color: var(--muted); font-weight: 850; position: relative; padding: 0; }
+      .map-btn.answered { background: var(--brand-soft); color: var(--brand-strong); border-color: var(--brand); }
+      .map-btn.current { outline: 3px solid var(--accent); outline-offset: 1px; color: var(--ink); }
+      .map-btn.flagged::after { content: ""; position: absolute; top: 4px; right: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+      .sim-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; }
+      .sim-nav .btn { width: 100%; min-height: 3.25rem; }
+      .sim-nav .sim-deliver { grid-column: 1 / -1; }
+      @media (max-width: 640px) { .sim-nav { grid-template-columns: 1fr 1fr; } }
+      .result-score { font-size: clamp(2.4rem, 7vw, 4rem); font-weight: 900; letter-spacing: -.04em; line-height: 1; margin: 10px 0 4px; }
+      .review-list { display: grid; gap: 10px; margin-top: 16px; text-align: left; }
+      .review-item { border: 1px solid var(--line); border-radius: 14px; padding: 4px 16px; }
+      .review-item summary { cursor: pointer; padding: 10px 0; font-weight: 750; }
+      .review-item .ok { color: var(--success); font-weight: 900; }
+      .review-item .no { color: var(--danger); font-weight: 900; }
+      .review-body { padding-bottom: 14px; }
+      .review-body p { margin: 6px 0; }
+      .image-modal img { display: block; max-width: 100%; max-height: 78vh; margin: 0 auto; border-radius: 12px; background: #fff; }
+      .image-modal { width: min(94vw, 860px); }
+      @media (max-width: 820px) {
+        .hero { grid-template-columns: 1fr; }
+        .stats { grid-template-columns: repeat(2, 1fr); }
+        .grid-2 { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 560px) {
+        .app { padding: 16px 13px 36px; }
+        .tabs { top: 6px; }
+        .tab { flex-direction: column; gap: 2px; font-size: .72rem; padding: 8px 2px; }
+        .tab svg { width: 20px; height: 20px; }
+        .session-head { display: block; }
+        .session-head .btn { margin-top: 12px; }
+        .subject-row { grid-template-columns: 1fr auto; }
+        .subject-row .meter { grid-column: 1 / -1; order: 3; }
+        .snapshot-item { align-items: flex-start; flex-direction: column; }
+        .setting-row { align-items: flex-start; }
+        .actions .btn { flex: 1 1 auto; }
+        .chart { gap: 3px; }
+        .bar-label { font-size: .7rem; }
+        .bar-label small { font-size: .64rem; }
+        .bar-value { font-size: .8rem; }
+        .chart-summary span { font-size: .7rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <div>
+          <span class="eyebrow">Prática rápida</span>
+          <h1>Um pouco de questão, todo dia.</h1>
+          <p>Escolha uma matéria, responda no seu ritmo e revise o que errou. Novos pacotes entram de uma vez, sem cadastrar questão por questão.</p>
+        </div>
+        <aside class="hero-card" aria-label="Pacote atual">
+          <strong>Exemplos para testar</strong>
+          <span>Questões originais de Português e Matemática, com dois simulados de exemplo no estilo IFRN — texto-base compartilhado e imagem inclusos. As provas reais entram depois, em pacotes.</span>
+        </aside>
+      </header>
+
+      <section class="stats" aria-label="Resumo">
+        <div class="stat"><b id="statQuestions">0</b><span>questões no banco</span></div>
+        <div class="stat"><b id="statAnswered">0</b><span>questões respondidas</span></div>
+        <div class="stat"><b id="statAccuracy">—</b><span>de acerto</span></div>
+        <div class="stat"><b id="statReview">0</b><span>para revisar</span></div>
+      </section>
+
+      <nav class="tabs" aria-label="Áreas do banco">
+        <button class="tab" type="button" data-view="practice" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Praticar
+        </button>
+        <button class="tab" type="button" data-view="simulados" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
+          Simulados
+        </button>
+        <button class="tab" type="button" data-view="progress" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+          Evolução
+        </button>
+        <button class="tab" id="saveTab" type="button" data-view="backup" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          Save
+          <span id="saveTabBadge" class="tab-badge" hidden aria-hidden="true">!</span>
+        </button>
+      </nav>
+
+      <main>
+        <section id="view-practice" class="view active" aria-labelledby="practiceTitle">
+          <div class="panel filter-panel">
+            <div class="filter-head">
+              <div>
+                <h2 id="practiceTitle"><span class="filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 5h16M7 12h10M10 19h4"/></svg></span>Montar uma sessão</h2>
+                <p class="muted" style="margin:0">Monte do seu jeito: por pacote, matéria, dificuldade e mais. As questões aparecem <strong>10 por página</strong>, uma embaixo da outra — tocou numa alternativa, a correção aparece ali mesmo, e você vai descendo. Não é simulado: sem relógio e sem gabarito escondido.</p>
+              </div>
+              <div class="filter-count" aria-live="polite"><b id="filterCount">0</b><span>questões<br />no filtro</span></div>
+            </div>
+            <div class="filter-body">
+              <div class="filter-group">
+                <span class="filter-label" id="packLabel">Pacote <small>pratique uma prova sem ser simulado</small></span>
+                <div class="filter-chips pack-chips" id="packChips" role="group" aria-labelledby="packLabel"></div>
+              </div>
+              <div class="filter-group">
+                <span class="filter-label" id="subjectLabel">Matéria</span>
+                <div class="filter-chips" id="subjectChips" role="group" aria-labelledby="subjectLabel"></div>
+              </div>
+              <div class="filter-group">
+                <span class="filter-label" id="difficultyLabel">Nível de dificuldade <small>pode marcar mais de um</small></span>
+                <div class="filter-chips" id="difficultyChips" role="group" aria-labelledby="difficultyLabel"></div>
+              </div>
+              <div class="filter-group">
+                <span class="filter-label" id="modeLabel">Situação</span>
+                <div class="filter-chips" id="modeChips" role="group" aria-labelledby="modeLabel"></div>
+              </div>
+              <div class="filter-grid">
+                <label class="field">Assunto
+                  <select id="topicFilter"></select>
+                </label>
+                <label class="field">Conteúdo
+                  <select id="contentFilter">
+                    <option value="all">Tudo</option>
+                    <option value="image">Só com imagem</option>
+                    <option value="text">Só com texto-base</option>
+                    <option value="plain">Sem imagem e sem texto</option>
+                  </select>
+                </label>
+                <label class="field">Quantidade na sessão
+                  <select id="qtyFilter">
+                    <option value="all">Todas do filtro</option>
+                    <option value="5">5 questões</option>
+                    <option value="10">10 questões</option>
+                    <option value="15">15 questões</option>
+                    <option value="20">20 questões</option>
+                  </select>
+                </label>
+                <label class="field">Ordem
+                  <select id="orderFilter">
+                    <option value="original">Ordem do pacote</option>
+                    <option value="shuffle">Embaralhar</option>
+                    <option value="easy-first">Da fácil para a difícil</option>
+                    <option value="hard-first">Da difícil para a fácil</option>
+                  </select>
+                </label>
+                <label class="field field-wide">Buscar no enunciado ou assunto
+                  <span class="search-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <input id="searchFilter" type="search" placeholder="Ex.: frações, interpretação, gráfico…" autocomplete="off" />
+                  </span>
+                </label>
+              </div>
+            </div>
+            <div class="filter-foot">
+              <p class="filter-summary" id="filterSummary" style="margin:0"></p>
+              <div class="actions">
+                <button id="clearFilters" class="btn btn-secondary" type="button">Limpar filtros</button>
+                <button id="startSession" class="btn btn-primary" type="button">Começar sessão</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" id="sessionPanel"></div>
+        </section>
+
+        <section id="view-simulados" class="view" aria-labelledby="simuladosTitle">
+          <div class="panel" id="simListPanel">
+            <h2 id="simuladosTitle">Simulado por prova</h2>
+            <p class="muted" style="margin:0">A prova inteira, na ordem, sem mostrar o gabarito no caminho. Você pode voltar, pular e marcar questões para revisar — a correção só aparece quando entregar. Entram só as questões objetivas que estão no banco. Se precisar parar no meio, pause: respostas, questão atual e tempo ficam guardados para continuar depois, com o relógio parado enquanto estiver pausado.</p>
+            <div class="sim-toolbar">
+              <label class="field">Tempo
+                <select id="simTime">
+                  <option value="0">Sem limite (só cronômetro)</option>
+                  <option value="2">2 minutos por questão</option>
+                  <option value="3" selected>3 minutos por questão</option>
+                  <option value="4">4 minutos por questão</option>
+                </select>
+              </label>
+            </div>
+            <div id="examList" class="exam-grid"></div>
+          </div>
+          <div class="panel" id="simPanel" hidden aria-live="polite"></div>
+        </section>
+
+        <section id="view-progress" class="view" aria-labelledby="progressTitle">
+          <div class="grid-2">
+            <div class="panel">
+              <h2 id="progressTitle">Questões feitas</h2>
+              <p class="muted" id="chartDesc">Últimos 7 dias, uma barra por dia — prática e simulado contam juntos.</p>
+              <label class="field chart-period">Período
+                <select id="chartPeriodSelect">
+                  <option value="days" selected>Dias</option>
+                  <option value="weeks">Semanas</option>
+                  <option value="months">Meses</option>
+                </select>
+              </label>
+              <div id="chartSummary" class="chart-summary" aria-live="polite"></div>
+              <div id="weekChart" class="chart" aria-label="Gráfico de questões feitas no período"></div>
+              <p class="chart-legend"><span><span class="swatch correct"></span>acertos</span><span><span class="swatch wrong"></span>erros</span><span>Toque numa barra para ver os detalhes.</span></p>
+              <div id="chartDetail" class="chart-detail" aria-live="polite"></div>
+            </div>
+            <div class="panel">
+              <h2>Acerto por matéria</h2>
+              <p class="muted">Para enxergar onde vale revisar primeiro.</p>
+              <div id="subjectChart"></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>Simulados feitos</h2>
+            <p class="muted">Cada prova entregue fica registrada aqui, com nota e tempo.</p>
+            <div id="simHistory"></div>
+          </div>
+          <div class="panel">
+            <h2>Resumo da jornada</h2>
+            <div id="journeySummary" class="muted"></div>
+            <div class="actions">
+              <button class="btn btn-primary" type="button" data-go="practice">Praticar agora</button>
+              <button id="reviewWrong" class="btn btn-secondary" type="button">Revisar erros</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-backup" class="view" aria-labelledby="saveTitle">
+          <div class="panel">
+            <h2 id="saveTitle">Meu save</h2>
+            <p class="muted">É <strong>um save só</strong>, igual jogo: tocar em <strong>Salvar</strong> escreve por cima do mesmo arquivo, <strong>banco-de-questoes-save.json</strong> — sem acumular cópias. O <strong>backup automático usa esse mesmo arquivo</strong>. Para voltar a um save guardado, toque em <strong>Carregar save</strong> e escolha esse arquivo.</p>
+
+            <div id="autoBackupNotice" class="auto-backup-notice" role="status" hidden>
+              <div>
+                <strong>Backup automático pronto — toque em Salvar para gravar no arquivo em Downloads.</strong>
+                <p id="autoBackupNoticeText"></p>
+              </div>
+              <button id="autoBackupSaveNow" class="btn btn-accent" type="button">Salvar agora</button>
+            </div>
+
+            <div id="saveSlot" class="save-slot empty" aria-live="polite"></div>
+
+            <div class="save-actions">
+              <button id="saveGame" class="btn btn-primary" type="button">Salvar</button>
+              <button id="loadSave" class="btn btn-secondary" type="button">Carregar save</button>
+              <input id="backupFile" class="file-input" type="file" accept=".json,application/json" />
+            </div>
+            <p id="saveFileStatus" class="muted small save-file-status"></p>
+            <p id="storageStatus" class="muted small save-file-status"></p>
+
+            <div class="save-where">
+              <h3>Onde o save fica?</h3>
+              <ul>
+                <li><strong>No dia a dia:</strong> o progresso fica guardado automaticamente <strong>no navegador do celular</strong> — respostas, gráfico da Evolução, simulados feitos e até um simulado pausado. Fechou a página e abriu de novo, continua de onde parou, sem precisar salvar nada.</li>
+                <li><strong>A proteção de verdade é o arquivo:</strong> ao tocar em Salvar, o save vai para <strong>Downloads</strong> (ou para a pasta que você escolher), <strong>fora do app</strong>. Se você desinstalar, trocar de celular ou limpar os dados do navegador, o guardado interno some — mas o arquivo em <strong>Downloads/Documentos</strong> continua lá: abra o site, toque em Carregar save, escolha o arquivo e o progresso volta.</li>
+                <li><strong>O backup automático é do mesmo jeito:</strong> ele grava nesse mesmo arquivo, fora do app, então também sobrevive à desinstalação. Quando o navegador já tem o arquivo escolhido e a permissão liberada, ele grava sozinho, por cima, sem pedir nada. Quando o navegador não deixa gravar sozinho (comum no celular), ele prepara a cópia e avisa aqui para você tocar em <strong>Salvar</strong> — nunca baixa arquivo nem abre seletor por conta própria.</li>
+              </ul>
+            </div>
+          </div>
+
+          <details class="panel copies">
+            <summary>Backup automático e cópias de segurança <span class="muted">(usa o mesmo arquivo do save)</span></summary>
+            <div class="copies-body">
+              <p class="muted">Quando o backup automático vence, ele tenta gravar por cima do mesmo arquivo do save, <strong>banco-de-questoes-save.json</strong>, fora do app em Downloads — igual ao Salvar manual, e também sobrevive à desinstalação. Se o navegador já tem esse arquivo escolhido e a permissão liberada, grava sozinho, sem pedir nada. Se o navegador não deixa gravar sozinho (comum no celular), ele prepara a cópia, mostra o aviso aqui em cima e um selo na aba Save, e um toque seu em <strong>Salvar</strong> grava no arquivo. Ele nunca baixa arquivo nem abre seletor sozinho.</p>
+              <p class="muted">Além disso, ficam até 3 cópias datadas guardadas neste navegador, como rede de segurança extra. O que vale como save continua sendo o arquivo de cima.</p>
+
+              <div class="setting-row">
+                <div>
+                  <strong>Backup automático</strong>
+                  <p id="autoBackupStatus">Ligado</p>
+                </div>
+                <button id="autoBackupToggle" class="switch" type="button" aria-pressed="true" aria-label="Ativar ou desativar o backup automático"><span></span></button>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <strong>Fazer a cada</strong>
+                  <p>É checado ao abrir o app e ao terminar uma sessão ou um simulado. Venceu e há progresso novo, ele grava no arquivo do save — ou prepara e pede um toque em Salvar, quando o navegador não deixa gravar sozinho.</p>
+                </div>
+                <label class="field" style="min-width:150px">
+                  <span class="sr-only">Intervalo das cópias automáticas</span>
+                  <select id="backupInterval">
+                    <option value="1">1 dia</option>
+                    <option value="2" selected>2 dias</option>
+                    <option value="3">3 dias</option>
+                    <option value="7">7 dias</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <strong>Último backup automático</strong>
+                  <p id="lastBackup">Nenhum ainda</p>
+                </div>
+                <button id="backupNow" class="btn btn-secondary" type="button">Criar cópia agora</button>
+              </div>
+
+              <div id="snapshotList" class="snapshot-list"></div>
+            </div>
+          </details>
+        </section>
+      </main>
+
+      <footer>Feito para praticar sem burocracia: entrou o pacote, começou a responder.</footer>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <div id="confirmDialog" class="modal-backdrop" role="presentation">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+        <h2 id="confirmTitle">Confirmar</h2>
+        <p id="confirmText" class="muted"></p>
+        <div class="actions">
+          <button id="confirmYes" class="btn btn-primary" type="button">Confirmar</button>
+          <button id="confirmNo" class="btn btn-secondary" type="button">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="imageDialog" class="modal-backdrop" role="presentation">
+      <div class="modal image-modal" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+        <img id="imageDialogImg" alt="" />
+        <p id="imageDialogCaption" class="muted" style="text-align:center"></p>
+        <div class="actions" style="justify-content:center">
+          <button id="imageDialogClose" class="btn btn-primary" type="button">Fechar</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var exampleQuestions = [
+          { id: "ex-mat-1", pack: "Pacote de exemplo", subject: "Matemática", topic: "Equação exponencial", difficulty: "dificil", text: "Resolva a equação 2ˣ⁺² + 2ˣ⁺¹ = 96.", options: ["2", "3", "4", "5"], answer: 2, explanation: "Colocando 2ˣ em evidência: 2ˣ · (4 + 2) = 96, logo 2ˣ = 16 e x = 4." },
+          { id: "ex-mat-2", pack: "Pacote de exemplo", subject: "Matemática", topic: "Frações", difficulty: "facil", text: "Quanto é 3/4 de 240?", options: ["120", "160", "180", "200"], answer: 2, explanation: "240 ÷ 4 = 60. Depois, 60 × 3 = 180." },
+          { id: "ex-mat-3", pack: "Pacote de exemplo", subject: "Matemática", topic: "Porcentagem", difficulty: "medio", text: "Um produto de R$ 80,00 recebeu 20% de desconto. Qual é o novo preço?", options: ["R$ 60,00", "R$ 64,00", "R$ 68,00", "R$ 72,00"], answer: 1, explanation: "20% de 80 é 16. Portanto, 80 − 16 = 64." },
+          { id: "ex-mat-4", pack: "Pacote de exemplo", subject: "Matemática", topic: "Equação do 1º grau", difficulty: "facil", text: "Se 3x − 7 = 20, qual é o valor de x?", options: ["7", "8", "9", "11"], answer: 2, explanation: "3x = 27, então x = 27 ÷ 3 = 9." },
+          { id: "ex-mat-5", pack: "Pacote de exemplo", subject: "Matemática", topic: "Geometria", difficulty: "facil", text: "Um retângulo tem 7 cm de comprimento e 5 cm de largura. Qual é a sua área?", options: ["24 cm²", "30 cm²", "35 cm²", "40 cm²"], answer: 2, explanation: "A área do retângulo é comprimento × largura: 7 × 5 = 35 cm²." },
+          { id: "ex-mat-6", pack: "Pacote de exemplo", subject: "Matemática", topic: "Sequências", difficulty: "medio", text: "Observe a sequência: 5, 9, 13, 17, … Qual é o próximo número?", options: ["19", "20", "21", "22"], answer: 2, explanation: "A sequência aumenta de 4 em 4. Depois de 17 vem 21." },
+          { id: "ex-por-1", pack: "Pacote de exemplo", subject: "Português", topic: "Sinônimos", difficulty: "facil", text: "Qual palavra é sinônima de “rápido”?", options: ["Lento", "Veloz", "Pesado", "Distante"], answer: 1, explanation: "“Veloz” tem sentido próximo ao de “rápido”." },
+          { id: "ex-por-2", pack: "Pacote de exemplo", subject: "Português", topic: "Sujeito", difficulty: "facil", text: "Na frase “Os alunos entregaram a atividade”, qual é o sujeito?", options: ["A atividade", "Entregaram", "Os alunos", "A frase não tem sujeito"], answer: 2, explanation: "Quem entregou a atividade foram “os alunos”." },
+          { id: "ex-por-3", pack: "Pacote de exemplo", subject: "Português", topic: "Acentuação", difficulty: "facil", text: "Qual frase está escrita corretamente?", options: ["Voce esta pronto?", "Você está pronto?", "Você esta pronto?", "Voce está pronto?"], answer: 1, explanation: "“Você” e “está” são acentuadas nessa frase." },
+          { id: "ex-por-4", pack: "Pacote de exemplo", subject: "Português", topic: "Plural", difficulty: "medio", text: "Qual é o plural de “cidadão”?", options: ["Cidadões", "Cidadãos", "Cidadães", "Cidadãos e cidadões"], answer: 1, explanation: "O plural de “cidadão” é “cidadãos”." },
+          { id: "ex-por-5", pack: "Pacote de exemplo", subject: "Português", topic: "Verbos", difficulty: "facil", text: "Em “Ontem eu fui à biblioteca”, o verbo está em qual tempo?", options: ["Presente", "Futuro", "Pretérito", "Gerúndio"], answer: 2, explanation: "“Fui” indica uma ação já acontecida, no pretérito." },
+          { id: "ex-por-6", pack: "Pacote de exemplo", subject: "Português", topic: "Interpretação", difficulty: "medio", text: "Leia: “Marina guardou o guarda-chuva porque o céu clareou.” Por que Marina guardou o guarda-chuva?", options: ["Porque perdeu o guarda-chuva", "Porque o céu clareou", "Porque começou a chover", "Porque chegou em casa"], answer: 1, explanation: "A palavra “porque” introduz a causa: o céu clareou." }
+        ];
+
+        function svgImage(svg) {
+          return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+        }
+        var chartImage = svgImage(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">' +
+          '<rect width="640" height="400" fill="#ffffff"/>' +
+          '<text x="320" y="36" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#14201c">Livros emprestados na biblioteca</text>' +
+          '<line x1="80" y1="330" x2="590" y2="330" stroke="#14201c" stroke-width="2"/>' +
+          '<rect x="120" y="210" width="70" height="120" fill="#0d6b57"/><text x="155" y="200" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#14201c">40</text><text x="155" y="358" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#14201c">Jan</text>' +
+          '<rect x="240" y="150" width="70" height="180" fill="#0d6b57"/><text x="275" y="140" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#14201c">60</text><text x="275" y="358" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#14201c">Fev</text>' +
+          '<rect x="360" y="180" width="70" height="150" fill="#e9a13b"/><text x="395" y="170" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#14201c">50</text><text x="395" y="358" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#14201c">Mar</text>' +
+          '<rect x="480" y="90" width="70" height="240" fill="#0d6b57"/><text x="515" y="80" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#14201c">80</text><text x="515" y="358" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#14201c">Abr</text>' +
+          "</svg>"
+        );
+        var gardenImage = svgImage(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380">' +
+          '<rect width="640" height="380" fill="#ffffff"/>' +
+          '<rect x="120" y="80" width="400" height="220" fill="#d9eee6" stroke="#0d6b57" stroke-width="4"/>' +
+          '<line x1="120" y1="135" x2="520" y2="135" stroke="#0d6b57" stroke-width="2"/><line x1="120" y1="190" x2="520" y2="190" stroke="#0d6b57" stroke-width="2"/><line x1="120" y1="245" x2="520" y2="245" stroke="#0d6b57" stroke-width="2"/>' +
+          '<text x="320" y="58" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#14201c">12 m</text>' +
+          '<text x="80" y="198" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#14201c">7 m</text>' +
+          '<text x="320" y="345" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#14201c">Horta retangular da escola</text>' +
+          "</svg>"
+        );
+
+        var exampleTexts = [
+          {
+            id: "txt-bicicleta-azul",
+            title: "A bicicleta azul",
+            body: "Quando o avô de Rafael se aposentou, ele decidiu consertar a bicicleta azul que estava encostada havia anos no quintal. A corrente estava enferrujada, um pneu tinha murchado e a campainha já não fazia barulho nenhum.\n\nRafael achou que era perda de tempo. Para ele, bicicleta velha não servia para nada: o caminho até a escola era longo e, no celular, ele resolvia tudo sem sair do lugar. Mesmo assim, todas as tardes, o avô chamava o neto para segurar uma chave de fenda, alcançar um pano ou apenas olhar o serviço.\n\nDuas semanas depois, a bicicleta estava pronta. Na primeira volta pelo bairro, Rafael percebeu que conhecia as ruas só de passagem, pela janela do ônibus. Pedalando devagar, ele reparou na padaria nova, no campo onde os vizinhos jogavam bola e numa árvore enorme que fazia sombra na esquina.\n\nNa volta, o avô perguntou se a bicicleta ainda era inútil. Rafael riu e respondeu que ela servia, sim — principalmente para enxergar o bairro de verdade.",
+            image: null
+          },
+          {
+            id: "txt-feira-do-bairro",
+            title: "A feira do bairro",
+            body: "Todo sábado, a rua principal do bairro amanhece diferente. Antes das seis, os feirantes já montaram as barracas e o cheiro de pastel se mistura com o das frutas maduras.\n\nDona Cleusa vende temperos no mesmo ponto há vinte anos. Ela conhece os clientes pelo nome e sempre separa um maço de cheiro-verde para quem chega contando que vai fazer o almoço de domingo.\n\nPara muita gente, a feira é mais do que um lugar de compras: é onde os vizinhos se encontram, trocam notícias e combinam o futebol da tarde.",
+            image: null
+          }
+        ];
+
+        var exampleSimQuestions = [
+          { id: "sim26-1", pack: "IFRN 2026 — exemplo", number: 1, subject: "Português", topic: "Interpretação", difficulty: "facil", textId: "txt-bicicleta-azul", text: "De acordo com o texto, por que Rafael achava que consertar a bicicleta era perda de tempo?", options: ["Porque ele não sabia andar de bicicleta.", "Porque, para ele, uma bicicleta velha não tinha utilidade.", "Porque o avô não deixava ele ajudar no conserto.", "Porque a bicicleta pertencia a outra pessoa."], answer: 1, explanation: "O texto diz: “Para ele, bicicleta velha não servia para nada”." },
+          { id: "sim26-2", pack: "IFRN 2026 — exemplo", number: 2, subject: "Português", topic: "Inferência", difficulty: "dificil", textId: "txt-bicicleta-azul", text: "Ao pedalar pelo bairro, Rafael percebe principalmente que:", options: ["o bairro tinha mudado completamente.", "ele conhecia as ruas apenas de passagem.", "a bicicleta era mais rápida que o ônibus.", "os vizinhos não gostavam de futebol."], answer: 1, explanation: "Ele percebe que conhecia as ruas “só de passagem, pela janela do ônibus”." },
+          { id: "sim26-3", pack: "IFRN 2026 — exemplo", number: 3, subject: "Português", topic: "Sinônimos", difficulty: "medio", textId: "txt-bicicleta-azul", text: "No trecho “a bicicleta azul que estava encostada havia anos”, a palavra “encostada” indica que a bicicleta estava:", options: ["apoiada na parede para não cair.", "guardada sem uso havia muito tempo.", "emprestada para um vizinho.", "escondida atrás da casa."], answer: 1, explanation: "“Encostada havia anos” significa parada, sem uso, há muito tempo." },
+          { id: "sim26-4", pack: "IFRN 2026 — exemplo", number: 4, subject: "Português", topic: "Pronomes", difficulty: "medio", textId: "txt-bicicleta-azul", text: "Em “ele reparou na padaria nova”, o pronome “ele” se refere a:", options: ["o avô.", "o ônibus.", "Rafael.", "o vizinho."], answer: 2, explanation: "Quem pedalava e reparou na padaria foi Rafael." },
+          { id: "sim26-5", pack: "IFRN 2026 — exemplo", number: 5, subject: "Português", topic: "Ideia central", difficulty: "dificil", textId: "txt-bicicleta-azul", text: "A ideia central do texto é que a bicicleta consertada:", options: ["ficou mais valiosa que uma bicicleta nova.", "ajudou Rafael a enxergar o bairro de outro jeito.", "serviu para o avô voltar a trabalhar.", "fez Rafael abandonar o celular para sempre."], answer: 1, explanation: "No fim, Rafael diz que ela serve “para enxergar o bairro de verdade”." },
+          { id: "sim26-6", pack: "IFRN 2026 — exemplo", number: 6, subject: "Matemática", topic: "Porcentagem", difficulty: "medio", text: "Uma mochila custava R$ 150,00 e foi vendida com 10% de desconto. Qual foi o preço pago?", options: ["R$ 130,00", "R$ 135,00", "R$ 140,00", "R$ 145,00"], answer: 1, explanation: "10% de 150 é 15. Logo, 150 − 15 = 135." },
+          { id: "sim26-7", pack: "IFRN 2026 — exemplo", number: 7, subject: "Matemática", topic: "Frações", difficulty: "medio", text: "Um tanque com 600 litros estava com 2/3 da capacidade. Quantos litros havia no tanque?", options: ["200 litros", "300 litros", "400 litros", "450 litros"], answer: 2, explanation: "600 ÷ 3 = 200; 200 × 2 = 400 litros." },
+          { id: "sim26-8", pack: "IFRN 2026 — exemplo", number: 8, subject: "Matemática", topic: "Equação do 1º grau", difficulty: "medio", text: "A soma de um número com o seu dobro é 36. Qual é esse número?", options: ["10", "12", "14", "18"], answer: 1, explanation: "x + 2x = 36, ou seja, 3x = 36 e x = 12." },
+          { id: "sim26-9", pack: "IFRN 2026 — exemplo", number: 9, subject: "Matemática", topic: "Gráficos", difficulty: "dificil", text: "Observe o gráfico e responda: quantos livros foram emprestados, ao todo, de janeiro a abril?", options: ["210", "220", "230", "240"], answer: 2, explanation: "40 + 60 + 50 + 80 = 230 livros.", image: { src: chartImage, alt: "Gráfico de barras dos livros emprestados: janeiro 40, fevereiro 60, março 50 e abril 80.", caption: "Livros emprestados por mês. Toque na imagem para ampliar." } },
+          { id: "sim26-10", pack: "IFRN 2026 — exemplo", number: 10, subject: "Matemática", topic: "Probabilidade", difficulty: "dificil", text: "Numa caixa há 3 bolas vermelhas e 2 azuis. Retirando uma bola ao acaso, qual é a probabilidade de ela ser azul?", options: ["1/5", "2/5", "3/5", "2/3"], answer: 1, explanation: "São 2 bolas azuis em um total de 5: probabilidade de 2/5." },
+          { id: "sim25-1", pack: "IFRN 2025 — exemplo", number: 1, subject: "Português", topic: "Interpretação", difficulty: "facil", textId: "txt-feira-do-bairro", text: "Segundo o texto, a feira é mais do que um lugar de compras porque:", options: ["vende produtos mais baratos que o mercado.", "é onde os vizinhos se encontram e trocam notícias.", "funciona todos os dias da semana.", "tem barracas de pastel e de frutas."], answer: 1, explanation: "O último parágrafo afirma exatamente isso." },
+          { id: "sim25-2", pack: "IFRN 2025 — exemplo", number: 2, subject: "Português", topic: "Inferência", difficulty: "dificil", textId: "txt-feira-do-bairro", text: "O fato de Dona Cleusa conhecer os clientes pelo nome mostra que ela:", options: ["tem uma memória fora do comum.", "trabalha na feira há muito tempo e criou vínculo com os clientes.", "só vende para pessoas conhecidas.", "mora na mesma rua da feira."], answer: 1, explanation: "Ela vende no mesmo ponto há vinte anos e conhece os clientes pelo nome." },
+          { id: "sim25-3", pack: "IFRN 2025 — exemplo", number: 3, subject: "Português", topic: "Sentido das palavras", difficulty: "facil", textId: "txt-feira-do-bairro", text: "Em “o cheiro de pastel se mistura com o das frutas maduras”, a palavra “maduras” indica frutas:", options: ["verdes.", "prontas para comer.", "importadas.", "caras."], answer: 1, explanation: "Fruta madura é a que já está pronta para o consumo." },
+          { id: "sim25-4", pack: "IFRN 2025 — exemplo", number: 4, subject: "Matemática", topic: "Geometria", difficulty: "medio", text: "Observe a figura da horta retangular da escola. Qual é a área dessa horta?", options: ["38 m²", "74 m²", "84 m²", "96 m²"], answer: 2, explanation: "Área do retângulo: 12 × 7 = 84 m².", image: { src: gardenImage, alt: "Retângulo de 12 metros de comprimento por 7 metros de largura, representando a horta da escola.", caption: "Horta retangular: 12 m por 7 m. Toque na imagem para ampliar." } },
+          { id: "sim25-5", pack: "IFRN 2025 — exemplo", number: 5, subject: "Matemática", topic: "Regra de três", difficulty: "medio", text: "Se 4 cadernos custam R$ 36,00, quanto custam 7 cadernos iguais?", options: ["R$ 56,00", "R$ 60,00", "R$ 63,00", "R$ 72,00"], answer: 2, explanation: "Cada caderno custa 36 ÷ 4 = 9 reais. Sete cadernos: 7 × 9 = 63." },
+          { id: "sim25-6", pack: "IFRN 2025 — exemplo", number: 6, subject: "Matemática", topic: "Sequências", difficulty: "medio", text: "Na sequência 3, 6, 12, 24, …, qual é o próximo número?", options: ["30", "36", "42", "48"], answer: 3, explanation: "Cada número é o dobro do anterior: 24 × 2 = 48." }
+        ];
+        exampleQuestions = exampleQuestions.concat(exampleSimQuestions);
+
+        var state = {
+          questions: clone(exampleQuestions),
+          texts: clone(exampleTexts),
+          attempts: [],
+          simulados: [],
+          pausedSims: {},
+          settings: { autoBackup: true, intervalDays: 2 },
+          mainSave: null,
+          snapshots: [],
+          lastAutoBackupAt: null,
+          lastAutoBackupFileAt: null,
+          autoBackupPending: null,
+          autoBackupRunning: false,
+          unsavedProgress: false,
+          session: null,
+          sim: null
+        };
+
+        // Progresso guardado no navegador (site hospedado): sobrevive a
+        // fechar e reabrir a página. Se o navegador bloquear (aba anônima,
+        // dados bloqueados, sem espaço), o app continua funcionando e o
+        // arquivo do save em Downloads segue sendo a proteção.
+        var STORAGE_KEY = "banco-de-questoes:estado:v1";
+        var storageOk = (function () {
+          try {
+            var probe = STORAGE_KEY + ":teste";
+            window.localStorage.setItem(probe, "1");
+            window.localStorage.removeItem(probe);
+            return true;
+          } catch (e) { return false; }
+        })();
+        var storageTrimmed = false;
+        var persistTimer = null;
+        var loadingPersisted = false;
+
+        var filters = { pack: "all", subject: "all", topic: "all", difficulties: [], mode: "all", content: "all", qty: "all", order: "original", search: "" };
+        var difficultyMeta = {
+          facil: { label: "Fácil", level: 1 },
+          medio: { label: "Médio", level: 2 },
+          dificil: { label: "Difícil", level: 3 }
+        };
+        function difficultyOf(q) {
+          return q && difficultyMeta[q.difficulty] ? q.difficulty : "medio";
+        }
+        function diffBarsHtml(key) {
+          var level = difficultyMeta[key].level;
+          return '<span class="diff-bars" aria-hidden="true">' +
+            [1, 2, 3].map(function (n) { return '<i class="' + (n <= level ? "on" : "") + '"></i>'; }).join("") + "</span>";
+        }
+        function difficultyChipHtml(q) {
+          var key = difficultyOf(q);
+          return '<span class="chip diff-' + key + '">' + diffBarsHtml(key) + "&nbsp;" + difficultyMeta[key].label + "</span>";
+        }
+
+        var els = {};
+        ["statQuestions","statAnswered","statAccuracy","statReview","packChips","subjectChips","difficultyChips","modeChips","topicFilter","contentFilter","qtyFilter","orderFilter","searchFilter","filterCount","filterSummary","clearFilters","startSession","sessionPanel","simTime","examList","simPanel","weekChart","chartDesc","chartPeriodSelect","chartSummary","chartDetail","subjectChart","simHistory","journeySummary","reviewWrong","saveTab","saveTabBadge","autoBackupNotice","autoBackupNoticeText","autoBackupSaveNow","saveSlot","saveGame","loadSave","saveFileStatus","storageStatus","autoBackupToggle","autoBackupStatus","backupInterval","lastBackup","backupNow","backupFile","snapshotList","toast","confirmDialog","confirmTitle","confirmText","confirmYes","confirmNo","imageDialog","imageDialogImg","imageDialogCaption","imageDialogClose","simListPanel"].forEach(function (id) {
+          els[id] = document.getElementById(id);
+        });
+
+        var confirmAction = null;
+        var toastTimer = null;
+
+        function clone(value) { return JSON.parse(JSON.stringify(value)); }
+        function esc(value) {
+          return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+          });
+        }
+        function unique(values) {
+          var seen = {};
+          return values.filter(function (value) {
+            if (seen[value]) return false;
+            seen[value] = true;
+            return true;
+          });
+        }
+        function normalizeText(value) {
+          return String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+        }
+        function questionById(id) {
+          return state.questions.find(function (q) { return q.id === id; });
+        }
+        function textById(id) {
+          return (state.texts || []).find(function (t) { return t.id === id; }) || null;
+        }
+        function optionText(option) {
+          return option && typeof option === "object" ? (option.text || "") : String(option == null ? "" : option);
+        }
+        function imageHtml(image) {
+          if (!image || !image.src) return "";
+          return '<figure class="q-figure"><button type="button" data-zoom="' + esc(image.src) + '" data-zoom-alt="' + esc(image.alt || "") + '" data-zoom-caption="' + esc(image.caption || "") + '" aria-label="Ampliar imagem">' +
+            '<img src="' + esc(image.src) + '" alt="' + esc(image.alt || "") + '" loading="lazy" /></button>' +
+            (image.caption ? "<figcaption>" + esc(image.caption) + "</figcaption>" : "") + "</figure>";
+        }
+        function baseTextRange(textId, pack) {
+          var nums = state.questions.filter(function (q) {
+            return q.textId === textId && (!pack || q.pack === pack) && typeof q.number === "number";
+          }).map(function (q) { return q.number; }).sort(function (a, b) { return a - b; });
+          if (!nums.length) return "";
+          if (nums.length === 1) return "Questão " + nums[0];
+          var consecutive = nums.every(function (n, i) { return i === 0 || n === nums[i - 1] + 1; });
+          return consecutive
+            ? "Questões " + nums[0] + " a " + nums[nums.length - 1]
+            : "Questões " + nums.join(", ");
+        }
+        function baseTextHtml(q, open, summaryLabel, chipLabel, extraClass) {
+          var base = q && q.textId ? textById(q.textId) : null;
+          if (!base) return "";
+          var range = chipLabel === undefined ? baseTextRange(base.id, q.pack) : chipLabel;
+          var paragraphs = String(base.body || "").split(/\n{2,}/).map(function (p) {
+            return "<p>" + esc(p.trim()).replace(/\n/g, "<br />") + "</p>";
+          }).join("");
+          return '<details class="base-text' + (extraClass ? " " + extraClass : "") + '"' + (open === false ? "" : " open") + ' data-base-text="' + esc(base.id) + '">' +
+            "<summary><span>" + esc(summaryLabel || ("Texto-base: " + (base.title || "Texto de apoio"))) + "</span>" +
+            (range ? '<span class="chip">' + esc(range) + "</span>" : "") + "</summary>" +
+            '<div class="base-text-body">' + imageHtml(base.image) + paragraphs + "</div></details>";
+        }
+        function bindZoomImages(root) {
+          (root || document).querySelectorAll("[data-zoom]").forEach(function (button) {
+            button.addEventListener("click", function () {
+              els.imageDialogImg.src = button.dataset.zoom;
+              els.imageDialogImg.alt = button.dataset.zoomAlt || "";
+              els.imageDialogCaption.textContent = button.dataset.zoomCaption || "";
+              els.imageDialog.classList.add("show");
+              els.imageDialogClose.focus();
+            });
+          });
+        }
+        function formatClock(totalSec) {
+          var sec = Math.max(0, Math.round(totalSec));
+          var h = Math.floor(sec / 3600);
+          var m = Math.floor((sec % 3600) / 60);
+          var s = sec % 60;
+          function pad(n) { return (n < 10 ? "0" : "") + n; }
+          return (h ? h + ":" + pad(m) : m) + ":" + pad(s);
+        }
+        function latestAttempt(questionId) {
+          for (var i = state.attempts.length - 1; i >= 0; i--) {
+            if (state.attempts[i].questionId === questionId) return state.attempts[i];
+          }
+          return null;
+        }
+        function toast(message) {
+          els.toast.textContent = message;
+          els.toast.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { els.toast.classList.remove("show"); }, 3400);
+        }
+        function confirmDialog(title, text, action) {
+          els.confirmTitle.textContent = title;
+          els.confirmText.textContent = text;
+          confirmAction = action;
+          els.confirmDialog.classList.add("show");
+          els.confirmYes.focus();
+        }
+        els.confirmYes.addEventListener("click", function () {
+          els.confirmDialog.classList.remove("show");
+          if (confirmAction) confirmAction();
+          confirmAction = null;
+        });
+        els.confirmNo.addEventListener("click", function () {
+          els.confirmDialog.classList.remove("show");
+          confirmAction = null;
+        });
+        els.confirmDialog.addEventListener("click", function (event) {
+          if (event.target === els.confirmDialog) {
+            els.confirmDialog.classList.remove("show");
+            confirmAction = null;
+          }
+        });
+        els.imageDialogClose.addEventListener("click", function () {
+          els.imageDialog.classList.remove("show");
+          els.imageDialogImg.removeAttribute("src");
+        });
+        els.imageDialog.addEventListener("click", function (event) {
+          if (event.target === els.imageDialog) els.imageDialogClose.click();
+        });
+
+        function switchView(name) {
+          document.querySelectorAll(".tab").forEach(function (tab) {
+            tab.setAttribute("aria-selected", tab.dataset.view === name ? "true" : "false");
+          });
+          document.querySelectorAll(".view").forEach(function (view) {
+            view.classList.toggle("active", view.id === "view-" + name);
+          });
+          if (name === "progress") renderProgress();
+          if (name === "backup") renderBackup();
+          if (name === "simulados") renderExamList();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        document.querySelectorAll(".tab").forEach(function (tab) {
+          tab.addEventListener("click", function () { switchView(tab.dataset.view); });
+        });
+        document.querySelectorAll("[data-go]").forEach(function (button) {
+          button.addEventListener("click", function () { switchView(button.dataset.go); });
+        });
+
+        function enterSimFocus() {
+          document.body.classList.add("sim-focus");
+          els.simListPanel.hidden = true;
+          window.scrollTo({ top: 0 });
+        }
+        function exitSimFocus() {
+          document.body.classList.remove("sim-focus");
+          els.simListPanel.hidden = false;
+        }
+
+        function renderStats() {
+          var answeredIds = unique(state.attempts.map(function (a) { return a.questionId; }));
+          var correct = state.attempts.filter(function (a) { return a.correct; }).length;
+          var review = state.questions.filter(function (q) {
+            var latest = latestAttempt(q.id);
+            return latest && !latest.correct;
+          }).length;
+          els.statQuestions.textContent = state.questions.length;
+          els.statAnswered.textContent = answeredIds.length;
+          els.statAccuracy.textContent = state.attempts.length ? Math.round(correct / state.attempts.length * 100) + "%" : "—";
+          els.statReview.textContent = review;
+        }
+
+        function fillSelect(select, values, allLabel) {
+          var current = select.value || "all";
+          select.innerHTML = '<option value="all">' + esc(allLabel) + "</option>" + values.map(function (value) {
+            return '<option value="' + esc(value) + '">' + esc(value) + "</option>";
+          }).join("");
+          select.value = values.indexOf(current) >= 0 ? current : "all";
+          return select.value;
+        }
+        function countWhere(fn) { return state.questions.filter(fn).length; }
+        function chipHtml(value, label, count, pressed, extra) {
+          return '<button class="fchip" type="button" data-value="' + esc(value) + '" aria-pressed="' + (pressed ? "true" : "false") + '">' +
+            (extra || "") + "<span>" + esc(label) + '</span><span class="n">' + count + "</span></button>";
+        }
+        function renderFilters() {
+          // Pacotes (com contagem e matérias de cada um)
+          var packs = unique(state.questions.map(function (q) { return q.pack; })).sort(function (a, b) {
+            var ya = (a.match(/(20\d{2})/) || [])[1], yb = (b.match(/(20\d{2})/) || [])[1];
+            if (ya && yb && ya !== yb) return Number(yb) - Number(ya);
+            if (ya && !yb) return -1;
+            if (!ya && yb) return 1;
+            return a.localeCompare(b, "pt-BR");
+          });
+          if (filters.pack !== "all" && packs.indexOf(filters.pack) < 0) filters.pack = "all";
+          els.packChips.innerHTML =
+            '<button class="fchip" type="button" data-value="all" aria-pressed="' + (filters.pack === "all") + '"><span><span class="pack-name">Todos os pacotes</span><span class="pack-sub">mistura tudo</span></span><span class="n">' + state.questions.length + "</span></button>" +
+            packs.map(function (pack) {
+              var qs = state.questions.filter(function (q) { return q.pack === pack; });
+              var subs = unique(qs.map(function (q) { return q.subject; })).join(" · ");
+              return '<button class="fchip" type="button" data-value="' + esc(pack) + '" aria-pressed="' + (filters.pack === pack) + '"><span><span class="pack-name">' + esc(pack) + '</span><span class="pack-sub">' + esc(subs) + '</span></span><span class="n">' + qs.length + "</span></button>";
+            }).join("");
+          els.packChips.querySelectorAll("[data-value]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              filters.pack = btn.dataset.value;
+              filters.topic = "all";
+              renderFilters();
+            });
+          });
+
+          // Matérias dentro do pacote escolhido
+          var inPack = state.questions.filter(function (q) { return filters.pack === "all" || q.pack === filters.pack; });
+          var subjects = unique(inPack.map(function (q) { return q.subject; })).sort();
+          if (filters.subject !== "all" && subjects.indexOf(filters.subject) < 0) filters.subject = "all";
+          els.subjectChips.innerHTML = chipHtml("all", "Todas", inPack.length, filters.subject === "all") +
+            subjects.map(function (subject) {
+              return chipHtml(subject, subject, inPack.filter(function (q) { return q.subject === subject; }).length, filters.subject === subject);
+            }).join("");
+          els.subjectChips.querySelectorAll("[data-value]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              filters.subject = btn.dataset.value;
+              filters.topic = "all";
+              renderFilters();
+            });
+          });
+
+          // Dificuldade (várias ao mesmo tempo; nenhuma marcada = todas)
+          els.difficultyChips.innerHTML = Object.keys(difficultyMeta).map(function (key) {
+            var n = countWhere(function (q) {
+              return (filters.pack === "all" || q.pack === filters.pack) &&
+                     (filters.subject === "all" || q.subject === filters.subject) &&
+                     difficultyOf(q) === key;
+            });
+            return chipHtml(key, difficultyMeta[key].label, n, filters.difficulties.indexOf(key) >= 0, diffBarsHtml(key));
+          }).join("");
+          els.difficultyChips.querySelectorAll("[data-value]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var key = btn.dataset.value;
+              var i = filters.difficulties.indexOf(key);
+              if (i >= 0) filters.difficulties.splice(i, 1); else filters.difficulties.push(key);
+              renderFilters();
+            });
+          });
+
+          // Situação
+          var modes = [
+            { value: "all", label: "Todas" },
+            { value: "new", label: "Ainda não fiz" },
+            { value: "wrong", label: "Só as que errei" },
+            { value: "correct", label: "Já acertei" }
+          ];
+          els.modeChips.innerHTML = modes.map(function (mode) {
+            var n = countWhere(function (q) {
+              if (filters.pack !== "all" && q.pack !== filters.pack) return false;
+              if (filters.subject !== "all" && q.subject !== filters.subject) return false;
+              var latest = latestAttempt(q.id);
+              if (mode.value === "new") return !latest;
+              if (mode.value === "wrong") return !!latest && !latest.correct;
+              if (mode.value === "correct") return !!latest && latest.correct;
+              return true;
+            });
+            return chipHtml(mode.value, mode.label, n, filters.mode === mode.value);
+          }).join("");
+          els.modeChips.querySelectorAll("[data-value]").forEach(function (btn) {
+            btn.addEventListener("click", function () { filters.mode = btn.dataset.value; renderFilters(); });
+          });
+
+          // Assuntos dentro de pacote + matéria
+          var topics = unique(inPack.filter(function (q) {
+            return filters.subject === "all" || q.subject === filters.subject;
+          }).map(function (q) { return q.topic; }).filter(Boolean)).sort();
+          els.topicFilter.value = filters.topic;
+          filters.topic = fillSelect(els.topicFilter, topics, "Todos os assuntos");
+
+          updateFilterSummary();
+        }
+        function filteredQuestions() {
+          var search = normalizeText(filters.search);
+          return state.questions.filter(function (q) {
+            if (filters.pack !== "all" && q.pack !== filters.pack) return false;
+            if (filters.subject !== "all" && q.subject !== filters.subject) return false;
+            if (filters.topic !== "all" && q.topic !== filters.topic) return false;
+            if (filters.difficulties.length && filters.difficulties.indexOf(difficultyOf(q)) < 0) return false;
+            if (filters.content === "image" && !(q.image && q.image.src)) return false;
+            if (filters.content === "text" && !q.textId) return false;
+            if (filters.content === "plain" && ((q.image && q.image.src) || q.textId)) return false;
+            var latest = latestAttempt(q.id);
+            if (filters.mode === "new" && latest) return false;
+            if (filters.mode === "wrong" && (!latest || latest.correct)) return false;
+            if (filters.mode === "correct" && (!latest || !latest.correct)) return false;
+            if (search) {
+              var hay = normalizeText([q.text, q.topic, q.subject, q.pack].join(" "));
+              if (hay.indexOf(search) < 0) return false;
+            }
+            return true;
+          });
+        }
+        function activeFilterLabels() {
+          var labels = [];
+          if (filters.pack !== "all") labels.push(filters.pack);
+          if (filters.subject !== "all") labels.push(filters.subject);
+          if (filters.topic !== "all") labels.push(filters.topic);
+          filters.difficulties.forEach(function (key) { labels.push(difficultyMeta[key].label); });
+          if (filters.mode === "new") labels.push("ainda não fiz");
+          if (filters.mode === "wrong") labels.push("só as que errei");
+          if (filters.mode === "correct") labels.push("já acertei");
+          if (filters.content === "image") labels.push("com imagem");
+          if (filters.content === "text") labels.push("com texto-base");
+          if (filters.content === "plain") labels.push("sem imagem e sem texto");
+          if (filters.search.trim()) labels.push("busca: “" + filters.search.trim() + "”");
+          return labels;
+        }
+        function updateFilterSummary() {
+          var found = filteredQuestions();
+          els.filterCount.textContent = found.length;
+          var labels = activeFilterLabels();
+          var sessionSize = filters.qty === "all" ? found.length : Math.min(Number(filters.qty), found.length);
+          var pageCount = Math.max(1, Math.ceil(sessionSize / 10));
+          var paging = pageCount > 1 ? ", em <strong>" + pageCount + " páginas de até 10</strong>" : ", numa página só";
+          if (!found.length) {
+            els.filterSummary.innerHTML = "<strong>Nenhuma questão</strong> com essa combinação. Tire um filtro ou limpe tudo para voltar.";
+          } else if (!labels.length) {
+            els.filterSummary.innerHTML = "Sem filtro: a sessão pega <strong>" + sessionSize + " questão(ões)</strong> do banco inteiro" + (filters.order === "shuffle" ? ", embaralhadas" : "") + paging + ".";
+          } else {
+            els.filterSummary.innerHTML = "Filtro: <strong>" + esc(labels.join(" · ")) + "</strong> — a sessão terá <strong>" + sessionSize + " questão(ões)</strong>" + (filters.order === "shuffle" ? ", embaralhadas" : "") + paging + ".";
+          }
+          els.startSession.disabled = !found.length;
+          els.startSession.textContent = found.length ? "Começar sessão (" + sessionSize + ")" : "Começar sessão";
+        }
+        function clearFilters() {
+          filters = { pack: "all", subject: "all", topic: "all", difficulties: [], mode: "all", content: "all", qty: "all", order: "original", search: "" };
+          els.contentFilter.value = "all";
+          els.qtyFilter.value = "all";
+          els.orderFilter.value = "original";
+          els.searchFilter.value = "";
+          renderFilters();
+        }
+        function setPracticeFilter(partial) {
+          clearFilters();
+          Object.keys(partial || {}).forEach(function (key) { filters[key] = partial[key]; });
+          renderFilters();
+        }
+
+        function startSession(scrollToList) {
+          var list = filteredQuestions().slice();
+          if (filters.order === "shuffle") {
+            for (var i = list.length - 1; i > 0; i--) {
+              var j = Math.floor(Math.random() * (i + 1));
+              var tmp = list[i]; list[i] = list[j]; list[j] = tmp;
+            }
+          } else if (filters.order === "easy-first" || filters.order === "hard-first") {
+            var dir = filters.order === "easy-first" ? 1 : -1;
+            list = list.map(function (q, idx) { return { q: q, idx: idx }; })
+              .sort(function (a, b) {
+                return dir * (difficultyMeta[difficultyOf(a.q)].level - difficultyMeta[difficultyOf(b.q)].level) || a.idx - b.idx;
+              })
+              .map(function (item) { return item.q; });
+          }
+          if (filters.qty !== "all") list = list.slice(0, Number(filters.qty));
+          state.session = {
+            queue: list.map(function (q) { return q.id; }),
+            page: 0,
+            perPage: 10,
+            answers: {},
+            correct: 0,
+            answered: 0,
+            wrongIds: [],
+            backupDone: false,
+            priorStatus: list.map(function (q) {
+              var latest = latestAttempt(q.id);
+              return latest ? (latest.correct ? "correct" : "wrong") : "new";
+            })
+          };
+          renderSession();
+          if (scrollToList) els.sessionPanel.scrollIntoView({ behavior: "instant", block: "start" });
+        }
+
+        function renderSession(opts) {
+          opts = opts || {};
+          var session = state.session;
+          if (!session || !session.queue.length) {
+            els.sessionPanel.innerHTML =
+              '<div class="empty"><div class="big" aria-hidden="true">✓</div>' +
+              "<h2>Nenhuma questão nesse filtro</h2>" +
+              '<p class="muted">Pode ser que você já tenha feito todas, ou que essa combinação de filtros não tenha questões. Limpe os filtros para ver o banco inteiro.</p>' +
+              '<div class="actions" style="justify-content:center"><button class="btn btn-primary" type="button" id="showAllQuestions">Limpar filtros e mostrar todas</button></div></div>';
+            document.getElementById("showAllQuestions").addEventListener("click", function () {
+              clearFilters();
+              startSession(true);
+            });
+            return;
+          }
+
+          var total = session.queue.length;
+          var perPage = session.perPage || 10;
+          var pageCount = Math.max(1, Math.ceil(total / perPage));
+          if (session.page > pageCount - 1) session.page = pageCount - 1;
+          if (session.page < 0) session.page = 0;
+          var start = session.page * perPage;
+          var end = Math.min(start + perPage, total);
+          var complete = session.answered >= total;
+          var progress = total ? Math.round(session.answered / total * 100) : 0;
+
+          // Ao responder, a lista é redesenhada sem tirar a pessoa do lugar:
+          // guarda a rolagem e quais textos-base estavam abertos/fechados.
+          var savedScroll = opts.preserveScroll ? window.scrollY : null;
+          var savedOpen = null;
+          if (opts.preserveScroll) {
+            savedOpen = Array.prototype.map.call(
+              els.sessionPanel.querySelectorAll("details.base-text"),
+              function (d) { return d.open; }
+            );
+          }
+
+          function pageNavHtml(top) {
+            if (pageCount < 2) return "";
+            return '<nav class="page-nav' + (top ? " top" : "") + '" aria-label="Páginas das questões">' +
+              '<button class="btn btn-secondary page-prev" type="button" data-page-nav="-1"' + (session.page === 0 ? " disabled" : "") + '>← Página anterior</button>' +
+              '<span class="page-info">Página <b>' + (session.page + 1) + "</b> de " + pageCount +
+                "<br />questões " + (start + 1) + " a " + end + " de " + total + "</span>" +
+              '<button class="btn btn-primary page-next" type="button" data-page-nav="1"' + (session.page >= pageCount - 1 ? " disabled" : "") + '>Próxima página →</button>' +
+              "</nav>";
+          }
+
+          function questionHtml(pos) {
+            var q = questionById(session.queue[pos]);
+            if (!q) return "";
+            var ans = session.answers[pos] || null;
+            var prior = session.priorStatus[pos];
+            var statusChip = prior === "correct"
+              ? '<span class="chip">Última vez: acertou</span>'
+              : prior === "wrong"
+                ? '<span class="chip warn">Última vez: errou</span>'
+                : '<span class="chip">Nova para você</span>';
+            var base = q.textId ? textById(q.textId) : null;
+            var html = '<article class="q-item" data-q-pos="' + pos + '">' +
+              '<div class="q-item-head"><span class="q-num" aria-hidden="true">' + (pos + 1) + "</span>" +
+              '<div class="chips">' +
+                '<span class="chip">' + esc(q.subject) + "</span>" +
+                (q.topic ? '<span class="chip">' + esc(q.topic) + "</span>" : "") +
+                difficultyChipHtml(q) +
+                statusChip +
+              "</div></div>" +
+              (typeof q.number === "number" ? '<p class="muted small" style="margin:2px 0 0">Questão ' + q.number + " · " + esc(q.pack) + "</p>" : "") +
+              // Nas avulsas não há agrupamento: com filtro, as questões vêm
+              // isoladas e fora de ordem, então cada uma traz o seu próprio
+              // texto motivador, minimizado por padrão.
+              (base ? baseTextHtml(q, false, "Ver texto motivador", base.title || "") : "") +
+              '<p class="question-text">' + esc(q.text) + "</p>" +
+              imageHtml(q.image) +
+              '<div class="options" role="group" aria-label="Alternativas da questão ' + (pos + 1) + '">' +
+                q.options.map(function (option, i) {
+                  var cls = "option";
+                  if (ans && ans.selected === i) cls += " selected";
+                  if (ans && i === q.answer) cls += " correct";
+                  if (ans && ans.selected === i && i !== q.answer) cls += " wrong";
+                  var optImage = option && typeof option === "object" && option.image
+                    ? '<img src="' + esc(option.image.src || option.image) + '" alt="' + esc(option.image.alt || "") + '" loading="lazy" />' : "";
+                  return '<button class="' + cls + '" type="button" data-q-pos="' + pos + '" data-option="' + i + '" ' + (ans ? "disabled" : "") + ' aria-pressed="' + (!!ans && ans.selected === i) + '">' +
+                    '<span class="letter">' + String.fromCharCode(65 + i) + "</span><span>" + esc(optionText(option)) + optImage + "</span></button>";
+                }).join("") +
+              "</div>";
+            if (ans) {
+              html += '<div class="feedback show ' + (ans.correct ? "good" : "bad") + '" id="feedback-' + pos + '" tabindex="-1">' +
+                "<strong>" + (ans.correct ? "Acertou!" : "Não foi dessa vez.") + "</strong>" +
+                (ans.correct ? "" : "A resposta certa é a letra " + String.fromCharCode(65 + q.answer) + ". ") +
+                esc(q.explanation || "") + "</div>";
+            }
+            return html + "</article>";
+          }
+
+          // Sem agrupamento nas avulsas: cada questão é independente
+          // (o filtro pode isolá-la ou mudar a ordem), e o texto motivador
+          // vai minimizado dentro do próprio cartão, em questionHtml.
+          var itemsHtml = "";
+          for (var pos = start; pos < end; pos++) itemsHtml += questionHtml(pos);
+
+          var resultHtml = "";
+          if (complete) {
+            var pct = total ? Math.round(session.correct / total * 100) : 0;
+            resultHtml = '<div class="session-result"><h3>Sessão concluída</h3>' +
+              "<p>Você acertou <strong>" + session.correct + " de " + total + "</strong> (" + pct + "%).</p>" +
+              '<div class="actions">' +
+              (session.wrongIds.length ? '<button class="btn btn-accent" type="button" id="reviewSessionWrong">Revisar os erros</button>' : "") +
+              '<button class="btn btn-primary" type="button" id="againSession">Praticar de novo</button>' +
+              '<button class="btn btn-secondary" type="button" id="seeProgress">Ver evolução</button>' +
+              "</div></div>";
+          }
+
+          els.sessionPanel.innerHTML =
+            '<div class="session-head"><div>' +
+              "<h2>Questões avulsas</h2>" +
+              '<p class="muted" style="margin:0">' +
+                (pageCount > 1 ? "Página " + (session.page + 1) + " de " + pageCount + " · " : "") +
+                "respondidas " + session.answered + " de " + total +
+                (session.answered ? " · " + session.correct + (session.correct === 1 ? " acerto" : " acertos") : "") +
+              "</p></div>" +
+              '<button class="btn btn-secondary" type="button" id="restartSession">Reiniciar sessão</button></div>' +
+            '<div class="progress-wrap"><div class="progress-meta"><span>Questões ' + (start + 1) + " a " + end + " de " + total + '</span><span>' + progress + '% respondido</span></div>' +
+            '<div class="progress" aria-hidden="true"><div class="progress-bar" style="width:' + progress + '%"></div></div></div>' +
+            pageNavHtml(true) +
+            '<div class="practice-list">' + itemsHtml + "</div>" +
+            resultHtml +
+            pageNavHtml(false);
+
+          document.getElementById("restartSession").addEventListener("click", function () { startSession(true); });
+          bindZoomImages(els.sessionPanel);
+
+          els.sessionPanel.querySelectorAll("[data-page-nav]").forEach(function (button) {
+            button.addEventListener("click", function () {
+              var nextPage = session.page + Number(button.dataset.pageNav);
+              if (nextPage < 0 || nextPage > pageCount - 1) return;
+              session.page = nextPage;
+              renderSession();
+              els.sessionPanel.scrollIntoView({ behavior: "instant", block: "start" });
+            });
+          });
+
+          els.sessionPanel.querySelectorAll("[data-option]").forEach(function (button) {
+            button.addEventListener("click", function () {
+              var qPos = Number(button.dataset.qPos);
+              if (session.answers[qPos]) return;
+              var q = questionById(session.queue[qPos]);
+              if (!q) return;
+              var selected = Number(button.dataset.option);
+              var isCorrect = selected === q.answer;
+              session.answers[qPos] = { selected: selected, correct: isCorrect };
+              session.answered++;
+              if (isCorrect) session.correct++;
+              else session.wrongIds.push(q.id);
+              state.attempts.push({
+                questionId: q.id,
+                subject: q.subject,
+                selected: selected,
+                correct: isCorrect,
+                at: new Date().toISOString(),
+                mode: "pratica",
+                pack: q.pack
+              });
+              state.unsavedProgress = true;
+              if (session.answered >= total && !session.backupDone) {
+                session.backupDone = true;
+                maybeAutoBackup("sessão concluída");
+              }
+              schedulePersist();
+              renderStats();
+              renderFilters();
+              renderSession({ preserveScroll: true, focusFeedback: qPos });
+            });
+          });
+
+          var reviewBtn = document.getElementById("reviewSessionWrong");
+          if (reviewBtn) reviewBtn.addEventListener("click", function () {
+            setPracticeFilter({ mode: "wrong" });
+            startSession(true);
+          });
+          var againBtn = document.getElementById("againSession");
+          if (againBtn) againBtn.addEventListener("click", function () { startSession(true); });
+          var progressBtn = document.getElementById("seeProgress");
+          if (progressBtn) progressBtn.addEventListener("click", function () { switchView("progress"); });
+
+          if (savedOpen) {
+            var details = els.sessionPanel.querySelectorAll("details.base-text");
+            details.forEach(function (d, i) { if (i < savedOpen.length) d.open = savedOpen[i]; });
+          }
+          if (savedScroll !== null) window.scrollTo(0, savedScroll);
+          if (typeof opts.focusFeedback === "number") {
+            var feedback = document.getElementById("feedback-" + opts.focusFeedback);
+            if (feedback) feedback.focus({ preventScroll: true });
+          }
+        }
+
+        els.startSession.addEventListener("click", function () { startSession(true); });
+        els.clearFilters.addEventListener("click", function () { clearFilters(); toast("Filtros limpos."); });
+        els.topicFilter.addEventListener("change", function () { filters.topic = els.topicFilter.value; updateFilterSummary(); });
+        els.contentFilter.addEventListener("change", function () { filters.content = els.contentFilter.value; updateFilterSummary(); });
+        els.qtyFilter.addEventListener("change", function () { filters.qty = els.qtyFilter.value; updateFilterSummary(); });
+        els.orderFilter.addEventListener("change", function () { filters.order = els.orderFilter.value; updateFilterSummary(); });
+        els.searchFilter.addEventListener("input", function () { filters.search = els.searchFilter.value; updateFilterSummary(); });
+        els.reviewWrong.addEventListener("click", function () {
+          setPracticeFilter({ mode: "wrong" });
+          switchView("practice");
+          startSession();
+        });
+
+        function examQuestions(pack) {
+          return state.questions
+            .map(function (q, i) { return { q: q, i: i }; })
+            .filter(function (item) { return item.q.pack === pack; })
+            .sort(function (a, b) {
+              var na = typeof a.q.number === "number" ? a.q.number : 9999;
+              var nb = typeof b.q.number === "number" ? b.q.number : 9999;
+              return na - nb || a.i - b.i;
+            })
+            .map(function (item) { return item.q; });
+        }
+        function examPacks() {
+          return unique(state.questions.map(function (q) { return q.pack; })).sort(function (a, b) {
+            var ya = (a.match(/(20\d{2})/) || [])[1];
+            var yb = (b.match(/(20\d{2})/) || [])[1];
+            if (ya && yb && ya !== yb) return Number(yb) - Number(ya);
+            if (ya && !yb) return -1;
+            if (!ya && yb) return 1;
+            return a.localeCompare(b, "pt-BR");
+          });
+        }
+        function renderExamList() {
+          var packs = examPacks();
+          if (!packs.length) {
+            els.examList.innerHTML = '<div class="notice info">Nenhuma prova no banco ainda. Quando um pacote novo entrar no banco, ele aparece aqui como simulado.</div>';
+            return;
+          }
+          els.examList.innerHTML = packs.map(function (pack) {
+            var qs = examQuestions(pack);
+            var subjects = unique(qs.map(function (q) { return q.subject; })).map(function (subject) {
+              return subject + ": " + qs.filter(function (q) { return q.subject === subject; }).length;
+            });
+            var textCount = unique(qs.filter(function (q) { return q.textId; }).map(function (q) { return q.textId; })).length;
+            var imageCount = qs.filter(function (q) { return q.image && q.image.src; }).length;
+            var diffSummary = Object.keys(difficultyMeta).map(function (key) {
+              var n = qs.filter(function (q) { return difficultyOf(q) === key; }).length;
+              return n ? difficultyMeta[key].label + ": " + n : "";
+            }).filter(Boolean).join(" · ");
+            var last = (state.simulados || []).find(function (s) { return s.pack === pack; });
+            var isExample = /exemplo/i.test(pack);
+            var paused = (state.pausedSims || {})[pack] || null;
+            var pausedAnswered = paused ? paused.queue.filter(function (id) { return typeof paused.answers[id] === "number"; }).length : 0;
+            var pausedPct = paused && paused.queue.length ? Math.round(pausedAnswered / paused.queue.length * 100) : 0;
+            var pausedTime = paused
+              ? (paused.limitSec ? "restam " + formatClock(Math.max(0, paused.limitSec - paused.accumulatedSec)) : "tempo até aqui " + formatClock(paused.accumulatedSec))
+              : "";
+            return '<article class="exam-card"><h3>' + esc(pack) + "</h3>" +
+              '<div class="exam-meta"><span class="chip">' + qs.length + " questões</span>" +
+              subjects.map(function (s) { return '<span class="chip">' + esc(s) + "</span>"; }).join("") +
+              (textCount ? '<span class="chip">' + textCount + " texto(s)-base</span>" : "") +
+              (imageCount ? '<span class="chip">' + imageCount + " com imagem</span>" : "") +
+              (diffSummary ? '<span class="chip">' + esc(diffSummary) + "</span>" : "") +
+              (paused ? '<span class="chip warn">Pausado</span>' : "") + "</div>" +
+              (isExample ? '<p class="exam-last" style="margin:0">Questões originais de demonstração, só para testar o formato. A prova real entra pelo pacote importado.</p>' : "") +
+              (paused
+                ? '<p class="exam-last" style="margin:0">Simulado pausado na <strong>questão ' + (paused.index + 1) + " de " + paused.queue.length + "</strong> · " + pausedAnswered + " respondida(s) · " + pausedTime +
+                  (paused.pausedAt ? " · pausado em " + formatDate(paused.pausedAt) : "") + ". Continue de onde parou — o relógio ficou parado.</p>" +
+                  '<div class="meter" aria-hidden="true"><div style="width:' + pausedPct + '%"></div></div>'
+                : "") +
+              '<p class="exam-last" style="margin:0">' + (last
+                ? "Último simulado: <strong>" + last.correct + "/" + last.total + "</strong> (" + Math.round(last.correct / last.total * 100) + "%) em " + formatClock(last.durationSec) + " · " + formatDate(last.at)
+                : "Você ainda não fez este simulado.") + "</p>" +
+              '<div class="actions" style="margin:0">' +
+              (paused
+                ? '<button class="btn btn-primary" type="button" data-resume-sim="' + esc(pack) + '">Continuar simulado</button>' +
+                  '<button class="btn btn-secondary" type="button" data-start-sim="' + esc(pack) + '">Começar do zero</button>'
+                : '<button class="btn btn-primary" type="button" data-start-sim="' + esc(pack) + '">Começar simulado</button>') +
+              "</div></article>";
+          }).join("");
+          els.examList.querySelectorAll("[data-start-sim]").forEach(function (button) {
+            button.addEventListener("click", function () { startSim(button.dataset.startSim); });
+          });
+          els.examList.querySelectorAll("[data-resume-sim]").forEach(function (button) {
+            button.addEventListener("click", function () { resumeSim(button.dataset.resumeSim); });
+          });
+        }
+
+        function stopSimTimer() {
+          if (state.sim && state.sim.timerId) {
+            clearInterval(state.sim.timerId);
+            state.sim.timerId = null;
+          }
+        }
+        function simElapsedSec() {
+          if (!state.sim) return 0;
+          var segment = state.sim.segmentStartedAt ? (Date.now() - state.sim.segmentStartedAt) / 1000 : 0;
+          return (state.sim.accumulatedSec || 0) + segment;
+        }
+        function updateSimTimer() {
+          var sim = state.sim;
+          var el = document.getElementById("simTimer");
+          if (!sim || sim.finished) return;
+          var elapsed = simElapsedSec();
+          if (sim.limitSec && elapsed >= sim.limitSec) { finishSim(true); return; }
+          if (el) {
+            var remaining = sim.limitSec ? sim.limitSec - elapsed : null;
+            el.textContent = remaining !== null ? "Restam " + formatClock(remaining) : formatClock(elapsed);
+            el.classList.toggle("low", remaining !== null && remaining <= 60);
+          }
+        }
+        function startSim(pack) {
+          var qs = examQuestions(pack);
+          if (!qs.length) return;
+          function begin() {
+            stopSimTimer();
+            var perQuestion = Number(els.simTime.value) || 0;
+            state.sim = {
+              pack: pack,
+              queue: qs.map(function (q) { return q.id; }),
+              index: 0,
+              answers: {},
+              flags: {},
+              baseOpen: true,
+              accumulatedSec: 0,
+              segmentStartedAt: Date.now(),
+              limitSec: perQuestion ? perQuestion * 60 * qs.length : 0,
+              finished: false,
+              result: null,
+              timerId: null
+            };
+            state.sim.timerId = setInterval(updateSimTimer, 1000);
+            els.simPanel.hidden = false;
+            enterSimFocus();
+            renderSim(true);
+            schedulePersist();
+          }
+          var paused = (state.pausedSims || {})[pack] || null;
+          if (state.sim && !state.sim.finished) {
+            confirmDialog("Trocar de simulado?",
+              "Há um simulado em andamento (" + state.sim.pack + "). Começar outro descarta as respostas dele." +
+              (paused ? " O simulado pausado desta prova também será descartado." : ""),
+              function () { delete state.pausedSims[pack]; begin(); });
+          } else if (paused) {
+            var pausedAnswered = paused.queue.filter(function (id) { return typeof paused.answers[id] === "number"; }).length;
+            confirmDialog("Começar do zero?",
+              "Há um simulado pausado desta prova, na questão " + (paused.index + 1) + " de " + paused.queue.length +
+              ", com " + pausedAnswered + " respondida(s). Começar do zero descarta esse simulado pausado.",
+              function () { delete state.pausedSims[pack]; begin(); });
+          } else begin();
+        }
+        function serializePausedSim(sim, elapsedSec) {
+          return {
+            pack: sim.pack,
+            queue: sim.queue.slice(),
+            index: sim.index,
+            answers: clone(sim.answers),
+            flags: clone(sim.flags),
+            baseOpen: sim.baseOpen !== false,
+            accumulatedSec: Math.round(elapsedSec * 10) / 10,
+            limitSec: sim.limitSec || 0,
+            pausedAt: new Date().toISOString()
+          };
+        }
+        function pauseSim() {
+          var sim = state.sim;
+          if (!sim || sim.finished) return;
+          var elapsed = simElapsedSec();
+          if (sim.limitSec && elapsed >= sim.limitSec) { finishSim(true); return; }
+          state.pausedSims[sim.pack] = serializePausedSim(sim, elapsed);
+          state.unsavedProgress = true;
+          stopSimTimer();
+          state.sim = null;
+          els.simPanel.hidden = true;
+          els.simPanel.innerHTML = "";
+          exitSimFocus();
+          renderExamList();
+          persistNow();
+          window.scrollTo({ top: 0 });
+          toast("Simulado pausado na questão " + (sim.index + 1) + ". Continue quando quiser.");
+        }
+        function resumeSim(pack) {
+          var paused = (state.pausedSims || {})[pack];
+          if (!paused) return;
+          if (!paused.queue.length || paused.queue.some(function (id) { return !questionById(id); })) {
+            delete state.pausedSims[pack];
+            renderExamList();
+            persistNow();
+            toast("Não consegui retomar: as questões desse simulado não estão mais no banco.");
+            return;
+          }
+          function beginResume() {
+            stopSimTimer();
+            delete state.pausedSims[pack];
+            state.sim = {
+              pack: pack,
+              queue: paused.queue.slice(),
+              index: Math.min(Math.max(0, paused.index || 0), paused.queue.length - 1),
+              answers: clone(paused.answers || {}),
+              flags: clone(paused.flags || {}),
+              baseOpen: paused.baseOpen !== false,
+              accumulatedSec: Math.max(0, Number(paused.accumulatedSec) || 0),
+              segmentStartedAt: Date.now(),
+              limitSec: Math.max(0, Number(paused.limitSec) || 0),
+              finished: false,
+              result: null,
+              timerId: null
+            };
+            state.sim.timerId = setInterval(updateSimTimer, 1000);
+            els.simPanel.hidden = false;
+            enterSimFocus();
+            renderSim(true);
+            schedulePersist();
+            if (state.sim.limitSec && state.sim.accumulatedSec >= state.sim.limitSec) { finishSim(true); return; }
+            toast("Simulado retomado na questão " + (state.sim.index + 1) + ". O relógio voltou a contar.");
+          }
+          if (state.sim && !state.sim.finished) {
+            confirmDialog("Trocar de simulado?", "Há um simulado em andamento (" + state.sim.pack + "). Retomar o pausado descarta as respostas dele.", beginResume);
+          } else beginResume();
+        }
+        function sanitizePausedSims(raw) {
+          var clean = {};
+          if (!raw || typeof raw !== "object" || Array.isArray(raw)) return clean;
+          Object.keys(raw).forEach(function (pack) {
+            var item = raw[pack];
+            if (!item || !Array.isArray(item.queue) || !item.queue.length) return;
+            if (item.queue.some(function (id) { return !questionById(id); })) return;
+            clean[pack] = {
+              pack: pack,
+              queue: item.queue.slice(),
+              index: Math.min(Math.max(0, Number(item.index) || 0), item.queue.length - 1),
+              answers: item.answers && typeof item.answers === "object" ? clone(item.answers) : {},
+              flags: item.flags && typeof item.flags === "object" ? clone(item.flags) : {},
+              baseOpen: item.baseOpen !== false,
+              accumulatedSec: Math.max(0, Number(item.accumulatedSec) || 0),
+              limitSec: Math.max(0, Number(item.limitSec) || 0),
+              pausedAt: item.pausedAt || null
+            };
+          });
+          return clean;
+        }
+        function simAnsweredCount() {
+          return state.sim.queue.filter(function (id) { return typeof state.sim.answers[id] === "number"; }).length;
+        }
+        function refreshSimMarks() {
+          var sim = state.sim;
+          var q = questionById(sim.queue[sim.index]);
+          els.simPanel.querySelectorAll("[data-sim-option]").forEach(function (button) {
+            var selected = sim.answers[q.id] === Number(button.dataset.simOption);
+            button.classList.toggle("selected", selected);
+            button.setAttribute("aria-pressed", selected ? "true" : "false");
+          });
+          els.simPanel.querySelectorAll("[data-sim-go]").forEach(function (button) {
+            var id = sim.queue[Number(button.dataset.simGo)];
+            button.classList.toggle("answered", typeof sim.answers[id] === "number");
+            button.classList.toggle("flagged", !!sim.flags[id]);
+            button.classList.toggle("current", Number(button.dataset.simGo) === sim.index);
+          });
+          var meta = document.getElementById("simProgressMeta");
+          if (meta) meta.textContent = simAnsweredCount() + " de " + sim.queue.length + " respondidas";
+          var bar = document.getElementById("simProgressBar");
+          if (bar) bar.style.width = Math.round(simAnsweredCount() / sim.queue.length * 100) + "%";
+          var flagButton = document.getElementById("simFlag");
+          if (flagButton) {
+            flagButton.textContent = sim.flags[q.id] ? "Marcada para revisar ✓" : "Marcar para revisar";
+            flagButton.setAttribute("aria-pressed", sim.flags[q.id] ? "true" : "false");
+          }
+        }
+        function renderSim(scroll) {
+          var sim = state.sim;
+          if (!sim) return;
+          if (sim.finished) { renderSimResult(); return; }
+          var q = questionById(sim.queue[sim.index]);
+          if (!q) return;
+          var label = typeof q.number === "number" ? q.number : sim.index + 1;
+          els.simPanel.innerHTML =
+            '<div class="sim-head"><div class="chips"><span class="chip">' + esc(sim.pack) + '</span>' +
+            '<span class="chip">' + esc(q.subject) + "</span>" +
+            (q.topic ? '<span class="chip">' + esc(q.topic) + "</span>" : "") +
+            difficultyChipHtml(q) + "</div>" +
+            '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="timer" id="simTimer" aria-label="Tempo do simulado">' +
+            (sim.limitSec ? "Restam " + formatClock(sim.limitSec - simElapsedSec()) : formatClock(simElapsedSec())) + "</span>" +
+            '<button class="btn btn-secondary" type="button" id="simQuit">Descartar</button></div></div>' +
+            '<div class="progress-wrap"><div class="progress-meta"><span>Questão ' + (sim.index + 1) + " de " + sim.queue.length + '</span><span id="simProgressMeta">' + simAnsweredCount() + " de " + sim.queue.length + ' respondidas</span></div>' +
+            '<div class="progress" aria-hidden="true"><div class="progress-bar" id="simProgressBar" style="width:' + Math.round(simAnsweredCount() / sim.queue.length * 100) + '%"></div></div></div>' +
+            '<div class="answer-map" aria-label="Mapa de questões">' +
+              sim.queue.map(function (id, i) {
+                var item = questionById(id);
+                var n = item && typeof item.number === "number" ? item.number : i + 1;
+                var cls = "map-btn" + (typeof sim.answers[id] === "number" ? " answered" : "") + (sim.flags[id] ? " flagged" : "") + (i === sim.index ? " current" : "");
+                return '<button class="' + cls + '" type="button" data-sim-go="' + i + '" aria-label="Ir para a questão ' + n + '">' + n + "</button>";
+              }).join("") +
+            "</div>" +
+            baseTextHtml(q, sim.baseOpen) +
+            '<p class="muted" style="margin:14px 0 4px"><strong>Questão ' + label + "</strong></p>" +
+            '<p class="question-text">' + esc(q.text) + "</p>" +
+            imageHtml(q.image) +
+            '<div class="options" role="listbox" aria-label="Alternativas">' +
+              q.options.map(function (option, i) {
+                var selected = sim.answers[q.id] === i;
+                var optImage = option && typeof option === "object" && option.image
+                  ? '<img src="' + esc(option.image.src || option.image) + '" alt="' + esc(option.image.alt || "") + '" loading="lazy" />' : "";
+                return '<button class="option' + (selected ? " selected" : "") + '" type="button" data-sim-option="' + i + '" aria-pressed="' + selected + '">' +
+                  '<span class="letter">' + String.fromCharCode(65 + i) + "</span><span>" + esc(optionText(option)) + optImage + "</span></button>";
+              }).join("") +
+            "</div>" +
+            '<div class="sim-nav">' +
+              '<button class="btn btn-secondary" type="button" id="simPrev" ' + (sim.index === 0 ? "disabled" : "") + ">← Anterior</button>" +
+              '<button class="btn btn-primary" type="button" id="simNext" ' + (sim.index + 1 >= sim.queue.length ? "disabled" : "") + ">Próxima →</button>" +
+              '<button class="btn btn-secondary" type="button" id="simFlag" aria-pressed="' + !!sim.flags[q.id] + '">' + (sim.flags[q.id] ? "Marcada para revisar ✓" : "Marcar para revisar") + "</button>" +
+              '<button class="btn btn-secondary" type="button" id="simPause">Pausar e continuar depois</button>' +
+              '<button class="btn btn-accent sim-deliver" type="button" id="simDeliver">Entregar simulado</button>' +
+            "</div>" +
+            '<p class="muted small">Sem gabarito no caminho: a correção aparece só depois de entregar. Questões em branco contam como erro. Ao pausar, respostas, questão atual e tempo ficam guardados neste navegador para continuar depois, mesmo fechando a página — e o arquivo do save também leva o simulado pausado.</p>';
+
+          bindZoomImages(els.simPanel);
+          var baseDetails = els.simPanel.querySelector("[data-base-text]");
+          if (baseDetails) baseDetails.addEventListener("toggle", function () { sim.baseOpen = baseDetails.open; schedulePersist(); });
+          els.simPanel.querySelectorAll("[data-sim-option]").forEach(function (button) {
+            button.addEventListener("click", function () {
+              sim.answers[q.id] = Number(button.dataset.simOption);
+              refreshSimMarks();
+              schedulePersist();
+            });
+          });
+          els.simPanel.querySelectorAll("[data-sim-go]").forEach(function (button) {
+            button.addEventListener("click", function () {
+              sim.index = Number(button.dataset.simGo);
+              renderSim(true);
+              schedulePersist();
+            });
+          });
+          var prev = document.getElementById("simPrev");
+          if (prev) prev.addEventListener("click", function () { sim.index--; renderSim(true); schedulePersist(); });
+          var next = document.getElementById("simNext");
+          if (next) next.addEventListener("click", function () { sim.index++; renderSim(true); schedulePersist(); });
+          document.getElementById("simFlag").addEventListener("click", function () {
+            sim.flags[q.id] = !sim.flags[q.id];
+            refreshSimMarks();
+            schedulePersist();
+          });
+          document.getElementById("simPause").addEventListener("click", pauseSim);
+          document.getElementById("simQuit").addEventListener("click", function () {
+            confirmDialog("Descartar o simulado?", "As respostas deste simulado serão apagadas e nada entra no seu progresso. Se quiser só parar por agora, cancele e use “Pausar e continuar depois”.", function () {
+              stopSimTimer();
+              if (state.pausedSims) delete state.pausedSims[sim.pack];
+              state.sim = null;
+              els.simPanel.hidden = true;
+              els.simPanel.innerHTML = "";
+              exitSimFocus();
+              renderExamList();
+              persistNow();
+              window.scrollTo({ top: 0 });
+            });
+          });
+          document.getElementById("simDeliver").addEventListener("click", function () {
+            var blanks = sim.queue.length - simAnsweredCount();
+            var flagged = sim.queue.filter(function (id) { return sim.flags[id]; }).length;
+            var warnings = [];
+            if (blanks) warnings.push(blanks + " questão(ões) em branco");
+            if (flagged) warnings.push(flagged + " marcada(s) para revisar");
+            confirmDialog("Entregar o simulado?",
+              warnings.length ? "Ainda há " + warnings.join(" e ") + ". Depois de entregar, aparece a correção completa." : "Você respondeu tudo. Depois de entregar, aparece a correção completa.",
+              function () { finishSim(false); });
+          });
+          if (scroll) window.scrollTo({ top: 0 });
+        }
+        function finishSim(auto) {
+          var sim = state.sim;
+          if (!sim || sim.finished) return;
+          stopSimTimer();
+          var elapsedSec = simElapsedSec();
+          var durationSec = Math.min(elapsedSec, sim.limitSec || elapsedSec);
+          sim.accumulatedSec = durationSec;
+          sim.segmentStartedAt = null;
+          if (state.pausedSims) delete state.pausedSims[sim.pack];
+          var correct = 0;
+          var at = new Date().toISOString();
+          sim.queue.forEach(function (id) {
+            var q = questionById(id);
+            var selected = typeof sim.answers[id] === "number" ? sim.answers[id] : null;
+            var isCorrect = selected === q.answer;
+            if (isCorrect) correct++;
+            state.attempts.push({
+              questionId: q.id,
+              subject: q.subject,
+              selected: selected,
+              correct: isCorrect,
+              at: at,
+              mode: "simulado",
+              pack: sim.pack
+            });
+          });
+          var record = {
+            pack: sim.pack,
+            at: at,
+            correct: correct,
+            total: sim.queue.length,
+            durationSec: Math.round(durationSec),
+            answers: clone(sim.answers),
+            queue: sim.queue.slice()
+          };
+          state.simulados.unshift(record);
+          state.unsavedProgress = true;
+          sim.finished = true;
+          sim.result = record;
+          renderStats();
+          renderExamList();
+          renderSimResult();
+          persistNow();
+          maybeAutoBackup("simulado entregue");
+          toast(auto ? "Tempo esgotado — simulado entregue." : "Simulado entregue. Confira a correção.");
+        }
+        function renderSimResult() {
+          var sim = state.sim;
+          var record = sim.result;
+          var pct = record.total ? Math.round(record.correct / record.total * 100) : 0;
+          var blanks = record.queue.filter(function (id) { return typeof record.answers[id] !== "number"; }).length;
+          var subjects = unique(record.queue.map(function (id) { return questionById(id).subject; }));
+          var wrongCount = record.total - record.correct;
+          els.simPanel.hidden = false;
+          els.simPanel.innerHTML =
+            '<p class="muted" style="margin:0"><strong>' + esc(record.pack) + "</strong> · entregue em " + formatDate(record.at) + "</p>" +
+            '<div class="result-score">' + record.correct + "/" + record.total + ' <span style="font-size:1.4rem;color:var(--muted)">(' + pct + "%)</span></div>" +
+            '<p class="muted">Tempo: <strong>' + formatClock(record.durationSec) + "</strong>" +
+            (blanks ? " · " + blanks + " em branco" : "") + "</p>" +
+            subjects.map(function (subject) {
+              var ids = record.queue.filter(function (id) { return questionById(id).subject === subject; });
+              var ok = ids.filter(function (id) { return record.answers[id] === questionById(id).answer; }).length;
+              var spct = ids.length ? Math.round(ok / ids.length * 100) : 0;
+              return '<div class="subject-row"><strong>' + esc(subject) + '</strong><div class="meter" aria-hidden="true"><div style="width:' + spct + '%"></div></div><span>' + ok + "/" + ids.length + " · " + spct + "%</span></div>";
+            }).join("") +
+            '<div class="actions">' +
+              '<button class="btn btn-primary" type="button" id="simAgain">Refazer este simulado</button>' +
+              (wrongCount ? '<button class="btn btn-accent" type="button" id="simReviewWrong">Revisar os erros no Praticar</button>' : "") +
+              '<button class="btn btn-secondary" type="button" id="simBack">Voltar aos simulados</button>' +
+            "</div>" +
+            "<h3 style='margin-top:24px'>Correção questão por questão</h3>" +
+            '<div class="review-list">' +
+              record.queue.map(function (id, i) {
+                var q = questionById(id);
+                var selected = typeof record.answers[id] === "number" ? record.answers[id] : null;
+                var isCorrect = selected === q.answer;
+                var label = typeof q.number === "number" ? q.number : i + 1;
+                return '<details class="review-item"><summary><span class="' + (isCorrect ? "ok" : "no") + '">' + (isCorrect ? "✓" : "✗") + "</span> Questão " + label + " · " + esc(q.subject) +
+                  " · " + difficultyMeta[difficultyOf(q)].label +
+                  " — sua resposta: " + (selected === null ? "em branco" : String.fromCharCode(65 + selected)) +
+                  " · gabarito: " + String.fromCharCode(65 + q.answer) + "</summary>" +
+                  '<div class="review-body">' + baseTextHtml(q, false) +
+                  "<p><strong>" + esc(q.text) + "</strong></p>" + imageHtml(q.image) +
+                  q.options.map(function (option, oi) {
+                    var mark = oi === q.answer ? " ✓ gabarito" : (oi === selected ? " ← sua resposta" : "");
+                    return "<p>" + String.fromCharCode(65 + oi) + ") " + esc(optionText(option)) + "<strong>" + mark + "</strong></p>";
+                  }).join("") +
+                  (q.explanation ? '<p class="muted">' + esc(q.explanation) + "</p>" : "") +
+                  "</div></details>";
+              }).join("") +
+            "</div>";
+          bindZoomImages(els.simPanel);
+          document.getElementById("simAgain").addEventListener("click", function () {
+            state.sim = null;
+            startSim(record.pack);
+          });
+          var reviewBtn = document.getElementById("simReviewWrong");
+          if (reviewBtn) reviewBtn.addEventListener("click", function () {
+            setPracticeFilter({ pack: record.pack, mode: "wrong" });
+            exitSimFocus();
+            switchView("practice");
+            startSession();
+          });
+          document.getElementById("simBack").addEventListener("click", function () {
+            state.sim = null;
+            els.simPanel.hidden = true;
+            els.simPanel.innerHTML = "";
+            exitSimFocus();
+            renderExamList();
+            window.scrollTo({ top: 0 });
+          });
+          window.scrollTo({ top: 0 });
+        }
+
+        var chartPeriod = "days";
+        var chartSelected = null;
+        function chartBuckets(period) {
+          var today = new Date();
+          today.setHours(0, 0, 0, 0);
+          var buckets = [];
+          var i, start, end;
+          function dm(d) { return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }); }
+          if (period === "weeks") {
+            var monday = new Date(today);
+            monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+            for (i = 7; i >= 0; i--) {
+              start = new Date(monday); start.setDate(monday.getDate() - i * 7);
+              end = new Date(start); end.setDate(start.getDate() + 7);
+              var sunday = new Date(end); sunday.setDate(end.getDate() - 1);
+              buckets.push({
+                start: start, end: end, label: dm(start), sub: "a " + dm(sunday),
+                title: "Semana de " + dm(start) + " a " + dm(sunday) + (i === 0 ? " (esta semana)" : "")
+              });
+            }
+            return { buckets: buckets, desc: "Últimas 8 semanas (segunda a domingo), uma barra por semana — prática e simulado contam juntos.", totalLabel: "nas últimas 8 semanas", avgLabel: "média por semana" };
+          }
+          if (period === "months") {
+            for (i = 11; i >= 0; i--) {
+              start = new Date(today.getFullYear(), today.getMonth() - i, 1);
+              end = new Date(start.getFullYear(), start.getMonth() + 1, 1);
+              buckets.push({
+                start: start, end: end,
+                label: start.toLocaleDateString("pt-BR", { month: "short" }).replace(".", ""),
+                sub: "'" + String(start.getFullYear()).slice(2),
+                title: start.toLocaleDateString("pt-BR", { month: "long", year: "numeric" }) + (i === 0 ? " (este mês)" : "")
+              });
+            }
+            return { buckets: buckets, desc: "Últimos 12 meses, uma barra por mês — prática e simulado contam juntos.", totalLabel: "nos últimos 12 meses", avgLabel: "média por mês" };
+          }
+          for (i = 6; i >= 0; i--) {
+            start = new Date(today); start.setDate(today.getDate() - i);
+            end = new Date(start); end.setDate(start.getDate() + 1);
+            buckets.push({
+              start: start, end: end,
+              label: start.toLocaleDateString("pt-BR", { weekday: "short" }).replace(".", ""),
+              sub: dm(start),
+              title: (i === 0 ? "Hoje, " : i === 1 ? "Ontem, " : "") +
+                start.toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" })
+            });
+          }
+          return { buckets: buckets, desc: "Últimos 7 dias, uma barra por dia — prática e simulado contam juntos.", totalLabel: "nos últimos 7 dias", avgLabel: "média por dia" };
+        }
+        function renderChart() {
+          var view = chartBuckets(chartPeriod);
+          var buckets = view.buckets;
+          var dated = [];
+          var undated = 0;
+          state.attempts.forEach(function (attempt) {
+            var at = attempt && attempt.at ? new Date(attempt.at) : null;
+            if (at && !isNaN(at.getTime())) dated.push({ at: at, correct: !!attempt.correct });
+            else undated++;
+          });
+          buckets.forEach(function (bucket) {
+            bucket.count = 0;
+            bucket.correct = 0;
+            dated.forEach(function (entry) {
+              if (entry.at >= bucket.start && entry.at < bucket.end) {
+                bucket.count++;
+                if (entry.correct) bucket.correct++;
+              }
+            });
+          });
+          if (chartSelected === null || chartSelected < 0 || chartSelected >= buckets.length) {
+            chartSelected = buckets.length - 1;
+          }
+          els.chartDesc.textContent = view.desc;
+          els.chartPeriodSelect.value = chartPeriod;
+          var total = buckets.reduce(function (sum, b) { return sum + b.count; }, 0);
+          var correctTotal = buckets.reduce(function (sum, b) { return sum + b.correct; }, 0);
+          var avg = total / buckets.length;
+          var avgText = (Math.round(avg * 10) / 10).toLocaleString("pt-BR", { minimumFractionDigits: avg % 1 ? 1 : 0, maximumFractionDigits: 1 });
+          els.chartSummary.innerHTML =
+            "<div><b>" + total + "</b><span>questões " + view.totalLabel + "</span></div>" +
+            "<div><b>" + avgText + "</b><span>" + view.avgLabel + "</span></div>" +
+            "<div><b>" + (total ? Math.round(correctTotal / total * 100) + "%" : "—") + "</b><span>de acerto no período</span></div>";
+          var max = Math.max.apply(null, buckets.map(function (b) { return b.count; }).concat([1]));
+          els.weekChart.style.gridTemplateColumns = "repeat(" + buckets.length + ", 1fr)";
+          els.weekChart.innerHTML = buckets.map(function (bucket, index) {
+            var wrong = bucket.count - bucket.correct;
+            var pct = bucket.count ? Math.round(bucket.correct / bucket.count * 100) : 0;
+            var height = bucket.count ? Math.max(6, Math.round(bucket.count / max * 100)) : 3;
+            var wrongHeight = bucket.count ? Math.round(wrong / bucket.count * 100) : 0;
+            var detailText = bucket.title + ": " + bucket.count + (bucket.count === 1 ? " questão" : " questões") +
+              (bucket.count ? ", " + bucket.correct + (bucket.correct === 1 ? " acerto" : " acertos") + " (" + pct + "%)" : "");
+            return '<button class="bar-col" type="button" data-bucket="' + index + '" aria-pressed="' + (index === chartSelected) + '" aria-label="' + esc(detailText) + '" title="' + esc(detailText) + '">' +
+              '<span class="bar-value">' + bucket.count + "</span>" +
+              '<span class="bar-track"><span class="bar-fill" style="height:' + height + '%">' +
+              (bucket.count ? '<span class="bar-wrong" style="height:' + wrongHeight + '%"></span><span class="bar-correct"></span>' : "") +
+              "</span></span>" +
+              '<span class="bar-label">' + esc(bucket.label) + "<small>" + esc(bucket.sub) + "</small></span></button>";
+          }).join("");
+          els.weekChart.querySelectorAll("[data-bucket]").forEach(function (button) {
+            button.addEventListener("click", function () {
+              chartSelected = Number(button.dataset.bucket);
+              renderChart();
+            });
+          });
+          var sel = buckets[chartSelected];
+          var selWrong = sel.count - sel.correct;
+          var selPct = sel.count ? Math.round(sel.correct / sel.count * 100) : 0;
+          var detail;
+          if (!dated.length) {
+            detail = "<p><strong>Ainda nenhuma questão respondida.</strong> Conforme você for respondendo — na prática ou em simulado — as barras vão enchendo aqui, dia a dia, semana a semana e mês a mês.</p>";
+          } else if (!sel.count) {
+            detail = "<p><strong>" + esc(sel.title) + "</strong> — nenhuma questão feita" + (total ? " neste recorte." : " " + view.totalLabel + ".") + "</p>";
+          } else {
+            detail = "<p><strong>" + esc(sel.title) + "</strong> — " + sel.count + (sel.count === 1 ? " questão" : " questões") +
+              " · " + sel.correct + (sel.correct === 1 ? " acerto" : " acertos") + " (" + selPct + "%)" +
+              " · " + selWrong + (selWrong === 1 ? " erro" : " erros") + "</p>";
+          }
+          if (undated) {
+            detail += '<p class="muted small">' + undated + (undated === 1 ? " tentativa antiga sem data não entra" : " tentativas antigas sem data não entram") + " no gráfico — as novas já são registradas com data e hora.</p>";
+          }
+          els.chartDetail.innerHTML = detail;
+        }
+        function renderProgress() {
+          renderChart();
+
+          var subjects = unique(state.questions.map(function (q) { return q.subject; })).sort();
+          if (!state.attempts.length) {
+            els.subjectChart.innerHTML = '<div class="notice info">Responda algumas questões e o desempenho por matéria aparece aqui.</div>';
+          } else {
+            els.subjectChart.innerHTML = subjects.map(function (subject) {
+              var attempts = state.attempts.filter(function (a) { return a.subject === subject; });
+              var correct = attempts.filter(function (a) { return a.correct; }).length;
+              var pct = attempts.length ? Math.round(correct / attempts.length * 100) : 0;
+              return '<div class="subject-row"><strong>' + esc(subject) + '</strong><div class="meter" aria-hidden="true"><div style="width:' + pct + '%"></div></div><span>' + (attempts.length ? pct + "% · " + correct + "/" + attempts.length : "sem tentativas") + "</span></div>";
+            }).join("");
+          }
+
+          if (!(state.simulados || []).length) {
+            els.simHistory.innerHTML = '<div class="notice info">Nenhum simulado entregue ainda. Escolha uma prova na aba Simulados e faça do começo ao fim.</div>';
+          } else {
+            els.simHistory.innerHTML = state.simulados.map(function (s) {
+              var spct = s.total ? Math.round(s.correct / s.total * 100) : 0;
+              return '<div class="subject-row"><strong>' + esc(s.pack) + '</strong><div class="meter" aria-hidden="true"><div style="width:' + spct + '%"></div></div><span>' + s.correct + "/" + s.total + " · " + spct + "% · " + formatClock(s.durationSec) + "<br /><small class='muted'>" + formatDate(s.at) + "</small></span></div>";
+            }).join("");
+          }
+
+          var answered = unique(state.attempts.map(function (a) { return a.questionId; })).length;
+          var correctTotal = state.attempts.filter(function (a) { return a.correct; }).length;
+          var review = state.questions.filter(function (q) {
+            var latest = latestAttempt(q.id);
+            return latest && !latest.correct;
+          }).length;
+          els.journeySummary.innerHTML = state.attempts.length
+            ? "Você já fez <strong>" + state.attempts.length + " tentativas</strong> em <strong>" + answered + " questões</strong>, com <strong>" + Math.round(correctTotal / state.attempts.length * 100) + "% de acerto</strong>. " + (review ? "Há <strong>" + review + "</strong> questão(ões) esperando revisão." : "Nenhum erro pendente agora. Bom sinal!")
+            : "Ainda não há tentativas registradas. Comece com uma sessão curta: cinco questões já mostram o caminho.";
+        }
+
+        function downloadJson(filename, data) {
+          var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var link = document.createElement("a");
+          link.href = url;
+          link.download = filename;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        }
+        function backupData() {
+          var paused = clone(state.pausedSims || {});
+          if (state.sim && !state.sim.finished) {
+            paused[state.sim.pack] = serializePausedSim(state.sim, simElapsedSec());
+          }
+          return {
+            app: "Banco de Questões",
+            version: 3,
+            exportedAt: new Date().toISOString(),
+            texts: clone(state.texts),
+            questions: clone(state.questions),
+            attempts: clone(state.attempts),
+            simulados: clone(state.simulados),
+            pausedSims: paused,
+            settings: clone(state.settings),
+            autoBackup: {
+              lastAt: state.lastAutoBackupAt || null,
+              fileAt: state.lastAutoBackupFileAt || null
+            }
+          };
+        }
+        var SAVE_FILENAME = "banco-de-questoes-save.json";
+        var saveFileHandle = null;
+
+        function renderStorageStatus() {
+          if (!els.storageStatus) return;
+          if (!storageOk) {
+            els.storageStatus.textContent = "Este navegador não deixou guardar o progresso aqui dentro (pode ser aba anônima ou dados bloqueados). Use Salvar para gravar o arquivo em Downloads e Carregar save para voltar a ele.";
+          } else if (storageTrimmed) {
+            els.storageStatus.textContent = "Neste navegador: o progresso está guardado aqui e continua ao fechar e reabrir a página, mas o espaço ficou apertado e as cópias datadas mais antigas não couberam. O arquivo do save em Downloads continua sendo a proteção completa.";
+          } else {
+            els.storageStatus.textContent = "Neste navegador: o progresso é guardado automaticamente aqui e continua ao fechar e reabrir a página.";
+          }
+        }
+        function persistedPayload(snapshotLimit) {
+          var data = backupData();
+          // Um simulado em andamento entra como pausado (igual no arquivo do
+          // save), mas só se já tiver alguma resposta, marcação ou avanço —
+          // um simulado recém-aberto e fechado não vira "pausado" à toa.
+          var paused = clone(state.pausedSims || {});
+          if (state.sim && !state.sim.finished) {
+            var answered = Object.keys(state.sim.answers || {}).filter(function (id) { return typeof state.sim.answers[id] === "number"; }).length;
+            var flagged = Object.keys(state.sim.flags || {}).filter(function (id) { return state.sim.flags[id]; }).length;
+            if (answered || flagged || state.sim.index > 0) {
+              paused[state.sim.pack] = serializePausedSim(state.sim, simElapsedSec());
+            } else {
+              delete paused[state.sim.pack];
+            }
+          }
+          data.pausedSims = paused;
+          return {
+            app: "Banco de Questões",
+            storageVersion: 1,
+            savedAt: new Date().toISOString(),
+            data: data,
+            mainSave: state.mainSave ? {
+              savedAt: state.mainSave.savedAt,
+              summary: state.mainSave.summary || (state.mainSave.data ? saveSummary(state.mainSave.data) : "")
+            } : null,
+            snapshots: clone(state.snapshots.slice(0, snapshotLimit)),
+            autoBackupPending: state.autoBackupPending ? clone(state.autoBackupPending) : null,
+            unsavedProgress: !!state.unsavedProgress
+          };
+        }
+        function persistNow() {
+          if (loadingPersisted) return;
+          clearTimeout(persistTimer);
+          persistTimer = null;
+          // Se faltar espaço, tenta de novo com menos cópias datadas antes
+          // de desistir — o progresso em si é a prioridade.
+          var limits = [state.snapshots.length, Math.min(state.snapshots.length, 1), 0]
+            .filter(function (n, i, arr) { return arr.indexOf(n) === i; });
+          for (var i = 0; i < limits.length; i++) {
+            try {
+              window.localStorage.setItem(STORAGE_KEY, JSON.stringify(persistedPayload(limits[i])));
+              storageOk = true;
+              storageTrimmed = limits[i] < state.snapshots.length;
+              renderStorageStatus();
+              return;
+            } catch (e) { /* tenta o próximo tamanho */ }
+          }
+          storageOk = false;
+          renderStorageStatus();
+        }
+        function schedulePersist() {
+          if (loadingPersisted) return;
+          clearTimeout(persistTimer);
+          persistTimer = setTimeout(persistNow, 250);
+        }
+        function loadPersistedState() {
+          var raw = null;
+          try { raw = window.localStorage.getItem(STORAGE_KEY); }
+          catch (e) { storageOk = false; return false; }
+          if (!raw) return false;
+          var payload = null;
+          try { payload = JSON.parse(raw); } catch (e) { payload = null; }
+          if (!payload || !payload.data || !Array.isArray(payload.data.questions) || !Array.isArray(payload.data.attempts)) {
+            try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            return false;
+          }
+          loadingPersisted = true;
+          var ok = false;
+          try { ok = restoreData(payload.data); } catch (e) { ok = false; }
+          if (ok) {
+            // Questões e textos que vieram com o site têm prioridade sobre a
+            // cópia guardada: pacote novo ou correção publicada aparece sem
+            // apagar o progresso nem as questões importadas pelo save.
+            var bundledQuestions = {};
+            exampleQuestions.forEach(function (q) { bundledQuestions[q.id] = q; });
+            var mergedQuestions = state.questions.map(function (q) {
+              return bundledQuestions[q.id] ? clone(bundledQuestions[q.id]) : q;
+            });
+            exampleQuestions.forEach(function (q) {
+              if (!mergedQuestions.some(function (m) { return m.id === q.id; })) mergedQuestions.push(clone(q));
+            });
+            state.questions = mergedQuestions;
+            var bundledTexts = {};
+            exampleTexts.forEach(function (t) { bundledTexts[t.id] = t; });
+            var mergedTexts = (state.texts || []).map(function (t) {
+              return bundledTexts[t.id] ? clone(bundledTexts[t.id]) : t;
+            });
+            exampleTexts.forEach(function (t) {
+              if (!mergedTexts.some(function (m) { return m.id === t.id; })) mergedTexts.push(clone(t));
+            });
+            state.texts = mergedTexts;
+            state.snapshots = Array.isArray(payload.snapshots)
+              ? payload.snapshots.filter(function (snap) {
+                  return snap && snap.data && Array.isArray(snap.data.questions) && Array.isArray(snap.data.attempts);
+                }).slice(0, 3)
+              : [];
+            state.mainSave = payload.mainSave && payload.mainSave.savedAt ? {
+              savedAt: payload.mainSave.savedAt,
+              summary: payload.mainSave.summary || (payload.mainSave.data ? saveSummary(payload.mainSave.data) : "")
+            } : null;
+            state.autoBackupPending = payload.autoBackupPending && payload.autoBackupPending.preparedAt &&
+              !isNaN(new Date(payload.autoBackupPending.preparedAt).getTime())
+              ? { preparedAt: payload.autoBackupPending.preparedAt, reason: payload.autoBackupPending.reason || "" }
+              : null;
+            state.unsavedProgress = payload.unsavedProgress === true;
+            renderFilters();
+            renderStats();
+            renderProgress();
+            renderBackup();
+            renderExamList();
+            startSession();
+          }
+          loadingPersisted = false;
+          return ok;
+        }
+        window.addEventListener("pagehide", persistNow);
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "hidden") persistNow();
+        });
+
+        function saveSummary(data) {
+          var attempts = data.attempts || [];
+          var answeredIds = {};
+          var correct = 0;
+          attempts.forEach(function (a) {
+            answeredIds[a.questionId] = true;
+            if (a.correct) correct++;
+          });
+          var answered = Object.keys(answeredIds).length;
+          var parts = [answered + (answered === 1 ? " questão respondida" : " questões respondidas")];
+          if (attempts.length) parts.push(Math.round(correct / attempts.length * 100) + "% de acerto");
+          var sims = (data.simulados || []).length;
+          parts.push(sims + (sims === 1 ? " simulado entregue" : " simulados entregues"));
+          var paused = data.pausedSims ? Object.keys(data.pausedSims).length : 0;
+          if (paused) parts.push(paused + (paused === 1 ? " simulado pausado" : " simulados pausados"));
+          return parts.join(" · ");
+        }
+        function markSaved(data) {
+          state.mainSave = { savedAt: data.exportedAt || new Date().toISOString(), data: data, summary: saveSummary(data) };
+          state.autoBackupPending = null;
+          state.unsavedProgress = false;
+          renderSaveSlot();
+          persistNow();
+        }
+        function renderAutoBackupNotice() {
+          var pending = state.autoBackupPending;
+          els.autoBackupNotice.hidden = !pending;
+          els.saveTabBadge.hidden = !pending;
+          if (pending) {
+            els.saveTab.setAttribute("aria-label", "Save — backup automático pronto, toque em Salvar para gravar no arquivo em Downloads");
+            els.autoBackupNoticeText.textContent = "Preparei a cópia automática em " + formatDate(pending.preparedAt) +
+              ", mas este navegador não deixa o app gravar sozinho no arquivo (isso é comum no celular). " +
+              "Um toque em Salvar grava por cima de " + SAVE_FILENAME + " em Downloads, fora do app — desinstalar não apaga esse arquivo.";
+          } else {
+            els.saveTab.removeAttribute("aria-label");
+          }
+        }
+        function renderSaveSlot() {
+          var now = saveSummary(backupData());
+          if (!state.mainSave) {
+            els.saveSlot.className = "save-slot empty";
+            els.saveSlot.innerHTML = "<strong>Meu save</strong>" +
+              '<p class="save-meta">Progresso agora: ' + esc(now) + "</p>" +
+              "<p>Última vez salvo no arquivo: nunca. O progresso já fica guardado neste navegador; toque em Salvar para gravar também o arquivo em Downloads.</p>";
+          } else {
+            els.saveSlot.className = "save-slot";
+            var mainSummary = state.mainSave.summary || (state.mainSave.data ? saveSummary(state.mainSave.data) : "");
+            els.saveSlot.innerHTML = "<strong>Meu save</strong>" +
+              '<p class="save-meta">Progresso agora: ' + esc(now) + "</p>" +
+              "<p>Última vez salvo no arquivo: " + formatDate(state.mainSave.savedAt) + (mainSummary ? " · " + esc(mainSummary) : "") + "</p>";
+          }
+          renderAutoBackupNotice();
+          renderSaveFileStatus();
+          renderStorageStatus();
+        }
+        function renderSaveFileStatus() {
+          if (saveFileHandle) {
+            els.saveFileStatus.textContent = "Arquivo do save: " + saveFileHandle.name + " — Salvar escreve por cima dele, igual save de emulador. Com a permissão liberada, o backup automático também grava nele sozinho.";
+          } else if (window.showSaveFilePicker) {
+            els.saveFileStatus.textContent = "Na primeira vez que tocar em Salvar, escolha onde guardar (Downloads ou Documentos) com o nome " + SAVE_FILENAME + ". Das próximas vezes, escreve por cima do mesmo arquivo, sem perguntar — e o backup automático passa a gravar nele sozinho.";
+          } else {
+            els.saveFileStatus.textContent = "Neste navegador o app não grava sozinho no arquivo: Salvar baixa " + SAVE_FILENAME + " (normalmente para Downloads), sempre com o mesmo nome, e o backup automático prepara a cópia e pede esse toque. Se o navegador criar um “(1)”, apague o antigo e fique com o novo.";
+          }
+        }
+        function ensureWritePermission(handle) {
+          if (!handle.queryPermission) return Promise.resolve(true);
+          return handle.queryPermission({ mode: "readwrite" }).then(function (status) {
+            if (status === "granted") return true;
+            return handle.requestPermission({ mode: "readwrite" }).then(function (next) { return next === "granted"; });
+          });
+        }
+        function writeToHandle(handle, data) {
+          return handle.createWritable().then(function (writable) {
+            return writable.write(JSON.stringify(data, null, 2)).then(function () { return writable.close(); });
+          });
+        }
+        function saveToFile() {
+          var data = backupData();
+          if (!window.showSaveFilePicker) {
+            downloadJson(SAVE_FILENAME, data);
+            markSaved(data);
+            toast("Save gravado em " + SAVE_FILENAME + " (Downloads).");
+            return;
+          }
+          var pick = saveFileHandle ? Promise.resolve(saveFileHandle) : window.showSaveFilePicker({
+            suggestedName: SAVE_FILENAME,
+            types: [{ description: "Save do Banco de Questões", accept: { "application/json": [".json"] } }]
+          });
+          pick.then(function (handle) {
+            return ensureWritePermission(handle).then(function (ok) {
+              if (!ok) {
+                toast("Sem permissão para escrever nesse arquivo — nada foi gravado.");
+                return;
+              }
+              return writeToHandle(handle, data).then(function () {
+                var sameFile = saveFileHandle === handle;
+                saveFileHandle = handle;
+                markSaved(data);
+                toast(sameFile ? "Save atualizado no mesmo arquivo: " + handle.name : "Save gravado em " + handle.name + ".");
+              });
+            });
+          }).catch(function (err) {
+            if (err && err.name === "AbortError") {
+              toast("Salvar cancelado — nada foi gravado.");
+              return;
+            }
+            saveFileHandle = null;
+            downloadJson(SAVE_FILENAME, data);
+            markSaved(data);
+            toast("Save gravado em " + SAVE_FILENAME + " (Downloads).");
+          });
+        }
+        function importSaveData(data, handle) {
+          confirmDialog("Carregar este save?", "Ele substituirá as questões e o progresso atuais e passará a ser o seu save. Salvar depois escreve por cima desse mesmo arquivo.", function () {
+            if (restoreData(data)) {
+              var loadedData = backupData();
+              state.mainSave = { savedAt: data.exportedAt || new Date().toISOString(), data: loadedData, summary: saveSummary(loadedData) };
+              state.autoBackupPending = null;
+              state.unsavedProgress = false;
+              if (handle) saveFileHandle = handle;
+              renderSaveSlot();
+              persistNow();
+              toast("Save carregado.");
+            }
+          });
+        }
+        function importSave() {
+          if (!window.showOpenFilePicker) {
+            els.backupFile.click();
+            return;
+          }
+          window.showOpenFilePicker({
+            types: [{ description: "Save do Banco de Questões", accept: { "application/json": [".json"] } }],
+            multiple: false
+          }).then(function (handles) {
+            var handle = handles[0];
+            return handle.getFile()
+              .then(function (file) { return file.text(); })
+              .then(function (text) { importSaveData(JSON.parse(text), handle); });
+          }).catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            els.backupFile.click();
+          });
+        }
+        function snapshotFilename(snapshot) {
+          var d = new Date(snapshot.createdAt);
+          function pad(n) { return (n < 10 ? "0" : "") + n; }
+          return "backup-banco-de-questoes-" + d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "-" + pad(d.getHours()) + pad(d.getMinutes()) + ".json";
+        }
+
+        function createSnapshot(reason) {
+          var snapshot = {
+            id: "snap-" + Date.now(),
+            createdAt: new Date().toISOString(),
+            reason: reason || "manual",
+            data: backupData()
+          };
+          state.snapshots.unshift(snapshot);
+          state.snapshots = state.snapshots.slice(0, 3);
+          renderBackup();
+          persistNow();
+          return snapshot;
+        }
+        // Gravação silenciosa do backup automático: só reutiliza o arquivo já
+        // escolhido e só escreve se a permissão já estiver liberada. Nunca
+        // pede permissão, nunca abre seletor e nunca baixa arquivo sozinho.
+        function trySilentSaveWrite(data) {
+          if (!saveFileHandle || !saveFileHandle.queryPermission || !saveFileHandle.createWritable) {
+            return Promise.resolve(false);
+          }
+          return saveFileHandle.queryPermission({ mode: "readwrite" }).then(function (status) {
+            if (status !== "granted") return false;
+            return writeToHandle(saveFileHandle, data).then(function () { return true; });
+          }).catch(function () { return false; });
+        }
+        function autoBackupDueAt() {
+          var candidates = [];
+          if (state.lastAutoBackupAt) candidates.push(new Date(state.lastAutoBackupAt).getTime());
+          if (state.mainSave && state.mainSave.savedAt) candidates.push(new Date(state.mainSave.savedAt).getTime());
+          candidates = candidates.filter(function (t) { return !isNaN(t); });
+          if (!candidates.length) return 0;
+          return Math.max.apply(null, candidates) + state.settings.intervalDays * 24 * 60 * 60 * 1000;
+        }
+        function runAutoBackup(reason) {
+          state.autoBackupRunning = true;
+          var preparedAt = new Date().toISOString();
+          var previousFileAt = state.lastAutoBackupFileAt;
+          state.lastAutoBackupAt = preparedAt;
+          state.lastAutoBackupFileAt = preparedAt;
+          var snapshot = createSnapshot("automático · " + reason);
+          trySilentSaveWrite(snapshot.data).then(function (wroteToFile) {
+            state.autoBackupRunning = false;
+            if (wroteToFile) {
+              markSaved(snapshot.data);
+              renderBackup();
+              toast("Backup automático gravado por cima do arquivo do save: " + saveFileHandle.name + ".");
+            } else {
+              state.lastAutoBackupFileAt = previousFileAt;
+              state.autoBackupPending = { preparedAt: preparedAt, reason: reason };
+              renderBackup();
+              persistNow();
+              toast("Backup automático pronto — toque em Salvar na aba Save para gravar em Downloads.");
+            }
+          });
+        }
+        // Checado ao abrir o app e ao terminar uma sessão ou um simulado.
+        // Sem progresso novo desde o último save, não incomoda; o primeiro
+        // backup só nasce depois de uma atividade, nunca na abertura vazia.
+        function maybeAutoBackup(reason) {
+          if (!state.settings.autoBackup || state.autoBackupPending || state.autoBackupRunning) return;
+          if (!state.unsavedProgress) return;
+          var dueAt = autoBackupDueAt();
+          if (!dueAt) {
+            if (reason === "abertura do app") return;
+          } else if (Date.now() < dueAt) {
+            return;
+          }
+          runAutoBackup(reason);
+        }
+        function restoreData(data) {
+          if (!data || !Array.isArray(data.questions) || !Array.isArray(data.attempts)) {
+            toast("Esse arquivo não parece um save válido.");
+            return false;
+          }
+          stopSimTimer();
+          state.sim = null;
+          exitSimFocus();
+          els.simPanel.hidden = true;
+          els.simPanel.innerHTML = "";
+          state.texts = Array.isArray(data.texts) ? clone(data.texts) : [];
+          state.questions = clone(data.questions).map(function (q) {
+            if (!difficultyMeta[q.difficulty]) q.difficulty = "medio";
+            return q;
+          });
+          state.attempts = clone(data.attempts);
+          state.simulados = Array.isArray(data.simulados) ? clone(data.simulados) : [];
+          state.pausedSims = sanitizePausedSims(data.pausedSims);
+          if (data.settings) {
+            state.settings.autoBackup = data.settings.autoBackup !== false;
+            state.settings.intervalDays = [1,2,3,7].indexOf(Number(data.settings.intervalDays)) >= 0 ? Number(data.settings.intervalDays) : 2;
+          }
+          state.lastAutoBackupAt = data.autoBackup && data.autoBackup.lastAt ? data.autoBackup.lastAt : null;
+          state.lastAutoBackupFileAt = data.autoBackup && data.autoBackup.fileAt ? data.autoBackup.fileAt : null;
+          state.autoBackupPending = null;
+          state.unsavedProgress = true;
+          clearFilters();
+          renderStats();
+          renderProgress();
+          renderBackup();
+          renderExamList();
+          startSession();
+          persistNow();
+          return true;
+        }
+        function formatDate(iso) {
+          return new Date(iso).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+        }
+        function renderBackup() {
+          renderSaveSlot();
+          els.autoBackupToggle.setAttribute("aria-pressed", state.settings.autoBackup ? "true" : "false");
+          els.autoBackupStatus.textContent = state.settings.autoBackup
+            ? "Ligado · a cada " + state.settings.intervalDays + (state.settings.intervalDays === 1 ? " dia" : " dias") +
+              " · grava no arquivo do save quando o navegador deixa; senão, prepara e pede um toque em Salvar" +
+              (state.autoBackupPending ? " · aguardando seu toque em Salvar" : "")
+            : "Desligado";
+          els.backupInterval.value = String(state.settings.intervalDays);
+          if (state.autoBackupPending) {
+            els.lastBackup.textContent = "Preparado em " + formatDate(state.autoBackupPending.preparedAt) + " · aguardando um toque em Salvar para gravar no arquivo em Downloads";
+          } else if (state.lastAutoBackupAt) {
+            var autoInFile = state.lastAutoBackupFileAt === state.lastAutoBackupAt ||
+              (state.mainSave && new Date(state.mainSave.savedAt).getTime() >= new Date(state.lastAutoBackupAt).getTime());
+            els.lastBackup.textContent = formatDate(state.lastAutoBackupAt) +
+              (autoInFile ? " · gravado por cima do arquivo do save" : " · cópia preparada neste navegador");
+          } else {
+            els.lastBackup.textContent = "Nenhum ainda — é checado ao abrir o app e ao terminar uma sessão ou um simulado.";
+          }
+          if (!state.snapshots.length) {
+            els.snapshotList.innerHTML = '<div class="notice info">Nenhuma cópia datada ainda. Termine uma sessão ou um simulado com o backup automático ligado, ou crie uma cópia agora.</div>';
+            return;
+          }
+          els.snapshotList.innerHTML = state.snapshots.map(function (snapshot, index) {
+            var pausedCount = snapshot.data.pausedSims ? Object.keys(snapshot.data.pausedSims).length : 0;
+            return '<div class="snapshot-item"><div><strong>' + formatDate(snapshot.createdAt) + '</strong><p>' + esc(snapshot.reason) + " · " + snapshot.data.questions.length + " questões · " + snapshot.data.attempts.length + " tentativas" +
+              (pausedCount ? " · " + pausedCount + " simulado(s) pausado(s)" : "") + "</p></div>" +
+              '<div class="actions" style="margin:0"><button class="btn btn-secondary" type="button" data-restore="' + index + '">Restaurar</button>' +
+              '<button class="btn btn-secondary" type="button" data-download-snapshot="' + index + '">Baixar</button></div></div>';
+          }).join("");
+          els.snapshotList.querySelectorAll("[data-restore]").forEach(function (button) {
+            button.addEventListener("click", function () {
+              var snapshot = state.snapshots[Number(button.dataset.restore)];
+              confirmDialog("Restaurar esta cópia?", "O estado atual será substituído pela cópia de " + formatDate(snapshot.createdAt) + ".", function () {
+                if (restoreData(snapshot.data)) toast("Cópia restaurada.");
+              });
+            });
+          });
+          els.snapshotList.querySelectorAll("[data-download-snapshot]").forEach(function (button) {
+            button.addEventListener("click", function () {
+              var snapshot = state.snapshots[Number(button.dataset.downloadSnapshot)];
+              downloadJson(snapshotFilename(snapshot), snapshot.data);
+            });
+          });
+        }
+
+        els.autoBackupToggle.addEventListener("click", function () {
+          state.settings.autoBackup = !state.settings.autoBackup;
+          if (!state.settings.autoBackup) state.autoBackupPending = null;
+          renderBackup();
+          persistNow();
+          toast(state.settings.autoBackup ? "Backup automático ligado." : "Backup automático desligado.");
+        });
+        els.backupInterval.addEventListener("change", function () {
+          state.settings.intervalDays = Number(els.backupInterval.value);
+          renderBackup();
+          persistNow();
+        });
+        els.backupNow.addEventListener("click", function () {
+          createSnapshot("cópia manual");
+          toast("Cópia de segurança criada.");
+        });
+        els.saveGame.addEventListener("click", saveToFile);
+        els.autoBackupSaveNow.addEventListener("click", saveToFile);
+        els.loadSave.addEventListener("click", importSave);
+        els.backupFile.addEventListener("change", function () {
+          var file = els.backupFile.files[0];
+          if (!file) return;
+          file.text().then(function (text) {
+            importSaveData(JSON.parse(text), null);
+          }).catch(function () { toast("Não consegui ler esse save."); });
+          els.backupFile.value = "";
+        });
+
+        els.chartPeriodSelect.addEventListener("change", function () {
+          chartPeriod = els.chartPeriodSelect.value;
+          chartSelected = null;
+          renderChart();
+        });
+
+        loadPersistedState();
+        renderFilters();
+        renderStats();
+        renderProgress();
+        renderBackup();
+        renderExamList();
+        startSession();
+        persistNow();
+        maybeAutoBackup("abertura do app");
+      })();
+    </script>
+  </body>
+</html>
