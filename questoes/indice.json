@@ -209,6 +209,39 @@
    "modalidade": "Técnico Integrado",
    "questoes": 40,
    "versao": "e0cdfddab197"
+  },
+  {
+   "id": "ifba-2026",
+   "arquivo": "ifba-2026.json",
+   "nome": "IFBA 2026 — Técnico Integrado",
+   "ano": 2026,
+   "instituicao": "IFBA",
+   "banca": "Fundação CEFETMINAS",
+   "modalidade": "Técnico Integrado",
+   "questoes": 36,
+   "versao": "615c4510bc60"
+  },
+  {
+   "id": "ifba-2025",
+   "arquivo": "ifba-2025.json",
+   "nome": "IFBA 2025 — Técnico Integrado",
+   "ano": 2025,
+   "instituicao": "IFBA",
+   "banca": "Fundação CEFETMINAS",
+   "modalidade": "Técnico Integrado",
+   "questoes": 36,
+   "versao": "b14733643ce0"
+  },
+  {
+   "id": "ifba-2024",
+   "arquivo": "ifba-2024.json",
+   "nome": "IFBA 2024 — Técnico Integrado",
+   "ano": 2024,
+   "instituicao": "IFBA",
+   "banca": "Fundação CEFETMINAS",
+   "modalidade": "Técnico Integrado",
+   "questoes": 36,
+   "versao": "70b3ee65ee8f"
   }
  ]
 }
