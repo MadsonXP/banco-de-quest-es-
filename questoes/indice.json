@@ -1,0 +1,159 @@
+{
+ "versao": 1,
+ "pacotes": [
+  {
+   "id": "ifrn-2027",
+   "arquivo": "ifrn-2027.json",
+   "nome": "IFRN 2027 — Técnico Integrado",
+   "ano": 2027,
+   "instituicao": "IFRN",
+   "banca": "Funcern",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "8903c0082c7b"
+  },
+  {
+   "id": "ifrn-2026",
+   "arquivo": "ifrn-2026.json",
+   "nome": "IFRN 2026 — Técnico Integrado",
+   "ano": 2026,
+   "instituicao": "IFRN",
+   "banca": "Funcern",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "6115f91f5cf2"
+  },
+  {
+   "id": "ifrn-2025",
+   "arquivo": "ifrn-2025.json",
+   "nome": "IFRN 2025 — Técnico Integrado",
+   "ano": 2025,
+   "instituicao": "IFRN",
+   "banca": "Funcern",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "a3cfbeeab4e7"
+  },
+  {
+   "id": "ifrn-2024",
+   "arquivo": "ifrn-2024.json",
+   "nome": "IFRN 2024 — Técnico Integrado",
+   "ano": 2024,
+   "instituicao": "IFRN",
+   "banca": "Funcern",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "1804ba3679db"
+  },
+  {
+   "id": "ifrn-2023",
+   "arquivo": "ifrn-2023.json",
+   "nome": "IFRN 2023 — Técnico Integrado",
+   "ano": 2023,
+   "instituicao": "IFRN",
+   "banca": "Funcern",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "93556d8be417"
+  },
+  {
+   "id": "ifrn-2022",
+   "arquivo": "ifrn-2022.json",
+   "nome": "IFRN 2022 — Técnico Integrado",
+   "ano": 2022,
+   "instituicao": "IFRN",
+   "banca": "Funcern",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "d9188992be34"
+  },
+  {
+   "id": "ifrn-2020",
+   "arquivo": "ifrn-2020.json",
+   "nome": "IFRN 2020 — Técnico Integrado",
+   "ano": 2020,
+   "instituicao": "IFRN",
+   "banca": "Funcern",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "1d49dbd0e881"
+  },
+  {
+   "id": "ifrn-2019",
+   "arquivo": "ifrn-2019.json",
+   "nome": "IFRN 2019 — Técnico Integrado",
+   "ano": 2019,
+   "instituicao": "IFRN",
+   "banca": "Funcern",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "f45cb603e03d"
+  },
+  {
+   "id": "ifrn-2018",
+   "arquivo": "ifrn-2018.json",
+   "nome": "IFRN 2018 — Técnico Integrado",
+   "ano": 2018,
+   "instituicao": "IFRN",
+   "banca": "Funcern",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "a414eb0dd735"
+  },
+  {
+   "id": "ifrn-2017",
+   "arquivo": "ifrn-2017.json",
+   "nome": "IFRN 2017 — Técnico Integrado",
+   "ano": 2017,
+   "instituicao": "IFRN",
+   "banca": "Funcern",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "a4e31a208215"
+  },
+  {
+   "id": "ifrn-2016",
+   "arquivo": "ifrn-2016.json",
+   "nome": "IFRN 2016 — Técnico Integrado",
+   "ano": 2016,
+   "instituicao": "IFRN",
+   "banca": "Funcern",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "5537b1037b2f"
+  },
+  {
+   "id": "ifrn-2015",
+   "arquivo": "ifrn-2015.json",
+   "nome": "IFRN 2015 — Técnico Integrado",
+   "ano": 2015,
+   "instituicao": "IFRN",
+   "banca": "Funcern",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "068d8100bce1"
+  },
+  {
+   "id": "ifrn-2014",
+   "arquivo": "ifrn-2014.json",
+   "nome": "IFRN 2014 — Técnico Integrado",
+   "ano": 2014,
+   "instituicao": "IFRN",
+   "banca": "Funcern",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "d9fd55b058c0"
+  },
+  {
+   "id": "ifrn-2013",
+   "arquivo": "ifrn-2013.json",
+   "nome": "IFRN 2013 — Técnico Integrado",
+   "ano": 2013,
+   "instituicao": "IFRN",
+   "banca": "Funcern",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "c5014e717c90"
+  }
+ ]
+}
