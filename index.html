@@ -397,6 +397,14 @@
       .feedback.good { background: var(--success-soft); }
       .feedback.bad { background: var(--danger-soft); }
       .feedback strong { display: block; margin-bottom: 4px; }
+      /* Nas avulsas, tocar numa alternativa só seleciona: a correção só
+         vem ao confirmar, para um toque errado não virar erro registrado. */
+      .confirm-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+      .confirm-row .btn { min-height: 3rem; padding-left: 22px; padding-right: 22px; }
+      .confirm-hint { color: var(--muted); font-size: .92rem; }
+      @media (max-width: 560px) {
+        .confirm-row .btn { flex: 1 1 auto; }
+      }
       #sessionPanel { scroll-margin-top: 92px; }
       .practice-list { margin-top: 6px; }
       .q-item { padding: 26px 0 28px; border-top: 1px solid var(--line); }
@@ -2786,6 +2794,9 @@
             page: 0,
             perPage: 10,
             answers: {},
+            // Alternativa tocada mas ainda não confirmada, por posição.
+            // Não entra no progresso nem mostra gabarito até confirmar.
+            pending: {},
             correct: 0,
             answered: 0,
             wrongIds: [],
@@ -2850,6 +2861,8 @@
             var q = questionById(session.queue[pos]);
             if (!q) return "";
             var ans = session.answers[pos] || null;
+            var pending = !ans && session.pending && typeof session.pending[pos] === "number"
+              ? session.pending[pos] : null;
             var prior = session.priorStatus[pos];
             var statusChip = prior === "correct"
               ? '<span class="chip">Última vez: acertou</span>'
@@ -2877,15 +2890,24 @@
               '<div class="options" role="group" aria-label="Alternativas da questão ' + (pos + 1) + '">' +
                 q.options.map(function (option, i) {
                   var cls = "option";
-                  if (ans && ans.selected === i) cls += " selected";
+                  if ((ans && ans.selected === i) || pending === i) cls += " selected";
                   if (ans && (i === q.answer || (isAnnulled(q) && ans.selected === i))) cls += " correct";
                   if (ans && ans.selected === i && i !== q.answer && !isAnnulled(q)) cls += " wrong";
                   var optImage = option && typeof option === "object" && option.image
                     ? '<img src="' + esc(option.image.src || option.image) + '" alt="' + esc(option.image.alt || "") + '" loading="lazy" />' : "";
-                  return '<button class="' + cls + '" type="button" data-q-pos="' + pos + '" data-option="' + i + '" ' + (ans ? "disabled" : "") + ' aria-pressed="' + (!!ans && ans.selected === i) + '">' +
+                  return '<button class="' + cls + '" type="button" data-q-pos="' + pos + '" data-option="' + i + '" ' + (ans ? "disabled" : "") + ' aria-pressed="' + ((!!ans && ans.selected === i) || pending === i) + '">' +
                     '<span class="letter">' + String.fromCharCode(65 + i) + "</span><span>" + esc(optionText(option)) + optImage + "</span></button>";
                 }).join("") +
               "</div>";
+            if (!ans) {
+              html += '<div class="confirm-row">' +
+                '<button class="btn btn-primary" type="button" data-confirm-pos="' + pos + '"' + (pending === null ? " disabled" : "") + ">Confirmar resposta</button>" +
+                '<span class="confirm-hint" data-confirm-hint="' + pos + '" aria-live="polite">' +
+                  (pending === null
+                    ? "Selecione uma alternativa."
+                    : "Letra " + String.fromCharCode(65 + pending) + " selecionada — pode trocar antes de confirmar.") +
+                "</span></div>";
+            }
             if (ans) {
               html += '<div class="feedback show ' + (ans.correct ? "good" : "bad") + '" id="feedback-' + pos + '" tabindex="-1">' +
                 "<strong>" + (isAnnulled(q) ? "Questão anulada — ponto para todo mundo!" : ans.correct ? "Acertou!" : "Não foi dessa vez.") + "</strong>" +
@@ -2942,13 +2964,47 @@
             });
           });
 
+          // Tocar numa alternativa só seleciona (e dá para trocar de
+          // ideia): nada é corrigido nem registrado até confirmar. A
+          // atualização é só neste cartão, sem redesenhar a lista, para
+          // não perder a rolagem nem fechar o texto motivador aberto.
           els.sessionPanel.querySelectorAll("[data-option]").forEach(function (button) {
             button.addEventListener("click", function () {
               var qPos = Number(button.dataset.qPos);
               if (session.answers[qPos]) return;
+              if (!questionById(session.queue[qPos])) return;
+              var selected = Number(button.dataset.option);
+              if (!session.pending) session.pending = {};
+              session.pending[qPos] = selected;
+              var item = button.closest ? button.closest(".q-item") : null;
+              if (!item) return;
+              item.querySelectorAll("[data-option]").forEach(function (optionButton) {
+                var isSelected = Number(optionButton.dataset.option) === selected;
+                optionButton.classList.toggle("selected", isSelected);
+                optionButton.setAttribute("aria-pressed", isSelected ? "true" : "false");
+              });
+              var confirmButton = item.querySelector("[data-confirm-pos]");
+              if (confirmButton) confirmButton.disabled = false;
+              var hint = item.querySelector("[data-confirm-hint]");
+              if (hint) {
+                hint.textContent = "Letra " + String.fromCharCode(65 + selected) +
+                  " selecionada — pode trocar antes de confirmar.";
+              }
+            });
+          });
+
+          // Confirmar é que corrige: mostra acerto/erro, gabarito e
+          // explicação, e registra a tentativa no progresso. Questão
+          // anulada conta acerto com qualquer alternativa, como antes.
+          els.sessionPanel.querySelectorAll("[data-confirm-pos]").forEach(function (button) {
+            button.addEventListener("click", function () {
+              var qPos = Number(button.dataset.confirmPos);
+              if (session.answers[qPos]) return;
+              if (!session.pending || typeof session.pending[qPos] !== "number") return;
               var q = questionById(session.queue[qPos]);
               if (!q) return;
-              var selected = Number(button.dataset.option);
+              var selected = session.pending[qPos];
+              delete session.pending[qPos];
               var isCorrect = answerIsCorrect(q, selected);
               session.answers[qPos] = { selected: selected, correct: isCorrect };
               session.answered++;
