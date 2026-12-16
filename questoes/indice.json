@@ -275,6 +275,28 @@
    "modalidade": "Técnico Integrado",
    "questoes": 30,
    "versao": "0e8e706b33b0"
+  },
+  {
+   "id": "ifce-2026-1-horizonte",
+   "arquivo": "ifce-2026-1-horizonte.json",
+   "nome": "IFCE 2026.1 Horizonte — Técnico Integrado",
+   "ano": 2026,
+   "instituicao": "IFCE",
+   "banca": "IFCE (PROEN/DI)",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "ffdef81addcb"
+  },
+  {
+   "id": "ifce-2025-1-fortaleza-caucaia",
+   "arquivo": "ifce-2025-1-fortaleza-caucaia.json",
+   "nome": "IFCE 2025.1 Fortaleza/Caucaia — Técnico Integrado",
+   "ano": 2025,
+   "instituicao": "IFCE",
+   "banca": "FUNETEC",
+   "modalidade": "Técnico Integrado",
+   "questoes": 45,
+   "versao": "326cc590de99"
   }
  ]
 }
