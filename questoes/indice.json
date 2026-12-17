@@ -319,6 +319,61 @@
    "modalidade": "Técnico Integrado",
    "questoes": 40,
    "versao": "d33af4e6e192"
+  },
+  {
+   "id": "etec-2027-1",
+   "arquivo": "etec-2027-1.json",
+   "nome": "Etec 2027.1 — Vestibulinho",
+   "ano": 2027,
+   "instituicao": "Etec/CPS",
+   "banca": "Fundação FAT",
+   "modalidade": "Vestibulinho",
+   "questoes": 50,
+   "versao": "bcf63f6512e5"
+  },
+  {
+   "id": "etec-2026-1",
+   "arquivo": "etec-2026-1.json",
+   "nome": "Etec 2026.1 — Vestibulinho",
+   "ano": 2026,
+   "instituicao": "Etec/CPS",
+   "banca": "Fundação FAT",
+   "modalidade": "Vestibulinho",
+   "questoes": 50,
+   "versao": "6f20aaeeb379"
+  },
+  {
+   "id": "etec-2025-1",
+   "arquivo": "etec-2025-1.json",
+   "nome": "Etec 2025.1 — Vestibulinho",
+   "ano": 2025,
+   "instituicao": "Etec/CPS",
+   "banca": "Fundação FAT",
+   "modalidade": "Vestibulinho",
+   "questoes": 50,
+   "versao": "15ac338289cc"
+  },
+  {
+   "id": "etec-2024-1",
+   "arquivo": "etec-2024-1.json",
+   "nome": "Etec 2024.1 — Vestibulinho",
+   "ano": 2024,
+   "instituicao": "Etec/CPS",
+   "banca": "Fundação FAT",
+   "modalidade": "Vestibulinho",
+   "questoes": 50,
+   "versao": "db7f7355395e"
+  },
+  {
+   "id": "etec-2023-1",
+   "arquivo": "etec-2023-1.json",
+   "nome": "Etec 2023.1 — Vestibulinho",
+   "ano": 2023,
+   "instituicao": "Etec/CPS",
+   "banca": "Fundação FAT",
+   "modalidade": "Vestibulinho",
+   "questoes": 40,
+   "versao": "1a38448a440d"
   }
  ]
 }
