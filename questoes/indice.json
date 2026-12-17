@@ -605,6 +605,50 @@
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 50,
    "versao": "f9425b8ffae8"
+  },
+  {
+   "id": "eear-2-2027",
+   "arquivo": "eear-2-2027.json",
+   "nome": "EEAR CFS 2/2027",
+   "ano": 2027,
+   "instituicao": "EEAR/FAB",
+   "banca": "FAB",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 96,
+   "versao": "3894e9a44ccb"
+  },
+  {
+   "id": "eear-2-2025",
+   "arquivo": "eear-2-2025.json",
+   "nome": "EEAR CFS 2/2025",
+   "ano": 2025,
+   "instituicao": "EEAR/FAB",
+   "banca": "FAB",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 96,
+   "versao": "94071148999a"
+  },
+  {
+   "id": "eear-1-2024",
+   "arquivo": "eear-1-2024.json",
+   "nome": "EEAR CFS 1/2024",
+   "ano": 2024,
+   "instituicao": "EEAR/FAB",
+   "banca": "FAB",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 96,
+   "versao": "e4f8666f7acd"
+  },
+  {
+   "id": "eear-2-2023",
+   "arquivo": "eear-2-2023.json",
+   "nome": "EEAR CFS 2/2023",
+   "ano": 2023,
+   "instituicao": "EEAR/FAB",
+   "banca": "FAB",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 96,
+   "versao": "25dda0ec05f2"
   }
  ]
 }
