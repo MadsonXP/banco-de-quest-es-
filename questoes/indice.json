@@ -429,6 +429,50 @@
    "modalidade": "Militar — desafio",
    "questoes": 48,
    "versao": "be57bd8ef533"
+  },
+  {
+   "id": "colegio-naval-2026",
+   "arquivo": "colegio-naval-2026.json",
+   "nome": "Colégio Naval 2026",
+   "ano": 2026,
+   "instituicao": "Colégio Naval/Marinha",
+   "banca": "SSPM",
+   "modalidade": "Militar — desafio",
+   "questoes": 90,
+   "versao": "a518c6efe241"
+  },
+  {
+   "id": "colegio-naval-2025",
+   "arquivo": "colegio-naval-2025.json",
+   "nome": "Colégio Naval 2025",
+   "ano": 2025,
+   "instituicao": "Colégio Naval/Marinha",
+   "banca": "SSPM",
+   "modalidade": "Militar — desafio",
+   "questoes": 90,
+   "versao": "e4c2eefd6170"
+  },
+  {
+   "id": "colegio-naval-2024",
+   "arquivo": "colegio-naval-2024.json",
+   "nome": "Colégio Naval 2024",
+   "ano": 2024,
+   "instituicao": "Colégio Naval/Marinha",
+   "banca": "SSPM",
+   "modalidade": "Militar — desafio",
+   "questoes": 90,
+   "versao": "ceb9a2689393"
+  },
+  {
+   "id": "colegio-naval-2023",
+   "arquivo": "colegio-naval-2023.json",
+   "nome": "Colégio Naval 2023",
+   "ano": 2023,
+   "instituicao": "Colégio Naval/Marinha",
+   "banca": "SSPM",
+   "modalidade": "Militar — desafio",
+   "questoes": 90,
+   "versao": "5cdc5c5464e1"
   }
  ]
 }
