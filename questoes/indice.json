@@ -473,6 +473,39 @@
    "modalidade": "Militar — desafio",
    "questoes": 90,
    "versao": "5cdc5c5464e1"
+  },
+  {
+   "id": "ifto-2027",
+   "arquivo": "ifto-2027.json",
+   "nome": "IFTO 2027 — Técnico Integrado",
+   "ano": 2027,
+   "instituicao": "IFTO",
+   "banca": "IFTO",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "6c529d6c745b"
+  },
+  {
+   "id": "ifto-2026-1",
+   "arquivo": "ifto-2026-1.json",
+   "nome": "IFTO 2026/1 — Técnico Integrado",
+   "ano": 2026,
+   "instituicao": "IFTO",
+   "banca": "IFTO",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "4927e4aa3712"
+  },
+  {
+   "id": "ifto-2024-1",
+   "arquivo": "ifto-2024-1.json",
+   "nome": "IFTO 2024/1 — Técnico Integrado",
+   "ano": 2024,
+   "instituicao": "IFTO",
+   "banca": "IFTO",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "efd32638d535"
   }
  ]
 }
