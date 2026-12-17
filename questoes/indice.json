@@ -374,6 +374,61 @@
    "modalidade": "Vestibulinho",
    "questoes": 40,
    "versao": "1a38448a440d"
+  },
+  {
+   "id": "epcar-2027",
+   "arquivo": "epcar-2027.json",
+   "nome": "EPCAR 2027",
+   "ano": 2027,
+   "instituicao": "EPCAR/FAB",
+   "banca": "FAB",
+   "modalidade": "Militar — desafio",
+   "questoes": 48,
+   "versao": "8a807880f785"
+  },
+  {
+   "id": "epcar-2026",
+   "arquivo": "epcar-2026.json",
+   "nome": "EPCAR 2026",
+   "ano": 2026,
+   "instituicao": "EPCAR/FAB",
+   "banca": "FAB",
+   "modalidade": "Militar — desafio",
+   "questoes": 48,
+   "versao": "058bb8e48da3"
+  },
+  {
+   "id": "epcar-2025",
+   "arquivo": "epcar-2025.json",
+   "nome": "EPCAR 2025",
+   "ano": 2025,
+   "instituicao": "EPCAR/FAB",
+   "banca": "FAB",
+   "modalidade": "Militar — desafio",
+   "questoes": 48,
+   "versao": "6c81d628ab97"
+  },
+  {
+   "id": "epcar-2024",
+   "arquivo": "epcar-2024.json",
+   "nome": "EPCAR 2024",
+   "ano": 2024,
+   "instituicao": "EPCAR/FAB",
+   "banca": "FAB",
+   "modalidade": "Militar — desafio",
+   "questoes": 48,
+   "versao": "33875e1b640b"
+  },
+  {
+   "id": "epcar-2023",
+   "arquivo": "epcar-2023.json",
+   "nome": "EPCAR 2023",
+   "ano": 2023,
+   "instituicao": "EPCAR/FAB",
+   "banca": "FAB",
+   "modalidade": "Militar — desafio",
+   "questoes": 48,
+   "versao": "be57bd8ef533"
   }
  ]
 }
