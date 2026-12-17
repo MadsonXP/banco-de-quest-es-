@@ -550,6 +550,17 @@
    "modalidade": "Militar — desafio",
    "questoes": 50,
    "versao": "ee476719c817"
+  },
+  {
+   "id": "ifpi-2023-1",
+   "arquivo": "ifpi-2023-1.json",
+   "nome": "IFPI 2023.1 — Técnico Integrado",
+   "ano": 2023,
+   "instituicao": "IFPI",
+   "banca": "IFPI",
+   "modalidade": "Técnico Integrado",
+   "questoes": 60,
+   "versao": "ce6d526db330"
   }
  ]
 }
