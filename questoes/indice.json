@@ -506,6 +506,50 @@
    "modalidade": "Técnico Integrado",
    "questoes": 40,
    "versao": "efd32638d535"
+  },
+  {
+   "id": "eam-2026",
+   "arquivo": "eam-2026.json",
+   "nome": "Aprendizes-Marinheiros (EAM) 2026",
+   "ano": 2026,
+   "instituicao": "EAM/Marinha",
+   "banca": "SSPM",
+   "modalidade": "Militar — desafio",
+   "questoes": 50,
+   "versao": "d3ff5d897492"
+  },
+  {
+   "id": "eam-2025",
+   "arquivo": "eam-2025.json",
+   "nome": "Aprendizes-Marinheiros (EAM) 2025",
+   "ano": 2025,
+   "instituicao": "EAM/Marinha",
+   "banca": "SSPM",
+   "modalidade": "Militar — desafio",
+   "questoes": 50,
+   "versao": "34eaf164fe6e"
+  },
+  {
+   "id": "eam-2024",
+   "arquivo": "eam-2024.json",
+   "nome": "Aprendizes-Marinheiros (EAM) 2024",
+   "ano": 2024,
+   "instituicao": "EAM/Marinha",
+   "banca": "SSPM",
+   "modalidade": "Militar — desafio",
+   "questoes": 50,
+   "versao": "5cacde556bcf"
+  },
+  {
+   "id": "eam-2023",
+   "arquivo": "eam-2023.json",
+   "nome": "Aprendizes-Marinheiros (EAM) 2023 — reaplicação",
+   "ano": 2023,
+   "instituicao": "EAM/Marinha",
+   "banca": "SSPM",
+   "modalidade": "Militar — desafio",
+   "questoes": 50,
+   "versao": "ee476719c817"
   }
  ]
 }
