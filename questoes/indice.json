@@ -561,6 +561,50 @@
    "modalidade": "Técnico Integrado",
    "questoes": 60,
    "versao": "ce6d526db330"
+  },
+  {
+   "id": "esa-2026",
+   "arquivo": "esa-2026.json",
+   "nome": "ESA 2026",
+   "ano": 2026,
+   "instituicao": "ESA/Exército",
+   "banca": "ESA",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 50,
+   "versao": "15dba09ec781"
+  },
+  {
+   "id": "esa-2025",
+   "arquivo": "esa-2025.json",
+   "nome": "ESA 2025",
+   "ano": 2025,
+   "instituicao": "ESA/Exército",
+   "banca": "ESA",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 50,
+   "versao": "eaf032d5b3db"
+  },
+  {
+   "id": "esa-2024",
+   "arquivo": "esa-2024.json",
+   "nome": "ESA 2024",
+   "ano": 2024,
+   "instituicao": "ESA/Exército",
+   "banca": "ESA",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 50,
+   "versao": "52e8cbca5ba6"
+  },
+  {
+   "id": "esa-2023",
+   "arquivo": "esa-2023.json",
+   "nome": "ESA 2023",
+   "ano": 2023,
+   "instituicao": "ESA/Exército",
+   "banca": "ESA",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 50,
+   "versao": "f9425b8ffae8"
   }
  ]
 }
