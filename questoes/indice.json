@@ -649,6 +649,50 @@
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
    "versao": "25dda0ec05f2"
+  },
+  {
+   "id": "efomm-2027",
+   "arquivo": "efomm-2027.json",
+   "nome": "EFOMM 2027",
+   "ano": 2027,
+   "instituicao": "EFOMM/CIAGA",
+   "banca": "CIAGA",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 80,
+   "versao": "e738ff168e8c"
+  },
+  {
+   "id": "efomm-2026",
+   "arquivo": "efomm-2026.json",
+   "nome": "EFOMM 2026",
+   "ano": 2026,
+   "instituicao": "EFOMM/CIAGA",
+   "banca": "CIAGA",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 80,
+   "versao": "0d3428b57144"
+  },
+  {
+   "id": "efomm-2025",
+   "arquivo": "efomm-2025.json",
+   "nome": "EFOMM 2025",
+   "ano": 2025,
+   "instituicao": "EFOMM/CIAGA",
+   "banca": "CIAGA",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 80,
+   "versao": "d507a0f6351c"
+  },
+  {
+   "id": "efomm-2024",
+   "arquivo": "efomm-2024.json",
+   "nome": "EFOMM 2024",
+   "ano": 2024,
+   "instituicao": "EFOMM/CIAGA",
+   "banca": "CIAGA",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 80,
+   "versao": "693b41ba7d0b"
   }
  ]
 }
