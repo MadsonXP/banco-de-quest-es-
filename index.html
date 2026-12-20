@@ -1546,36 +1546,168 @@
         // até 3 níveis abaixo da matéria — a estrutura aceita mais fundo
         // no futuro. Questão antiga/importada sem caminho cai no assunto
         // solto (topic) como caminho de um nível só.
-        function topicPathOf(q) {
-          if (q && Array.isArray(q.caminhoAssunto) && q.caminhoAssunto.length) {
-            return q.caminhoAssunto.filter(function (part) { return !!part; });
+        //
+        // Normalização (vale para árvore, contadores, chips, busca e
+        // filtro, no Praticar e na Lista): nos pacotes, o caminho às
+        // vezes começa com o nome da própria matéria (ex.: matéria
+        // "Língua Portuguesa", caminho ["Língua Portuguesa",
+        // "Interpretação de texto"]) e às vezes direto no assunto
+        // (["Interpretação de texto"]). Sem tratar, a matéria virava um
+        // assunto dentro dela mesma e o mesmo assunto aparecia duas
+        // vezes — dentro e fora desse nó. Então o primeiro nível é
+        // removido quando é a matéria (comparação sem acento/caixa), e
+        // grafias que só diferem em acento/caixa/espaço fundem num nó
+        // só, com um nome de exibição único (o mais bem grafado).
+        function cleanTopicPart(part) {
+          return String(part == null ? "" : part).replace(/\s+/g, " ").trim();
+        }
+        function stripSubjectPrefix(subject, path) {
+          var parts = (Array.isArray(path) ? path : []).map(cleanTopicPart)
+            .filter(function (part) { return !!part; });
+          var subjectKey = normalizeText(subject);
+          while (parts.length && subjectKey && normalizeText(parts[0]) === subjectKey) {
+            parts.shift();
           }
-          return q && q.topic ? [q.topic] : [];
+          return parts;
+        }
+        // Caminho cru da questão, já sem o prefixo da matéria. Se o
+        // caminho era só a matéria, cai no assunto solto (se ele não
+        // for a matéria também); sem assunto de verdade, caminho vazio.
+        function strippedTopicPathOf(q) {
+          if (!q) return [];
+          if (Array.isArray(q.caminhoAssunto) && q.caminhoAssunto.length) {
+            var path = stripSubjectPrefix(q.subject, q.caminhoAssunto);
+            if (path.length) return path;
+          }
+          return q.topic ? stripSubjectPrefix(q.subject, [q.topic]) : [];
+        }
+        // Nome de exibição preferido entre grafias do mesmo nó: com
+        // acento ganha de sem acento, caixa mista ganha de tudo
+        // maiúsculo/minúsculo.
+        function topicNameScore(name) {
+          var score = 0;
+          if (/[^\x00-\x7F]/.test(name)) score += 2;
+          if (/[A-ZÀ-Þ]/.test(name) && /[a-zà-þ]/.test(name)) score += 1;
+          return score;
+        }
+        // Registro caminho normalizado -> nome de exibição, montado das
+        // questões carregadas (e refeito quando o banco troca).
+        var topicCanonCache = { questions: null, subjects: {}, paths: {} };
+        function topicCanon() {
+          if (topicCanonCache.questions === state.questions) return topicCanonCache;
+          var subjects = {}, paths = {};
+          state.questions.forEach(function (q) {
+            var subject = cleanTopicPart(q && q.subject);
+            if (!subject) return;
+            var subjectKey = normalizeText(subject);
+            if (!subjects[subjectKey] ||
+                topicNameScore(subject) > topicNameScore(subjects[subjectKey])) {
+              subjects[subjectKey] = subject;
+            }
+            var normPrefix = [subjectKey];
+            strippedTopicPathOf(q).forEach(function (part) {
+              normPrefix.push(normalizeText(part));
+              var key = JSON.stringify(normPrefix);
+              if (!paths[key] || topicNameScore(part) > topicNameScore(paths[key])) {
+                paths[key] = part;
+              }
+            });
+          });
+          topicCanonCache = { questions: state.questions, subjects: subjects, paths: paths };
+          return topicCanonCache;
+        }
+        function canonicalSubject(subject) {
+          var clean = cleanTopicPart(subject);
+          if (!clean) return "";
+          return topicCanon().subjects[normalizeText(clean)] || clean;
+        }
+        // Caminho com prefixo da matéria removido e cada nível no nome
+        // de exibição único — é o que faz os dois formatos de pacote
+        // caírem no mesmo nó, com contador somado.
+        function canonicalTopicPath(subject, path) {
+          var parts = stripSubjectPrefix(subject, path);
+          if (!parts.length) return [];
+          var canon = topicCanon();
+          var normPrefix = [normalizeText(subject)];
+          return parts.map(function (part) {
+            normPrefix.push(normalizeText(part));
+            return canon.paths[JSON.stringify(normPrefix)] || part;
+          });
+        }
+        function topicPathOf(q) {
+          if (!q) return [];
+          // Cache por questão: o caminho é consultado a cada filtro.
+          // Vale enquanto banco, matéria e caminho cru não mudarem.
+          if (q._topicPath && q._topicPathQuestions === state.questions &&
+              q._topicPathSubject === q.subject &&
+              q._topicPathRaw === q.caminhoAssunto &&
+              q._topicPathTopic === q.topic) {
+            return q._topicPath.slice();
+          }
+          var path = canonicalTopicPath(q.subject, strippedTopicPathOf(q));
+          q._topicPath = path;
+          q._topicPathQuestions = state.questions;
+          q._topicPathSubject = q.subject;
+          q._topicPathRaw = q.caminhoAssunto;
+          q._topicPathTopic = q.topic;
+          return path.slice();
         }
         function fullTopicPathOf(q) {
-          return [q.subject].concat(topicPathOf(q));
+          return [canonicalSubject(q && q.subject)].concat(topicPathOf(q));
         }
         function topicPathLabel(path) {
           return (path || []).join(" › ");
+        }
+        // Rótulo do nó selecionado (chip/critério): caminho sem repetir
+        // a matéria; nó de caminho vazio é a matéria inteira.
+        function topicNodeLabel(node) {
+          return node.path && node.path.length ? topicPathLabel(node.path) : node.subject;
+        }
+        function topicNodeTitle(node) {
+          return node.path && node.path.length
+            ? node.subject + " › " + topicPathLabel(node.path)
+            : node.subject;
         }
         function topicChipHtml(q) {
           var path = topicPathOf(q);
           return path.length ? '<span class="chip topic-path">' + esc(topicPathLabel(path)) + "</span>" : "";
         }
         // A questão está dentro do nó selecionado? Compara o começo do
-        // caminho completo dela com o caminho do nó (descendentes entram).
+        // caminho completo dela com o caminho do nó (descendentes
+        // entram). Caminho selecionado antigo, com a matéria repetida
+        // (["Língua Portuguesa", "Língua Portuguesa", ...]), é
+        // normalizado antes de comparar.
         function questionInTopicPath(q, selectedPath) {
           if (!selectedPath || !selectedPath.length) return true;
+          var subject = q && q.subject;
+          var selected = normalizeText(selectedPath[0]) === normalizeText(subject)
+            ? [canonicalSubject(subject)].concat(canonicalTopicPath(subject, selectedPath.slice(1)))
+            : selectedPath.map(cleanTopicPart);
           var full = fullTopicPathOf(q);
-          if (full.length < selectedPath.length) return false;
-          for (var i = 0; i < selectedPath.length; i++) {
-            if (full[i] !== selectedPath[i]) return false;
+          if (full.length < selected.length) return false;
+          for (var i = 0; i < selected.length; i++) {
+            if (normalizeText(full[i]) !== normalizeText(selected[i])) return false;
           }
           return true;
         }
         function sameTopicPath(a, b) {
           return (a || []).length === (b || []).length &&
-            (a || []).every(function (part, i) { return part === b[i]; });
+            (a || []).every(function (part, i) {
+              return normalizeText(part) === normalizeText(b[i]);
+            });
+        }
+        // Busca na árvore de assuntos: casa pelo nome do nó (todas as
+        // palavras, sem acento/caixa). Buscar o nome da matéria mostra
+        // os assuntos-raiz dela, em vez de um nó com o nome da matéria.
+        function topicNodeMatchesQuery(node, query) {
+          if (!query) return false;
+          var name = normalizeText(node && node.name);
+          return query.split(" ").every(function (token) {
+            return !token || name.indexOf(token) >= 0;
+          });
+        }
+        function topicSubjectMatchesQuery(subject, query) {
+          return !!query && normalizeText(subject).indexOf(query) >= 0;
         }
 
         var els = {};
@@ -2484,21 +2616,32 @@
         }
         function topicNodeKey(subject, path) { return JSON.stringify([subject].concat(path)); }
         // O nó ancestral cobre o outro quando é ele mesmo ou um pai dele
-        // na árvore (mesma matéria, caminho é o começo do outro caminho).
+        // na árvore (mesma matéria, caminho é o começo do outro caminho;
+        // comparação sem acento/caixa, para grafias fundidas cobrirem).
         function topicNodeCovers(ancestor, node) {
-          return ancestor.subject === node.subject &&
+          return normalizeText(ancestor.subject) === normalizeText(node.subject) &&
             ancestor.path.length <= node.path.length &&
-            ancestor.path.every(function (part, i) { return node.path[i] === part; });
+            ancestor.path.every(function (part, i) {
+              return normalizeText(node.path[i]) === normalizeText(part);
+            });
         }
         // Limpa a seleção de assuntos: tira inválidos e repetidos, e o
         // descendente de um nó já marcado sai (ele aparece coberto).
+        // Cada nó é normalizado igual ao caminho das questões: filtro
+        // salvo antigo com a matéria dentro do caminho (ex.: matéria
+        // "Língua Portuguesa", caminho ["Língua Portuguesa",
+        // "Interpretação de texto"]) vira o nó fundido
+        // ["Interpretação de texto"] e continua pegando os dois
+        // formatos de pacote. Nó que era só a matéria vira caminho
+        // vazio = a matéria inteira, como era antes.
         function normalizeTopicNodes(nodes) {
           var seen = {}, out = [];
           (Array.isArray(nodes) ? nodes : []).forEach(function (node) {
             if (!node || typeof node.subject !== "string" || !node.subject.trim()) return;
-            if (!Array.isArray(node.path) || !node.path.length) return;
+            if (!Array.isArray(node.path)) return;
             if (!node.path.every(function (part) { return typeof part === "string" && !!part.trim(); })) return;
-            var clean = { subject: node.subject, path: node.path.slice() };
+            var subject = canonicalSubject(node.subject);
+            var clean = { subject: subject, path: canonicalTopicPath(subject, node.path) };
             var key = topicNodeKey(clean.subject, clean.path);
             if (seen[key]) return;
             seen[key] = true;
@@ -2601,14 +2744,18 @@
         function buildTopicTree() {
           var bySubject = {}, subjectOrder = [];
           state.questions.forEach(function (q) {
+            // Caminho já normalizado (sem a matéria repetida, grafias
+            // fundidas): o mesmo assunto dos dois formatos de pacote
+            // cai no mesmo nó.
             var path = topicPathOf(q);
-            if (!q.subject || !path.length) return;
-            if (!bySubject[q.subject]) { bySubject[q.subject] = {}; subjectOrder.push(q.subject); }
-            var level = bySubject[q.subject], prefix = [];
+            var subject = canonicalSubject(q && q.subject);
+            if (!subject || !path.length) return;
+            if (!bySubject[subject]) { bySubject[subject] = {}; subjectOrder.push(subject); }
+            var level = bySubject[subject], prefix = [];
             path.forEach(function (part) {
               prefix = prefix.concat(part);
               if (!level[part]) {
-                level[part] = { subject: q.subject, name: part, path: prefix.slice(), childrenMap: {} };
+                level[part] = { subject: subject, name: part, path: prefix.slice(), childrenMap: {} };
               }
               level = level[part].childrenMap;
             });
@@ -2642,8 +2789,17 @@
             })(group.roots);
           });
           filters.topicNodes = normalizeTopicNodes(filters.topicNodes).filter(function (node) {
-            if (!nodeKeys[topicNodeKey(node.subject, node.path)]) return false;
-            return !filters.subjects.length || filters.subjects.indexOf(node.subject) >= 0;
+            // Caminho vazio = matéria inteira (nó antigo que era só a
+            // matéria): vale enquanto a matéria existir no banco.
+            var exists = node.path.length
+              ? !!nodeKeys[topicNodeKey(node.subject, node.path)]
+              : subjects.some(function (subject) {
+                  return normalizeText(subject) === normalizeText(node.subject);
+                });
+            if (!exists) return false;
+            return !filters.subjects.length || filters.subjects.some(function (subject) {
+              return normalizeText(subject) === normalizeText(node.subject);
+            });
           });
         }
 
@@ -2654,9 +2810,16 @@
           if (exclude !== "subject" && filters.subjects.length && filters.subjects.indexOf(q.subject) < 0) return false;
           if (exclude !== "topic" && filters.topicNodes.length) {
             var topicPath = topicPathOf(q);
-            if (!topicPath.length || !filters.topicNodes.some(function (node) {
-              return node.subject === q.subject && node.path.length <= topicPath.length &&
-                node.path.every(function (part, i) { return topicPath[i] === part; });
+            var subject = canonicalSubject(q && q.subject);
+            if (!filters.topicNodes.some(function (node) {
+              // Nó de caminho vazio é a matéria inteira; os demais
+              // casam pelo começo do caminho normalizado, pegando os
+              // dois formatos de pacote.
+              return normalizeText(node.subject) === normalizeText(subject) &&
+                node.path.length <= topicPath.length &&
+                node.path.every(function (part, i) {
+                  return normalizeText(topicPath[i]) === normalizeText(part);
+                });
             })) return false;
           }
           if (exclude !== "pack" && filters.packs.length && filters.packs.indexOf(q.pack) < 0) return false;
@@ -2746,7 +2909,7 @@
           if (field === "year") return filters.years.map(function (value) { return { key: value, label: value }; });
           if (field === "institution") return filters.institutions.map(function (value) { return { key: value, label: value }; });
           return filters.topicNodes.map(function (node) {
-            return { key: topicNodeKey(node.subject, node.path), label: topicPathLabel(node.path), title: node.subject + " › " + topicPathLabel(node.path) };
+            return { key: topicNodeKey(node.subject, node.path), label: topicNodeLabel(node), title: topicNodeTitle(node) };
           });
         }
         function toggleComboSelection(field, key) {
@@ -2763,7 +2926,7 @@
             var node = { subject: nodeParts[0], path: nodeParts.slice(1) };
             var nodeIndex = -1;
             filters.topicNodes.forEach(function (item, i) {
-              if (item.subject === node.subject && sameTopicPath(item.path, node.path)) nodeIndex = i;
+              if (normalizeText(item.subject) === normalizeText(node.subject) && sameTopicPath(item.path, node.path)) nodeIndex = i;
             });
             if (nodeIndex >= 0) filters.topicNodes.splice(nodeIndex, 1);
             else if (!filters.topicNodes.some(function (item) { return topicNodeCovers(item, node); })) {
@@ -2782,7 +2945,7 @@
           var covered = false;
           for (var i = 0; i < filters.topicNodes.length; i++) {
             var sel = filters.topicNodes[i];
-            if (sel.subject === node.subject && sameTopicPath(sel.path, node.path)) return "selected";
+            if (normalizeText(sel.subject) === normalizeText(node.subject) && sameTopicPath(sel.path, node.path)) return "selected";
             if (topicNodeCovers(sel, node)) covered = true;
           }
           return covered ? "covered" : "";
@@ -2803,7 +2966,7 @@
           buildTopicTree().forEach(function (group) {
             (function walk(nodes) {
               nodes.forEach(function (node) {
-                if (normalizeText(node.name).indexOf(query) >= 0) {
+                if (topicNodeMatchesQuery(node, query)) {
                   expandTopicAncestors(node.subject, node.path);
                 }
                 walk(node.children);
@@ -2822,7 +2985,7 @@
             var path = topicPathOf(q);
             if (!q.subject || !path.length) return;
             for (var d = 1; d <= path.length; d++) {
-              var k = topicNodeKey(q.subject, path.slice(0, d));
+              var k = topicNodeKey(canonicalSubject(q.subject), path.slice(0, d));
               var seenKey = k + "\n" + (q._fp || ("id:" + q.id));
               if (countedInNode[seenKey]) continue;
               countedInNode[seenKey] = true;
@@ -2830,7 +2993,9 @@
             }
           });
           var tree = buildTopicTree().filter(function (group) {
-            return !filters.subjects.length || filters.subjects.indexOf(group.subject) >= 0;
+            return !filters.subjects.length || filters.subjects.some(function (subject) {
+              return normalizeText(subject) === normalizeText(group.subject);
+            });
           });
           // Na busca, aparecem os nós que casam pelo nome e os pais
           // deles; expandir um nó que casou revela os filhos dele.
@@ -2838,9 +3003,11 @@
           if (query) {
             shown = {};
             tree.forEach(function (group) {
+              var subjectMatch = topicSubjectMatchesQuery(group.subject, query);
               (function walk(nodes) {
                 nodes.forEach(function (node) {
-                  if (normalizeText(node.name).indexOf(query) >= 0) {
+                  if (topicNodeMatchesQuery(node, query) ||
+                      (subjectMatch && node.path.length === 1)) {
                     shown[topicNodeKey(node.subject, node.path)] = true;
                     for (var d = 1; d < node.path.length; d++) {
                       shown[topicNodeKey(node.subject, node.path.slice(0, d))] = true;
@@ -2860,7 +3027,7 @@
                 visible.push({ node: node, depth: depth, key: key });
                 if (node.children.length && topicExpanded[key]) {
                   walk(node.children, depth + 1,
-                    browse || (!!query && normalizeText(node.name).indexOf(query) >= 0));
+                    browse || topicNodeMatchesQuery(node, query));
                 }
               });
             })(group.roots, 0, false);
@@ -3682,7 +3849,7 @@
           var parts = [got + (got === 1 ? " questão" : " questões")];
           if (listOpts.subjects.length) parts.push(listOpts.subjects.join(", "));
           listOpts.topicNodes.forEach(function (node) {
-            parts.push(topicPathLabel(node.path));
+            parts.push(topicNodeLabel(node));
           });
           parts.push(listOpts.difficulties.length
             ? listOpts.difficulties.map(function (k) { return difficultyMeta[k].label; }).join(" + ")
@@ -3700,11 +3867,16 @@
         }
         function renderListBuilder() {
           if (!els.listQtyChips) return;
-          // Assunto fora das matérias escolhidas sai da seleção, igual
-          // ao Praticar — a lista nunca fica presa num recorte impossível.
+          // Seleção normalizada igual à do Praticar (sem a matéria
+          // repetida no caminho, duplicados fundidos). Assunto fora
+          // das matérias escolhidas sai da seleção — a lista nunca
+          // fica presa num recorte impossível.
+          listOpts.topicNodes = normalizeTopicNodes(listOpts.topicNodes);
           if (listOpts.subjects.length) {
             listOpts.topicNodes = listOpts.topicNodes.filter(function (node) {
-              return listOpts.subjects.indexOf(node.subject) >= 0;
+              return listOpts.subjects.some(function (subject) {
+                return normalizeText(subject) === normalizeText(node.subject);
+              });
             });
           }
           els.listQtyChips.innerHTML = LIST_QTY_PRESETS.map(function (n) {
@@ -3780,7 +3952,7 @@
           var covered = false;
           for (var i = 0; i < listOpts.topicNodes.length; i++) {
             var sel = listOpts.topicNodes[i];
-            if (sel.subject === node.subject && sameTopicPath(sel.path, node.path)) return "selected";
+            if (normalizeText(sel.subject) === normalizeText(node.subject) && sameTopicPath(sel.path, node.path)) return "selected";
             if (topicNodeCovers(sel, node)) covered = true;
           }
           return covered ? "covered" : "";
@@ -3796,7 +3968,7 @@
           buildTopicTree().forEach(function (group) {
             (function walk(nodes) {
               nodes.forEach(function (node) {
-                if (normalizeText(node.name).indexOf(query) >= 0) {
+                if (topicNodeMatchesQuery(node, query)) {
                   expandListTopicAncestors(node.subject, node.path);
                 }
                 walk(node.children);
@@ -3811,20 +3983,24 @@
             var path = topicPathOf(q);
             if (!q.subject || !path.length) return;
             for (var d = 1; d <= path.length; d++) {
-              var k = topicNodeKey(q.subject, path.slice(0, d));
+              var k = topicNodeKey(canonicalSubject(q.subject), path.slice(0, d));
               counts[k] = (counts[k] || 0) + 1;
             }
           });
           var tree = buildTopicTree().filter(function (group) {
-            return !listOpts.subjects.length || listOpts.subjects.indexOf(group.subject) >= 0;
+            return !listOpts.subjects.length || listOpts.subjects.some(function (subject) {
+              return normalizeText(subject) === normalizeText(group.subject);
+            });
           });
           var shown = null;
           if (query) {
             shown = {};
             tree.forEach(function (group) {
+              var subjectMatch = topicSubjectMatchesQuery(group.subject, query);
               (function walk(nodes) {
                 nodes.forEach(function (node) {
-                  if (normalizeText(node.name).indexOf(query) >= 0) {
+                  if (topicNodeMatchesQuery(node, query) ||
+                      (subjectMatch && node.path.length === 1)) {
                     shown[topicNodeKey(node.subject, node.path)] = true;
                     for (var d = 1; d < node.path.length; d++) {
                       shown[topicNodeKey(node.subject, node.path.slice(0, d))] = true;
@@ -3844,7 +4020,7 @@
                 visible.push({ node: node, depth: depth, key: key });
                 if (node.children.length && listTopicExpanded[key]) {
                   walk(node.children, depth + 1,
-                    browse || (!!query && normalizeText(node.name).indexOf(query) >= 0));
+                    browse || topicNodeMatchesQuery(node, query));
                 }
               });
             })(group.roots, 0, false);
@@ -3967,8 +4143,8 @@
               : listOpts.topicNodes.map(function (node) {
                   return {
                     key: topicNodeKey(node.subject, node.path),
-                    label: topicPathLabel(node.path),
-                    title: node.subject + " › " + topicPathLabel(node.path)
+                    label: topicNodeLabel(node),
+                    title: topicNodeTitle(node)
                   };
                 });
             parts.chips.innerHTML = items.map(function (item) {
@@ -3996,7 +4172,7 @@
           var node = { subject: nodeParts[0], path: nodeParts.slice(1) };
           var nodeIndex = -1;
           listOpts.topicNodes.forEach(function (item, i) {
-            if (item.subject === node.subject && sameTopicPath(item.path, node.path)) nodeIndex = i;
+            if (normalizeText(item.subject) === normalizeText(node.subject) && sameTopicPath(item.path, node.path)) nodeIndex = i;
           });
           if (nodeIndex >= 0) listOpts.topicNodes.splice(nodeIndex, 1);
           else if (!listOpts.topicNodes.some(function (item) { return topicNodeCovers(item, node); })) {
