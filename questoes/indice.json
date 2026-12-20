@@ -1309,6 +1309,94 @@
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
    "versao": "6a1c03bd6923"
+  },
+  {
+   "id": "cnu-bloco8-2024",
+   "arquivo": "cnu-bloco8-2024.json",
+   "nome": "CNU 2024 — Bloco 8 (Nível Intermediário)",
+   "ano": 2024,
+   "instituicao": "CNU",
+   "banca": "Cesgranrio",
+   "modalidade": "Concurso — técnico-administrativo",
+   "questoes": 60,
+   "versao": "a77bc2207763"
+  },
+  {
+   "id": "cnu-bloco8-2025",
+   "arquivo": "cnu-bloco8-2025.json",
+   "nome": "CNU 2025 — Bloco 8 (Saúde)",
+   "ano": 2025,
+   "instituicao": "CNU",
+   "banca": "FGV",
+   "modalidade": "Concurso — técnico-administrativo",
+   "questoes": 68,
+   "versao": "8245e1be49ae"
+  },
+  {
+   "id": "cnu-bloco9-2025",
+   "arquivo": "cnu-bloco9-2025.json",
+   "nome": "CNU 2025 — Bloco 9 (Regulação)",
+   "ano": 2025,
+   "instituicao": "CNU",
+   "banca": "FGV",
+   "modalidade": "Concurso — técnico-administrativo",
+   "questoes": 68,
+   "versao": "eaafbf0c69d0"
+  },
+  {
+   "id": "ebserh-assistente-administrativo-2025",
+   "arquivo": "ebserh-assistente-administrativo-2025.json",
+   "nome": "EBSERH 2025 — Assistente Administrativo",
+   "ano": 2025,
+   "instituicao": "EBSERH",
+   "banca": "FGV",
+   "modalidade": "Concurso — técnico-administrativo",
+   "questoes": 60,
+   "versao": "f4cdd5ee7037"
+  },
+  {
+   "id": "tjrn-tecnico-judiciario-2023",
+   "arquivo": "tjrn-tecnico-judiciario-2023.json",
+   "nome": "TJRN 2023 — Técnico Judiciário (Área Judiciária)",
+   "ano": 2023,
+   "instituicao": "TJRN",
+   "banca": "FGV",
+   "modalidade": "Concurso — técnico-administrativo",
+   "questoes": 60,
+   "versao": "fa66878748b7"
+  },
+  {
+   "id": "ufersa-assistente-administracao-2024",
+   "arquivo": "ufersa-assistente-administracao-2024.json",
+   "nome": "UFERSA 2024 — Assistente em Administração",
+   "ano": 2024,
+   "instituicao": "UFERSA",
+   "banca": "Comperve/UFRN",
+   "modalidade": "Concurso — técnico-administrativo",
+   "questoes": 50,
+   "versao": "5b11dc44592f"
+  },
+  {
+   "id": "ufrn-assistente-administracao-2025",
+   "arquivo": "ufrn-assistente-administracao-2025.json",
+   "nome": "UFRN 2025 — Assistente em Administração",
+   "ano": 2025,
+   "instituicao": "UFRN",
+   "banca": "Comperve/UFRN",
+   "modalidade": "Concurso — técnico-administrativo",
+   "questoes": 55,
+   "versao": "8db91be83419"
+  },
+  {
+   "id": "ufrn-tecnico-ti-suporte-redes-2024",
+   "arquivo": "ufrn-tecnico-ti-suporte-redes-2024.json",
+   "nome": "UFRN 2024 — Técnico em TI (Suporte e Redes)",
+   "ano": 2024,
+   "instituicao": "UFRN",
+   "banca": "Comperve/UFRN",
+   "modalidade": "Concurso — técnico-administrativo",
+   "questoes": 50,
+   "versao": "b1ad1b8e02ed"
   }
  ]
 }
