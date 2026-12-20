@@ -722,8 +722,8 @@
           top: auto;
           z-index: 40;
           display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: 4px;
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+          gap: 2px;
           margin-bottom: 0;
           padding: 8px max(12px, calc((100% - 720px) / 2)) calc(8px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
           background: color-mix(in srgb, var(--surface) 94%, transparent);
@@ -766,6 +766,158 @@
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
       }
+
+      /* ---- Polimento visual (identidade verde + laranja do ícone) ---- */
+      .btn { transition: filter .15s ease, transform .1s ease, border-color .15s ease, background .15s ease; }
+      .btn:hover:not(:disabled) { filter: brightness(1.06); }
+      .btn:active:not(:disabled) { transform: scale(.98); }
+      .stat { border-top: 3px solid var(--brand); }
+      .stat:nth-child(2) { border-top-color: var(--accent); }
+      .stat:nth-child(3) { border-top-color: var(--success); }
+      .stat:nth-child(4) { border-top-color: var(--danger); }
+      .stat b { color: var(--brand-strong); }
+      .exam-card { transition: border-color .15s ease, box-shadow .15s ease; }
+      .exam-card:hover { border-color: var(--brand); box-shadow: 0 10px 26px rgba(13, 60, 48, .10); }
+      .hero-card .hero-list-btn {
+        margin-top: 14px; width: 100%;
+        background: var(--accent); color: #2b1a02; border: 0;
+      }
+      .quick-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+      .quick-action {
+        display: grid; gap: 3px; align-content: start; text-align: left;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        padding: 15px 16px; color: var(--ink); min-height: 0;
+        transition: border-color .15s ease, box-shadow .15s ease, transform .1s ease;
+      }
+      .quick-action:hover { border-color: var(--brand); box-shadow: 0 10px 26px rgba(13, 60, 48, .10); }
+      .quick-action:active { transform: scale(.99); }
+      .quick-action .qa-icon {
+        width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+        background: var(--brand-soft); color: var(--brand-strong); margin-bottom: 5px;
+      }
+      .quick-action .qa-icon svg { width: 20px; height: 20px; }
+      .quick-action.qa-accent .qa-icon { background: var(--accent-soft); color: #7a4a00; }
+      @media (prefers-color-scheme: dark) { .quick-action.qa-accent .qa-icon { color: var(--accent); } }
+      .quick-action strong { font-size: 1rem; letter-spacing: -.01em; }
+      .quick-action span { color: var(--muted); font-size: .88rem; line-height: 1.35; }
+      @media (max-width: 820px) { .quick-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 560px) {
+        .quick-actions { gap: 9px; }
+        .quick-action { padding: 13px; }
+        .quick-action span { font-size: .83rem; }
+      }
+
+      /* ---- Lista de exercícios para imprimir ---- */
+      .list-builder { display: grid; gap: 18px; }
+      .list-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 22px; }
+      .list-grid .wide { grid-column: 1 / -1; }
+      @media (max-width: 720px) { .list-grid { grid-template-columns: minmax(0, 1fr); } }
+      .qty-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .qty-custom { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-weight: 750; font-size: .92rem; }
+      .qty-custom input {
+        width: 86px; border: 1px solid var(--line); border-radius: 12px;
+        background: var(--surface); color: var(--ink); padding: 10px 12px; font-weight: 800;
+      }
+      .list-subjects { max-height: 168px; overflow-y: auto; overscroll-behavior: contain; padding: 2px; }
+      .list-toggles { display: grid; gap: 4px; }
+      .list-toggle {
+        display: flex; align-items: center; justify-content: space-between; gap: 14px;
+        padding: 9px 0; border-bottom: 1px solid var(--line); cursor: pointer;
+      }
+      .list-toggle:last-child { border-bottom: 0; }
+      .list-toggle strong { display: block; font-size: .96rem; }
+      .list-toggle small { color: var(--muted); font-size: .86rem; line-height: 1.35; display: block; }
+      .list-availability {
+        border-radius: 14px; padding: 13px 16px; background: var(--brand-soft);
+        font-size: .96rem;
+      }
+      .list-availability.warn { background: var(--accent-soft); }
+      .list-availability strong { color: var(--brand-strong); }
+      .list-availability.warn strong { color: inherit; }
+      .list-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+      .list-actions .btn { min-height: 3.1rem; }
+      .list-actions .btn-primary { padding-left: 26px; padding-right: 26px; font-size: 1.02rem; }
+      .list-preview-head {
+        display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+        margin: 4px 0 14px;
+      }
+      .list-preview-head h3 { margin: 0; }
+      .list-toolbar { display: flex; flex-wrap: wrap; gap: 9px; }
+      .sheet-wrap { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(10px, 2.5vw, 26px); }
+      /* A folha é papel: sempre branca com tinta escura, mesmo no modo
+         escuro — é exatamente o que vai sair na impressora/PDF. */
+      .sheet {
+        background: #fff; color: #17211d; border-radius: 6px;
+        box-shadow: 0 14px 38px rgba(10, 30, 24, .18);
+        padding: clamp(20px, 4.5vw, 46px);
+        font-size: .98rem; line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+      .sheet-head { border-bottom: 3px solid #0d6b57; padding-bottom: 14px; margin-bottom: 8px; }
+      .sheet-kicker { color: #0d6b57; font-weight: 900; font-size: .78rem; letter-spacing: .09em; text-transform: uppercase; }
+      .sheet-head h2 { margin: 4px 0 6px; font-size: clamp(1.35rem, 3.4vw, 1.8rem); line-height: 1.15; letter-spacing: -.02em; color: #10201a; }
+      .sheet-meta { color: #4c5d55; font-size: .9rem; margin: 0; }
+      .sheet-name { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 14px; font-size: .94rem; }
+      .sheet-name .fill { flex: 1 1 220px; border-bottom: 1.5px solid #9db4aa; min-height: 1.35em; }
+      .sheet-name .fill.date { flex: 0 1 150px; }
+      .sheet-q { padding: 18px 0 16px; border-bottom: 1px solid #dde7e1; break-inside: avoid; }
+      .sheet-q:last-of-type { border-bottom: 0; }
+      .sheet-q-head { display: flex; gap: 11px; align-items: flex-start; }
+      .sheet-q-num {
+        flex: 0 0 auto; width: 32px; height: 32px; display: grid; place-items: center;
+        border-radius: 9px; background: #0d6b57; color: #fff; font-weight: 900;
+      }
+      .sheet-q-meta { color: #5d6f68; font-size: .83rem; font-weight: 700; padding-top: 5px; }
+      .sheet-base {
+        margin: 12px 0 4px; padding: 13px 16px; border: 1px solid #d5e2db;
+        border-radius: 10px; background: #f4f8f6;
+      }
+      .sheet-base h4 { margin: 0 0 8px; font-size: .95rem; }
+      .sheet-base p { margin: 0 0 9px; }
+      .sheet-base p:last-child { margin-bottom: 0; }
+      .sheet .q-excerpt { background: #f4f8f6; color: #17211d; }
+      .sheet .q-table th, .sheet .q-table td { border-color: #c9d8d0; }
+      .sheet .q-table th { background: #eef4f1; }
+      .sheet-text { margin: 12px 0 14px; font-size: 1.04rem; font-weight: 650; white-space: pre-wrap; }
+      .sheet-figure { margin: 12px 0; text-align: center; }
+      .sheet-figure img { max-width: 100%; max-height: 340px; border: 1px solid #d5e2db; border-radius: 10px; background: #fff; }
+      .sheet-figure figcaption { color: #5d6f68; font-size: .85rem; margin-top: 6px; }
+      .sheet-options { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+      .sheet-options li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; }
+      .sheet-options .letter {
+        width: 30px; height: 30px; display: grid; place-items: center;
+        border: 1.5px solid #0d6b57; border-radius: 50%; color: #084c3e; font-weight: 900; font-size: .9rem;
+      }
+      .sheet-options .opt-body { padding-top: 3px; min-width: 0; }
+      .sheet-options img { display: block; max-width: 100%; max-height: 160px; border-radius: 8px; margin-top: 6px; }
+      .sheet-answer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 14px; color: #4c5d55; font-size: .9rem; font-weight: 750; }
+      .sheet-bubble { display: inline-flex; align-items: center; gap: 5px; }
+      .sheet-bubble i { width: 17px; height: 17px; border: 1.6px solid #7d948a; border-radius: 50%; display: inline-block; }
+      .sheet-scratch { margin-top: 12px; display: grid; gap: 22px; }
+      .sheet-scratch i { display: block; border-bottom: 1px solid #c9d8d0; }
+      .sheet-source { margin-top: 12px; color: #7d8f86; font-size: .8rem; }
+      .sheet-key { break-before: page; page-break-before: always; padding-top: 8px; }
+      .sheet-key h3 { margin: 0 0 4px; font-size: 1.3rem; color: #10201a; }
+      .sheet-key .sheet-meta { margin-bottom: 16px; }
+      .key-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }
+      @media (max-width: 560px) { .key-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      .key-cell { border: 1px solid #d5e2db; border-radius: 10px; padding: 9px 6px; text-align: center; background: #f4f8f6; }
+      .key-cell b { display: block; font-size: 1.12rem; color: #084c3e; }
+      .key-cell span { color: #5d6f68; font-size: .8rem; font-weight: 750; }
+      .key-comments { margin-top: 18px; display: grid; gap: 12px; }
+      .key-comments p { margin: 0; font-size: .94rem; }
+      .sheet-foot { margin-top: 20px; padding-top: 12px; border-top: 1px solid #dde7e1; color: #7d8f86; font-size: .82rem; text-align: center; }
+      #printRoot { display: none; }
+      @page { size: A4; margin: 13mm 12mm; }
+      @media print {
+        body { background: #fff !important; padding: 0 !important; }
+        .app, .toast, .modal-backdrop, .pack-loading { display: none !important; }
+        #printRoot { display: block !important; }
+        .sheet { box-shadow: none; border-radius: 0; padding: 0; font-size: 10.6pt; }
+        .sheet-q { break-inside: avoid; }
+        .sheet-figure img { max-height: 78mm; }
+        a { color: inherit; text-decoration: none; }
+      }
     </style>
   </head>
   <body>
@@ -784,6 +936,7 @@
         <aside class="hero-card" aria-label="Pacote atual">
           <strong id="heroPackTitle">Carregando as provas…</strong>
           <span id="heroPackDesc">Buscando os pacotes de questões guardados neste aparelho.</span>
+          <button class="btn hero-list-btn" type="button" data-go="list">Montar lista pra imprimir →</button>
         </aside>
       </header>
 
@@ -797,6 +950,10 @@
         <button class="tab" type="button" data-view="simulados" aria-selected="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
           Simulados
+        </button>
+        <button class="tab" type="button" data-view="list" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Lista
         </button>
         <button class="tab" type="button" data-view="progress" aria-selected="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
@@ -816,6 +973,25 @@
         <div class="stat"><b id="statReview">0</b><span>para revisar</span></div>
       </section>
 
+
+      <section class="quick-actions" aria-label="Atalhos">
+        <button class="quick-action" type="button" data-go="practice">
+          <span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+          <strong>Praticar</strong><span>Questões avulsas com filtro e correção na hora.</span>
+        </button>
+        <button class="quick-action" type="button" data-go="simulados">
+          <span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span>
+          <strong>Simulados</strong><span>A prova inteira, com relógio e correção no fim.</span>
+        </button>
+        <button class="quick-action qa-accent" type="button" data-go="list">
+          <span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>
+          <strong>Lista pra imprimir</strong><span>Escolha quantidade e dificuldade e gere o PDF.</span>
+        </button>
+        <button class="quick-action" type="button" data-go="progress">
+          <span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></span>
+          <strong>Evolução</strong><span>Acertos por dia e por matéria, pra revisar certo.</span>
+        </button>
+      </section>
 
       <main>
         <section id="view-practice" class="view active" aria-labelledby="practiceTitle">
@@ -956,6 +1132,7 @@
               <p class="filter-summary" id="filterSummary" style="margin:0"></p>
               <div class="actions">
                 <button id="clearFilters" class="btn btn-secondary" type="button">Limpar tudo</button>
+                <button id="goListFromFilter" class="btn btn-accent" type="button">Lista pra imprimir</button>
                 <button id="startSession" class="btn btn-primary" type="button">Praticar com este filtro</button>
               </div>
             </div>
@@ -993,6 +1170,88 @@
             <div id="examList" class="exam-grid"></div>
           </div>
           <div class="panel" id="simPanel" hidden aria-live="polite"></div>
+        </section>
+
+        <section id="view-list" class="view" aria-labelledby="listTitle">
+          <div class="panel">
+            <h2 id="listTitle">Lista de exercícios pra imprimir</h2>
+            <p class="muted" style="margin:0">Monte a lista do seu jeito — por exemplo, <strong>15 questões fáceis e médias</strong> — confira a prévia da folha e toque em <strong>Imprimir / Salvar PDF</strong>. O gabarito vai numa página separada, no final. Assunto, prova, ano, banca e palavra-chave que estiverem no filtro do <strong>Praticar</strong> também valem aqui.</p>
+            <div class="list-builder" style="margin-top:20px">
+              <div class="list-grid">
+                <div class="field-block">
+                  <span class="field-label" id="listQtyLabel">Quantidade de questões</span>
+                  <div class="qty-row" role="group" aria-labelledby="listQtyLabel">
+                    <span class="toggle-chips" id="listQtyChips"></span>
+                    <label class="qty-custom">ou
+                      <input id="listQtyCustom" type="number" min="1" max="100" step="1" inputmode="numeric" aria-label="Quantidade personalizada de questões" />
+                    </label>
+                  </div>
+                </div>
+                <div class="field-block">
+                  <span class="field-label" id="listDiffLabel">Dificuldade <small>pode marcar mais de uma</small></span>
+                  <div class="toggle-chips" id="listDiffChips" role="group" aria-labelledby="listDiffLabel"></div>
+                </div>
+                <div class="field-block wide">
+                  <span class="field-label" id="listSubjectLabel">Matéria <small>nenhuma marcada = todas</small></span>
+                  <div class="toggle-chips list-subjects" id="listSubjectChips" role="group" aria-labelledby="listSubjectLabel"></div>
+                </div>
+                <div class="field-block">
+                  <span class="field-label" id="listModeLabel">Situação</span>
+                  <div class="toggle-chips" id="listModeChips" role="group" aria-labelledby="listModeLabel"></div>
+                </div>
+                <div class="field-block">
+                  <label class="field-label" for="listOrder">Ordem das questões</label>
+                  <select id="listOrder">
+                    <option value="shuffle" selected>Embaralhar (sortear)</option>
+                    <option value="easy-first">Da fácil para a difícil</option>
+                    <option value="hard-first">Da difícil para a fácil</option>
+                    <option value="original">Ordem do banco</option>
+                  </select>
+                </div>
+                <div class="field-block">
+                  <label class="field-label" for="listTitleInput">Título da lista <small>opcional</small></label>
+                  <input id="listTitleInput" type="text" maxlength="90" placeholder="Ex.: Revisão de Geometria — semana 1" autocomplete="off" />
+                </div>
+                <div class="field-block">
+                  <span class="field-label">Na folha</span>
+                  <div class="list-toggles">
+                    <div class="list-toggle"><span><strong>Gabarito no final</strong><small>Página separada, depois das questões.</small></span>
+                      <button class="switch" id="listKeyToggle" type="button" aria-pressed="true" aria-label="Incluir gabarito no final"><span></span></button></div>
+                    <div class="list-toggle"><span><strong>Gabarito comentado</strong><small>Junta a explicação de cada questão, quando houver.</small></span>
+                      <button class="switch" id="listKeyCommentsToggle" type="button" aria-pressed="false" aria-label="Incluir comentários no gabarito"><span></span></button></div>
+                    <div class="list-toggle"><span><strong>Linha de nome e data</strong><small>Pra preencher à mão no topo da folha.</small></span>
+                      <button class="switch" id="listNameToggle" type="button" aria-pressed="true" aria-label="Incluir linha de nome e data"><span></span></button></div>
+                    <div class="list-toggle"><span><strong>Linhas para rascunho</strong><small>Duas linhas embaixo de cada questão.</small></span>
+                      <button class="switch" id="listScratchToggle" type="button" aria-pressed="false" aria-label="Incluir linhas para rascunho"><span></span></button></div>
+                    <div class="list-toggle"><span><strong>Incluir anuladas</strong><small>Por padrão elas ficam fora da lista.</small></span>
+                      <button class="switch" id="listAnnulledToggle" type="button" aria-pressed="false" aria-label="Incluir questões anuladas"><span></span></button></div>
+                  </div>
+                </div>
+              </div>
+              <p class="list-availability" id="listAvailability" aria-live="polite" style="margin:0"></p>
+              <div class="list-actions">
+                <button id="generateList" class="btn btn-primary" type="button">Gerar lista</button>
+                <button class="btn btn-secondary" type="button" data-go="practice">Ajustar filtro no Praticar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" id="listPreviewPanel" hidden>
+            <div class="list-preview-head">
+              <div>
+                <h3>Prévia da folha</h3>
+                <p class="muted small" style="margin:2px 0 0" id="listPreviewMeta"></p>
+              </div>
+              <div class="list-toolbar">
+                <button id="printList" class="btn btn-primary" type="button">Imprimir / Salvar PDF</button>
+                <button id="downloadList" class="btn btn-secondary" type="button">Baixar HTML</button>
+                <button id="shareList" class="btn btn-secondary" type="button">Compartilhar</button>
+                <button id="regenList" class="btn btn-accent" type="button">Sortear outras</button>
+              </div>
+            </div>
+            <p class="muted small" id="listPrintHint" style="margin:0 0 14px">No navegador, “Imprimir / Salvar PDF” abre a tela de impressão — escolha “Salvar como PDF” para gerar o arquivo. No app, baixe o HTML da lista (vai para Downloads) e abra o arquivo para imprimir ou salvar em PDF.</p>
+            <div class="sheet-wrap"><div id="listSheetHost"></div></div>
+          </div>
         </section>
 
         <section id="view-progress" class="view" aria-labelledby="progressTitle">
@@ -1112,6 +1371,8 @@
 
       <footer>Feito para praticar sem burocracia: entrou o pacote, começou a responder.</footer>
     </div>
+
+    <div id="printRoot" aria-hidden="true"></div>
 
     <div id="packLoading" class="pack-loading" role="alertdialog" aria-modal="true" aria-labelledby="packLoadingTitle" aria-describedby="packLoadingText">
       <div class="pack-loading-card">
@@ -1263,7 +1524,7 @@
         }
 
         var els = {};
-        ["statQuestions","statAnswered","statAccuracy","statReview","filterPanel","filterForm","difficultyChips","modeChips","contentChips","qtyFilter","orderFilter","searchFilter","activeFilterChips","savedFilterChips","saveFilterBtn","saveFilterForm","saveFilterName","confirmSaveFilter","cancelSaveFilter","filterCount","filterSummary","clearFilters","startSession","sessionPanel","simTime","simSearch","simFilter","simResultCount","examList","simPanel","weekChart","chartDesc","chartPeriodSelect","chartSummary","chartDetail","subjectChart","simHistory","journeySummary","reviewWrong","saveTab","saveTabBadge","autoBackupNotice","autoBackupNoticeText","autoBackupSaveNow","saveSlot","saveGame","loadSave","saveFileStatus","storageStatus","autoBackupToggle","autoBackupStatus","backupInterval","lastBackup","backupNow","backupFile","snapshotList","toast","confirmDialog","confirmTitle","confirmText","confirmYes","confirmNo","imageDialog","imageDialogImg","imageDialogCaption","imageDialogClose","simListPanel","updateApp","heroPackTitle","heroPackDesc","offlineNotice","packLoading","packLoadingTitle","packLoadingText","packLoadingBar","packLoadingCount","packLoadingRetry"].forEach(function (id) {
+        ["statQuestions","statAnswered","statAccuracy","statReview","filterPanel","filterForm","difficultyChips","modeChips","contentChips","qtyFilter","orderFilter","searchFilter","activeFilterChips","savedFilterChips","saveFilterBtn","saveFilterForm","saveFilterName","confirmSaveFilter","cancelSaveFilter","filterCount","filterSummary","clearFilters","startSession","sessionPanel","simTime","simSearch","simFilter","simResultCount","examList","simPanel","weekChart","chartDesc","chartPeriodSelect","chartSummary","chartDetail","subjectChart","simHistory","journeySummary","reviewWrong","saveTab","saveTabBadge","autoBackupNotice","autoBackupNoticeText","autoBackupSaveNow","saveSlot","saveGame","loadSave","saveFileStatus","storageStatus","autoBackupToggle","autoBackupStatus","backupInterval","lastBackup","backupNow","backupFile","snapshotList","toast","confirmDialog","confirmTitle","confirmText","confirmYes","confirmNo","imageDialog","imageDialogImg","imageDialogCaption","imageDialogClose","simListPanel","updateApp","heroPackTitle","heroPackDesc","offlineNotice","packLoading","packLoadingTitle","packLoadingText","packLoadingBar","packLoadingCount","packLoadingRetry","goListFromFilter","listQtyChips","listQtyCustom","listDiffChips","listSubjectChips","listModeChips","listOrder","listTitleInput","listKeyToggle","listKeyCommentsToggle","listNameToggle","listScratchToggle","listAnnulledToggle","listAvailability","generateList","listPreviewPanel","listPreviewMeta","printList","downloadList","shareList","regenList","listSheetHost","printRoot"].forEach(function (id) {
           els[id] = document.getElementById(id);
         });
 
@@ -1818,11 +2079,12 @@
           renderProgress();
           renderBackup();
           renderExamList();
+          if (currentView === "list") renderListBuilder();
           if (!state.session) startSession();
           else renderSession({ preserveScroll: true });
         }
 
-        var VIEW_ORDER = ["practice", "simulados", "progress", "backup"];
+        var VIEW_ORDER = ["practice", "simulados", "list", "progress", "backup"];
         var currentView = "practice";
         function switchView(name, direction) {
           var nextIndex = VIEW_ORDER.indexOf(name);
@@ -1848,6 +2110,7 @@
           if (name === "progress") renderProgress();
           if (name === "backup") renderBackup();
           if (name === "simulados") renderExamList();
+          if (name === "list") renderListBuilder();
           window.scrollTo({ top: 0, behavior: "smooth" });
         }
         document.querySelectorAll(".tab").forEach(function (tab) {
@@ -3225,6 +3488,467 @@
           switchView("practice");
           startSession();
         });
+
+        // ---- Lista de exercícios para imprimir / PDF ----
+        // Reaproveita o filtro do Praticar (assunto, prova, ano, banca,
+        // palavra-chave, conteúdo) e troca só quantidade, dificuldade,
+        // matéria e situação pelos controles da própria tela da lista.
+        // A deduplicação das avulsas vale igual: questão comum entre
+        // provas entra uma vez só, e anulada fica fora por padrão.
+        var listOpts = {
+          qty: 15, difficulties: [], subjects: [], modes: [],
+          order: "shuffle", includeKey: true, keyComments: false,
+          nameLine: true, scratch: false, includeAnnulled: false, title: ""
+        };
+        var currentList = null; // { questions, title, criteria, createdAt, wanted }
+        var LIST_QTY_PRESETS = [10, 15, 20, 30];
+
+        function listPool(overrides) {
+          overrides = overrides || {};
+          var saved = {
+            difficulties: filters.difficulties, modes: filters.modes,
+            subjects: filters.subjects, topicNodes: filters.topicNodes,
+            excludeAnnulled: filters.excludeAnnulled
+          };
+          filters.difficulties = overrides.difficulties || listOpts.difficulties;
+          filters.modes = overrides.modes || listOpts.modes;
+          filters.subjects = overrides.subjects || listOpts.subjects;
+          // Assunto do Praticar só vale se for de uma matéria da lista.
+          if (filters.subjects.length) {
+            filters.topicNodes = saved.topicNodes.filter(function (node) {
+              return filters.subjects.indexOf(node.subject) >= 0;
+            });
+          }
+          filters.excludeAnnulled = !listOpts.includeAnnulled;
+          try {
+            return filteredQuestions();
+          } finally {
+            filters.difficulties = saved.difficulties;
+            filters.modes = saved.modes;
+            filters.subjects = saved.subjects;
+            filters.topicNodes = saved.topicNodes;
+            filters.excludeAnnulled = saved.excludeAnnulled;
+          }
+        }
+        function listCriteriaText(wanted, got) {
+          var parts = [got + (got === 1 ? " questão" : " questões")];
+          if (listOpts.subjects.length) parts.push(listOpts.subjects.join(", "));
+          else if (filters.subjects.length) parts.push(filters.subjects.join(", "));
+          parts.push(listOpts.difficulties.length
+            ? listOpts.difficulties.map(function (k) { return difficultyMeta[k].label; }).join(" + ")
+            : "todas as dificuldades");
+          listOpts.modes.forEach(function (value) {
+            var mode = MODE_OPTIONS.filter(function (m) { return m.value === value; })[0];
+            if (mode) parts.push(mode.label.toLowerCase());
+          });
+          if (filters.search.trim()) parts.push("“" + filters.search.trim() + "”");
+          filters.topicNodes.forEach(function (node) {
+            if (!listOpts.subjects.length || listOpts.subjects.indexOf(node.subject) >= 0) {
+              parts.push(topicPathLabel(node.path));
+            }
+          });
+          if (filters.packs.length) parts.push(filters.packs.join(", "));
+          if (filters.years.length) parts.push(filters.years.join(", "));
+          if (filters.institutions.length) parts.push(filters.institutions.join(", "));
+          if (wanted > got) parts.push("pedidas " + wanted + ", o filtro só tinha " + got);
+          return parts.join(" · ");
+        }
+        function renderListBuilder() {
+          if (!els.listQtyChips) return;
+          els.listQtyChips.innerHTML = LIST_QTY_PRESETS.map(function (n) {
+            return '<button class="fchip" type="button" data-list-qty="' + n +
+              '" aria-pressed="' + (listOpts.qty === n) + '"><span>' + n + "</span></button>";
+          }).join("");
+          if (document.activeElement !== els.listQtyCustom) {
+            els.listQtyCustom.value = LIST_QTY_PRESETS.indexOf(listOpts.qty) >= 0 ? "" : listOpts.qty;
+          }
+          var diffBase = listPool({ difficulties: [] });
+          els.listDiffChips.innerHTML = Object.keys(difficultyMeta).map(function (key) {
+            var n = diffBase.filter(function (q) { return difficultyOf(q) === key; }).length;
+            return chipHtml(key, difficultyMeta[key].label, n,
+              listOpts.difficulties.indexOf(key) >= 0, diffBarsHtml(key), 'data-list-diff="1"');
+          }).join("");
+          var subjectBase = listPool({ subjects: [] });
+          els.listSubjectChips.innerHTML = allSubjects().map(function (subject) {
+            var n = subjectBase.filter(function (q) { return q.subject === subject; }).length;
+            return chipHtml(subject, subject, n,
+              listOpts.subjects.indexOf(subject) >= 0, "", 'data-list-subject="1"');
+          }).join("") || '<span class="muted small">Carregando as matérias…</span>';
+          var modeBase = listPool({ modes: [] });
+          els.listModeChips.innerHTML = MODE_OPTIONS.map(function (mode) {
+            var n = modeBase.filter(function (q) { return modeMatches(q, mode.value); }).length;
+            return chipHtml(mode.value, mode.label, n,
+              listOpts.modes.indexOf(mode.value) >= 0, "", 'data-list-mode="1"');
+          }).join("");
+          els.listOrder.value = listOpts.order;
+          if (document.activeElement !== els.listTitleInput) els.listTitleInput.value = listOpts.title;
+          els.listKeyToggle.setAttribute("aria-pressed", String(listOpts.includeKey));
+          els.listKeyCommentsToggle.setAttribute("aria-pressed", String(listOpts.keyComments));
+          els.listNameToggle.setAttribute("aria-pressed", String(listOpts.nameLine));
+          els.listScratchToggle.setAttribute("aria-pressed", String(listOpts.scratch));
+          els.listAnnulledToggle.setAttribute("aria-pressed", String(listOpts.includeAnnulled));
+          var available = listPool().length;
+          var enough = available >= listOpts.qty;
+          els.listAvailability.className = "list-availability" + (enough ? "" : " warn");
+          els.listAvailability.innerHTML = !state.questions.length
+            ? "Carregando as questões…"
+            : available === 0
+              ? "<strong>Nenhuma questão</strong> com essa combinação. Tire uma dificuldade/matéria ou limpe o filtro no Praticar."
+              : enough
+                ? "<strong>" + available + " questões</strong> combinam com esses critérios — a lista sai com <strong>" +
+                  listOpts.qty + "</strong>, sem repetir questão comum entre provas."
+                : "Só <strong>" + available + (available === 1 ? " questão combina" : " questões combinam") +
+                  "</strong> com esses critérios, menos que as " + listOpts.qty +
+                  " pedidas. A lista sai com " + available + " — ou afrouxe um critério para completar.";
+          els.generateList.disabled = !available;
+          els.generateList.textContent = available
+            ? "Gerar lista com " + Math.min(listOpts.qty, available) + " questões"
+            : "Gerar lista";
+        }
+        function sheetImageHtml(image) {
+          if (!image || !image.src) return "";
+          var caption = String(image.caption || "").replace(/\s*Toque na imagem para ampliar\.?\s*$/i, "");
+          return '<figure class="sheet-figure"><img src="' + esc(image.src) + '" alt="' + esc(image.alt || "") + '" />' +
+            (caption ? "<figcaption>" + esc(caption) + "</figcaption>" : "") + "</figure>";
+        }
+        function sheetBaseTextHtml(q, firstPosByText) {
+          var blocks = [];
+          [q.textId, q.alsoTextId].forEach(function (textId) {
+            if (!textId) return;
+            var base = textById(textId);
+            if (!base) return;
+            if (firstPosByText[textId] != null) {
+              blocks.push('<div class="sheet-base"><p><strong>' + esc(base.title || "Texto-base") +
+                "</strong> — mesmo texto da questão " + (firstPosByText[textId] + 1) + " desta lista.</p></div>");
+              return;
+            }
+            var imagePlaced = false;
+            var paragraphs = String(base.body || "").split(/\n{2,}/).map(function (p) {
+              var paragraph = p.trim();
+              if (!paragraph) return "";
+              if (base.image && /^\[.*imagem.*\]$/i.test(paragraph)) {
+                imagePlaced = true;
+                return sheetImageHtml(base.image);
+              }
+              return "<p>" + esc(paragraph).replace(/\n/g, "<br />") + "</p>";
+            }).join("");
+            blocks.push('<div class="sheet-base"><h4>' + esc(base.title || "Texto-base") + "</h4>" +
+              (imagePlaced ? "" : sheetImageHtml(base.image)) + paragraphs + "</div>");
+          });
+          return blocks.join("");
+        }
+        function buildSheetHtml(list) {
+          var dateText = list.createdAt.toLocaleDateString("pt-BR",
+            { day: "2-digit", month: "long", year: "numeric" });
+          var firstPosByText = {};
+          var questionsHtml = list.questions.map(function (q, pos) {
+            var baseHtml = sheetBaseTextHtml(q, firstPosByText);
+            [q.textId, q.alsoTextId].forEach(function (textId) {
+              if (textId && firstPosByText[textId] == null) firstPosByText[textId] = pos;
+            });
+            var meta = [q.subject, topicPathLabel(topicPathOf(q)), difficultyMeta[difficultyOf(q)].label]
+              .filter(Boolean).join(" · ");
+            var source = [q.pack, typeof q.number === "number" ? "questão " + q.number : ""]
+              .filter(Boolean).join(" · ");
+            return '<article class="sheet-q">' +
+              '<div class="sheet-q-head"><span class="sheet-q-num">' + (pos + 1) + "</span>" +
+              '<span class="sheet-q-meta">' + esc(meta) + (isAnnulled(q) ? " · anulada na prova original" : "") + "</span></div>" +
+              baseHtml + excerptHtml(q) +
+              '<p class="sheet-text">' + esc(q.text) + "</p>" +
+              sheetImageHtml(q.image) +
+              '<ol class="sheet-options">' + q.options.map(function (option, i) {
+                var optImage = option && typeof option === "object" && option.image
+                  ? '<img src="' + esc(option.image.src || option.image) + '" alt="' + esc(option.image.alt || "") + '" />' : "";
+                return "<li><span class=\"letter\">" + letterOf(i) + '</span><span class="opt-body">' +
+                  esc(optionText(option)) + optImage + "</span></li>";
+              }).join("") + "</ol>" +
+              '<div class="sheet-answer-row"><span>Resposta:</span>' + q.options.map(function (option, i) {
+                return '<span class="sheet-bubble"><i></i>' + letterOf(i) + "</span>";
+              }).join("") + "</div>" +
+              (listOpts.scratch ? '<div class="sheet-scratch" aria-hidden="true"><i></i><i></i></div>' : "") +
+              (source ? '<p class="sheet-source">Fonte: ' + esc(source) + "</p>" : "") +
+              "</article>";
+          }).join("");
+          var keyHtml = "";
+          if (listOpts.includeKey) {
+            keyHtml = '<section class="sheet-key"><h3>Gabarito</h3>' +
+              '<p class="sheet-meta">' + esc(list.title) + " · " + esc(dateText) + "</p>" +
+              '<div class="key-grid">' + list.questions.map(function (q, pos) {
+                var answer = isAnnulled(q) ? "Anulada"
+                  : (typeof q.answer === "number" ? letterOf(q.answer) : "—");
+                return '<div class="key-cell"><span>Questão ' + (pos + 1) + "</span><b>" + esc(answer) + "</b></div>";
+              }).join("") + "</div>" +
+              (listOpts.keyComments ? '<div class="key-comments">' + list.questions.map(function (q, pos) {
+                if (!q.explanation) return "";
+                var answer = isAnnulled(q) ? "anulada"
+                  : (typeof q.answer === "number" ? "letra " + letterOf(q.answer) : "sem gabarito");
+                return "<p><strong>" + (pos + 1) + " (" + esc(answer) + ").</strong> " + esc(q.explanation) + "</p>";
+              }).join("") + "</div>" : "") +
+              "</section>";
+          }
+          return '<div class="sheet">' +
+            '<header class="sheet-head"><span class="sheet-kicker">Banco de Questões · Lista de exercícios</span>' +
+            "<h2>" + esc(list.title) + "</h2>" +
+            '<p class="sheet-meta">' + esc(list.criteria) + " · gerada em " + esc(dateText) + "</p>" +
+            (listOpts.nameLine
+              ? '<div class="sheet-name"><span>Nome:</span><span class="fill"></span>' +
+                '<span>Data:</span><span class="fill date"></span></div>'
+              : "") +
+            "</header>" + questionsHtml + keyHtml +
+            '<footer class="sheet-foot">Questões de provas reais, com gabarito oficial. Bons estudos!</footer></div>';
+        }
+        function generateList(scrollToPreview) {
+          var pool = listPool().slice();
+          if (!pool.length) {
+            toast("Nenhuma questão com esses critérios — afrouxe um filtro e tente de novo.");
+            renderListBuilder();
+            return;
+          }
+          if (listOpts.order === "shuffle") {
+            for (var i = pool.length - 1; i > 0; i--) {
+              var j = Math.floor(Math.random() * (i + 1));
+              var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+            }
+          } else if (listOpts.order === "easy-first" || listOpts.order === "hard-first") {
+            var dir = listOpts.order === "easy-first" ? 1 : -1;
+            pool = pool.map(function (q, idx) { return { q: q, idx: idx }; })
+              .sort(function (a, b) {
+                return dir * (difficultyMeta[difficultyOf(a.q)].level - difficultyMeta[difficultyOf(b.q)].level) || a.idx - b.idx;
+              })
+              .map(function (item) { return item.q; });
+          }
+          var picked = pool.slice(0, listOpts.qty);
+          var subjects = listOpts.subjects.length ? listOpts.subjects : filters.subjects;
+          var title = listOpts.title.trim() ||
+            ("Lista de exercícios" + (subjects.length ? " — " + subjects.join(", ") : ""));
+          currentList = {
+            questions: picked, title: title,
+            criteria: listCriteriaText(listOpts.qty, picked.length),
+            createdAt: new Date(), wanted: listOpts.qty
+          };
+          els.listSheetHost.innerHTML = buildSheetHtml(currentList);
+          els.listPreviewPanel.hidden = false;
+          els.listPreviewMeta.textContent = currentList.criteria +
+            (listOpts.includeKey ? " · gabarito na última página" : " · sem gabarito");
+          syncPrintRoot();
+          if (picked.length < listOpts.qty) {
+            toast("Só achei " + picked.length + " questões com esses critérios — a lista saiu com " + picked.length + ".");
+          } else {
+            toast("Lista gerada com " + picked.length + " questões. Confira a prévia e imprima.");
+          }
+          if (scrollToPreview) {
+            els.listPreviewPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+        function syncPrintRoot() {
+          if (els.printRoot) els.printRoot.innerHTML = els.listSheetHost.innerHTML;
+        }
+        function listFileName() {
+          var slug = normalizeText(currentList ? currentList.title : "lista-de-exercicios")
+            .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+          return (slug || "lista-de-exercicios") + ".html";
+        }
+        var SHEET_EXPORT_CSS = [
+          "body{margin:0;background:#e9efec;font-family:Georgia,'Times New Roman',serif;color:#17211d}",
+          ".sheet{max-width:820px;margin:24px auto;background:#fff;padding:44px 48px;box-shadow:0 14px 38px rgba(10,30,24,.18);line-height:1.5;overflow-wrap:anywhere}",
+          ".sheet-head{border-bottom:3px solid #0d6b57;padding-bottom:14px;margin-bottom:8px}",
+          ".sheet-kicker{color:#0d6b57;font-weight:900;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;font-family:Arial,sans-serif}",
+          ".sheet-head h2{margin:4px 0 6px;font-size:1.7rem;color:#10201a}",
+          ".sheet-meta{color:#4c5d55;font-size:.9rem;margin:0}",
+          ".sheet-name{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:14px}",
+          ".sheet-name .fill{flex:1 1 220px;border-bottom:1.5px solid #9db4aa;min-height:1.35em}",
+          ".sheet-name .fill.date{flex:0 1 150px}",
+          ".sheet-q{padding:18px 0 16px;border-bottom:1px solid #dde7e1;break-inside:avoid}",
+          ".sheet-q-head{display:flex;gap:11px;align-items:flex-start}",
+          ".sheet-q-num{flex:0 0 auto;width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#0d6b57;color:#fff;font-weight:900;font-family:Arial,sans-serif}",
+          ".sheet-q-meta{color:#5d6f68;font-size:.83rem;font-weight:700;padding-top:5px;font-family:Arial,sans-serif}",
+          ".sheet-base{margin:12px 0 4px;padding:13px 16px;border:1px solid #d5e2db;border-radius:10px;background:#f4f8f6}",
+          ".sheet-base h4{margin:0 0 8px}.sheet-base p{margin:0 0 9px}",
+          ".q-excerpt{margin:14px 0 4px;padding:14px 16px;border-radius:10px;background:#f4f8f6}",
+          ".q-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.88rem}",
+          ".q-table th,.q-table td{border:1px solid #c9d8d0;padding:8px 6px;text-align:center;overflow-wrap:anywhere}",
+          ".q-table th{background:#eef4f1}.q-table th:first-child,.q-table td:first-child{text-align:left}",
+          ".sheet-text{margin:12px 0 14px;font-size:1.04rem;font-weight:650;white-space:pre-wrap}",
+          ".sheet-figure{margin:12px 0;text-align:center}",
+          ".sheet-figure img{max-width:100%;max-height:340px;border:1px solid #d5e2db;border-radius:10px}",
+          ".sheet-figure figcaption{color:#5d6f68;font-size:.85rem;margin-top:6px}",
+          ".sheet-options{display:grid;gap:8px;margin:0;padding:0;list-style:none}",
+          ".sheet-options li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}",
+          ".sheet-options .letter{width:30px;height:30px;display:grid;place-items:center;border:1.5px solid #0d6b57;border-radius:50%;color:#084c3e;font-weight:900;font-family:Arial,sans-serif}",
+          ".sheet-options .opt-body{padding-top:3px;min-width:0}",
+          ".sheet-options img{display:block;max-width:100%;max-height:160px;border-radius:8px;margin-top:6px}",
+          ".sheet-answer-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px;color:#4c5d55;font-size:.9rem;font-weight:750;font-family:Arial,sans-serif}",
+          ".sheet-bubble{display:inline-flex;align-items:center;gap:5px}",
+          ".sheet-bubble i{width:17px;height:17px;border:1.6px solid #7d948a;border-radius:50%;display:inline-block}",
+          ".sheet-scratch{margin-top:12px;display:grid;gap:22px}.sheet-scratch i{display:block;border-bottom:1px solid #c9d8d0}",
+          ".sheet-source{margin-top:12px;color:#7d8f86;font-size:.8rem}",
+          ".sheet-key{break-before:page;page-break-before:always;padding-top:8px}",
+          ".key-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}",
+          ".key-cell{border:1px solid #d5e2db;border-radius:10px;padding:9px 6px;text-align:center;background:#f4f8f6}",
+          ".key-cell b{display:block;font-size:1.12rem;color:#084c3e}",
+          ".key-cell span{color:#5d6f68;font-size:.8rem;font-weight:750}",
+          ".key-comments{margin-top:18px;display:grid;gap:12px}.key-comments p{margin:0}",
+          ".sheet-foot{margin-top:20px;padding-top:12px;border-top:1px solid #dde7e1;color:#7d8f86;font-size:.82rem;text-align:center}",
+          "@page{size:A4;margin:13mm 12mm}",
+          "@media print{body{background:#fff}.sheet{box-shadow:none;margin:0;padding:0;max-width:none;font-size:10.6pt}.sheet-figure img{max-height:78mm}}"
+        ].join("\n");
+        function listStandaloneHtml() {
+          var host = document.createElement("div");
+          host.innerHTML = els.listSheetHost.innerHTML;
+          host.querySelectorAll("img").forEach(function (img) {
+            var src = img.getAttribute("src") || "";
+            if (src && !/^(https?:|data:)/i.test(src)) {
+              try { img.setAttribute("src", new URL(src, document.baseURI).href); } catch (e) { /* mantém como está */ }
+            }
+          });
+          return "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset=\"utf-8\" />\n" +
+            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n<title>" +
+            esc(currentList.title) + "</title>\n<style>\n" + SHEET_EXPORT_CSS + "\n</style>\n</head>\n<body>\n" +
+            host.innerHTML + "\n</body>\n</html>\n";
+        }
+        function textToBase64(text) {
+          var bytes;
+          if (window.TextEncoder) bytes = new TextEncoder().encode(text);
+          else {
+            var utf8 = unescape(encodeURIComponent(text));
+            bytes = new Uint8Array(utf8.length);
+            for (var i = 0; i < utf8.length; i++) bytes[i] = utf8.charCodeAt(i);
+          }
+          var binary = "";
+          for (var start = 0; start < bytes.length; start += 0x8000) {
+            binary += String.fromCharCode.apply(null, bytes.subarray(start, start + 0x8000));
+          }
+          return btoa(binary);
+        }
+        function downloadListHtml() {
+          if (!currentList) return false;
+          var filename = listFileName();
+          var html = listStandaloneHtml();
+          var bridge = null;
+          try {
+            if (window.AndroidSave && typeof window.AndroidSave.saveBase64 === "function") {
+              bridge = window.AndroidSave;
+            }
+          } catch (e) { bridge = null; }
+          if (bridge) {
+            var result = bridge.saveBase64(filename, textToBase64(html));
+            if (result === false) throw new Error("ponte recusou");
+            toast("Lista gravada em Downloads: " + filename + ". Abra o arquivo para imprimir ou salvar em PDF.");
+            return true;
+          }
+          var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var link = document.createElement("a");
+          link.href = url;
+          link.download = filename;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          toast("HTML da lista baixado: " + filename);
+          return true;
+        }
+        function initListControls() {
+          function toggleIn(list, value) {
+            var i = list.indexOf(value);
+            if (i >= 0) list.splice(i, 1); else list.push(value);
+          }
+          document.getElementById("view-list").addEventListener("click", function (event) {
+            var qtyBtn = event.target.closest("[data-list-qty]");
+            if (qtyBtn) { listOpts.qty = Number(qtyBtn.dataset.listQty); renderListBuilder(); return; }
+            var diffBtn = event.target.closest("[data-list-diff]");
+            if (diffBtn) { toggleIn(listOpts.difficulties, diffBtn.dataset.value); renderListBuilder(); return; }
+            var subjectBtn = event.target.closest("[data-list-subject]");
+            if (subjectBtn) { toggleIn(listOpts.subjects, subjectBtn.dataset.value); renderListBuilder(); return; }
+            var modeBtn = event.target.closest("[data-list-mode]");
+            if (modeBtn) { toggleIn(listOpts.modes, modeBtn.dataset.value); renderListBuilder(); }
+          });
+          els.listQtyCustom.addEventListener("input", function () {
+            var n = Math.round(Number(els.listQtyCustom.value));
+            if (n >= 1 && n <= 100) { listOpts.qty = n; renderListBuilder(); }
+          });
+          els.listQtyCustom.addEventListener("change", function () {
+            var n = Math.round(Number(els.listQtyCustom.value));
+            listOpts.qty = isNaN(n) ? 15 : Math.min(100, Math.max(1, n));
+            renderListBuilder();
+          });
+          els.listOrder.addEventListener("change", function () { listOpts.order = els.listOrder.value; });
+          els.listTitleInput.addEventListener("input", function () { listOpts.title = els.listTitleInput.value; });
+          function bindToggle(el, key, after) {
+            el.addEventListener("click", function () {
+              listOpts[key] = !listOpts[key];
+              el.setAttribute("aria-pressed", String(listOpts[key]));
+              if (after) after();
+            });
+          }
+          bindToggle(els.listKeyToggle, "includeKey");
+          bindToggle(els.listKeyCommentsToggle, "keyComments", function () {
+            if (listOpts.keyComments && !listOpts.includeKey) {
+              listOpts.includeKey = true;
+              els.listKeyToggle.setAttribute("aria-pressed", "true");
+            }
+          });
+          bindToggle(els.listNameToggle, "nameLine");
+          bindToggle(els.listScratchToggle, "scratch");
+          bindToggle(els.listAnnulledToggle, "includeAnnulled", renderListBuilder);
+          els.generateList.addEventListener("click", function () { generateList(true); });
+          els.regenList.addEventListener("click", function () { generateList(false); });
+          els.printList.addEventListener("click", function () {
+            if (!currentList) return;
+            var inApp = false;
+            try { inApp = !!(window.AndroidSave && typeof window.AndroidSave.saveBase64 === "function"); }
+            catch (e) { inApp = false; }
+            if (inApp) {
+              // WebView do APK não abre a tela de impressão do sistema:
+              // grava o HTML em Downloads, de onde dá para imprimir/PDF.
+              try { downloadListHtml(); }
+              catch (err) { toast("Não consegui gravar a lista em Downloads. Tente de novo."); }
+              return;
+            }
+            syncPrintRoot();
+            window.print();
+          });
+          els.downloadList.addEventListener("click", function () {
+            try { downloadListHtml(); }
+            catch (err) { toast("Não consegui baixar a lista. Tente de novo."); }
+          });
+          els.shareList.addEventListener("click", function () {
+            if (!currentList) return;
+            var filename = listFileName();
+            var file = null;
+            try {
+              file = new File([listStandaloneHtml()], filename, { type: "text/html" });
+            } catch (e) { file = null; }
+            if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+              navigator.share({ files: [file], title: currentList.title }).catch(function () { /* cancelou */ });
+            } else if (navigator.share) {
+              navigator.share({
+                title: currentList.title,
+                text: currentList.title + " — " + currentList.criteria +
+                  ". Gere a sua no Banco de Questões, na aba Lista."
+              }).catch(function () { /* cancelou */ });
+            } else {
+              try {
+                downloadListHtml();
+                toast("Compartilhar não está disponível aqui — baixei o HTML da lista para você enviar.");
+              } catch (err) { toast("Não consegui compartilhar nem baixar a lista."); }
+            }
+          });
+          window.addEventListener("beforeprint", syncPrintRoot);
+          if (els.goListFromFilter) {
+            els.goListFromFilter.addEventListener("click", function () {
+              // Leva o filtro atual do Praticar para a lista.
+              listOpts.difficulties = filters.difficulties.slice();
+              listOpts.subjects = filters.subjects.slice();
+              listOpts.modes = filters.modes.slice();
+              listOpts.includeAnnulled = !filters.excludeAnnulled && listOpts.includeAnnulled;
+              if (filters.qty !== "all") listOpts.qty = Number(filters.qty);
+              if (filters.order !== "original") listOpts.order = filters.order;
+              switchView("list");
+            });
+          }
+        }
+        initListControls();
 
         function examQuestions(pack) {
           return state.questions
