@@ -968,6 +968,50 @@
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 50,
    "versao": "9b92d8ec4c2c"
+  },
+  {
+   "id": "caixa-tecnico-bancario-2024",
+   "arquivo": "caixa-tecnico-bancario-2024.json",
+   "nome": "Caixa 2024 — Técnico Bancário Novo",
+   "ano": 2024,
+   "instituicao": "Caixa",
+   "banca": "Cesgranrio",
+   "modalidade": "Concurso — bancário",
+   "questoes": 60,
+   "versao": "c5cdd8966c01"
+  },
+  {
+   "id": "caixa-ti-2024",
+   "arquivo": "caixa-ti-2024.json",
+   "nome": "Caixa 2024 — Técnico Bancário Novo - Tecnologia da Informação",
+   "ano": 2024,
+   "instituicao": "Caixa",
+   "banca": "Cesgranrio",
+   "modalidade": "Concurso — bancário",
+   "questoes": 60,
+   "versao": "ddf4bf6c5a13"
+  },
+  {
+   "id": "bb-agente-comercial-2023",
+   "arquivo": "bb-agente-comercial-2023.json",
+   "nome": "Banco do Brasil 2023 — Agente Comercial",
+   "ano": 2023,
+   "instituicao": "Banco do Brasil",
+   "banca": "Cesgranrio",
+   "modalidade": "Concurso — bancário",
+   "questoes": 70,
+   "versao": "f739d33d0a8b"
+  },
+  {
+   "id": "bb-agente-tecnologia-2023",
+   "arquivo": "bb-agente-tecnologia-2023.json",
+   "nome": "Banco do Brasil 2023 — Agente de Tecnologia",
+   "ano": 2023,
+   "instituicao": "Banco do Brasil",
+   "banca": "Cesgranrio",
+   "modalidade": "Concurso — bancário",
+   "questoes": 70,
+   "versao": "cbbff6c4c7a8"
   }
  ]
 }
