@@ -1012,6 +1012,17 @@
    "modalidade": "Concurso — bancário",
    "questoes": 70,
    "versao": "cbbff6c4c7a8"
+  },
+  {
+   "id": "goianinha-agente-de-endemias-2026",
+   "arquivo": "goianinha-agente-de-endemias-2026.json",
+   "nome": "Prefeitura de Goianinha/RN 2026 — Agente de Endemias",
+   "ano": 2026,
+   "instituicao": "Prefeitura de Goianinha/RN",
+   "banca": "IDIB",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 60,
+   "versao": "c69c91e6c88c"
   }
  ]
 }
