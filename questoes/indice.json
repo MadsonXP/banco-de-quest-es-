@@ -924,6 +924,50 @@
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 40,
    "versao": "c60db224c945"
+  },
+  {
+   "id": "ifpe-tae-ti-2025",
+   "arquivo": "ifpe-tae-ti-2025.json",
+   "nome": "IFPE TAE 2025 — Técnico de Tecnologia da Informação",
+   "ano": 2025,
+   "instituicao": "IFPE",
+   "banca": "FUNCERN",
+   "modalidade": "Concurso — técnico-administrativo",
+   "questoes": 50,
+   "versao": "b21eec80b434"
+  },
+  {
+   "id": "ifpe-tae-manutencao-2025",
+   "arquivo": "ifpe-tae-manutencao-2025.json",
+   "nome": "IFPE TAE 2025 — Técnico de Laboratório – Manutenção e Suporte em Informática",
+   "ano": 2025,
+   "instituicao": "IFPE",
+   "banca": "FUNCERN",
+   "modalidade": "Concurso — técnico-administrativo",
+   "questoes": 50,
+   "versao": "77ba93f521c4"
+  },
+  {
+   "id": "ifpe-tae-redes-2025",
+   "arquivo": "ifpe-tae-redes-2025.json",
+   "nome": "IFPE TAE 2025 — Técnico de Laboratório – Redes de Computadores",
+   "ano": 2025,
+   "instituicao": "IFPE",
+   "banca": "FUNCERN",
+   "modalidade": "Concurso — técnico-administrativo",
+   "questoes": 50,
+   "versao": "fb2bd73966d6"
+  },
+  {
+   "id": "ifpe-tae-lab-ti-2025",
+   "arquivo": "ifpe-tae-lab-ti-2025.json",
+   "nome": "IFPE TAE 2025 — Técnico de Laboratório – Tecnologia da Informação",
+   "ano": 2025,
+   "instituicao": "IFPE",
+   "banca": "FUNCERN",
+   "modalidade": "Concurso — técnico-administrativo",
+   "questoes": 50,
+   "versao": "9b92d8ec4c2c"
   }
  ]
 }
