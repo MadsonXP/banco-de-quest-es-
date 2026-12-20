@@ -693,6 +693,50 @@
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 80,
    "versao": "693b41ba7d0b"
+  },
+  {
+   "id": "espcex-2027",
+   "arquivo": "espcex-2027.json",
+   "nome": "EsPCEx 2027",
+   "ano": 2027,
+   "instituicao": "EsPCEx/Exército",
+   "banca": "Vunesp",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 100,
+   "versao": "85b4f02fa394"
+  },
+  {
+   "id": "espcex-2026",
+   "arquivo": "espcex-2026.json",
+   "nome": "EsPCEx 2026",
+   "ano": 2026,
+   "instituicao": "EsPCEx/Exército",
+   "banca": "Vunesp",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 100,
+   "versao": "a1dda8840190"
+  },
+  {
+   "id": "espcex-2025",
+   "arquivo": "espcex-2025.json",
+   "nome": "EsPCEx 2025",
+   "ano": 2025,
+   "instituicao": "EsPCEx/Exército",
+   "banca": "Vunesp",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 100,
+   "versao": "cc71606e3d9b"
+  },
+  {
+   "id": "espcex-2024",
+   "arquivo": "espcex-2024.json",
+   "nome": "EsPCEx 2024",
+   "ano": 2024,
+   "instituicao": "EsPCEx/Exército",
+   "banca": "Vunesp",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 100,
+   "versao": "9f1bc5111494"
   }
  ]
 }
