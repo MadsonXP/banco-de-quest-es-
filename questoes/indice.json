@@ -792,6 +792,61 @@
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 64,
    "versao": "f56b806920ae"
+  },
+  {
+   "id": "ime-2027",
+   "arquivo": "ime-2027.json",
+   "nome": "IME 2027 — 1ª fase",
+   "ano": 2027,
+   "instituicao": "IME/Exército",
+   "banca": "IME",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 40,
+   "versao": "3ef81d522d8f"
+  },
+  {
+   "id": "ime-2026",
+   "arquivo": "ime-2026.json",
+   "nome": "IME 2026 — 1ª fase",
+   "ano": 2026,
+   "instituicao": "IME/Exército",
+   "banca": "IME",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 40,
+   "versao": "12dc786f447e"
+  },
+  {
+   "id": "ime-2025",
+   "arquivo": "ime-2025.json",
+   "nome": "IME 2025 — 1ª fase",
+   "ano": 2025,
+   "instituicao": "IME/Exército",
+   "banca": "IME",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 40,
+   "versao": "8214ed656eae"
+  },
+  {
+   "id": "ime-2024",
+   "arquivo": "ime-2024.json",
+   "nome": "IME 2024 — 1ª fase",
+   "ano": 2024,
+   "instituicao": "IME/Exército",
+   "banca": "IME",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 40,
+   "versao": "7051a579ddea"
+  },
+  {
+   "id": "ime-2023",
+   "arquivo": "ime-2023.json",
+   "nome": "IME 2023 — 1ª fase",
+   "ano": 2023,
+   "instituicao": "IME/Exército",
+   "banca": "IME",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 40,
+   "versao": "e10ead13f43c"
   }
  ]
 }
