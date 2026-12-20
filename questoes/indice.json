@@ -847,6 +847,61 @@
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 40,
    "versao": "e10ead13f43c"
+  },
+  {
+   "id": "ita-2027",
+   "arquivo": "ita-2027.json",
+   "nome": "ITA 2027 — 1ª fase",
+   "ano": 2027,
+   "instituicao": "ITA/FAB",
+   "banca": "ITA",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 48,
+   "versao": "9fde2686ecf4"
+  },
+  {
+   "id": "ita-2026",
+   "arquivo": "ita-2026.json",
+   "nome": "ITA 2026 — 1ª fase",
+   "ano": 2026,
+   "instituicao": "ITA/FAB",
+   "banca": "ITA",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 48,
+   "versao": "5b5ce475603f"
+  },
+  {
+   "id": "ita-2025",
+   "arquivo": "ita-2025.json",
+   "nome": "ITA 2025 — 1ª fase",
+   "ano": 2025,
+   "instituicao": "ITA/FAB",
+   "banca": "ITA",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 48,
+   "versao": "aea935a2f912"
+  },
+  {
+   "id": "ita-2024",
+   "arquivo": "ita-2024.json",
+   "nome": "ITA 2024 — 1ª fase",
+   "ano": 2024,
+   "instituicao": "ITA/FAB",
+   "banca": "ITA",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 48,
+   "versao": "eba59efb321a"
+  },
+  {
+   "id": "ita-2023",
+   "arquivo": "ita-2023.json",
+   "nome": "ITA 2023 — 1ª fase",
+   "ano": 2023,
+   "instituicao": "ITA/FAB",
+   "banca": "ITA",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 48,
+   "versao": "7e8a67524cce"
   }
  ]
 }
