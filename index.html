@@ -1438,6 +1438,102 @@
           }
           return null;
         }
+        // Questões repetidas entre provas (bloco comum de cargos da
+        // mesma prefeitura/concurso): nos Simulados cada prova continua
+        // independente e fiel, com seu histórico/pausa/resultado — fazer
+        // num cargo NÃO marca a questão como feita no simulado do outro.
+        // Só nas questões avulsas (Praticar) a mesma questão aparece uma
+        // vez só, identificada por uma impressão digital do conteúdo:
+        // matéria + enunciado + alternativas (sem depender da ordem
+        // delas) + texto da alternativa correta (ou anulada). Nada muda
+        // no formato dos pacotes nem no save: a tentativa continua
+        // registrada na cópia respondida, e a Situação das avulsas lê a
+        // tentativa mais recente entre todas as cópias idênticas.
+        var fingerprintByQuestionId = {};
+        var questionsVersion = 0;
+        var attemptFingerprintCache = { attempts: null, length: -1, version: -1, byFingerprint: {} };
+        function fingerprintText(value) {
+          return normalizeText(value)
+            .replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'")
+            .replace(/[\u2013\u2014]/g, "-")
+            .replace(/\s+([.,;:!?%\)\]])/g, "$1")
+            .replace(/([\(\[])\s+/g, "$1");
+        }
+        function questionFingerprint(q) {
+          var options = (q.options || []).map(function (option) {
+            return fingerprintText(optionText(option));
+          }).sort();
+          var correct = isAnnulled(q) ? "anulada"
+            : (typeof q.answer === "number" && q.options && q.options[q.answer] != null
+              ? fingerprintText(optionText(q.options[q.answer])) : "");
+          return JSON.stringify([
+            fingerprintText(q.subject), fingerprintText(q.text), options, correct
+          ]);
+        }
+        function indexQuestionFingerprints() {
+          fingerprintByQuestionId = {};
+          state.questions.forEach(function (q) {
+            q._fp = questionFingerprint(q);
+            fingerprintByQuestionId[q.id] = q._fp;
+          });
+          questionsVersion++;
+        }
+        // Mantém a primeira cópia de cada questão idêntica, na ordem da
+        // lista recebida (a deduplicação acontece depois dos filtros,
+        // então filtrar por uma prova mostra a cópia daquela prova).
+        function dedupeQuestions(list) {
+          var seen = {}, out = [];
+          list.forEach(function (q) {
+            var key = q._fp || ("id:" + q.id);
+            if (seen[key]) return;
+            seen[key] = true;
+            out.push(q);
+          });
+          return out;
+        }
+        function latestAttemptByFingerprint() {
+          var cache = attemptFingerprintCache;
+          if (cache.attempts === state.attempts &&
+              cache.length === state.attempts.length &&
+              cache.version === questionsVersion) {
+            return cache.byFingerprint;
+          }
+          var byFingerprint = {};
+          state.attempts.forEach(function (attempt) {
+            var fp = fingerprintByQuestionId[attempt.questionId];
+            if (fp) byFingerprint[fp] = attempt;
+          });
+          attemptFingerprintCache = {
+            attempts: state.attempts, length: state.attempts.length,
+            version: questionsVersion, byFingerprint: byFingerprint
+          };
+          return byFingerprint;
+        }
+        // Situação da questão avulsa: vale a tentativa mais recente em
+        // qualquer cópia idêntica (prática ou simulado de outro cargo),
+        // para ela não voltar como "não feita" nas avulsas. Isso não
+        // escreve nada nos simulados dos outros cargos.
+        function latestSharedAttempt(q) {
+          if (!q) return null;
+          if (!q._fp) return latestAttempt(q.id);
+          return latestAttemptByFingerprint()[q._fp] || null;
+        }
+        function answeredQuestionCount() {
+          var seen = {}, count = 0;
+          state.attempts.forEach(function (attempt) {
+            var key = fingerprintByQuestionId[attempt.questionId] || ("id:" + attempt.questionId);
+            if (seen[key]) return;
+            seen[key] = true;
+            count++;
+          });
+          return count;
+        }
+        function reviewQuestionCount() {
+          return dedupeQuestions(state.questions.filter(function (q) {
+            var latest = latestSharedAttempt(q);
+            return latest && !latest.correct;
+          })).length;
+        }
         function toast(message) {
           els.toast.textContent = message;
           els.toast.classList.add("show");
@@ -1600,6 +1696,7 @@
           loadedPacks = packs;
           state.questions = questions;
           state.texts = texts;
+          indexQuestionFingerprints();
         }
         function showPackLoading(title, text, done, total, retry) {
           els.packLoadingTitle.textContent = title;
@@ -1908,26 +2005,25 @@
         }
 
         function renderStats() {
-          var answeredIds = unique(state.attempts.map(function (a) { return a.questionId; }));
           var correct = state.attempts.filter(function (a) { return a.correct; }).length;
-          var review = state.questions.filter(function (q) {
-            var latest = latestAttempt(q.id);
-            return latest && !latest.correct;
-          }).length;
           els.statQuestions.textContent = state.questions.length;
-          els.statAnswered.textContent = answeredIds.length;
+          els.statAnswered.textContent = answeredQuestionCount();
           els.statAccuracy.textContent = state.attempts.length ? Math.round(correct / state.attempts.length * 100) + "%" : "—";
-          els.statReview.textContent = review;
+          els.statReview.textContent = reviewQuestionCount();
         }
 
-        function countWhere(fn) { return state.questions.filter(fn).length; }
+        // Contadores do Praticar contam a questão repetida entre
+        // provas uma vez só, igual à lista de encontradas.
+        function countWhere(fn) {
+          return dedupeQuestions(state.questions.filter(fn)).length;
+        }
         function chipHtml(value, label, count, pressed, extra, attrs) {
           return '<button class="fchip" type="button" data-value="' + esc(value) + '" ' + (attrs || "") +
             ' aria-pressed="' + (pressed ? "true" : "false") + '">' +
             (extra || "") + "<span>" + esc(label) + '</span><span class="n">' + count + "</span></button>";
         }
         function modeMatches(q, modeValue) {
-          var latest = latestAttempt(q.id);
+          var latest = latestSharedAttempt(q);
           if (modeValue === "new") return !latest;
           if (modeValue === "wrong") return !!latest && !latest.correct;
           if (modeValue === "correct") return !!latest && latest.correct;
@@ -2169,7 +2265,12 @@
           return true;
         }
         function filteredQuestions() {
-          return state.questions.filter(function (q) { return passesFilters(q, null); });
+          // Deduplica depois de filtrar: com filtro de prova, fica a
+          // cópia daquela prova; sem filtro (ou com vários cargos),
+          // a questão comum aparece uma vez só nas avulsas.
+          return dedupeQuestions(state.questions.filter(function (q) {
+            return passesFilters(q, null);
+          }));
         }
 
         var COMBO_FIELDS = ["subject", "topic", "pack", "year", "institution"];
@@ -2188,7 +2289,9 @@
         }
         function comboOptions(field) {
           var base = state.questions.filter(function (q) { return passesFilters(q, field); });
-          function countWhereOption(fn) { return base.filter(fn).length; }
+          function countWhereOption(fn) {
+            return dedupeQuestions(base.filter(fn)).length;
+          }
           if (field === "subject") {
             return allSubjects().map(function (subject) {
               return {
@@ -2303,12 +2406,16 @@
           // Contagem de cada nó (ele + descendentes) respeitando os
           // outros campos, sem o próprio campo Assunto se filtrar.
           var counts = {};
+          var countedInNode = {};
           state.questions.forEach(function (q) {
             if (!passesFilters(q, "topic")) return;
             var path = topicPathOf(q);
             if (!q.subject || !path.length) return;
             for (var d = 1; d <= path.length; d++) {
               var k = topicNodeKey(q.subject, path.slice(0, d));
+              var seenKey = k + "\n" + (q._fp || ("id:" + q.id));
+              if (countedInNode[seenKey]) continue;
+              countedInNode[seenKey] = true;
               counts[k] = (counts[k] || 0) + 1;
             }
           });
@@ -2568,6 +2675,9 @@
         }
         function updateFilterSummary() {
           var found = filteredQuestions();
+          var repeatedCopies = state.questions.filter(function (q) {
+            return passesFilters(q, null);
+          }).length - found.length;
           els.filterCount.textContent = found.length;
           var sessionSize = filters.qty === "all" ? found.length : Math.min(Number(filters.qty), found.length);
           var pageCount = Math.max(1, Math.ceil(sessionSize / 10));
@@ -2580,7 +2690,11 @@
           } else {
             els.filterSummary.innerHTML = "<strong>" + found.length + (found.length === 1 ? " questão encontrada" : " questões encontradas") +
               "</strong> — a prática terá <strong>" + sessionSize + (sessionSize === 1 ? " questão" : " questões") + "</strong>" +
-              orderNote + paging + ".";
+              orderNote + paging + "." +
+              (repeatedCopies > 0
+                ? " Questões repetidas entre provas aparecem uma vez só aqui (" +
+                  repeatedCopies + (repeatedCopies === 1 ? " cópia a menos" : " cópias a menos") + ")."
+                : "");
           }
           els.startSession.disabled = !found.length;
           els.startSession.textContent = found.length ? "Praticar com este filtro (" + sessionSize + ")" : "Praticar com este filtro";
@@ -2852,7 +2966,7 @@
             wrongIds: [],
             backupDone: false,
             priorStatus: list.map(function (q) {
-              var latest = latestAttempt(q.id);
+              var latest = latestSharedAttempt(q);
               return latest ? (latest.correct ? "correct" : "wrong") : "new";
             })
           };
@@ -3836,12 +3950,9 @@
             }).join("");
           }
 
-          var answered = unique(state.attempts.map(function (a) { return a.questionId; })).length;
+          var answered = answeredQuestionCount();
           var correctTotal = state.attempts.filter(function (a) { return a.correct; }).length;
-          var review = state.questions.filter(function (q) {
-            var latest = latestAttempt(q.id);
-            return latest && !latest.correct;
-          }).length;
+          var review = reviewQuestionCount();
           els.journeySummary.innerHTML = state.attempts.length
             ? "Você já fez <strong>" + state.attempts.length + " tentativas</strong> em <strong>" + answered + " questões</strong>, com <strong>" + Math.round(correctTotal / state.attempts.length * 100) + "% de acerto</strong>. " + (review ? "Há <strong>" + review + "</strong> questão(ões) esperando revisão." : "Nenhum erro pendente agora. Bom sinal!")
             : "Ainda não há tentativas registradas. Comece com uma sessão curta: cinco questões já mostram o caminho.";
