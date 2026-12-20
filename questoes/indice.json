@@ -1122,6 +1122,138 @@
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
    "versao": "f81ec1473ec4"
+  },
+  {
+   "id": "equador-auxiliar-administrativo-2026",
+   "arquivo": "equador-auxiliar-administrativo-2026.json",
+   "nome": "Prefeitura de Equador/RN 2026 — Auxiliar Administrativo",
+   "ano": 2026,
+   "instituicao": "Prefeitura de Equador/RN",
+   "banca": "FUNCERN",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 30,
+   "versao": "169e5c7d1bba"
+  },
+  {
+   "id": "equador-orientador-social-2026",
+   "arquivo": "equador-orientador-social-2026.json",
+   "nome": "Prefeitura de Equador/RN 2026 — Orientador Social",
+   "ano": 2026,
+   "instituicao": "Prefeitura de Equador/RN",
+   "banca": "FUNCERN",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 30,
+   "versao": "f4ecbab636f1"
+  },
+  {
+   "id": "equador-tecnico-de-enfermagem-2026",
+   "arquivo": "equador-tecnico-de-enfermagem-2026.json",
+   "nome": "Prefeitura de Equador/RN 2026 — Técnico de Enfermagem",
+   "ano": 2026,
+   "instituicao": "Prefeitura de Equador/RN",
+   "banca": "FUNCERN",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 30,
+   "versao": "8cd344b934a8"
+  },
+  {
+   "id": "parnamirim-guarda-2024",
+   "arquivo": "parnamirim-guarda-2024.json",
+   "nome": "Prefeitura de Parnamirim/RN 2024 — Guarda Municipal",
+   "ano": 2024,
+   "instituicao": "Prefeitura de Parnamirim/RN",
+   "banca": "FUNCERN",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 50,
+   "versao": "6c8414486c2a"
+  },
+  {
+   "id": "pau-dos-ferros-agente-comunitario-de-saude-2023",
+   "arquivo": "pau-dos-ferros-agente-comunitario-de-saude-2023.json",
+   "nome": "Prefeitura de Pau dos Ferros/RN 2023 — Agente Comunitário de Saúde",
+   "ano": 2023,
+   "instituicao": "Prefeitura de Pau dos Ferros/RN",
+   "banca": "COMPERVE/UFRN",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 40,
+   "versao": "0a1c4022dbb7"
+  },
+  {
+   "id": "pau-dos-ferros-agente-de-gestao-de-residuos-solidos-2023",
+   "arquivo": "pau-dos-ferros-agente-de-gestao-de-residuos-solidos-2023.json",
+   "nome": "Prefeitura de Pau dos Ferros/RN 2023 — Agente de Gestão de Resíduos Sólidos",
+   "ano": 2023,
+   "instituicao": "Prefeitura de Pau dos Ferros/RN",
+   "banca": "COMPERVE/UFRN",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 40,
+   "versao": "0fda506a7e16"
+  },
+  {
+   "id": "pau-dos-ferros-agente-de-transito-2023",
+   "arquivo": "pau-dos-ferros-agente-de-transito-2023.json",
+   "nome": "Prefeitura de Pau dos Ferros/RN 2023 — Agente de Trânsito",
+   "ano": 2023,
+   "instituicao": "Prefeitura de Pau dos Ferros/RN",
+   "banca": "COMPERVE/UFRN",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 40,
+   "versao": "0b8cc9f905b7"
+  },
+  {
+   "id": "pau-dos-ferros-assistente-administrativo-2023",
+   "arquivo": "pau-dos-ferros-assistente-administrativo-2023.json",
+   "nome": "Prefeitura de Pau dos Ferros/RN 2023 — Assistente Administrativo",
+   "ano": 2023,
+   "instituicao": "Prefeitura de Pau dos Ferros/RN",
+   "banca": "COMPERVE/UFRN",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 40,
+   "versao": "7aecdfc1f3f5"
+  },
+  {
+   "id": "pau-dos-ferros-fiscal-de-obras-2023",
+   "arquivo": "pau-dos-ferros-fiscal-de-obras-2023.json",
+   "nome": "Prefeitura de Pau dos Ferros/RN 2023 — Fiscal de Obras",
+   "ano": 2023,
+   "instituicao": "Prefeitura de Pau dos Ferros/RN",
+   "banca": "COMPERVE/UFRN",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 40,
+   "versao": "6a13cf185463"
+  },
+  {
+   "id": "pau-dos-ferros-fiscal-de-servicos-urbanos-2023",
+   "arquivo": "pau-dos-ferros-fiscal-de-servicos-urbanos-2023.json",
+   "nome": "Prefeitura de Pau dos Ferros/RN 2023 — Fiscal de Serviços Urbanos",
+   "ano": 2023,
+   "instituicao": "Prefeitura de Pau dos Ferros/RN",
+   "banca": "COMPERVE/UFRN",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 40,
+   "versao": "0e2924f920b2"
+  },
+  {
+   "id": "pau-dos-ferros-tecnico-de-nivel-medio-2023",
+   "arquivo": "pau-dos-ferros-tecnico-de-nivel-medio-2023.json",
+   "nome": "Prefeitura de Pau dos Ferros/RN 2023 — Técnico de Nível Médio (Secretaria de Desenvolvimento Social)",
+   "ano": 2023,
+   "instituicao": "Prefeitura de Pau dos Ferros/RN",
+   "banca": "COMPERVE/UFRN",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 40,
+   "versao": "4947a0ceb28f"
+  },
+  {
+   "id": "pau-dos-ferros-tecnico-em-guia-de-turismo-2023",
+   "arquivo": "pau-dos-ferros-tecnico-em-guia-de-turismo-2023.json",
+   "nome": "Prefeitura de Pau dos Ferros/RN 2023 — Técnico em Guia de Turismo",
+   "ano": 2023,
+   "instituicao": "Prefeitura de Pau dos Ferros/RN",
+   "banca": "COMPERVE/UFRN",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 40,
+   "versao": "a44c9a18112c"
   }
  ]
 }
