@@ -1804,6 +1804,127 @@
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
    "versao": "c598a669578b"
+  },
+  {
+   "id": "ceara-mirim-guarda-municipal-2024",
+   "arquivo": "ceara-mirim-guarda-municipal-2024.json",
+   "nome": "Prefeitura de Ceará-Mirim/RN 2024 — Guarda Municipal",
+   "ano": 2024,
+   "instituicao": "Prefeitura de Ceará-Mirim/RN",
+   "banca": "IDIB",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 50,
+   "versao": "80cf2d526293"
+  },
+  {
+   "id": "correios-carteiro-2024",
+   "arquivo": "correios-carteiro-2024.json",
+   "nome": "Correios 2024 — Carteiro",
+   "ano": 2024,
+   "instituicao": "Correios",
+   "banca": "IBFC",
+   "modalidade": "Concurso — técnico-administrativo",
+   "questoes": 50,
+   "versao": "c3b8433bdbcd"
+  },
+  {
+   "id": "ibge-apm-2026",
+   "arquivo": "ibge-apm-2026.json",
+   "nome": "IBGE 2026 — Agente de Pesquisas e Mapeamento (APM)",
+   "ano": 2026,
+   "instituicao": "IBGE",
+   "banca": "FGV",
+   "modalidade": "Concurso — técnico-administrativo",
+   "questoes": 60,
+   "versao": "367f7f5f40e6"
+  },
+  {
+   "id": "ibge-supervisor-2026",
+   "arquivo": "ibge-supervisor-2026.json",
+   "nome": "IBGE 2026 — Supervisor de Coleta e Qualidade (SCQ)",
+   "ano": 2026,
+   "instituicao": "IBGE",
+   "banca": "FGV",
+   "modalidade": "Concurso — técnico-administrativo",
+   "questoes": 60,
+   "versao": "6420b7d4b55d"
+  },
+  {
+   "id": "lagoa-de-pedras-auxiliar-administrativo-2026",
+   "arquivo": "lagoa-de-pedras-auxiliar-administrativo-2026.json",
+   "nome": "Prefeitura de Lagoa de Pedras/RN 2026 — Auxiliar Administrativo",
+   "ano": 2026,
+   "instituicao": "Prefeitura de Lagoa de Pedras/RN",
+   "banca": "FUNCERN",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 30,
+   "versao": "426b81eab73b"
+  },
+  {
+   "id": "lagoa-de-pedras-ensino-fundamental-2026",
+   "arquivo": "lagoa-de-pedras-ensino-fundamental-2026.json",
+   "nome": "Prefeitura de Lagoa de Pedras/RN 2026 — Ensino Fundamental (ASG, Merendeira, Motorista, Vigia, Coveiro, Operador de Máquinas e Tratorista)",
+   "ano": 2026,
+   "instituicao": "Prefeitura de Lagoa de Pedras/RN",
+   "banca": "FUNCERN",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 30,
+   "versao": "6b72f00d5e00"
+  },
+  {
+   "id": "lagoa-de-pedras-tecnico-de-enfermagem-2026",
+   "arquivo": "lagoa-de-pedras-tecnico-de-enfermagem-2026.json",
+   "nome": "Prefeitura de Lagoa de Pedras/RN 2026 — Técnico de Enfermagem",
+   "ano": 2026,
+   "instituicao": "Prefeitura de Lagoa de Pedras/RN",
+   "banca": "FUNCERN",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 30,
+   "versao": "3adafc883189"
+  },
+  {
+   "id": "poco-dantas-agente-administrativo-2026",
+   "arquivo": "poco-dantas-agente-administrativo-2026.json",
+   "nome": "Prefeitura de Poço Dantas/PB 2026 — Agente Administrativo",
+   "ano": 2026,
+   "instituicao": "Prefeitura de Poço Dantas/PB",
+   "banca": "IGECAP",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 40,
+   "versao": "149a5b6735ee"
+  },
+  {
+   "id": "poco-dantas-agente-de-combate-as-endemias-2026",
+   "arquivo": "poco-dantas-agente-de-combate-as-endemias-2026.json",
+   "nome": "Prefeitura de Poço Dantas/PB 2026 — Agente de Combate às Endemias",
+   "ano": 2026,
+   "instituicao": "Prefeitura de Poço Dantas/PB",
+   "banca": "IGECAP",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 40,
+   "versao": "f67349a18aac"
+  },
+  {
+   "id": "poco-dantas-auxiliar-de-saude-bucal-2026",
+   "arquivo": "poco-dantas-auxiliar-de-saude-bucal-2026.json",
+   "nome": "Prefeitura de Poço Dantas/PB 2026 — Auxiliar de Saúde Bucal",
+   "ano": 2026,
+   "instituicao": "Prefeitura de Poço Dantas/PB",
+   "banca": "IGECAP",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 40,
+   "versao": "6880b587fa6e"
+  },
+  {
+   "id": "poco-dantas-tecnico-em-enfermagem-2026",
+   "arquivo": "poco-dantas-tecnico-em-enfermagem-2026.json",
+   "nome": "Prefeitura de Poço Dantas/PB 2026 — Técnico em Enfermagem",
+   "ano": 2026,
+   "instituicao": "Prefeitura de Poço Dantas/PB",
+   "banca": "IGECAP",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 40,
+   "versao": "a2e1abfe7506"
   }
  ]
 }
