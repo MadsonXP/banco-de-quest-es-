@@ -11,4 +11,4 @@ Questões novas chegam pelo botão **Atualizar** dentro do app, sem precisar bai
 
 ## Licença
 
-© 2026 Madson Ramalho. Todos os direitos reservados — código e organização do BanQuest não podem ser copiados, revendidos ou usados comercialmente sem autorização. As questões pertencem às instituições/bancas dos respectivos concursos.
+© 2026 Madson Ramalho, licença **CC BY-NC 4.0**: pode copiar, compartilhar e adaptar para estudo, com crédito — **não pode vender** nem usar comercialmente sem autorização. As questões pertencem às instituições/bancas dos respectivos concursos.
