@@ -1023,6 +1023,105 @@
    "modalidade": "Concurso — prefeitura",
    "questoes": 60,
    "versao": "c69c91e6c88c"
+  },
+  {
+   "id": "guarabira-agente-administrativo-2026",
+   "arquivo": "guarabira-agente-administrativo-2026.json",
+   "nome": "Prefeitura de Guarabira/PB 2026 — Agente Administrativo",
+   "ano": 2026,
+   "instituicao": "Prefeitura de Guarabira/PB",
+   "banca": "CPCON/UEPB",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 40,
+   "versao": "3c28e57c14fc"
+  },
+  {
+   "id": "guarabira-agente-de-transito-2026",
+   "arquivo": "guarabira-agente-de-transito-2026.json",
+   "nome": "Prefeitura de Guarabira/PB 2026 — Agente de Trânsito",
+   "ano": 2026,
+   "instituicao": "Prefeitura de Guarabira/PB",
+   "banca": "CPCON/UEPB",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 40,
+   "versao": "636af544054e"
+  },
+  {
+   "id": "guarabira-educador-social-2026",
+   "arquivo": "guarabira-educador-social-2026.json",
+   "nome": "Prefeitura de Guarabira/PB 2026 — Educador Social",
+   "ano": 2026,
+   "instituicao": "Prefeitura de Guarabira/PB",
+   "banca": "CPCON/UEPB",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 40,
+   "versao": "85fa42546065"
+  },
+  {
+   "id": "guarabira-fiscal-de-obras-2026",
+   "arquivo": "guarabira-fiscal-de-obras-2026.json",
+   "nome": "Prefeitura de Guarabira/PB 2026 — Fiscal de Obras",
+   "ano": 2026,
+   "instituicao": "Prefeitura de Guarabira/PB",
+   "banca": "CPCON/UEPB",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 40,
+   "versao": "834f6d84be22"
+  },
+  {
+   "id": "guarabira-programador-2026",
+   "arquivo": "guarabira-programador-2026.json",
+   "nome": "Prefeitura de Guarabira/PB 2026 — Programador",
+   "ano": 2026,
+   "instituicao": "Prefeitura de Guarabira/PB",
+   "banca": "CPCON/UEPB",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 40,
+   "versao": "db89df85a3be"
+  },
+  {
+   "id": "guarabira-tecnico-em-informatica-2026",
+   "arquivo": "guarabira-tecnico-em-informatica-2026.json",
+   "nome": "Prefeitura de Guarabira/PB 2026 — Técnico em Informática — Manutenção e Instalação",
+   "ano": 2026,
+   "instituicao": "Prefeitura de Guarabira/PB",
+   "banca": "CPCON/UEPB",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 40,
+   "versao": "e583f15df486"
+  },
+  {
+   "id": "junco-do-serido-agente-administrativo-2023",
+   "arquivo": "junco-do-serido-agente-administrativo-2023.json",
+   "nome": "Prefeitura de Junco do Seridó/PB 2023 — Agente Administrativo",
+   "ano": 2023,
+   "instituicao": "Prefeitura de Junco do Seridó/PB",
+   "banca": "FUNCERN",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 30,
+   "versao": "cbadc345f57e"
+  },
+  {
+   "id": "junco-do-serido-agente-comunitario-de-saude-2023",
+   "arquivo": "junco-do-serido-agente-comunitario-de-saude-2023.json",
+   "nome": "Prefeitura de Junco do Seridó/PB 2023 — Agente Comunitário de Saúde",
+   "ano": 2023,
+   "instituicao": "Prefeitura de Junco do Seridó/PB",
+   "banca": "FUNCERN",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 30,
+   "versao": "3bfaf19d8d21"
+  },
+  {
+   "id": "junco-do-serido-auxiliar-de-infraestrutura-2023",
+   "arquivo": "junco-do-serido-auxiliar-de-infraestrutura-2023.json",
+   "nome": "Prefeitura de Junco do Seridó/PB 2023 — Auxiliar de Infraestrutura (Fundamental + CNH B e D)",
+   "ano": 2023,
+   "instituicao": "Prefeitura de Junco do Seridó/PB",
+   "banca": "FUNCERN",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 30,
+   "versao": "f81ec1473ec4"
   }
  ]
 }
