@@ -889,8 +889,8 @@
    "instituicao": "ITA/FAB",
    "banca": "ITA",
    "modalidade": "Militar — desafio (nível médio)",
-   "questoes": 48,
-   "versao": "eba59efb321a"
+   "questoes": 60,
+   "versao": "d573526d0cee"
   },
   {
    "id": "ita-2023",
@@ -900,8 +900,8 @@
    "instituicao": "ITA/FAB",
    "banca": "ITA",
    "modalidade": "Militar — desafio (nível médio)",
-   "questoes": 48,
-   "versao": "7e8a67524cce"
+   "questoes": 60,
+   "versao": "864c1b381dc3"
   }
  ]
 }
