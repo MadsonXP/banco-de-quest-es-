@@ -262,6 +262,11 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public int versaoApp() {
+            return 2;
+        }
+
+        @JavascriptInterface
         public void atualizar() {
             runOnUiThread(() -> updateApp());
         }
