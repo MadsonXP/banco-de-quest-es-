@@ -902,6 +902,28 @@
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 60,
    "versao": "864c1b381dc3"
+  },
+  {
+   "id": "ifrn-tae-ti-2023",
+   "arquivo": "ifrn-tae-ti-2023.json",
+   "nome": "IFRN TAE 2023 — Técnico de Tecnologia da Informação",
+   "ano": 2023,
+   "instituicao": "IFRN",
+   "banca": "FUNCERN",
+   "modalidade": "Concurso — técnico-administrativo",
+   "questoes": 40,
+   "versao": "d8b4e0d480e1"
+  },
+  {
+   "id": "ifrn-tae-assistente-administracao-2023",
+   "arquivo": "ifrn-tae-assistente-administracao-2023.json",
+   "nome": "IFRN TAE 2023 — Assistente em Administração",
+   "ano": 2023,
+   "instituicao": "IFRN",
+   "banca": "FUNCERN",
+   "modalidade": "Concurso — técnico-administrativo",
+   "questoes": 40,
+   "versao": "c60db224c945"
   }
  ]
 }
