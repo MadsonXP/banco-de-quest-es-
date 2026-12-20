@@ -1254,6 +1254,61 @@
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
    "versao": "a44c9a18112c"
+  },
+  {
+   "id": "carnauba-dos-dantas-auxiliar-de-saude-bucal-2024",
+   "arquivo": "carnauba-dos-dantas-auxiliar-de-saude-bucal-2024.json",
+   "nome": "Prefeitura de Carnaúba dos Dantas/RN 2024 — Auxiliar de Saúde Bucal",
+   "ano": 2024,
+   "instituicao": "Prefeitura de Carnaúba dos Dantas/RN",
+   "banca": "FUNCERN",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 30,
+   "versao": "c888e288e9a9"
+  },
+  {
+   "id": "currais-novos-auxiliar-de-saude-bucal-2024",
+   "arquivo": "currais-novos-auxiliar-de-saude-bucal-2024.json",
+   "nome": "Prefeitura de Currais Novos/RN 2024 — Auxiliar de Saúde Bucal",
+   "ano": 2024,
+   "instituicao": "Prefeitura de Currais Novos/RN",
+   "banca": "FUNCERN",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 30,
+   "versao": "92c529125c1b"
+  },
+  {
+   "id": "guarabira-auxiliar-de-saude-bucal-2026",
+   "arquivo": "guarabira-auxiliar-de-saude-bucal-2026.json",
+   "nome": "Prefeitura de Guarabira/PB 2026 — Auxiliar de Saúde Bucal",
+   "ano": 2026,
+   "instituicao": "Prefeitura de Guarabira/PB",
+   "banca": "CPCON/UEPB",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 40,
+   "versao": "4c9fe6680e8c"
+  },
+  {
+   "id": "mataraca-auxiliar-de-saude-bucal-2025",
+   "arquivo": "mataraca-auxiliar-de-saude-bucal-2025.json",
+   "nome": "Prefeitura de Mataraca/PB 2025 — Auxiliar de Saúde Bucal",
+   "ano": 2025,
+   "instituicao": "Prefeitura de Mataraca/PB",
+   "banca": "CPCON/UEPB",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 40,
+   "versao": "486f824cb709"
+  },
+  {
+   "id": "olivedos-auxiliar-de-saude-bucal-2025",
+   "arquivo": "olivedos-auxiliar-de-saude-bucal-2025.json",
+   "nome": "Prefeitura de Olivedos/PB 2025 — Auxiliar de Saúde Bucal",
+   "ano": 2025,
+   "instituicao": "Prefeitura de Olivedos/PB",
+   "banca": "CPCON/UEPB",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 40,
+   "versao": "6a1c03bd6923"
   }
  ]
 }
