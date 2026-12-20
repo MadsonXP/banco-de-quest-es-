@@ -841,7 +841,6 @@
         width: 86px; border: 1px solid var(--line); border-radius: 12px;
         background: var(--surface); color: var(--ink); padding: 10px 12px; font-weight: 800;
       }
-      .list-subjects { max-height: 168px; overflow-y: auto; overscroll-behavior: contain; padding: 2px; }
       .list-toggles { display: grid; gap: 4px; }
       .list-toggle {
         display: flex; align-items: center; justify-content: space-between; gap: 14px;
@@ -883,7 +882,7 @@
       .sheet-name { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 14px; font-size: .94rem; }
       .sheet-name .fill { flex: 1 1 220px; border-bottom: 1.5px solid #9db4aa; min-height: 1.35em; }
       .sheet-name .fill.date { flex: 0 1 150px; }
-      .sheet-q { padding: 18px 0 16px; border-bottom: 1px solid #dde7e1; break-inside: avoid; }
+      .sheet-q { padding: 22px 0 20px; border-bottom: 1px solid #dde7e1; break-inside: avoid; }
       .sheet-q:last-of-type { border-bottom: 0; }
       .sheet-q-head { display: flex; gap: 11px; align-items: flex-start; }
       .sheet-q-num {
@@ -902,21 +901,20 @@
       .sheet .q-table th, .sheet .q-table td { border-color: #c9d8d0; }
       .sheet .q-table th { background: #eef4f1; }
       .sheet-text { margin: 12px 0 14px; font-size: 1.04rem; font-weight: 650; white-space: pre-wrap; }
-      .sheet-figure { margin: 12px 0; text-align: center; }
-      .sheet-figure img { max-width: 100%; max-height: 340px; border: 1px solid #d5e2db; border-radius: 10px; background: #fff; }
-      .sheet-figure figcaption { color: #5d6f68; font-size: .85rem; margin-top: 6px; }
-      .sheet-options { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+      .sheet-figure { margin: 14px 0; text-align: center; }
+      /* Imagem inteira, sem corte: largura até a folha, altura livre
+         na proporção original — usa o espaço que precisar. */
+      .sheet-figure img { display: block; margin: 0 auto; width: auto; height: auto; max-width: 100%; object-fit: contain; border: 1px solid #d5e2db; border-radius: 10px; background: #fff; }
+      .sheet-figure figcaption { color: #5d6f68; font-size: .85rem; margin-top: 8px; }
+      .sheet-options { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
       .sheet-options li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; }
       .sheet-options .letter {
         width: 30px; height: 30px; display: grid; place-items: center;
         border: 1.5px solid #0d6b57; border-radius: 50%; color: #084c3e; font-weight: 900; font-size: .9rem;
       }
       .sheet-options .opt-body { padding-top: 3px; min-width: 0; }
-      .sheet-options img { display: block; max-width: 100%; max-height: 160px; border-radius: 8px; margin-top: 6px; }
-      .sheet-answer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 14px; color: #4c5d55; font-size: .9rem; font-weight: 750; }
-      .sheet-bubble { display: inline-flex; align-items: center; gap: 5px; }
-      .sheet-bubble i { width: 17px; height: 17px; border: 1.6px solid #7d948a; border-radius: 50%; display: inline-block; }
-      .sheet-scratch { margin-top: 12px; display: grid; gap: 22px; }
+      .sheet-options img { display: block; width: auto; height: auto; max-width: 100%; object-fit: contain; border-radius: 8px; margin-top: 8px; }
+      .sheet-scratch { margin-top: 14px; display: grid; gap: 24px; }
       .sheet-scratch i { display: block; border-bottom: 1px solid #c9d8d0; }
       .sheet-source { margin-top: 12px; color: #7d8f86; font-size: .8rem; }
       .sheet-key { break-before: page; page-break-before: always; padding-top: 8px; }
@@ -938,7 +936,9 @@
         #printRoot { display: block !important; }
         .sheet { box-shadow: none; border-radius: 0; padding: 0; font-size: 10.6pt; }
         .sheet-q { break-inside: avoid; }
-        .sheet-figure img { max-height: 78mm; }
+        /* Na impressão a imagem encolhe na proporção se for maior que
+           a página — nunca corta. */
+        .sheet-figure img, .sheet-options img { max-height: 230mm; }
         a { color: inherit; text-decoration: none; }
       }
     </style>
@@ -1212,7 +1212,7 @@
         <section id="view-list" class="view" aria-labelledby="listTitle">
           <div class="panel">
             <h2 id="listTitle">Lista de exercícios pra imprimir</h2>
-            <p class="muted" style="margin:0">Monte a lista do seu jeito — por exemplo, <strong>15 questões fáceis e médias</strong> — confira a prévia da folha e toque em <strong>Imprimir / Salvar PDF</strong>. O gabarito vai numa página separada, no final. Assunto, prova, ano, banca e palavra-chave que estiverem no filtro do <strong>Praticar</strong> também valem aqui.</p>
+            <p class="muted" style="margin:0">Monte a lista do seu jeito — por exemplo, <strong>15 questões fáceis e médias</strong> de um assunto — confira a prévia da folha e toque em <strong>Imprimir / Salvar PDF</strong>. O gabarito vai numa página separada, no final. Prova, ano, banca e palavra-chave que estiverem no filtro do <strong>Praticar</strong> também valem aqui.</p>
             <div class="list-builder" style="margin-top:20px">
               <div class="list-grid">
                 <div class="field-block">
@@ -1228,9 +1228,27 @@
                   <span class="field-label" id="listDiffLabel">Dificuldade <small>pode marcar mais de uma</small></span>
                   <div class="toggle-chips" id="listDiffChips" role="group" aria-labelledby="listDiffLabel"></div>
                 </div>
-                <div class="field-block wide">
-                  <span class="field-label" id="listSubjectLabel">Matéria <small>nenhuma marcada = todas</small></span>
-                  <div class="toggle-chips list-subjects" id="listSubjectChips" role="group" aria-labelledby="listSubjectLabel"></div>
+                <div class="field-block">
+                  <label class="field-label" for="listSubjectInput">Matéria <small>nenhuma marcada = todas</small></label>
+                  <div class="combo" data-list-combo="subject">
+                    <div class="combo-input-wrap">
+                      <input id="listSubjectInput" type="text" data-list-combo-input="subject" placeholder="Pesquisar matéria…" role="combobox" aria-expanded="false" aria-controls="listSubjectList" aria-autocomplete="list" />
+                      <span class="combo-chev" aria-hidden="true">▾</span>
+                      <div class="combo-list" id="listSubjectList" data-list-combo-list="subject" role="listbox" aria-label="Matérias da lista" hidden></div>
+                    </div>
+                    <div class="selected-chips" id="listSubjectChips" data-list-combo-chips="subject"></div>
+                  </div>
+                </div>
+                <div class="field-block">
+                  <label class="field-label" for="listTopicInput">Assunto <small>marque na hierarquia — inclui tudo abaixo dele</small></label>
+                  <div class="combo" data-list-combo="topic">
+                    <div class="combo-input-wrap">
+                      <input id="listTopicInput" type="text" data-list-combo-input="topic" placeholder="Pesquisar assunto… ex.: geometria plana" role="combobox" aria-expanded="false" aria-controls="listTopicList" aria-autocomplete="list" />
+                      <span class="combo-chev" aria-hidden="true">▾</span>
+                      <div class="combo-list topic-tree-list" id="listTopicList" data-list-combo-list="topic" role="tree" aria-label="Assuntos da lista em hierarquia" hidden></div>
+                    </div>
+                    <div class="selected-chips" id="listTopicChips" data-list-combo-chips="topic"></div>
+                  </div>
                 </div>
                 <div class="field-block">
                   <span class="field-label" id="listModeLabel">Situação</span>
@@ -1281,12 +1299,12 @@
               </div>
               <div class="list-toolbar">
                 <button id="printList" class="btn btn-primary" type="button">Imprimir / Salvar PDF</button>
-                <button id="downloadList" class="btn btn-secondary" type="button">Baixar HTML</button>
+                <button id="downloadList" class="btn btn-secondary" type="button">Baixar lista (HTML)</button>
                 <button id="shareList" class="btn btn-secondary" type="button">Compartilhar</button>
                 <button id="regenList" class="btn btn-accent" type="button">Sortear outras</button>
               </div>
             </div>
-            <p class="muted small" id="listPrintHint" style="margin:0 0 14px">No navegador, “Imprimir / Salvar PDF” abre a tela de impressão — escolha “Salvar como PDF” para gerar o arquivo. No app, baixe o HTML da lista (vai para Downloads) e abra o arquivo para imprimir ou salvar em PDF.</p>
+            <p class="muted small" id="listPrintHint" style="margin:0 0 14px">“Imprimir / Salvar PDF” gera o arquivo PDF da lista — no app ele vai para Downloads; abra o PDF para imprimir. “Baixar lista (HTML)” grava a mesma folha em HTML, pra abrir e imprimir pelo navegador.</p>
             <div class="sheet-wrap"><div id="listSheetHost"></div></div>
           </div>
         </section>
@@ -1561,7 +1579,7 @@
         }
 
         var els = {};
-        ["statQuestions","statAnswered","statAccuracy","statReview","filterPanel","filterForm","difficultyChips","modeChips","contentChips","qtyFilter","orderFilter","searchFilter","activeFilterChips","savedFilterChips","saveFilterBtn","saveFilterForm","saveFilterName","confirmSaveFilter","cancelSaveFilter","filterCount","filterSummary","clearFilters","startSession","sessionPanel","simTime","simSearch","simFilter","simResultCount","examList","simPanel","weekChart","chartDesc","chartPeriodSelect","chartSummary","chartDetail","subjectChart","simHistory","journeySummary","reviewWrong","saveTab","saveTabBadge","autoBackupNotice","autoBackupNoticeText","autoBackupSaveNow","saveSlot","saveGame","loadSave","saveFileStatus","storageStatus","autoBackupToggle","autoBackupStatus","backupInterval","lastBackup","backupNow","backupFile","snapshotList","toast","confirmDialog","confirmTitle","confirmText","confirmYes","confirmNo","imageDialog","imageDialogImg","imageDialogCaption","imageDialogClose","simListPanel","updateApp","heroPackTitle","heroPackDesc","offlineNotice","appUpdateBanner","appUpdateTitle","appUpdateText","appUpdateDownload","appUpdateLater","packLoading","packLoadingTitle","packLoadingText","packLoadingBar","packLoadingCount","packLoadingRetry","goListFromFilter","listQtyChips","listQtyCustom","listDiffChips","listSubjectChips","listModeChips","listOrder","listTitleInput","listKeyToggle","listKeyCommentsToggle","listNameToggle","listScratchToggle","listAnnulledToggle","listAvailability","generateList","listPreviewPanel","listPreviewMeta","printList","downloadList","shareList","regenList","listSheetHost","printRoot"].forEach(function (id) {
+        ["statQuestions","statAnswered","statAccuracy","statReview","filterPanel","filterForm","difficultyChips","modeChips","contentChips","qtyFilter","orderFilter","searchFilter","activeFilterChips","savedFilterChips","saveFilterBtn","saveFilterForm","saveFilterName","confirmSaveFilter","cancelSaveFilter","filterCount","filterSummary","clearFilters","startSession","sessionPanel","simTime","simSearch","simFilter","simResultCount","examList","simPanel","weekChart","chartDesc","chartPeriodSelect","chartSummary","chartDetail","subjectChart","simHistory","journeySummary","reviewWrong","saveTab","saveTabBadge","autoBackupNotice","autoBackupNoticeText","autoBackupSaveNow","saveSlot","saveGame","loadSave","saveFileStatus","storageStatus","autoBackupToggle","autoBackupStatus","backupInterval","lastBackup","backupNow","backupFile","snapshotList","toast","confirmDialog","confirmTitle","confirmText","confirmYes","confirmNo","imageDialog","imageDialogImg","imageDialogCaption","imageDialogClose","simListPanel","updateApp","heroPackTitle","heroPackDesc","offlineNotice","appUpdateBanner","appUpdateTitle","appUpdateText","appUpdateDownload","appUpdateLater","packLoading","packLoadingTitle","packLoadingText","packLoadingBar","packLoadingCount","packLoadingRetry","goListFromFilter","listQtyChips","listQtyCustom","listDiffChips","listSubjectInput","listSubjectList","listSubjectChips","listTopicInput","listTopicList","listTopicChips","listModeChips","listOrder","listTitleInput","listKeyToggle","listKeyCommentsToggle","listNameToggle","listScratchToggle","listAnnulledToggle","listAvailability","generateList","listPreviewPanel","listPreviewMeta","printList","downloadList","shareList","regenList","listSheetHost","printRoot"].forEach(function (id) {
           els[id] = document.getElementById(id);
         });
 
@@ -2275,9 +2293,9 @@
           }
           setTimeout(function () {
             try {
-              var url = new URL(window.location.href);
-              url.searchParams.set("atualizado", String(Date.now()));
-              window.location.replace(url.toString());
+              var params = new URLSearchParams(window.location.search);
+              params.set("atualizado", String(Date.now()));
+              window.location.replace(window.location.pathname + "?" + params.toString() + window.location.hash);
             } catch (e) {
               window.location.reload();
             }
@@ -3619,16 +3637,22 @@
         });
 
         // ---- Lista de exercícios para imprimir / PDF ----
-        // Reaproveita o filtro do Praticar (assunto, prova, ano, banca,
-        // palavra-chave, conteúdo) e troca só quantidade, dificuldade,
-        // matéria e situação pelos controles da própria tela da lista.
-        // A deduplicação das avulsas vale igual: questão comum entre
-        // provas entra uma vez só, e anulada fica fora por padrão.
+        // Quantidade, dificuldade, matéria, assunto e situação são
+        // escolhidos na própria tela da lista (matéria com busca e
+        // contadores, assunto em árvore — igual ao Praticar). Prova,
+        // ano, banca, palavra-chave e conteúdo vêm do filtro do
+        // Praticar. A deduplicação das avulsas vale igual: questão
+        // comum entre provas entra uma vez só, e anulada fica fora
+        // por padrão.
         var listOpts = {
-          qty: 15, difficulties: [], subjects: [], modes: [],
+          qty: 15, difficulties: [], subjects: [], topicNodes: [], modes: [],
           order: "shuffle", includeKey: true, keyComments: false,
           nameLine: true, scratch: false, includeAnnulled: false, title: ""
         };
+        var openListCombo = null; // "subject" | "topic" | null
+        var listComboActiveIndex = 0;
+        var listComboRendered = {};
+        var listTopicExpanded = {};
         var currentList = null; // { questions, title, criteria, createdAt, wanted }
         var LIST_QTY_PRESETS = [10, 15, 20, 30];
 
@@ -3642,12 +3666,7 @@
           filters.difficulties = overrides.difficulties || listOpts.difficulties;
           filters.modes = overrides.modes || listOpts.modes;
           filters.subjects = overrides.subjects || listOpts.subjects;
-          // Assunto do Praticar só vale se for de uma matéria da lista.
-          if (filters.subjects.length) {
-            filters.topicNodes = saved.topicNodes.filter(function (node) {
-              return filters.subjects.indexOf(node.subject) >= 0;
-            });
-          }
+          filters.topicNodes = overrides.topicNodes || listOpts.topicNodes;
           filters.excludeAnnulled = !listOpts.includeAnnulled;
           try {
             return filteredQuestions();
@@ -3662,7 +3681,9 @@
         function listCriteriaText(wanted, got) {
           var parts = [got + (got === 1 ? " questão" : " questões")];
           if (listOpts.subjects.length) parts.push(listOpts.subjects.join(", "));
-          else if (filters.subjects.length) parts.push(filters.subjects.join(", "));
+          listOpts.topicNodes.forEach(function (node) {
+            parts.push(topicPathLabel(node.path));
+          });
           parts.push(listOpts.difficulties.length
             ? listOpts.difficulties.map(function (k) { return difficultyMeta[k].label; }).join(" + ")
             : "todas as dificuldades");
@@ -3671,11 +3692,6 @@
             if (mode) parts.push(mode.label.toLowerCase());
           });
           if (filters.search.trim()) parts.push("“" + filters.search.trim() + "”");
-          filters.topicNodes.forEach(function (node) {
-            if (!listOpts.subjects.length || listOpts.subjects.indexOf(node.subject) >= 0) {
-              parts.push(topicPathLabel(node.path));
-            }
-          });
           if (filters.packs.length) parts.push(filters.packs.join(", "));
           if (filters.years.length) parts.push(filters.years.join(", "));
           if (filters.institutions.length) parts.push(filters.institutions.join(", "));
@@ -3684,6 +3700,13 @@
         }
         function renderListBuilder() {
           if (!els.listQtyChips) return;
+          // Assunto fora das matérias escolhidas sai da seleção, igual
+          // ao Praticar — a lista nunca fica presa num recorte impossível.
+          if (listOpts.subjects.length) {
+            listOpts.topicNodes = listOpts.topicNodes.filter(function (node) {
+              return listOpts.subjects.indexOf(node.subject) >= 0;
+            });
+          }
           els.listQtyChips.innerHTML = LIST_QTY_PRESETS.map(function (n) {
             return '<button class="fchip" type="button" data-list-qty="' + n +
               '" aria-pressed="' + (listOpts.qty === n) + '"><span>' + n + "</span></button>";
@@ -3697,12 +3720,7 @@
             return chipHtml(key, difficultyMeta[key].label, n,
               listOpts.difficulties.indexOf(key) >= 0, diffBarsHtml(key), 'data-list-diff="1"');
           }).join("");
-          var subjectBase = listPool({ subjects: [] });
-          els.listSubjectChips.innerHTML = allSubjects().map(function (subject) {
-            var n = subjectBase.filter(function (q) { return q.subject === subject; }).length;
-            return chipHtml(subject, subject, n,
-              listOpts.subjects.indexOf(subject) >= 0, "", 'data-list-subject="1"');
-          }).join("") || '<span class="muted small">Carregando as matérias…</span>';
+          renderListComboFields();
           var modeBase = listPool({ modes: [] });
           els.listModeChips.innerHTML = MODE_OPTIONS.map(function (mode) {
             var n = modeBase.filter(function (q) { return modeMatches(q, mode.value); }).length;
@@ -3733,6 +3751,261 @@
           els.generateList.textContent = available
             ? "Gerar lista com " + Math.min(listOpts.qty, available) + " questões"
             : "Gerar lista";
+        }
+        // ---- Matéria e Assunto da lista (igual ao Praticar) ----
+        // Mesmos componentes visuais do filtro do Praticar — campo com
+        // busca, contadores e checkboxes; assunto em árvore com
+        // hierarquia e busca por nome — mas com seleção própria da
+        // lista (listOpts), sem mexer no filtro do Praticar.
+        function listComboEls(field) {
+          var root = document.querySelector('[data-list-combo="' + field + '"]');
+          return {
+            root: root,
+            input: root ? root.querySelector("[data-list-combo-input]") : null,
+            list: root ? root.querySelector("[data-list-combo-list]") : null,
+            chips: root ? root.querySelector("[data-list-combo-chips]") : null
+          };
+        }
+        function listSubjectOptions() {
+          var base = listPool({ subjects: [] });
+          return allSubjects().map(function (subject) {
+            return {
+              key: subject, label: subject,
+              count: base.filter(function (q) { return q.subject === subject; }).length,
+              selected: listOpts.subjects.indexOf(subject) >= 0
+            };
+          });
+        }
+        function listTopicSelectionState(node) {
+          var covered = false;
+          for (var i = 0; i < listOpts.topicNodes.length; i++) {
+            var sel = listOpts.topicNodes[i];
+            if (sel.subject === node.subject && sameTopicPath(sel.path, node.path)) return "selected";
+            if (topicNodeCovers(sel, node)) covered = true;
+          }
+          return covered ? "covered" : "";
+        }
+        function expandListTopicAncestors(subject, path) {
+          for (var depth = 1; depth < path.length; depth++) {
+            listTopicExpanded[topicNodeKey(subject, path.slice(0, depth))] = true;
+          }
+        }
+        function autoExpandListTopicSearch() {
+          var query = normalizeText(listComboEls("topic").input.value);
+          if (!query) return;
+          buildTopicTree().forEach(function (group) {
+            (function walk(nodes) {
+              nodes.forEach(function (node) {
+                if (normalizeText(node.name).indexOf(query) >= 0) {
+                  expandListTopicAncestors(node.subject, node.path);
+                }
+                walk(node.children);
+              });
+            })(group.roots);
+          });
+        }
+        function renderListTopicTreeList(parts) {
+          var query = normalizeText(parts.input.value);
+          var counts = {};
+          listPool({ topicNodes: [] }).forEach(function (q) {
+            var path = topicPathOf(q);
+            if (!q.subject || !path.length) return;
+            for (var d = 1; d <= path.length; d++) {
+              var k = topicNodeKey(q.subject, path.slice(0, d));
+              counts[k] = (counts[k] || 0) + 1;
+            }
+          });
+          var tree = buildTopicTree().filter(function (group) {
+            return !listOpts.subjects.length || listOpts.subjects.indexOf(group.subject) >= 0;
+          });
+          var shown = null;
+          if (query) {
+            shown = {};
+            tree.forEach(function (group) {
+              (function walk(nodes) {
+                nodes.forEach(function (node) {
+                  if (normalizeText(node.name).indexOf(query) >= 0) {
+                    shown[topicNodeKey(node.subject, node.path)] = true;
+                    for (var d = 1; d < node.path.length; d++) {
+                      shown[topicNodeKey(node.subject, node.path.slice(0, d))] = true;
+                    }
+                  }
+                  walk(node.children);
+                });
+              })(group.roots);
+            });
+          }
+          var visible = [];
+          tree.forEach(function (group) {
+            (function walk(nodes, depth, browse) {
+              nodes.forEach(function (node) {
+                var key = topicNodeKey(node.subject, node.path);
+                if (query && !browse && !shown[key]) return;
+                visible.push({ node: node, depth: depth, key: key });
+                if (node.children.length && listTopicExpanded[key]) {
+                  walk(node.children, depth + 1,
+                    browse || (!!query && normalizeText(node.name).indexOf(query) >= 0));
+                }
+              });
+            })(group.roots, 0, false);
+          });
+          if (listComboActiveIndex >= visible.length) listComboActiveIndex = Math.max(0, visible.length - 1);
+          if (listComboActiveIndex < 0) listComboActiveIndex = 0;
+          listComboRendered.topic = visible.map(function (row) {
+            return {
+              key: row.key,
+              covered: listTopicSelectionState(row.node) === "covered",
+              hasChildren: row.node.children.length > 0,
+              expanded: !!listTopicExpanded[row.key]
+            };
+          });
+          var showSubjectHeads = listOpts.subjects.length !== 1;
+          var lastSubject = null;
+          var body = visible.map(function (row, i) {
+            var node = row.node;
+            var hasChildren = node.children.length > 0;
+            var expanded = !!listTopicExpanded[row.key];
+            var selState = listTopicSelectionState(node);
+            var count = counts[row.key] || 0;
+            var head = "";
+            if (showSubjectHeads && node.subject !== lastSubject) {
+              head = '<div class="topic-group-head">' + esc(node.subject) + "</div>";
+              lastSubject = node.subject;
+            }
+            return head +
+              '<div class="topic-row depth-' + row.depth + (selState ? " " + selState : "") +
+              (count ? "" : " zero") + (i === listComboActiveIndex ? " active" : "") +
+              '" style="--depth:' + row.depth + '" role="treeitem" aria-selected="' + (selState !== "") + '"' +
+              (hasChildren ? ' aria-expanded="' + expanded + '"' : "") + ">" +
+              (hasChildren
+                ? '<button class="topic-expand" type="button" tabindex="-1" data-list-topic-expand="' + esc(row.key) +
+                  '" aria-expanded="' + expanded + '" aria-label="' + (expanded ? "Fechar" : "Abrir") +
+                  " subassuntos de " + esc(node.name) + '">▸</button>'
+                : '<span class="topic-expand-spacer" aria-hidden="true"></span>') +
+              '<button class="topic-toggle" type="button" tabindex="-1" data-list-topic-option="1" data-key="' +
+              esc(row.key) + '" data-covered="' + (selState === "covered") + '" data-has-children="' + hasChildren +
+              '" aria-pressed="' + (selState !== "") + '" aria-label="' +
+              esc(node.subject + " › " + topicPathLabel(node.path)) + ", " + count +
+              (count === 1 ? " questão" : " questões") +
+              (hasChildren ? ", inclui os subassuntos" : "") +
+              (selState === "covered" ? ", já incluído pelo assunto acima" : "") + '">' +
+              '<span class="check" aria-hidden="true">✓</span>' +
+              '<span class="opt-main"><span class="opt-label">' + esc(node.name) + "</span>" +
+              (row.depth > 0 ? '<span class="opt-meta">' + esc(topicPathLabel(node.path.slice(0, -1))) + "</span>" : "") +
+              "</span>" +
+              '<span class="n">' + count + "</span></button></div>";
+          }).join("");
+          return '<div class="combo-list-head"><span>Marque um ou mais — marcar inclui tudo abaixo dele</span>' +
+            '<button class="combo-close" type="button" data-list-close-combo="1">Fechar</button></div>' +
+            (visible.length ? body
+              : '<p class="combo-empty">' + (query ? "Nenhum assunto com esse nome." : "Nenhum assunto neste recorte.") + "</p>");
+        }
+        function focusListTopicRowButton(key, selector) {
+          var buttons = listComboEls("topic").list.querySelectorAll(selector);
+          for (var i = 0; i < buttons.length; i++) {
+            var btnKey = selector === "[data-list-topic-expand]"
+              ? buttons[i].dataset.listTopicExpand : buttons[i].dataset.key;
+            if (btnKey === key) { buttons[i].focus({ preventScroll: true }); return true; }
+          }
+          return false;
+        }
+        function renderListComboList(field, opts) {
+          if (!opts || typeof opts !== "object") opts = {};
+          var parts = listComboEls(field);
+          if (!parts.root) return;
+          var isOpen = openListCombo === field;
+          parts.input.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          parts.list.hidden = !isOpen;
+          if (!isOpen) { listComboRendered[field] = []; return; }
+          var prevScroll = parts.list.scrollTop;
+          if (field === "topic") {
+            parts.list.innerHTML = renderListTopicTreeList(parts);
+          } else {
+            var query = normalizeText(parts.input.value);
+            var options = listSubjectOptions().filter(function (option) {
+              return !query || normalizeText(option.label).indexOf(query) >= 0;
+            });
+            if (query) {
+              options = options.filter(function (option) { return normalizeText(option.label).indexOf(query) === 0; })
+                .concat(options.filter(function (option) { return normalizeText(option.label).indexOf(query) !== 0; }));
+            }
+            listComboRendered[field] = options;
+            if (listComboActiveIndex >= options.length) listComboActiveIndex = Math.max(0, options.length - 1);
+            if (listComboActiveIndex < 0) listComboActiveIndex = 0;
+            parts.list.innerHTML =
+              '<div class="combo-list-head"><span>Selecione uma ou mais</span>' +
+              '<button class="combo-close" type="button" data-list-close-combo="1">Fechar</button></div>' +
+              (options.length ? options.map(function (option, i) {
+                return '<button class="combo-option' + (i === listComboActiveIndex ? " active" : "") +
+                  (option.count ? "" : " zero") + '" type="button" tabindex="-1" role="option" ' +
+                  'aria-selected="' + option.selected + '" data-list-subject-option="1" data-key="' + esc(option.key) + '">' +
+                  '<span class="check" aria-hidden="true">✓</span>' +
+                  '<span class="opt-main"><span class="opt-label">' + esc(option.label) + "</span></span>" +
+                  '<span class="n">' + option.count + "</span></button>";
+              }).join("")
+              : '<p class="combo-empty">Nenhuma matéria com esse nome.</p>');
+          }
+          parts.list.scrollTop = opts.resetScroll ? 0 : prevScroll;
+          parts.list.classList.remove("drop-up");
+          var rect = parts.input.getBoundingClientRect();
+          var listHeight = parts.list.offsetHeight;
+          var bottomLimit = window.innerHeight - (window.matchMedia("(max-width: 820px)").matches ? 104 : 12);
+          if (rect.bottom + 6 + listHeight > bottomLimit && rect.top > listHeight + 12) {
+            parts.list.classList.add("drop-up");
+          }
+          if (opts.scrollActive) {
+            var activeOption = parts.list.querySelector(".combo-option.active, .topic-row.active .topic-toggle");
+            if (activeOption) activeOption.scrollIntoView({ block: "nearest" });
+          }
+        }
+        function renderListComboFields() {
+          ["subject", "topic"].forEach(function (field) {
+            var parts = listComboEls(field);
+            if (!parts.root) return;
+            var items = field === "subject"
+              ? listOpts.subjects.map(function (subject) { return { key: subject, label: subject }; })
+              : listOpts.topicNodes.map(function (node) {
+                  return {
+                    key: topicNodeKey(node.subject, node.path),
+                    label: topicPathLabel(node.path),
+                    title: node.subject + " › " + topicPathLabel(node.path)
+                  };
+                });
+            parts.chips.innerHTML = items.map(function (item) {
+              return '<span class="sel-chip"' + (item.title ? ' title="' + esc(item.title) + '"' : "") + ">" +
+                '<span class="sel-label">' + esc(item.label) + "</span>" +
+                '<button type="button" data-list-remove="' + field + '" data-key="' + esc(item.key) +
+                '" aria-label="Remover ' + esc(item.title || item.label) + '">×</button></span>';
+            }).join("");
+            renderListComboList(field);
+          });
+        }
+        function closeListCombos() {
+          if (!openListCombo) return;
+          openListCombo = null;
+          ["subject", "topic"].forEach(renderListComboList);
+        }
+        function toggleListSubject(subject) {
+          var i = listOpts.subjects.indexOf(subject);
+          if (i >= 0) listOpts.subjects.splice(i, 1); else listOpts.subjects.push(subject);
+          renderListBuilder();
+          listComboEls("subject").input.focus({ preventScroll: true });
+        }
+        function toggleListTopic(key) {
+          var nodeParts = JSON.parse(key);
+          var node = { subject: nodeParts[0], path: nodeParts.slice(1) };
+          var nodeIndex = -1;
+          listOpts.topicNodes.forEach(function (item, i) {
+            if (item.subject === node.subject && sameTopicPath(item.path, node.path)) nodeIndex = i;
+          });
+          if (nodeIndex >= 0) listOpts.topicNodes.splice(nodeIndex, 1);
+          else if (!listOpts.topicNodes.some(function (item) { return topicNodeCovers(item, node); })) {
+            listOpts.topicNodes.push(node);
+          }
+          renderListBuilder();
+          if (!focusListTopicRowButton(key, ".topic-toggle")) {
+            listComboEls("topic").input.focus({ preventScroll: true });
+          }
         }
         function sheetImageHtml(image) {
           if (!image || !image.src) return "";
@@ -3791,9 +4064,6 @@
                 return "<li><span class=\"letter\">" + letterOf(i) + '</span><span class="opt-body">' +
                   esc(optionText(option)) + optImage + "</span></li>";
               }).join("") + "</ol>" +
-              '<div class="sheet-answer-row"><span>Resposta:</span>' + q.options.map(function (option, i) {
-                return '<span class="sheet-bubble"><i></i>' + letterOf(i) + "</span>";
-              }).join("") + "</div>" +
               (listOpts.scratch ? '<div class="sheet-scratch" aria-hidden="true"><i></i><i></i></div>' : "") +
               (source ? '<p class="sheet-source">Fonte: ' + esc(source) + "</p>" : "") +
               "</article>";
@@ -3816,7 +4086,7 @@
               "</section>";
           }
           return '<div class="sheet">' +
-            '<header class="sheet-head"><span class="sheet-kicker">Banco de Questões · Lista de exercícios</span>' +
+            '<header class="sheet-head"><span class="sheet-kicker">BanQuest · Lista de exercícios</span>' +
             "<h2>" + esc(list.title) + "</h2>" +
             '<p class="sheet-meta">' + esc(list.criteria) + " · gerada em " + esc(dateText) + "</p>" +
             (listOpts.nameLine
@@ -3847,7 +4117,7 @@
               .map(function (item) { return item.q; });
           }
           var picked = pool.slice(0, listOpts.qty);
-          var subjects = listOpts.subjects.length ? listOpts.subjects : filters.subjects;
+          var subjects = listOpts.subjects;
           var title = listOpts.title.trim() ||
             ("Lista de exercícios" + (subjects.length ? " — " + subjects.join(", ") : ""));
           currentList = {
@@ -3872,10 +4142,12 @@
         function syncPrintRoot() {
           if (els.printRoot) els.printRoot.innerHTML = els.listSheetHost.innerHTML;
         }
-        function listFileName() {
-          var slug = normalizeText(currentList ? currentList.title : "lista-de-exercicios")
-            .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
-          return (slug || "lista-de-exercicios") + ".html";
+        // Nome previsível e com a extensão do documento de verdade:
+        // lista-banquest-15-questoes.pdf (ou .html). Nunca .json —
+        // JSON é só o arquivo do save, na aba Save.
+        function listFileName(ext) {
+          var n = currentList ? currentList.questions.length : 0;
+          return "lista-banquest-" + n + (n === 1 ? "-questao." : "-questoes.") + ext;
         }
         var SHEET_EXPORT_CSS = [
           "body{margin:0;background:#e9efec;font-family:Georgia,'Times New Roman',serif;color:#17211d}",
@@ -3887,7 +4159,7 @@
           ".sheet-name{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:14px}",
           ".sheet-name .fill{flex:1 1 220px;border-bottom:1.5px solid #9db4aa;min-height:1.35em}",
           ".sheet-name .fill.date{flex:0 1 150px}",
-          ".sheet-q{padding:18px 0 16px;border-bottom:1px solid #dde7e1;break-inside:avoid}",
+          ".sheet-q{padding:22px 0 20px;border-bottom:1px solid #dde7e1;break-inside:avoid}",
           ".sheet-q-head{display:flex;gap:11px;align-items:flex-start}",
           ".sheet-q-num{flex:0 0 auto;width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#0d6b57;color:#fff;font-weight:900;font-family:Arial,sans-serif}",
           ".sheet-q-meta{color:#5d6f68;font-size:.83rem;font-weight:700;padding-top:5px;font-family:Arial,sans-serif}",
@@ -3898,18 +4170,15 @@
           ".q-table th,.q-table td{border:1px solid #c9d8d0;padding:8px 6px;text-align:center;overflow-wrap:anywhere}",
           ".q-table th{background:#eef4f1}.q-table th:first-child,.q-table td:first-child{text-align:left}",
           ".sheet-text{margin:12px 0 14px;font-size:1.04rem;font-weight:650;white-space:pre-wrap}",
-          ".sheet-figure{margin:12px 0;text-align:center}",
-          ".sheet-figure img{max-width:100%;max-height:340px;border:1px solid #d5e2db;border-radius:10px}",
-          ".sheet-figure figcaption{color:#5d6f68;font-size:.85rem;margin-top:6px}",
-          ".sheet-options{display:grid;gap:8px;margin:0;padding:0;list-style:none}",
+          ".sheet-figure{margin:14px 0;text-align:center}",
+          ".sheet-figure img{display:block;margin:0 auto;width:auto;height:auto;max-width:100%;object-fit:contain;border:1px solid #d5e2db;border-radius:10px}",
+          ".sheet-figure figcaption{color:#5d6f68;font-size:.85rem;margin-top:8px}",
+          ".sheet-options{display:grid;gap:11px;margin:0;padding:0;list-style:none}",
           ".sheet-options li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}",
           ".sheet-options .letter{width:30px;height:30px;display:grid;place-items:center;border:1.5px solid #0d6b57;border-radius:50%;color:#084c3e;font-weight:900;font-family:Arial,sans-serif}",
           ".sheet-options .opt-body{padding-top:3px;min-width:0}",
-          ".sheet-options img{display:block;max-width:100%;max-height:160px;border-radius:8px;margin-top:6px}",
-          ".sheet-answer-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px;color:#4c5d55;font-size:.9rem;font-weight:750;font-family:Arial,sans-serif}",
-          ".sheet-bubble{display:inline-flex;align-items:center;gap:5px}",
-          ".sheet-bubble i{width:17px;height:17px;border:1.6px solid #7d948a;border-radius:50%;display:inline-block}",
-          ".sheet-scratch{margin-top:12px;display:grid;gap:22px}.sheet-scratch i{display:block;border-bottom:1px solid #c9d8d0}",
+          ".sheet-options img{display:block;width:auto;height:auto;max-width:100%;object-fit:contain;border-radius:8px;margin-top:8px}",
+          ".sheet-scratch{margin-top:14px;display:grid;gap:24px}.sheet-scratch i{display:block;border-bottom:1px solid #c9d8d0}",
           ".sheet-source{margin-top:12px;color:#7d8f86;font-size:.8rem}",
           ".sheet-key{break-before:page;page-break-before:always;padding-top:8px}",
           ".key-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}",
@@ -3919,7 +4188,7 @@
           ".key-comments{margin-top:18px;display:grid;gap:12px}.key-comments p{margin:0}",
           ".sheet-foot{margin-top:20px;padding-top:12px;border-top:1px solid #dde7e1;color:#7d8f86;font-size:.82rem;text-align:center}",
           "@page{size:A4;margin:13mm 12mm}",
-          "@media print{body{background:#fff}.sheet{box-shadow:none;margin:0;padding:0;max-width:none;font-size:10.6pt}.sheet-figure img{max-height:78mm}}"
+          "@media print{body{background:#fff}.sheet{box-shadow:none;margin:0;padding:0;max-width:none;font-size:10.6pt}.sheet-figure img,.sheet-options img{max-height:230mm}}"
         ].join("\n");
         function listStandaloneHtml() {
           var host = document.createElement("div");
@@ -3935,24 +4204,24 @@
             esc(currentList.title) + "</title>\n<style>\n" + SHEET_EXPORT_CSS + "\n</style>\n</head>\n<body>\n" +
             host.innerHTML + "\n</body>\n</html>\n";
         }
-        function textToBase64(text) {
-          var bytes;
-          if (window.TextEncoder) bytes = new TextEncoder().encode(text);
-          else {
-            var utf8 = unescape(encodeURIComponent(text));
-            bytes = new Uint8Array(utf8.length);
-            for (var i = 0; i < utf8.length; i++) bytes[i] = utf8.charCodeAt(i);
-          }
+        function textToBytes(text) {
+          if (window.TextEncoder) return new TextEncoder().encode(text);
+          var utf8 = unescape(encodeURIComponent(text));
+          var bytes = new Uint8Array(utf8.length);
+          for (var i = 0; i < utf8.length; i++) bytes[i] = utf8.charCodeAt(i);
+          return bytes;
+        }
+        function bytesToBase64(bytes) {
           var binary = "";
           for (var start = 0; start < bytes.length; start += 0x8000) {
             binary += String.fromCharCode.apply(null, bytes.subarray(start, start + 0x8000));
           }
           return btoa(binary);
         }
-        function downloadListHtml() {
-          if (!currentList) return false;
-          var filename = listFileName();
-          var html = listStandaloneHtml();
+        // Grava o arquivo da lista: no app, pela ponte AndroidSave em
+        // Downloads, com o nome (e a extensão) do documento — PDF ou
+        // HTML, nunca o JSON do save; no navegador, download comum.
+        function saveListBytes(filename, bytes, mime) {
           var bridge = null;
           try {
             if (window.AndroidSave && typeof window.AndroidSave.saveBase64 === "function") {
@@ -3960,12 +4229,11 @@
             }
           } catch (e) { bridge = null; }
           if (bridge) {
-            var result = bridge.saveBase64(filename, textToBase64(html));
+            var result = bridge.saveBase64(filename, bytesToBase64(bytes));
             if (result === false) throw new Error("ponte recusou");
-            toast("Lista gravada em Downloads: " + filename + ". Abra o arquivo para imprimir ou salvar em PDF.");
-            return true;
+            return "app";
           }
-          var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+          var blob = new Blob([bytes], { type: mime });
           var url = URL.createObjectURL(blob);
           var link = document.createElement("a");
           link.href = url;
@@ -3974,8 +4242,665 @@
           link.click();
           link.remove();
           setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-          toast("HTML da lista baixado: " + filename);
+          return "browser";
+        }
+        function downloadListHtml(quiet) {
+          if (!currentList) return false;
+          var filename = listFileName("html");
+          var where = saveListBytes(filename, textToBytes(listStandaloneHtml()),
+            "text/html;charset=utf-8");
+          if (!quiet) {
+            toast(where === "app"
+              ? "Lista gravada em Downloads: " + filename + ". Abra o arquivo para imprimir ou salvar em PDF."
+              : "HTML da lista baixado: " + filename);
+          }
           return true;
+        }
+        // ---- PDF de verdade da lista ----
+        // Desenha a folha em canvas A4 e monta o PDF na própria página,
+        // sem biblioteca externa (funciona offline no app). O arquivo
+        // que sai é .pdf de verdade — a ponte do app recebe nome e
+        // conteúdo de PDF, nunca o JSON do save. A folha usa o espaço
+        // que precisar: imagem inteira na proporção original, respiros
+        // confortáveis e questão sem quebrar entre páginas quando cabe
+        // numa página só (questão longa flui por partes).
+        var PDF_PAGE_W = 595.28, PDF_PAGE_H = 841.89, PDF_MARGIN = 46;
+        var PDF_TOP = 44, PDF_BOTTOM = PDF_PAGE_H - 56;
+        var PDF_CONTENT_W = PDF_PAGE_W - PDF_MARGIN * 2;
+        var PDF_SCALE = 2.4;
+        var PDF_SERIF = "Georgia, 'Times New Roman', serif";
+        var PDF_SANS = "Arial, Helvetica, sans-serif";
+        var PDF_INK = "#17211d", PDF_MUTED = "#4c5d55", PDF_FAINT = "#7d8f86";
+        var PDF_GREEN = "#0d6b57", PDF_GREEN_DARK = "#084c3e";
+        var PDF_LINE = "#dde7e1", PDF_SOFT = "#f4f8f6";
+        var pdfMeasureCtx = null;
+        function pdfMeasure(text, font) {
+          if (!pdfMeasureCtx) pdfMeasureCtx = document.createElement("canvas").getContext("2d");
+          pdfMeasureCtx.font = font;
+          return pdfMeasureCtx.measureText(text).width;
+        }
+        function pdfWrap(text, font, maxWidth) {
+          var lines = [];
+          String(text == null ? "" : text).split(/\n/).forEach(function (paragraph) {
+            var words = paragraph.replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
+            if (!words.length) { lines.push(""); return; }
+            var line = "";
+            words.forEach(function (word) {
+              var trial = line ? line + " " + word : word;
+              if (pdfMeasure(trial, font) <= maxWidth) { line = trial; return; }
+              if (line) lines.push(line);
+              while (word.length > 1 && pdfMeasure(word, font) > maxWidth) {
+                var cut = word.length - 1;
+                while (cut > 1 && pdfMeasure(word.slice(0, cut), font) > maxWidth) cut--;
+                lines.push(word.slice(0, cut));
+                word = word.slice(cut);
+              }
+              line = word;
+            });
+            if (line) lines.push(line);
+          });
+          return lines;
+        }
+        function pdfRoundRect(ctx, x, y, w, h, r) {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.lineTo(x + w - r, y); ctx.arcTo(x + w, y, x + w, y + r, r);
+          ctx.lineTo(x + w, y + h - r); ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+          ctx.lineTo(x + r, y + h); ctx.arcTo(x, y + h, x, y + h - r, r);
+          ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r);
+          ctx.closePath();
+        }
+        // Bloco de texto com quebra de linhas; split() parte em duas
+        // páginas quando o parágrafo é longo.
+        function pdfTextBlock(text, opts) {
+          var lines = pdfWrap(text, opts.font, opts.width || PDF_CONTENT_W);
+          function make(ls, spaceAfter) {
+            return {
+              height: ls.length * opts.lh + spaceAfter,
+              draw: function (ctx, y) {
+                ctx.font = opts.font;
+                ctx.fillStyle = opts.color || PDF_INK;
+                ctx.textAlign = opts.align || "left";
+                var x = opts.align === "center" ? PDF_PAGE_W / 2 : PDF_MARGIN + (opts.x || 0);
+                ls.forEach(function (line, i) {
+                  if (line) ctx.fillText(line, x, y + opts.size * 0.86 + i * opts.lh);
+                });
+                ctx.textAlign = "left";
+              },
+              split: function (maxHeight) {
+                var fit = Math.floor(maxHeight / opts.lh);
+                if (fit < 2 || fit >= ls.length) return [null, null];
+                return [make(ls.slice(0, fit), 0), make(ls.slice(fit), spaceAfter)];
+              }
+            };
+          }
+          return make(lines, opts.spaceAfter || 0);
+        }
+        function pdfComposite(blocks, spaceAfter) {
+          var offsets = [], y = 0;
+          blocks.forEach(function (b) { offsets.push(y); y += b.height; });
+          return {
+            height: y + (spaceAfter || 0),
+            draw: function (ctx, top) {
+              blocks.forEach(function (b, i) { b.draw(ctx, top + offsets[i]); });
+            }
+          };
+        }
+        function pdfSpacer(height) {
+          return { height: height, draw: function () {} };
+        }
+        // Caixa suave (texto-base/trecho). Se for maior que uma página,
+        // devolve o conteúdo solto pra fluir e partir entre páginas.
+        function pdfBoxBlocks(innerBlocks, pad) {
+          var inner = pdfComposite(innerBlocks, 0);
+          var usable = PDF_BOTTOM - PDF_TOP;
+          if (inner.height + pad * 2 > usable - 24) {
+            return innerBlocks.concat([pdfSpacer(12)]);
+          }
+          var height = inner.height + pad * 2;
+          var box = {
+            height: height,
+            draw: function (ctx, y) {
+              ctx.fillStyle = PDF_SOFT; ctx.strokeStyle = "#d5e2db"; ctx.lineWidth = 1;
+              pdfRoundRect(ctx, PDF_MARGIN, y, PDF_CONTENT_W, height, 9);
+              ctx.fill(); ctx.stroke();
+              inner.draw(ctx, y + pad);
+            }
+          };
+          return [pdfComposite([box], 12)];
+        }
+        function pdfAbsSrc(src) {
+          if (!src || /^(https?:|data:)/i.test(src)) return src;
+          try { return new URL(src, document.baseURI).href; } catch (e) { return src; }
+        }
+        function pdfCollectImageSrcs(list) {
+          var seen = {}, srcs = [], firstPos = {};
+          function add(image) {
+            var src = image && (image.src || image);
+            if (!src || typeof src !== "string") return;
+            var abs = pdfAbsSrc(src);
+            if (!seen[abs]) { seen[abs] = true; srcs.push(abs); }
+          }
+          list.questions.forEach(function (q) {
+            [q.textId, q.alsoTextId].forEach(function (id) {
+              if (!id || firstPos[id]) return;
+              firstPos[id] = true;
+              var base = textById(id);
+              if (base) add(base.image);
+            });
+            add(q.image);
+            (q.options || []).forEach(function (option) {
+              if (option && typeof option === "object") add(option.image);
+            });
+          });
+          return srcs;
+        }
+        function pdfLoadImages(srcs) {
+          var map = {};
+          var jobs = srcs.map(function (src) {
+            return new Promise(function (resolve) {
+              var img = new Image(), done = false;
+              function finish(ok) {
+                if (done) return;
+                done = true;
+                map[src] = ok ? img : null;
+                resolve();
+              }
+              img.onload = function () { finish(true); };
+              img.onerror = function () { finish(false); };
+              setTimeout(function () { finish(false); }, 8000);
+              if (/^https?:/i.test(src)) img.crossOrigin = "anonymous";
+              img.src = src;
+            });
+          });
+          return Promise.all(jobs).then(function () { return map; });
+        }
+        // Imagem inteira, na proporção original, usando a largura da
+        // folha; maxH só encolhe proporcionalmente (nunca corta).
+        function pdfImageBlock(image, images, maxH, xOffset, availW) {
+          xOffset = xOffset || 0;
+          availW = availW || (PDF_CONTENT_W - xOffset);
+          var src = image && (image.src || image);
+          var img = src ? images[pdfAbsSrc(src)] : null;
+          var caption = String((image && image.caption) || "")
+            .replace(/\s*Toque na imagem para ampliar\.?\s*$/i, "");
+          if (!img || !img.naturalWidth) {
+            return pdfTextBlock("[imagem da questão" + (caption ? ": " + caption : "") + "]",
+              { font: "italic 10px " + PDF_SERIF, size: 10, lh: 14, color: PDF_MUTED,
+                x: xOffset, width: availW, spaceAfter: 10 });
+          }
+          var w = Math.min(availW, img.naturalWidth * 0.72);
+          var h = w * img.naturalHeight / img.naturalWidth;
+          if (h > maxH) { w = w * maxH / h; h = maxH; }
+          var captionLines = caption ? pdfWrap(caption, "9px " + PDF_SANS, availW) : [];
+          var height = h + (captionLines.length ? captionLines.length * 12 + 5 : 0) + 12;
+          return {
+            height: height,
+            draw: function (ctx, y) {
+              var x = PDF_MARGIN + xOffset + (availW - w) / 2;
+              ctx.drawImage(img, x, y, w, h);
+              if (captionLines.length) {
+                ctx.font = "9px " + PDF_SANS; ctx.fillStyle = PDF_MUTED;
+                ctx.textAlign = "center";
+                captionLines.forEach(function (line, i) {
+                  ctx.fillText(line, PDF_MARGIN + xOffset + availW / 2, y + h + 14 + i * 12);
+                });
+                ctx.textAlign = "left";
+              }
+            }
+          };
+        }
+        function pdfQuestionHeadBlock(num, meta) {
+          var lines = pdfWrap(meta, "700 9.5px " + PDF_SANS, PDF_CONTENT_W - 48);
+          var height = Math.max(32, lines.length * 13 + 6) + 10;
+          return {
+            height: height,
+            draw: function (ctx, y) {
+              ctx.fillStyle = PDF_GREEN;
+              pdfRoundRect(ctx, PDF_MARGIN, y, 32, 32, 9); ctx.fill();
+              ctx.fillStyle = "#ffffff"; ctx.font = "900 14px " + PDF_SANS;
+              ctx.textAlign = "center";
+              ctx.fillText(String(num), PDF_MARGIN + 16, y + 21.5);
+              ctx.textAlign = "left"; ctx.fillStyle = PDF_MUTED;
+              ctx.font = "700 9.5px " + PDF_SANS;
+              lines.forEach(function (line, i) {
+                ctx.fillText(line, PDF_MARGIN + 44, y + 14 + i * 13);
+              });
+            }
+          };
+        }
+        function pdfBaseBlocks(q, firstPosByText, images) {
+          var blocks = [];
+          [q.textId, q.alsoTextId].forEach(function (textId) {
+            if (!textId) return;
+            var base = textById(textId);
+            if (!base) return;
+            var innerW = PDF_CONTENT_W - 28;
+            if (firstPosByText[textId] != null) {
+              blocks = blocks.concat(pdfBoxBlocks([pdfTextBlock(
+                (base.title || "Texto-base") + " — mesmo texto da questão " +
+                  (firstPosByText[textId] + 1) + " desta lista.",
+                { font: "10.5px " + PDF_SERIF, size: 10.5, lh: 15, width: innerW, x: 14 })], 11));
+              return;
+            }
+            var inner = [pdfTextBlock(base.title || "Texto-base",
+              { font: "700 11px " + PDF_SERIF, size: 11, lh: 15, width: innerW, x: 14, spaceAfter: 7 })];
+            var imagePlaced = false;
+            String(base.body || "").split(/\n{2,}/).forEach(function (p) {
+              var paragraph = p.trim();
+              if (!paragraph) return;
+              if (base.image && /^\[.*imagem.*\]$/i.test(paragraph)) {
+                imagePlaced = true;
+                inner.push(pdfImageBlock(base.image, images, 330, 14, innerW));
+                return;
+              }
+              inner.push(pdfTextBlock(paragraph,
+                { font: "10.5px " + PDF_SERIF, size: 10.5, lh: 15.5, width: innerW, x: 14, spaceAfter: 8 }));
+            });
+            if (base.image && !imagePlaced) {
+              inner.splice(1, 0, pdfImageBlock(base.image, images, 330, 14, innerW));
+            }
+            blocks = blocks.concat(pdfBoxBlocks(inner, 13));
+          });
+          return blocks;
+        }
+        function pdfTableRowBlock(row, widths, isHeader) {
+          var font = (isHeader ? "700 " : "") + "9.5px " + PDF_SANS;
+          var cellLines = widths.map(function (w, i) {
+            return pdfWrap(row[i] || "", font, w - 14);
+          });
+          var maxLines = Math.max.apply(null, cellLines.map(function (ls) { return ls.length; }));
+          var height = maxLines * 13 + 12;
+          return {
+            height: height,
+            draw: function (ctx, y) {
+              var x = PDF_MARGIN;
+              widths.forEach(function (w, i) {
+                if (isHeader) { ctx.fillStyle = "#eef4f1"; ctx.fillRect(x, y, w, height); }
+                ctx.strokeStyle = "#c9d8d0"; ctx.lineWidth = 1;
+                ctx.strokeRect(x, y, w, height);
+                ctx.font = font; ctx.fillStyle = PDF_INK;
+                ctx.textAlign = i === 0 ? "left" : "center";
+                cellLines[i].forEach(function (line, li) {
+                  if (!line) return;
+                  ctx.fillText(line, i === 0 ? x + 7 : x + w / 2, y + 15 + li * 13);
+                });
+                x += w;
+              });
+              ctx.textAlign = "left";
+            }
+          };
+        }
+        function pdfExcerptBlocks(q) {
+          if (!q.excerpt) return [];
+          var lines = String(q.excerpt).trim().split(/\n+/)
+            .map(function (line) { return line.trim(); }).filter(Boolean);
+          var tableLines = lines.filter(function (line) { return line.indexOf("|") >= 0; });
+          if (tableLines.length >= 2) {
+            var caption = lines.slice(0, lines.indexOf(tableLines[0])).join(" ");
+            var rows = tableLines.map(function (line) {
+              return line.split("|").map(function (cell) { return cell.trim(); });
+            });
+            var colCount = Math.max.apply(null, rows.map(function (r) { return r.length; }));
+            var weights = [];
+            for (var c = 0; c < colCount; c++) {
+              var longest = 4;
+              rows.forEach(function (r) { longest = Math.max(longest, (r[c] || "").length); });
+              weights.push(Math.min(42, longest));
+            }
+            var weightSum = weights.reduce(function (a, b) { return a + b; }, 0);
+            var widths = weights.map(function (w) {
+              return Math.max(42, PDF_CONTENT_W * w / weightSum);
+            });
+            var widthSum = widths.reduce(function (a, b) { return a + b; }, 0);
+            widths = widths.map(function (w) { return w * PDF_CONTENT_W / widthSum; });
+            var blocks = [];
+            if (caption) {
+              blocks.push(pdfTextBlock(caption,
+                { font: "700 10px " + PDF_SANS, size: 10, lh: 13, color: PDF_MUTED, spaceAfter: 7 }));
+            }
+            rows.forEach(function (row, ri) {
+              blocks.push(pdfTableRowBlock(row, widths, ri === 0));
+            });
+            blocks.push(pdfSpacer(12));
+            return blocks;
+          }
+          var inner = lines.map(function (line) {
+            return pdfTextBlock(line,
+              { font: "10.5px " + PDF_SERIF, size: 10.5, lh: 15.5,
+                width: PDF_CONTENT_W - 28, x: 14, spaceAfter: 5 });
+          });
+          return pdfBoxBlocks(inner, 13);
+        }
+        function pdfOptionBlock(option, i, images) {
+          var lines = pdfWrap(optionText(option), "11px " + PDF_SERIF, PDF_CONTENT_W - 48);
+          var imgBlock = null;
+          if (option && typeof option === "object" && option.image) {
+            imgBlock = pdfImageBlock(option.image, images, 220, 42);
+          }
+          var textH = Math.max(30, lines.length * 15.5);
+          var height = textH + (imgBlock ? imgBlock.height : 0) + 9;
+          return {
+            height: height,
+            draw: function (ctx, y) {
+              ctx.strokeStyle = PDF_GREEN; ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              ctx.arc(PDF_MARGIN + 15, y + 15, 14, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.fillStyle = PDF_GREEN_DARK; ctx.font = "900 11.5px " + PDF_SANS;
+              ctx.textAlign = "center";
+              ctx.fillText(letterOf(i), PDF_MARGIN + 15, y + 19);
+              ctx.textAlign = "left"; ctx.fillStyle = PDF_INK;
+              ctx.font = "11px " + PDF_SERIF;
+              lines.forEach(function (line, li) {
+                if (line) ctx.fillText(line, PDF_MARGIN + 42, y + 13 + li * 15.5);
+              });
+              if (imgBlock) imgBlock.draw(ctx, y + textH + 3);
+            }
+          };
+        }
+        function pdfScratchBlock() {
+          return {
+            height: 58,
+            draw: function (ctx, y) {
+              ctx.strokeStyle = "#c9d8d0"; ctx.lineWidth = 1;
+              [24, 50].forEach(function (dy) {
+                ctx.beginPath();
+                ctx.moveTo(PDF_MARGIN, y + dy);
+                ctx.lineTo(PDF_PAGE_W - PDF_MARGIN, y + dy);
+                ctx.stroke();
+              });
+            }
+          };
+        }
+        function pdfSeparatorBlock() {
+          return {
+            height: 22,
+            draw: function (ctx, y) {
+              ctx.strokeStyle = PDF_LINE; ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(PDF_MARGIN, y + 9);
+              ctx.lineTo(PDF_PAGE_W - PDF_MARGIN, y + 9);
+              ctx.stroke();
+            }
+          };
+        }
+        function pdfKeyRowBlock(questions, startPos) {
+          var gap = 8, cellW = (PDF_CONTENT_W - gap * 4) / 5, cellH = 48;
+          return {
+            height: cellH + gap,
+            draw: function (ctx, y) {
+              questions.forEach(function (q, i) {
+                var x = PDF_MARGIN + i * (cellW + gap);
+                ctx.fillStyle = PDF_SOFT; ctx.strokeStyle = "#d5e2db"; ctx.lineWidth = 1;
+                pdfRoundRect(ctx, x, y, cellW, cellH, 9);
+                ctx.fill(); ctx.stroke();
+                ctx.textAlign = "center"; ctx.fillStyle = PDF_MUTED;
+                ctx.font = "700 8.5px " + PDF_SANS;
+                ctx.fillText("Questão " + (startPos + i + 1), x + cellW / 2, y + 17);
+                var answer = isAnnulled(q) ? "Anulada"
+                  : (typeof q.answer === "number" ? letterOf(q.answer) : "—");
+                ctx.fillStyle = PDF_GREEN_DARK;
+                ctx.font = "900 " + (answer.length > 1 ? "11" : "16") + "px " + PDF_SANS;
+                ctx.fillText(answer, x + cellW / 2, y + 39);
+              });
+              ctx.textAlign = "left";
+            }
+          };
+        }
+        function pdfBuildBlocks(list, images) {
+          var dateText = list.createdAt.toLocaleDateString("pt-BR",
+            { day: "2-digit", month: "long", year: "numeric" });
+          var blocks = [];
+          blocks.push(pdfTextBlock("BANQUEST · LISTA DE EXERCÍCIOS",
+            { font: "900 8.5px " + PDF_SANS, size: 8.5, lh: 12, color: PDF_GREEN, spaceAfter: 5 }));
+          blocks.push(pdfTextBlock(list.title,
+            { font: "700 19px " + PDF_SERIF, size: 19, lh: 24, color: "#10201a", spaceAfter: 5 }));
+          blocks.push(pdfTextBlock(list.criteria + " · gerada em " + dateText,
+            { font: "9.5px " + PDF_SANS, size: 9.5, lh: 13.5, color: PDF_MUTED, spaceAfter: 4 }));
+          blocks.push({
+            height: 16,
+            draw: function (ctx, y) {
+              ctx.strokeStyle = PDF_GREEN; ctx.lineWidth = 2.5;
+              ctx.beginPath();
+              ctx.moveTo(PDF_MARGIN, y + 6);
+              ctx.lineTo(PDF_PAGE_W - PDF_MARGIN, y + 6);
+              ctx.stroke();
+            }
+          });
+          if (listOpts.nameLine) {
+            blocks.push({
+              height: 40,
+              draw: function (ctx, y) {
+                ctx.font = "11px " + PDF_SERIF; ctx.fillStyle = PDF_INK;
+                ctx.textAlign = "left";
+                ctx.fillText("Nome:", PDF_MARGIN, y + 18);
+                var nameEnd = PDF_PAGE_W - PDF_MARGIN - 175;
+                ctx.strokeStyle = "#9db4aa"; ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(PDF_MARGIN + 44, y + 20); ctx.lineTo(nameEnd, y + 20);
+                ctx.stroke();
+                ctx.fillText("Data:", nameEnd + 18, y + 18);
+                ctx.beginPath();
+                ctx.moveTo(nameEnd + 58, y + 20);
+                ctx.lineTo(PDF_PAGE_W - PDF_MARGIN, y + 20);
+                ctx.stroke();
+              }
+            });
+          }
+          var firstPosByText = {};
+          list.questions.forEach(function (q, pos) {
+            var meta = [q.subject, topicPathLabel(topicPathOf(q)),
+              difficultyMeta[difficultyOf(q)].label].filter(Boolean).join(" · ") +
+              (isAnnulled(q) ? " · anulada na prova original" : "");
+            var qBlocks = [pdfQuestionHeadBlock(pos + 1, meta)];
+            qBlocks = qBlocks.concat(pdfBaseBlocks(q, firstPosByText, images));
+            [q.textId, q.alsoTextId].forEach(function (textId) {
+              if (textId && firstPosByText[textId] == null) firstPosByText[textId] = pos;
+            });
+            qBlocks = qBlocks.concat(pdfExcerptBlocks(q));
+            qBlocks.push(pdfTextBlock(q.text,
+              { font: "600 11.5px " + PDF_SERIF, size: 11.5, lh: 16.5, spaceAfter: 10 }));
+            if (q.image) qBlocks.push(pdfImageBlock(q.image, images, 360));
+            (q.options || []).forEach(function (option, i) {
+              qBlocks.push(pdfOptionBlock(option, i, images));
+            });
+            if (listOpts.scratch) qBlocks.push(pdfScratchBlock());
+            var source = [q.pack, typeof q.number === "number" ? "questão " + q.number : ""]
+              .filter(Boolean).join(" · ");
+            if (source) {
+              qBlocks.push(pdfTextBlock("Fonte: " + source,
+                { font: "9px " + PDF_SANS, size: 9, lh: 12, color: PDF_FAINT, spaceAfter: 2 }));
+            }
+            var total = qBlocks.reduce(function (sum, b) { return sum + b.height; }, 0);
+            if (total <= PDF_BOTTOM - PDF_TOP) {
+              // Cabe numa página: não quebra no meio.
+              blocks.push(pdfComposite(qBlocks, 6));
+            } else {
+              qBlocks.forEach(function (b) { blocks.push(b); });
+            }
+            if (pos < list.questions.length - 1) blocks.push(pdfSeparatorBlock());
+          });
+          if (listOpts.includeKey) {
+            var keyTitle = pdfTextBlock("Gabarito",
+              { font: "700 16px " + PDF_SERIF, size: 16, lh: 20, spaceAfter: 3 });
+            keyTitle.pageBreakBefore = true;
+            blocks.push(keyTitle);
+            blocks.push(pdfTextBlock(list.title + " · " + dateText,
+              { font: "9.5px " + PDF_SANS, size: 9.5, lh: 13, color: PDF_MUTED, spaceAfter: 14 }));
+            for (var start = 0; start < list.questions.length; start += 5) {
+              blocks.push(pdfKeyRowBlock(list.questions.slice(start, start + 5), start));
+            }
+            if (listOpts.keyComments) {
+              blocks.push(pdfSpacer(12));
+              list.questions.forEach(function (q, pos) {
+                if (!q.explanation) return;
+                var answer = isAnnulled(q) ? "anulada"
+                  : (typeof q.answer === "number" ? "letra " + letterOf(q.answer) : "sem gabarito");
+                blocks.push(pdfTextBlock((pos + 1) + " (" + answer + "). " + q.explanation,
+                  { font: "10.5px " + PDF_SERIF, size: 10.5, lh: 15.5, spaceAfter: 9 }));
+              });
+            }
+          }
+          blocks.push(pdfSpacer(16));
+          blocks.push(pdfTextBlock("Questões de provas reais, com gabarito oficial. Bons estudos!",
+            { font: "9px " + PDF_SANS, size: 9, lh: 12, color: PDF_FAINT, align: "center" }));
+          return blocks;
+        }
+        function pdfPaginate(blocks) {
+          var pages = [[]], y = PDF_TOP;
+          function newPage() { pages.push([]); y = PDF_TOP; }
+          blocks.forEach(function (block) {
+            if (block.pageBreakBefore && pages[pages.length - 1].length) newPage();
+            var current = block, guard = 0;
+            while (current && guard++ < 300) {
+              var remaining = PDF_BOTTOM - y;
+              if (current.height <= remaining) {
+                pages[pages.length - 1].push({ block: current, y: y });
+                y += current.height;
+                current = null;
+              } else if (current.split && remaining > 32) {
+                var parts = current.split(remaining);
+                if (parts && parts[0]) {
+                  pages[pages.length - 1].push({ block: parts[0], y: y });
+                  current = parts[1];
+                  if (current) newPage();
+                } else if (y > PDF_TOP) newPage();
+                else {
+                  pages[pages.length - 1].push({ block: current, y: y });
+                  y += current.height;
+                  current = null;
+                }
+              } else if (y > PDF_TOP) {
+                newPage();
+              } else {
+                pages[pages.length - 1].push({ block: current, y: y });
+                y += current.height;
+                current = null;
+              }
+            }
+          });
+          return pages.filter(function (page) { return page.length; });
+        }
+        function pdfRenderJpegs(pages) {
+          var canvases = pages.map(function (page, pageIndex) {
+            var canvas = document.createElement("canvas");
+            canvas.width = Math.round(PDF_PAGE_W * PDF_SCALE);
+            canvas.height = Math.round(PDF_PAGE_H * PDF_SCALE);
+            var ctx = canvas.getContext("2d");
+            ctx.scale(PDF_SCALE, PDF_SCALE);
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, PDF_PAGE_W, PDF_PAGE_H);
+            ctx.textBaseline = "alphabetic";
+            page.forEach(function (item) { item.block.draw(ctx, item.y); });
+            ctx.strokeStyle = PDF_LINE; ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(PDF_MARGIN, PDF_PAGE_H - 40);
+            ctx.lineTo(PDF_PAGE_W - PDF_MARGIN, PDF_PAGE_H - 40);
+            ctx.stroke();
+            ctx.font = "8.5px " + PDF_SANS; ctx.fillStyle = PDF_FAINT;
+            ctx.textAlign = "left";
+            ctx.fillText("BanQuest · Lista de exercícios", PDF_MARGIN, PDF_PAGE_H - 26);
+            ctx.textAlign = "right";
+            ctx.fillText("Página " + (pageIndex + 1) + " de " + pages.length,
+              PDF_PAGE_W - PDF_MARGIN, PDF_PAGE_H - 26);
+            ctx.textAlign = "left";
+            return canvas;
+          });
+          return Promise.all(canvases.map(function (canvas) {
+            return new Promise(function (resolve, reject) {
+              function fromDataUrl() {
+                try {
+                  var binary = atob(canvas.toDataURL("image/jpeg", 0.85).split(",")[1]);
+                  var bytes = new Uint8Array(binary.length);
+                  for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+                  resolve({ bytes: bytes, width: canvas.width, height: canvas.height });
+                } catch (e) { reject(e); }
+              }
+              if (canvas.toBlob) {
+                canvas.toBlob(function (blob) {
+                  if (!blob || !blob.arrayBuffer) { fromDataUrl(); return; }
+                  blob.arrayBuffer().then(function (buf) {
+                    resolve({ bytes: new Uint8Array(buf), width: canvas.width, height: canvas.height });
+                  }, fromDataUrl);
+                }, "image/jpeg", 0.85);
+              } else fromDataUrl();
+            });
+          }));
+        }
+        function pdfLatin1(text) {
+          var bytes = new Uint8Array(text.length);
+          for (var i = 0; i < text.length; i++) bytes[i] = text.charCodeAt(i) & 0xff;
+          return bytes;
+        }
+        function pdfTitleString(title) {
+          var hex = "FEFF";
+          var text = String(title || "Lista de exercícios");
+          for (var i = 0; i < text.length; i++) {
+            hex += ("0000" + text.charCodeAt(i).toString(16)).slice(-4).toUpperCase();
+          }
+          return "<" + hex + ">";
+        }
+        function pdfAssemble(jpegs, title) {
+          var chunks = [], length = 0, offsets = [];
+          function push(data) { chunks.push(data); length += data.length; }
+          function pushText(text) { push(pdfLatin1(text)); }
+          function beginObj(n) { offsets[n] = length; pushText(n + " 0 obj\n"); }
+          var infoObj = 3 + jpegs.length * 3;
+          pushText("%PDF-1.4\n%\xe2\xe3\xcf\xd3\n");
+          beginObj(1);
+          pushText("<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+          var kids = jpegs.map(function (jpg, i) { return (3 + i * 3) + " 0 R"; }).join(" ");
+          beginObj(2);
+          pushText("<< /Type /Pages /Kids [" + kids + "] /Count " + jpegs.length + " >>\nendobj\n");
+          jpegs.forEach(function (jpg, i) {
+            var pageObj = 3 + i * 3, contentObj = pageObj + 1, imageObj = pageObj + 2;
+            beginObj(pageObj);
+            pushText("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + PDF_PAGE_W + " " +
+              PDF_PAGE_H + "] /Resources << /XObject << /Im" + i + " " + imageObj +
+              " 0 R >> >> /Contents " + contentObj + " 0 R >>\nendobj\n");
+            var content = "q " + PDF_PAGE_W + " 0 0 " + PDF_PAGE_H + " 0 0 cm /Im" + i + " Do Q\n";
+            beginObj(contentObj);
+            pushText("<< /Length " + content.length + " >>\nstream\n" + content + "endstream\nendobj\n");
+            beginObj(imageObj);
+            pushText("<< /Type /XObject /Subtype /Image /Width " + jpg.width + " /Height " +
+              jpg.height + " /ColorSpace /DeviceRGB /BitsPerComponent 8 " +
+              "/Filter /DCTDecode /Length " + jpg.bytes.length + " >>\nstream\n");
+            push(jpg.bytes);
+            pushText("\nendstream\nendobj\n");
+          });
+          beginObj(infoObj);
+          pushText("<< /Title " + pdfTitleString(title) + " /Producer (BanQuest) >>\nendobj\n");
+          var xrefPos = length, count = infoObj + 1;
+          var xref = "xref\n0 " + count + "\n0000000000 65535 f \n";
+          for (var n = 1; n < count; n++) {
+            xref += ("0000000000" + offsets[n]).slice(-10) + " 00000 n \n";
+          }
+          xref += "trailer\n<< /Size " + count + " /Root 1 0 R /Info " + infoObj +
+            " 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF\n";
+          pushText(xref);
+          var out = new Uint8Array(length), pos = 0;
+          chunks.forEach(function (chunk) { out.set(chunk, pos); pos += chunk.length; });
+          return out;
+        }
+        function generateListPdf() {
+          if (!currentList) return Promise.reject(new Error("sem lista gerada"));
+          return pdfLoadImages(pdfCollectImageSrcs(currentList)).then(function (images) {
+            var pages = pdfPaginate(pdfBuildBlocks(currentList, images));
+            return pdfRenderJpegs(pages);
+          }).then(function (jpegs) {
+            return pdfAssemble(jpegs, currentList.title);
+          });
+        }
+        function downloadListPdf() {
+          var filename = listFileName("pdf");
+          return generateListPdf().then(function (bytes) {
+            var where = saveListBytes(filename, bytes, "application/pdf");
+            toast(where === "app"
+              ? "PDF gravado em Downloads: " + filename + ". Abra o arquivo para imprimir."
+              : "PDF baixado: " + filename + ". Abra o arquivo para imprimir.");
+            return filename;
+          });
         }
         function initListControls() {
           function toggleIn(list, value) {
@@ -3983,14 +4908,119 @@
             if (i >= 0) list.splice(i, 1); else list.push(value);
           }
           document.getElementById("view-list").addEventListener("click", function (event) {
+            var expandBtn = event.target.closest("[data-list-topic-expand]");
+            if (expandBtn) {
+              var expandKey = expandBtn.dataset.listTopicExpand;
+              (listComboRendered.topic || []).forEach(function (row, i) {
+                if (row.key === expandKey) listComboActiveIndex = i;
+              });
+              if (listTopicExpanded[expandKey]) delete listTopicExpanded[expandKey];
+              else listTopicExpanded[expandKey] = true;
+              renderListComboList("topic");
+              focusListTopicRowButton(expandKey, "[data-list-topic-expand]");
+              return;
+            }
+            var topicBtn = event.target.closest("[data-list-topic-option]");
+            if (topicBtn) {
+              var topicKeyClicked = topicBtn.dataset.key;
+              (listComboRendered.topic || []).forEach(function (row, i) {
+                if (row.key === topicKeyClicked) listComboActiveIndex = i;
+              });
+              if (topicBtn.dataset.covered === "true") {
+                if (topicBtn.dataset.hasChildren === "true") {
+                  if (listTopicExpanded[topicKeyClicked]) delete listTopicExpanded[topicKeyClicked];
+                  else listTopicExpanded[topicKeyClicked] = true;
+                  renderListComboList("topic");
+                  focusListTopicRowButton(topicKeyClicked, ".topic-toggle");
+                }
+                return;
+              }
+              toggleListTopic(topicKeyClicked);
+              return;
+            }
+            var subjectBtn = event.target.closest("[data-list-subject-option]");
+            if (subjectBtn) { toggleListSubject(subjectBtn.dataset.key); return; }
+            if (event.target.closest("[data-list-close-combo]")) { closeListCombos(); return; }
+            var removeBtn = event.target.closest("[data-list-remove]");
+            if (removeBtn) {
+              if (removeBtn.dataset.listRemove === "subject") toggleListSubject(removeBtn.dataset.key);
+              else toggleListTopic(removeBtn.dataset.key);
+              return;
+            }
             var qtyBtn = event.target.closest("[data-list-qty]");
             if (qtyBtn) { listOpts.qty = Number(qtyBtn.dataset.listQty); renderListBuilder(); return; }
             var diffBtn = event.target.closest("[data-list-diff]");
             if (diffBtn) { toggleIn(listOpts.difficulties, diffBtn.dataset.value); renderListBuilder(); return; }
-            var subjectBtn = event.target.closest("[data-list-subject]");
-            if (subjectBtn) { toggleIn(listOpts.subjects, subjectBtn.dataset.value); renderListBuilder(); return; }
             var modeBtn = event.target.closest("[data-list-mode]");
             if (modeBtn) { toggleIn(listOpts.modes, modeBtn.dataset.value); renderListBuilder(); }
+          });
+          ["subject", "topic"].forEach(function (field) {
+            var input = listComboEls(field).input;
+            if (!input) return;
+            input.addEventListener("focus", function () {
+              var rect = input.getBoundingClientRect();
+              var bottomLimit = window.innerHeight - (window.matchMedia("(max-width: 820px)").matches ? 150 : 16);
+              if (rect.bottom > bottomLimit || rect.top < 8) {
+                input.scrollIntoView({ block: "center" });
+              }
+              closeCombos();
+              openListCombo = field;
+              listComboActiveIndex = 0;
+              ["subject", "topic"].forEach(renderListComboList);
+            });
+            input.addEventListener("click", function () {
+              if (openListCombo !== field) {
+                closeCombos();
+                openListCombo = field;
+                listComboActiveIndex = 0;
+                ["subject", "topic"].forEach(renderListComboList);
+              }
+            });
+            input.addEventListener("input", function () {
+              openListCombo = field;
+              listComboActiveIndex = 0;
+              if (field === "topic") autoExpandListTopicSearch();
+              renderListComboList(field, { resetScroll: true });
+            });
+            input.addEventListener("keydown", function (event) {
+              var options = listComboRendered[field] || [];
+              if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                event.preventDefault();
+                if (openListCombo !== field) { openListCombo = field; listComboActiveIndex = 0; }
+                else listComboActiveIndex += event.key === "ArrowDown" ? 1 : -1;
+                if (listComboActiveIndex < 0) listComboActiveIndex = 0;
+                if (options.length && listComboActiveIndex >= options.length) {
+                  listComboActiveIndex = options.length - 1;
+                }
+                renderListComboList(field, { scrollActive: true });
+              } else if (field === "topic" && (event.key === "ArrowRight" || event.key === "ArrowLeft") &&
+                         openListCombo === field && options[listComboActiveIndex] &&
+                         options[listComboActiveIndex].hasChildren) {
+                event.preventDefault();
+                if (event.key === "ArrowRight") listTopicExpanded[options[listComboActiveIndex].key] = true;
+                else delete listTopicExpanded[options[listComboActiveIndex].key];
+                renderListComboList(field, { scrollActive: true });
+              } else if (event.key === "Enter") {
+                event.preventDefault();
+                if (openListCombo === field && options[listComboActiveIndex]) {
+                  var activeRow = options[listComboActiveIndex];
+                  if (field === "topic" && activeRow.covered && activeRow.hasChildren) {
+                    if (listTopicExpanded[activeRow.key]) delete listTopicExpanded[activeRow.key];
+                    else listTopicExpanded[activeRow.key] = true;
+                    renderListComboList(field, { scrollActive: true });
+                  } else if (field === "topic") {
+                    toggleListTopic(activeRow.key);
+                  } else {
+                    toggleListSubject(activeRow.key);
+                  }
+                }
+              } else if (event.key === "Escape") {
+                closeListCombos();
+              }
+            });
+          });
+          document.addEventListener("pointerdown", function (event) {
+            if (openListCombo && !event.target.closest("[data-list-combo]")) closeListCombos();
           });
           els.listQtyCustom.addEventListener("input", function () {
             var n = Math.round(Number(els.listQtyCustom.value));
@@ -4023,45 +5053,69 @@
           els.generateList.addEventListener("click", function () { generateList(true); });
           els.regenList.addEventListener("click", function () { generateList(false); });
           els.printList.addEventListener("click", function () {
-            if (!currentList) return;
-            var inApp = false;
-            try { inApp = !!(window.AndroidSave && typeof window.AndroidSave.saveBase64 === "function"); }
-            catch (e) { inApp = false; }
-            if (inApp) {
-              // WebView do APK não abre a tela de impressão do sistema:
-              // grava o HTML em Downloads, de onde dá para imprimir/PDF.
-              try { downloadListHtml(); }
-              catch (err) { toast("Não consegui gravar a lista em Downloads. Tente de novo."); }
-              return;
-            }
-            syncPrintRoot();
-            window.print();
+            if (!currentList || els.printList.disabled) return;
+            // PDF de verdade, gerado na página: no app vai pra
+            // Downloads pela ponte; no navegador, baixa o arquivo.
+            // Abrindo o PDF dá pra imprimir. Se algo falhar, cai pro
+            // HTML formatado — nunca pro JSON do save.
+            var label = els.printList.textContent;
+            els.printList.disabled = true;
+            els.printList.textContent = "Gerando PDF…";
+            downloadListPdf().catch(function () {
+              try {
+                downloadListHtml(true);
+                toast("Não consegui gerar o PDF aqui — gravei a lista em HTML, que abre formatada pra imprimir.");
+              } catch (err) {
+                toast("Não consegui gerar a lista. Tente de novo.");
+              }
+            }).then(function () {
+              els.printList.disabled = false;
+              els.printList.textContent = label;
+            });
           });
           els.downloadList.addEventListener("click", function () {
             try { downloadListHtml(); }
             catch (err) { toast("Não consegui baixar a lista. Tente de novo."); }
           });
           els.shareList.addEventListener("click", function () {
-            if (!currentList) return;
-            var filename = listFileName();
-            var file = null;
-            try {
-              file = new File([listStandaloneHtml()], filename, { type: "text/html" });
-            } catch (e) { file = null; }
-            if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-              navigator.share({ files: [file], title: currentList.title }).catch(function () { /* cancelou */ });
-            } else if (navigator.share) {
-              navigator.share({
-                title: currentList.title,
-                text: currentList.title + " — " + currentList.criteria +
-                  ". Gere a sua no Banco de Questões, na aba Lista."
-              }).catch(function () { /* cancelou */ });
-            } else {
+            if (!currentList || els.shareList.disabled) return;
+            var label = els.shareList.textContent;
+            els.shareList.disabled = true;
+            els.shareList.textContent = "Gerando PDF…";
+            var shareAttempted = false;
+            generateListPdf().then(function (bytes) {
+              var filename = listFileName("pdf");
+              var file = null;
+              try { file = new File([bytes], filename, { type: "application/pdf" }); }
+              catch (e) { file = null; }
+              if (file && navigator.share && navigator.canShare &&
+                  navigator.canShare({ files: [file] })) {
+                shareAttempted = true;
+                return navigator.share({ files: [file], title: currentList.title });
+              }
+              if (navigator.share) {
+                shareAttempted = true;
+                return navigator.share({
+                  title: currentList.title,
+                  text: currentList.title + " — " + currentList.criteria +
+                    ". Gere a sua no BanQuest, na aba Lista."
+                });
+              }
+              saveListBytes(filename, bytes, "application/pdf");
+              toast("Compartilhar não está disponível aqui — baixei o PDF da lista para você enviar.");
+              return null;
+            }).catch(function () {
+              if (shareAttempted) return; // cancelou o compartilhamento
               try {
-                downloadListHtml();
-                toast("Compartilhar não está disponível aqui — baixei o HTML da lista para você enviar.");
-              } catch (err) { toast("Não consegui compartilhar nem baixar a lista."); }
-            }
+                downloadListHtml(true);
+                toast("Não consegui gerar o PDF aqui — gravei a lista em HTML para você enviar.");
+              } catch (err) {
+                toast("Não consegui compartilhar nem baixar a lista.");
+              }
+            }).then(function () {
+              els.shareList.disabled = false;
+              els.shareList.textContent = label;
+            });
           });
           window.addEventListener("beforeprint", syncPrintRoot);
           if (els.goListFromFilter) {
@@ -4069,6 +5123,12 @@
               // Leva o filtro atual do Praticar para a lista.
               listOpts.difficulties = filters.difficulties.slice();
               listOpts.subjects = filters.subjects.slice();
+              listOpts.topicNodes = filters.topicNodes.map(function (node) {
+                return { subject: node.subject, path: node.path.slice() };
+              });
+              listOpts.topicNodes.forEach(function (node) {
+                expandListTopicAncestors(node.subject, node.path);
+              });
               listOpts.modes = filters.modes.slice();
               listOpts.includeAnnulled = !filters.excludeAnnulled && listOpts.includeAnnulled;
               if (filters.qty !== "all") listOpts.qty = Number(filters.qty);
