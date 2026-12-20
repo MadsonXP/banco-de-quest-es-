@@ -1925,6 +1925,94 @@
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
    "versao": "a2e1abfe7506"
+  },
+  {
+   "id": "etec-2019-1",
+   "arquivo": "etec-2019-1.json",
+   "nome": "Etec/CPS 2019.1 — Vestibulinho",
+   "ano": 2019,
+   "instituicao": "Etec/CPS",
+   "banca": "Fundação FAT",
+   "modalidade": "Vestibulinho",
+   "questoes": 50,
+   "versao": "cb5aa2ffeeb0"
+  },
+  {
+   "id": "etec-2020-1",
+   "arquivo": "etec-2020-1.json",
+   "nome": "Etec/CPS 2020.1 — Vestibulinho",
+   "ano": 2020,
+   "instituicao": "Etec/CPS",
+   "banca": "Fundação FAT",
+   "modalidade": "Vestibulinho",
+   "questoes": 50,
+   "versao": "4eea0f4ed5ee"
+  },
+  {
+   "id": "ifrn-tae-assistente-aluno-2023",
+   "arquivo": "ifrn-tae-assistente-aluno-2023.json",
+   "nome": "IFRN TAE 2023 — Assistente de Aluno",
+   "ano": 2024,
+   "instituicao": "IFRN",
+   "banca": "FUNCERN",
+   "modalidade": "Concurso — técnico-administrativo",
+   "questoes": 40,
+   "versao": "9b0da1f437b6"
+  },
+  {
+   "id": "ifrn-tae-tecnico-laboratorio-informatica-2023",
+   "arquivo": "ifrn-tae-tecnico-laboratorio-informatica-2023.json",
+   "nome": "IFRN TAE 2023 — Técnico de Laboratório — Área Informática",
+   "ano": 2024,
+   "instituicao": "IFRN",
+   "banca": "FUNCERN",
+   "modalidade": "Concurso — técnico-administrativo",
+   "questoes": 40,
+   "versao": "b0081b1bab29"
+  },
+  {
+   "id": "ifpe-tae-assistente-alunos-2025",
+   "arquivo": "ifpe-tae-assistente-alunos-2025.json",
+   "nome": "IFPE TAE 2025 — Assistente de Alunos",
+   "ano": 2025,
+   "instituicao": "IFPE",
+   "banca": "FUNCERN",
+   "modalidade": "Concurso — técnico-administrativo",
+   "questoes": 50,
+   "versao": "9ff39e604dbe"
+  },
+  {
+   "id": "ifpe-tae-assistente-administracao-2025",
+   "arquivo": "ifpe-tae-assistente-administracao-2025.json",
+   "nome": "IFPE TAE 2025 — Assistente em Administração",
+   "ano": 2025,
+   "instituicao": "IFPE",
+   "banca": "FUNCERN",
+   "modalidade": "Concurso — técnico-administrativo",
+   "questoes": 50,
+   "versao": "d7e24cd01c76"
+  },
+  {
+   "id": "junco-do-serido-auxiliar-infraestrutura-elementar-2023",
+   "arquivo": "junco-do-serido-auxiliar-infraestrutura-elementar-2023.json",
+   "nome": "Prefeitura de Junco do Seridó/PB 2023 — Auxiliar de Infraestrutura (Nível Elementar)",
+   "ano": 2023,
+   "instituicao": "Prefeitura de Junco do Seridó/PB",
+   "banca": "FUNCERN",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 30,
+   "versao": "6c34f5d4373c"
+  },
+  {
+   "id": "guarabira-tecnico-em-enfermagem-2026",
+   "arquivo": "guarabira-tecnico-em-enfermagem-2026.json",
+   "nome": "Prefeitura de Guarabira/PB 2026 — Técnico em Enfermagem",
+   "ano": 2026,
+   "instituicao": "Prefeitura de Guarabira/PB",
+   "banca": "CPCON/UEPB",
+   "modalidade": "Concurso — prefeitura",
+   "questoes": 40,
+   "versao": "9d3718e27a0f"
   }
  ]
 }
