@@ -737,6 +737,61 @@
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
    "versao": "9f1bc5111494"
+  },
+  {
+   "id": "afa-2027",
+   "arquivo": "afa-2027.json",
+   "nome": "AFA 2027",
+   "ano": 2027,
+   "instituicao": "AFA/FAB",
+   "banca": "FAB",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 64,
+   "versao": "260d1f966c2a"
+  },
+  {
+   "id": "afa-2026",
+   "arquivo": "afa-2026.json",
+   "nome": "AFA 2026",
+   "ano": 2026,
+   "instituicao": "AFA/FAB",
+   "banca": "FAB",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 64,
+   "versao": "ccf3887378fa"
+  },
+  {
+   "id": "afa-2025",
+   "arquivo": "afa-2025.json",
+   "nome": "AFA 2025",
+   "ano": 2025,
+   "instituicao": "AFA/FAB",
+   "banca": "FAB",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 64,
+   "versao": "49d5d2982c14"
+  },
+  {
+   "id": "afa-2024",
+   "arquivo": "afa-2024.json",
+   "nome": "AFA 2024",
+   "ano": 2024,
+   "instituicao": "AFA/FAB",
+   "banca": "FAB",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 64,
+   "versao": "afb32228bf55"
+  },
+  {
+   "id": "afa-2023",
+   "arquivo": "afa-2023.json",
+   "nome": "AFA 2023",
+   "ano": 2023,
+   "instituicao": "AFA/FAB",
+   "banca": "FAB",
+   "modalidade": "Militar — desafio (nível médio)",
+   "questoes": 64,
+   "versao": "f56b806920ae"
   }
  ]
 }
