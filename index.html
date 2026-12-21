@@ -1819,97 +1819,634 @@
           return isAnnulled(q) || selected === q.answer;
         }
         // Hierarquia de assuntos: cada questão guarda o caminho completo
-        // em caminhoAssunto (ex.: ["Geometria", "Geometria plana", "Áreas"]),
-        // até 3 níveis abaixo da matéria — a estrutura aceita mais fundo
-        // no futuro. Questão antiga/importada sem caminho cai no assunto
-        // solto (topic) como caminho de um nível só.
+        // em caminhoAssunto (ex.: ["Geometria", "Geometria plana",
+        // "Áreas"]), até 3 níveis abaixo da matéria — a estrutura aceita
+        // mais fundo no futuro. Questão antiga/importada sem caminho cai
+        // no assunto solto (topic) como caminho de um nível só.
         //
         // Normalização (vale para árvore, contadores, chips, busca e
-        // filtro, no Praticar e na Lista): nos pacotes, o caminho às
-        // vezes começa com o nome da própria matéria (ex.: matéria
-        // "Língua Portuguesa", caminho ["Língua Portuguesa",
-        // "Interpretação de texto"]) e às vezes direto no assunto
-        // (["Interpretação de texto"]). Sem tratar, a matéria virava um
-        // assunto dentro dela mesma e o mesmo assunto aparecia duas
-        // vezes — dentro e fora desse nó. Então o primeiro nível é
-        // removido quando é a matéria (comparação sem acento/caixa), e
-        // grafias que só diferem em acento/caixa/espaço fundem num nó
-        // só, com um nome de exibição único (o mais bem grafado).
+        // filtro, no Praticar e na Lista): os pacotes foram convertidos
+        // em levas diferentes e o mesmo assunto aparece fragmentado —
+        // com a matéria repetida no caminho ("Língua Portuguesa >
+        // Ortografia > Acentuação gráfica"), sob guarda-chuvas
+        // ("Ciências da Natureza > Física > Dinâmica", "Gramática >
+        // Sintaxe" ao lado de "Sintaxe" solta), com sinônimos
+        // ("Acentuação gráfica", "Acentuação e tonicidade" e
+        // "Gramática > Acentuação" são o mesmo nó), com dois-pontos ou
+        // travessão no nome ("Acentuação: hiato", "Windows — arquivos e
+        // pastas"), em singular/plural ("Sistema operacional" /
+        // "Sistemas operacionais") e sob pais diferentes conforme a
+        // leva. Sem tratar, a árvore mostra o mesmo assunto duas ou
+        // três vezes, com contadores partidos. As camadas, na ordem:
+        // 1. tira o prefixo da matéria e guarda-chuvas de área;
+        // 2. "X: Y" e "X — Y" viram X > Y;
+        // 3. sinônimos conhecidos viram um nome só (leis inclusive:
+        //    "Lei nº 8.112/90", "Lei 8.112/1990 — Regime jurídico" e
+        //    "Regime jurídico — Lei 8.112/1990" são um nó só);
+        // 4. grafias que só diferem em acento/caixa/plural fundem num
+        //    nó só, com um nome de exibição único (o mais frequente);
+        // 5. pai inconsistente: o nó fica sob o pai onde a maioria das
+        //    questões dele já está (ex.: Geometria plana solta entra em
+        //    Geometria; Crase solta entra em Ortografia), com exceções
+        //    fixas para os casos claros sem maioria e uma lista de nós
+        //    contextuais que não se movem (atalhos do Word e do Chrome
+        //    são assuntos diferentes, embora o nome seja o mesmo).
+        // Nenhuma questão some: é só o caminho que muda de nome/pai, e
+        // filtro salvo antigo passa pela mesma normalização.
         function cleanTopicPart(part) {
           return String(part == null ? "" : part).replace(/\s+/g, " ").trim();
         }
-        function stripSubjectPrefix(subject, path) {
+        // Chave de identidade do nó: sem acento/caixa/pontuação, sem o
+        // parêntese final ("Funções administrativas (PODC)") e com
+        // plural simples reduzido ao singular, palavra a palavra.
+        function topicSingular(token) {
+          if (token.length <= 3) return token;
+          var rules = [["oes", "ao"], ["aes", "ao"], ["ais", "al"], ["eis", "el"],
+            ["ois", "ol"], ["ens", "em"], ["uns", "um"], ["res", "r"], ["zes", "z"]];
+          for (var i = 0; i < rules.length; i++) {
+            var suffix = rules[i][0];
+            if (token.length > suffix.length + 1 &&
+                token.slice(-suffix.length) === suffix) {
+              return token.slice(0, -suffix.length) + rules[i][1];
+            }
+          }
+          if (/s$/.test(token) && !/(ss|us|is)$/.test(token)) return token.slice(0, -1);
+          return token;
+        }
+        function topicKeyOf(name) {
+          return normalizeText(name)
+            .replace(/\s*\([^)]*\)\s*$/, "")
+            .replace(/[^a-z0-9 ]/g, " ")
+            .split(" ").filter(Boolean).map(topicSingular).join(" ");
+        }
+        // Matéria com dois nomes no banco vira uma só já na carga.
+        var SUBJECT_SYNONYMS = { "lingua inglesa": "Inglês" };
+        function canonicalSubjectName(subject) {
+          var clean = cleanTopicPart(subject);
+          return SUBJECT_SYNONYMS[normalizeText(clean)] || clean;
+        }
+        // Sinônimos de nó: chave -> nome único (ou caminho, quando o
+        // sinônimo é um detalhe de outro assunto). Auditados no banco
+        // inteiro; só entra o que é claramente o mesmo assunto.
+        var TOPIC_SYNONYMS = {
+          "acentuacao grafica": "Acentuação",
+          "acentuacao e tonicidade": "Acentuação",
+          "regra de acentuacao": "Acentuação",
+          "ortografia e acentuacao": ["Ortografia", "Acentuação"],
+          "grafia de palavra": "Grafia das palavras",
+          "uso do porque": "Uso dos porquês",
+          "emprego do porque": "Uso dos porquês",
+          "acento grave e crase": "Crase",
+          "interpretacao": "Interpretação de texto",
+          "leitura e interpretacao": "Interpretação de texto",
+          "interpretacao de tirinha": ["Interpretação de texto", "Tirinha"],
+          "interpretacao de post": ["Interpretação de texto", "Post"],
+          "interpretacao de placa": ["Interpretação de texto", "Placa"],
+          "interpretacao de imagem": ["Interpretação de texto", "Imagem"],
+          "interpretacao de grafico": ["Interpretação de texto", "Gráfico"],
+          "leitura de grafico": ["Interpretação de texto", "Gráfico"],
+          "leitura de tirinha": ["Interpretação de texto", "Tirinha"],
+          "leitura de charge": ["Interpretação de texto", "Charge"],
+          "compreensao": "Compreensão global",
+          "compreensao do texto": "Compreensão global",
+          "tipo e genero textual": "Gêneros textuais",
+          "tipo textual": "Tipologia textual",
+          "tipologia": "Tipologia textual",
+          "fonetica": "Fonética e fonologia",
+          "fonologia": "Fonética e fonologia",
+          "literatura e linguagem": "Literatura",
+          "classe gramatical": "Classes de palavras",
+          "coesao e conectivo": "Coesão textual",
+          "organizacao textual": "Organização do texto",
+          "reescritura e coesao": "Reescrita",
+          "reescritura gramatical": "Reescrita",
+          "morfologia e sintaxe": "Morfossintaxe",
+          "pontuacao e efeito de sentido": "Pontuação",
+          "combinatoria": "Análise combinatória",
+          "aritmetica": "Números e operações",
+          "razao e proporcao": "Proporcionalidade",
+          "medida e unidade": "Grandezas e medidas",
+          "unidade de medida": "Grandezas e medidas",
+          "conversao de unidade": ["Grandezas e medidas", "Conversão de unidades"],
+          "conversao de medida": ["Grandezas e medidas", "Conversão de unidades"],
+          "logica": "Raciocínio lógico",
+          "velocidade media e tempo": "Velocidade média",
+          "internet e navegador": "Internet",
+          "rede e internet": "Internet",
+          "internet e busca": "Internet",
+          "internet e rede social": "Internet",
+          "navegador de internet": "Navegadores",
+          "internet e correio eletronico": ["Internet", "Correio eletrônico"],
+          "e mail": "Correio eletrônico",
+          "email": "Correio eletrônico",
+          "nuvem": "Computação em nuvem",
+          "excel": "Microsoft Excel",
+          "word": "Microsoft Word",
+          "powerpoint": "Microsoft PowerPoint",
+          "apresentacao": "Microsoft PowerPoint",
+          "rede de computador": "Redes",
+          "rede e protocolo": ["Redes", "Protocolos"],
+          "rede e enderecamento ip": ["Redes", "Endereçamento IP"],
+          "rede e meio de transmissao": "Redes",
+          "ferramenta de colaboracao": "Ferramentas colaborativas",
+          "estrutura de dado e algoritmo": "Estruturas de dados",
+          "buscador": "Busca",
+          "seguranca": "Segurança da informação",
+          "sistema unico de saude": "SUS",
+          "atencao primaria a saude": "Atenção Básica",
+          "atencao primaria": "Atenção Básica",
+          "aps": "Atenção Básica",
+          "saude do idoso": "Saúde da pessoa idosa",
+          "saude comunitaria": "Saúde coletiva",
+          "politica publica de saude": "Políticas de saúde",
+          "principio e diretriz": "Princípios e diretrizes do SUS",
+          "principio do sus": "Princípios e diretrizes do SUS",
+          "controle social no sus": ["SUS", "Controle social"],
+          "laboratorio clinico": "Laboratório de análises clínicas",
+          "analise clinica": "Laboratório de análises clínicas",
+          "gestao publica": "Administração pública",
+          "gestao e administracao publica": "Administração pública",
+          "gestao de documento": "Gestão documental",
+          "poder da administracao": "Poderes administrativos",
+          "licitacao": "Licitações e contratos (Lei nº 14.133/2021)",
+          "licitacao e contrato": "Licitações e contratos (Lei nº 14.133/2021)",
+          "licitacao e contratacao": "Licitações e contratos (Lei nº 14.133/2021)",
+          "ctb": "Código de Trânsito Brasileiro (CTB)",
+          "codigo de transito brasileiro": "Código de Trânsito Brasileiro (CTB)",
+          "conceito do ctb": "Código de Trânsito Brasileiro (CTB)",
+          "sinalizacao": "Sinalização de trânsito",
+          "sinalizacao viaria": "Sinalização de trânsito",
+          "primeiro socorro no transito": "Primeiros socorros",
+          "mecanica veicular": "Mecânica básica",
+          "onda": "Ondulatória",
+          "modal": "Verbos modais",
+          "comparativo": "Comparativos",
+          "grau comparativo": "Comparativos",
+          "comparacao": "Comparativos",
+          "imperativo": "Modo imperativo",
+          "eca": "ECA — Lei nº 8.069/1990",
+          "estatuto da crianca e do adolescente": "ECA — Lei nº 8.069/1990",
+          "ldb": "LDB — Lei nº 9.394/1996",
+          "lgpd": "LGPD — Lei nº 13.709/2018",
+          "lei maria da penha": "Lei Maria da Penha — Lei nº 11.340/2006",
+          "lei de acesso a informacao": "Lei de Acesso à Informação (LAI)",
+          "lai": "Lei de Acesso à Informação (LAI)",
+          "lindb": "LINDB — Lei de Introdução às Normas do Direito Brasileiro",
+          "lei organica": "Lei Orgânica Municipal",
+          "posicionamento": "Posicionamento radiográfico",
+          "diversidade e inclusao": "Educação inclusiva",
+          "brasil colonial": "Brasil Colônia",
+          "urbanizacao": "Geografia urbana",
+          "clima": "Tempo e clima",
+          "climatologia": "Tempo e clima",
+          "materia e sua propriedade": "Propriedades da matéria"
+        };
+        // Sinônimos que só valem numa matéria (chave da matéria ->
+        // chave do nó -> nome único).
+        var TOPIC_SYNONYMS_BY_SUBJECT = {
+          "geografia": { "brasil": "Geografia do Brasil" },
+          "historia": { "brasil": "História do Brasil" },
+          "saude": { "laboratorio": "Laboratório de análises clínicas" },
+          "fisica": { "calor": "Termologia", "magnetismo": "Eletromagnetismo" }
+        };
+        // Sinônimo genérico só vale na matéria onde foi auditado:
+        // "Segurança" em Informática é Segurança da informação, mas em
+        // outra matéria pode ser outra coisa. Estes saem do mapa
+        // global e ficam restritos (chave da matéria -> chaves do nó).
+        var TOPIC_SCOPED_SYNONYMS = {
+          "lingua portuguesa": ["acentuacao grafica", "acentuacao e tonicidade",
+            "regra de acentuacao", "ortografia e acentuacao", "grafia de palavra",
+            "uso do porque", "emprego do porque", "acento grave e crase",
+            "tipo e genero textual", "tipo textual", "tipologia", "fonetica",
+            "fonologia", "literatura e linguagem", "classe gramatical",
+            "coesao e conectivo", "organizacao textual", "reescritura e coesao",
+            "reescritura gramatical", "morfologia e sintaxe",
+            "pontuacao e efeito de sentido"],
+          "ingle": ["compreensao", "compreensao do texto", "modal",
+            "comparativo", "grau comparativo", "comparacao", "imperativo"],
+          "matematica": ["combinatoria", "aritmetica", "razao e proporcao",
+            "medida e unidade", "unidade de medida", "conversao de unidade",
+            "conversao de medida", "logica", "velocidade media e tempo"],
+          "raciocinio logico": ["combinatoria", "aritmetica"],
+          "construcao civil": ["conversao de unidade", "conversao de medida"],
+          "fisica": ["onda", "velocidade media e tempo"],
+          "informatica": ["internet e navegador", "rede e internet",
+            "internet e busca", "internet e rede social", "navegador de internet",
+            "internet e correio eletronico", "nuvem", "apresentacao",
+            "rede de computador", "rede e protocolo", "rede e enderecamento ip",
+            "rede e meio de transmissao", "ferramenta de colaboracao",
+            "estrutura de dado e algoritmo", "buscador", "seguranca"],
+          "rede de computador": ["rede e protocolo", "rede e enderecamento ip"],
+          "saude": ["sistema unico de saude", "atencao primaria a saude",
+            "atencao primaria", "aps", "saude do idoso", "saude comunitaria",
+            "politica publica de saude", "principio e diretriz", "principio do sus",
+            "controle social no sus", "laboratorio clinico", "analise clinica"],
+          "administracao": ["gestao publica", "gestao e administracao publica",
+            "gestao de documento", "poder da administracao"],
+          "legislacao de transito": ["ctb", "codigo de transito brasileiro",
+            "conceito do ctb", "sinalizacao", "sinalizacao viaria",
+            "primeiro socorro no transito", "mecanica veicular"],
+          "conhecimento especifico": ["ctb", "codigo de transito brasileiro",
+            "sinalizacao", "sinalizacao viaria"],
+          "radiologia": ["posicionamento"],
+          "educacao": ["diversidade e inclusao"],
+          "historia": ["brasil colonial"],
+          "geografia": ["urbanizacao", "clima", "climatologia"],
+          "quimica": ["materia e sua propriedade"]
+        };
+        (function scopeTopicSynonyms() {
+          var original = {};
+          Object.keys(TOPIC_SYNONYMS).forEach(function (key) {
+            original[key] = TOPIC_SYNONYMS[key];
+          });
+          Object.keys(TOPIC_SCOPED_SYNONYMS).forEach(function (subjectKey) {
+            var bySubject = TOPIC_SYNONYMS_BY_SUBJECT[subjectKey] ||
+              (TOPIC_SYNONYMS_BY_SUBJECT[subjectKey] = {});
+            TOPIC_SCOPED_SYNONYMS[subjectKey].forEach(function (key) {
+              if (original[key] !== undefined) bySubject[key] = original[key];
+              delete TOPIC_SYNONYMS[key];
+            });
+          });
+        })();
+        // Leis pelo número: qualquer grafia ("Lei nº 8.112/90",
+        // "Lei 8.112/1990 — Regime jurídico", "Regime jurídico — Lei
+        // 8.112/1990") vira o nome único daqui. Subtítulo fora do
+        // conhecido vira filho ("Lei 14.133/2021 — inexigibilidade").
+        var TOPIC_LAW_NAMES = {
+          "8.112/1990": "Lei nº 8.112/1990 — Regime jurídico",
+          "9.784/1999": "Lei nº 9.784/1999 — Processo administrativo",
+          "8.429/1992": "Lei nº 8.429/1992 — Improbidade administrativa",
+          "8.027/1990": "Lei nº 8.027/1990 — Conduta dos servidores",
+          "11.892/2008": "Lei nº 11.892/2008 — Institutos Federais",
+          "14.133/2021": "Licitações e contratos (Lei nº 14.133/2021)",
+          "9.394/1996": "LDB — Lei nº 9.394/1996",
+          "8.069/1990": "ECA — Lei nº 8.069/1990",
+          "13.709/2018": "LGPD — Lei nº 13.709/2018",
+          "11.340/2006": "Lei Maria da Penha — Lei nº 11.340/2006",
+          "12.288/2010": "Estatuto da Igualdade Racial — Lei nº 12.288/2010",
+          "13.022/2014": "Estatuto das Guardas Municipais — Lei nº 13.022/2014",
+          "8.072/1990": "Lei nº 8.072/1990 — Crimes hediondos",
+          "10.826/2003": "Estatuto do Desarmamento — Lei nº 10.826/2003",
+          "13.869/2019": "Lei nº 13.869/2019 — Abuso de autoridade",
+          "9.605/1998": "Lei nº 9.605/1998 — Crimes ambientais",
+          "13.146/2015": "Lei nº 13.146/2015 — Inclusão (LBI)"
+        };
+        // Guarda-chuvas de área no começo do caminho: o assunto de
+        // verdade é o que vem depois ("Ciências Humanas > História >
+        // Brasil Colônia" na matéria História).
+        var TOPIC_UMBRELLA = {
+          "ciencia da natureza": true, "ciencia humana": true,
+          "ciencia da natureza e sua tecnologia": true,
+          "ciencia humana e sua tecnologia": true,
+          "linguagem codigo e sua tecnologia": true,
+          "matematica e sua tecnologia": true
+        };
+        // Nível inicial que só repete o agrupamento da matéria e
+        // duplica os nós de baixo ("Gramática > Sintaxe" ao lado de
+        // "Sintaxe"): sai, e os filhos sobem para a raiz.
+        var TOPIC_DROP_BY_SUBJECT = {
+          "lingua portuguesa": {
+            "gramatica": true, "tipo e genero textual": true,
+            "tipo e sequencia textual": true
+          }
+        };
+        // Pai fixo para assunto claro sem maioria no banco (chave da
+        // matéria -> chave do nó -> caminho de chaves do pai).
+        var TOPIC_PARENT_OVERRIDES = {
+          "lingua portuguesa": {
+            "pronome": ["morfologia"],
+            "pronome relativo": ["sintaxe"],
+            "concordancia": ["sintaxe"],
+            "conjuncao": ["morfologia", "classe de palavra"],
+            "adjetivo": ["morfologia", "classe de palavra"],
+            "colocacao pronominal": ["morfologia"],
+            "regencia": ["sintaxe"],
+            "analise sintatica": ["sintaxe"],
+            "tempo verbal": ["morfologia", "verbo"],
+            "modo verbal": ["morfologia", "verbo"],
+            "tempo e modo verbal": ["morfologia", "verbo"],
+            "oxitona": ["ortografia", "acentuacao"],
+            "tipologia textual": [],
+            "conjuncao adversativa": ["sintaxe"],
+            "estrutura do texto": ["interpretacao de texto"],
+            "narrador": ["literatura"]
+          },
+          // "Inglês" na chave de identidade vira "ingle" (plural simples).
+          "ingle": { "conectivo": ["gramatica"] },
+          "quimica": {
+            "acido e base": ["funcao inorganica"],
+            "estequiometria": ["quimica geral"],
+            "propriedade coligativa": ["fisico quimica"]
+          },
+          "saude": {
+            "rede de atencao a saude": ["sus"],
+            "controle de vetor": ["endemia e vetor"],
+            "diabete mellitus": ["doenca cronica"],
+            "radiologia odontologica": ["saude bucal"]
+          },
+          "administracao": {
+            "motivacao": ["comportamento organizacional"],
+            "lei de acesso a informacao": []
+          },
+          "matematica": {
+            "progressao": ["sequencia"],
+            "conjunto numerico": ["conjunto"]
+          },
+          "informatica": { "navegador": ["internet"] },
+          "fisica": {
+            "calorimetria": ["termologia"],
+            "termometria": ["termologia"],
+            "energia eletrica": ["eletricidade"],
+            "onda sonora": ["ondulatoria"],
+            "pressao": ["hidrostatica"]
+          },
+          "geografia": {
+            "migracao": ["populacao"],
+            "populacao brasileira": ["populacao"],
+            "amazonia": ["geografia do brasil"],
+            "regionalizacao do brasil": ["geografia do brasil"],
+            "dominio morfoclimatico": ["geografia fisica"],
+            "relevo brasileiro": ["geografia fisica"],
+            "problema urbano": ["geografia urbana"]
+          },
+          "historia": {
+            "brasil colonia": ["historia do brasil"],
+            "brasil republica": ["historia do brasil"],
+            "brasil imperio": ["historia do brasil"],
+            "era varga": ["historia do brasil"],
+            "republica velha": ["historia do brasil"],
+            "primeira republica": ["historia do brasil"],
+            "nova republica": ["historia do brasil"],
+            "ditadura civil militar": ["historia do brasil"],
+            "periodo regencial": ["historia do brasil"],
+            "colonizacao e escravidao": ["historia do brasil"],
+            "escravidao": ["historia do brasil"],
+            "abolicao da escravidao": ["historia do brasil"],
+            "guerra do paraguai": ["historia do brasil"],
+            "periodo joanino": ["historia do brasil"],
+            "revolta regencial": ["historia do brasil"],
+            "governo jk": ["historia do brasil"]
+          }
+        };
+        // Nós contextuais/genéricos: o pai faz parte do significado,
+        // então a regra da maioria não move.
+        var TOPIC_NO_REPARENT = {
+          "atalho de teclado": true, "biosseguranca": true,
+          "conceito": true, "introducao": true, "revisao": true,
+          "aplicacao": true, "caracteristica": true, "definicao": true,
+          "tipo": true, "exemplo": true, "outro": true, "geral": true,
+          "principio": true, "objetivo": true, "classificacao": true
+        };
+        function topicCapitalize(text) {
+          return text ? text.charAt(0).toUpperCase() + text.slice(1) : text;
+        }
+        function topicLawPath(part) {
+          var match = /lei\s+(?:n[ºo]\.?\s*)?(\d[\d.]*)\/(\d{2,4})/i.exec(part);
+          if (!match) return null;
+          // Só quando a lei é o assunto do nó: começa com "Lei" ou é
+          // "Nome — Lei N" (parêntese com lei é detalhe, não o nó).
+          if (!/^lei\s/i.test(part) && !/ — lei\s/i.test(part)) return null;
+          var year = match[2];
+          if (year.length === 2) {
+            var yy = Number(year);
+            year = String(yy <= 29 ? 2000 + yy : 1900 + yy);
+          }
+          var code = match[1] + "/" + year;
+          var subtitle = null;
+          var dash = part.split(" — ");
+          if (dash.length > 1) {
+            subtitle = (/^lei\s/i.test(dash[0]) ? dash.slice(1).join(" — ") : dash[0]).trim();
+          }
+          var known = TOPIC_LAW_NAMES[code];
+          if (known) {
+            if (subtitle && !/^lei\s/i.test(subtitle) &&
+                normalizeText(known).indexOf(normalizeText(subtitle)) < 0) {
+              return [known, topicCapitalize(subtitle)];
+            }
+            return [known];
+          }
+          if (subtitle && !/^lei\s/i.test(subtitle)) {
+            return ["Lei nº " + code + " — " + topicCapitalize(subtitle)];
+          }
+          return ["Lei nº " + code];
+        }
+        // Um nível do caminho vira um ou mais níveis normalizados.
+        function expandTopicPart(subjectKey, part, depth) {
+          part = cleanTopicPart(part);
+          if (!part) return [];
+          var key = topicKeyOf(part);
+          var bySubject = TOPIC_SYNONYMS_BY_SUBJECT[subjectKey];
+          var synonym = (bySubject && bySubject[key]) || TOPIC_SYNONYMS[key];
+          if (synonym) return Array.isArray(synonym) ? synonym.slice() : [synonym];
+          if (depth < 3) {
+            var colon = part.indexOf(": ");
+            if (colon > 0 && /[A-Za-zÀ-ÿ]/.test(part.slice(0, colon))) {
+              return expandTopicPart(subjectKey, part.slice(0, colon), depth + 1)
+                .concat(expandTopicPart(subjectKey,
+                  topicCapitalize(part.slice(colon + 2).trim()), depth + 1));
+            }
+          }
+          var law = topicLawPath(part);
+          if (law) return law;
+          if (depth < 3 && part.indexOf(" — ") > 0) {
+            var dashAt = part.indexOf(" — ");
+            return expandTopicPart(subjectKey, part.slice(0, dashAt), depth + 1)
+              .concat(expandTopicPart(subjectKey,
+                topicCapitalize(part.slice(dashAt + 3).trim()), depth + 1));
+          }
+          return [part];
+        }
+        // Caminho básico normalizado (camadas 1–3), ainda sem o pai
+        // canônico: é dele que saem as estatísticas de maioria.
+        function basicTopicPath(subject, path) {
+          var subjectName = canonicalSubjectName(subject);
+          var subjectKey = topicKeyOf(subjectName);
           var parts = (Array.isArray(path) ? path : []).map(cleanTopicPart)
             .filter(function (part) { return !!part; });
-          var subjectKey = normalizeText(subject);
-          while (parts.length && subjectKey && normalizeText(parts[0]) === subjectKey) {
+          while (parts.length && normalizeText(parts[0]) === normalizeText(subjectName)) {
             parts.shift();
           }
-          return parts;
-        }
-        // Caminho cru da questão, já sem o prefixo da matéria. Se o
-        // caminho era só a matéria, cai no assunto solto (se ele não
-        // for a matéria também); sem assunto de verdade, caminho vazio.
-        function strippedTopicPathOf(q) {
-          if (!q) return [];
-          if (Array.isArray(q.caminhoAssunto) && q.caminhoAssunto.length) {
-            var path = stripSubjectPrefix(q.subject, q.caminhoAssunto);
-            if (path.length) return path;
+          var out = [];
+          parts.forEach(function (part) {
+            out = out.concat(expandTopicPart(subjectKey, part, 0));
+          });
+          var drop = TOPIC_DROP_BY_SUBJECT[subjectKey] || {};
+          while (out.length > 1 &&
+              (TOPIC_UMBRELLA[topicKeyOf(out[0])] || drop[topicKeyOf(out[0])] ||
+               normalizeText(out[0]) === normalizeText(subjectName))) {
+            out.shift();
           }
-          return q.topic ? stripSubjectPrefix(q.subject, [q.topic]) : [];
+          var deduped = [];
+          out.forEach(function (part) {
+            if (deduped.length &&
+                topicKeyOf(deduped[deduped.length - 1]) === topicKeyOf(part)) return;
+            deduped.push(part);
+          });
+          return deduped;
         }
-        // Nome de exibição preferido entre grafias do mesmo nó: com
-        // acento ganha de sem acento, caixa mista ganha de tudo
-        // maiúsculo/minúsculo.
+        // Caminho cru da questão: o caminhoAssunto, ou o assunto solto
+        // quando o caminho não diz nada além da matéria/guarda-chuva.
+        function rawTopicPathOf(q) {
+          if (!q) return [];
+          if (Array.isArray(q.caminhoAssunto) && q.caminhoAssunto.length &&
+              basicTopicPath(q.subject, q.caminhoAssunto).length) {
+            return q.caminhoAssunto;
+          }
+          return q.topic ? [q.topic] : [];
+        }
+        // Nome de exibição preferido entre grafias do mesmo nó: o mais
+        // frequente; no empate, com acento e caixa mista ganha.
         function topicNameScore(name) {
           var score = 0;
           if (/[^\x00-\x7F]/.test(name)) score += 2;
           if (/[A-ZÀ-Þ]/.test(name) && /[a-zà-þ]/.test(name)) score += 1;
+          if (name.indexOf("(") >= 0) score -= 1;
           return score;
         }
-        // Registro caminho normalizado -> nome de exibição, montado das
-        // questões carregadas (e refeito quando o banco troca).
-        var topicCanonCache = { questions: null, subjects: {}, paths: {} };
+        // Registro montado das questões carregadas (e refeito quando o
+        // banco troca): grafia única de matéria e de nó, e o pai
+        // canônico de cada nó (maioria + exceções fixas).
+        var topicCanonCache = { questions: null, subjects: {}, display: {}, canonParent: {} };
         function topicCanon() {
           if (topicCanonCache.questions === state.questions) return topicCanonCache;
-          var subjects = {}, paths = {};
+          var subjects = {}, subjectCounts = {};
+          var displayCounts = {}, parents = {}, totals = {};
+          var basicPaths = [];
           state.questions.forEach(function (q) {
-            var subject = cleanTopicPart(q && q.subject);
+            var subject = canonicalSubjectName(q && q.subject);
             if (!subject) return;
-            var subjectKey = normalizeText(subject);
-            if (!subjects[subjectKey] ||
-                topicNameScore(subject) > topicNameScore(subjects[subjectKey])) {
-              subjects[subjectKey] = subject;
-            }
-            var normPrefix = [subjectKey];
-            strippedTopicPathOf(q).forEach(function (part) {
-              normPrefix.push(normalizeText(part));
-              var key = JSON.stringify(normPrefix);
-              if (!paths[key] || topicNameScore(part) > topicNameScore(paths[key])) {
-                paths[key] = part;
-              }
+            var subjectNorm = normalizeText(subject);
+            subjectCounts[subjectNorm] = subjectCounts[subjectNorm] || {};
+            subjectCounts[subjectNorm][subject] =
+              (subjectCounts[subjectNorm][subject] || 0) + 1;
+            var subjectKey = topicKeyOf(subject);
+            var keyPath = basicTopicPath(subject, rawTopicPathOf(q))
+              .map(function (part) { return { key: topicKeyOf(part), name: part }; });
+            basicPaths.push({
+              subjectKey: subjectKey,
+              keys: keyPath.map(function (n) { return n.key; })
+            });
+            keyPath.forEach(function (node, i) {
+              var id = subjectKey + "|" + node.key;
+              displayCounts[id] = displayCounts[id] || {};
+              displayCounts[id][node.name] = (displayCounts[id][node.name] || 0) + 1;
+              totals[id] = (totals[id] || 0) + 1;
+              var parentKey = JSON.stringify(keyPath.slice(0, i).map(function (n) { return n.key; }));
+              parents[id] = parents[id] || {};
+              parents[id][parentKey] = (parents[id][parentKey] || 0) + 1;
             });
           });
-          topicCanonCache = { questions: state.questions, subjects: subjects, paths: paths };
+          Object.keys(subjectCounts).forEach(function (norm) {
+            subjects[norm] = Object.keys(subjectCounts[norm]).sort(function (a, b) {
+              return subjectCounts[norm][b] - subjectCounts[norm][a] ||
+                topicNameScore(b) - topicNameScore(a);
+            })[0];
+          });
+          var display = {};
+          Object.keys(displayCounts).forEach(function (id) {
+            display[id] = Object.keys(displayCounts[id]).sort(function (a, b) {
+              return displayCounts[id][b] - displayCounts[id][a] ||
+                topicNameScore(b) - topicNameScore(a);
+            })[0];
+          });
+          var canonParent = {};
+          var overrideIds = {};
+          Object.keys(TOPIC_PARENT_OVERRIDES).forEach(function (subjectKey) {
+            Object.keys(TOPIC_PARENT_OVERRIDES[subjectKey]).forEach(function (nodeKey) {
+              overrideIds[subjectKey + "|" + nodeKey] = true;
+            });
+          });
+          function applyMajorityParents(parentsMap, totalsMap) {
+            Object.keys(parentsMap).forEach(function (id) {
+              var nodeKey = id.slice(id.indexOf("|") + 1);
+              var parentKeys = Object.keys(parentsMap[id]);
+              if (parentKeys.length < 2 || totalsMap[id] < 8 ||
+                  TOPIC_NO_REPARENT[nodeKey] || overrideIds[id]) return;
+              var top = parentKeys.sort(function (a, b) {
+                return parentsMap[id][b] - parentsMap[id][a];
+              })[0];
+              if (parentsMap[id][top] / totalsMap[id] < 0.5) return;
+              var topPath = JSON.parse(top);
+              if (topPath.length > 2 || topPath.indexOf(nodeKey) >= 0) return;
+              canonParent[id] = topPath;
+            });
+          }
+          applyMajorityParents(parents, totals);
+          Object.keys(TOPIC_PARENT_OVERRIDES).forEach(function (subjectKey) {
+            var overrides = TOPIC_PARENT_OVERRIDES[subjectKey];
+            Object.keys(overrides).forEach(function (nodeKey) {
+              canonParent[subjectKey + "|" + nodeKey] = overrides[nodeKey].slice();
+            });
+          });
+          // Segunda passada sobre os pais já resolvidos: "Triângulos"
+          // estava meio sob "Geometria plana" solta e meio sob
+          // "Geometria > Geometria plana" — depois que Geometria plana
+          // entra em Geometria, a maioria aparece.
+          var resolvedParents = {}, resolvedTotals = {};
+          basicPaths.forEach(function (entry) {
+            var resolved = resolveTopicKeyPath(entry.subjectKey, entry.keys, {}, canonParent);
+            resolved.forEach(function (key, i) {
+              var id = entry.subjectKey + "|" + key;
+              resolvedTotals[id] = (resolvedTotals[id] || 0) + 1;
+              var parentKey = JSON.stringify(resolved.slice(0, i));
+              resolvedParents[id] = resolvedParents[id] || {};
+              resolvedParents[id][parentKey] = (resolvedParents[id][parentKey] || 0) + 1;
+            });
+          });
+          applyMajorityParents(resolvedParents, resolvedTotals);
+          topicCanonCache = {
+            questions: state.questions, subjects: subjects,
+            display: display, canonParent: canonParent
+          };
           return topicCanonCache;
         }
         function canonicalSubject(subject) {
-          var clean = cleanTopicPart(subject);
-          if (!clean) return "";
-          return topicCanon().subjects[normalizeText(clean)] || clean;
+          var name = canonicalSubjectName(subject);
+          if (!name) return "";
+          return topicCanon().subjects[normalizeText(name)] || name;
         }
-        // Caminho com prefixo da matéria removido e cada nível no nome
-        // de exibição único — é o que faz os dois formatos de pacote
-        // caírem no mesmo nó, com contador somado.
-        function canonicalTopicPath(subject, path) {
-          var parts = stripSubjectPrefix(subject, path);
-          if (!parts.length) return [];
-          var canon = topicCanon();
-          var normPrefix = [normalizeText(subject)];
-          return parts.map(function (part) {
-            normPrefix.push(normalizeText(part));
-            return canon.paths[JSON.stringify(normPrefix)] || part;
+        // Resolve o pai canônico nível a nível: ao chegar num nó com
+        // pai fixo/majoritário, o caminho até aqui vira esse pai.
+        function resolveTopicKeyPath(subjectKey, keyPath, seen, canonParentMap) {
+          var canonParent = canonParentMap || topicCanon().canonParent;
+          var out = [];
+          keyPath.forEach(function (key) {
+            var id = subjectKey + "|" + key;
+            var parent = canonParent[id];
+            if (parent && !seen[id]) {
+              seen[id] = true;
+              var resolvedParent = resolveTopicKeyPath(subjectKey, parent, seen, canonParent);
+              delete seen[id];
+              if (resolvedParent.indexOf(key) < 0) {
+                out = resolvedParent.concat(key);
+                return;
+              }
+            }
+            if (out.length && out[out.length - 1] === key) return;
+            var at = out.indexOf(key);
+            if (at >= 0) { out = out.slice(0, at + 1); return; }
+            out.push(key);
           });
+          return out;
+        }
+        // Caminho final normalizado, com nome de exibição único por
+        // nível — é o que faz os formatos de pacote caírem no mesmo
+        // nó, com contador somado, na árvore e no filtro.
+        function canonicalTopicPath(subject, path) {
+          var subjectName = canonicalSubjectName(subject);
+          var basic = basicTopicPath(subjectName, path);
+          if (!basic.length) return [];
+          var subjectKey = topicKeyOf(subjectName);
+          var display = topicCanon().display;
+          var fallback = {};
+          basic.forEach(function (part) {
+            var key = topicKeyOf(part);
+            if (!fallback[key]) fallback[key] = part;
+          });
+          return resolveTopicKeyPath(subjectKey, basic.map(topicKeyOf), {})
+            .map(function (key) {
+              return display[subjectKey + "|" + key] || fallback[key] || key;
+            });
         }
         function topicPathOf(q) {
           if (!q) return [];
@@ -1921,7 +2458,7 @@
               q._topicPathTopic === q.topic) {
             return q._topicPath.slice();
           }
-          var path = canonicalTopicPath(q.subject, strippedTopicPathOf(q));
+          var path = canonicalTopicPath(q.subject, rawTopicPathOf(q));
           q._topicPath = path;
           q._topicPathQuestions = state.questions;
           q._topicPathSubject = q.subject;
@@ -1951,37 +2488,57 @@
         }
         // A questão está dentro do nó selecionado? Compara o começo do
         // caminho completo dela com o caminho do nó (descendentes
-        // entram). Caminho selecionado antigo, com a matéria repetida
-        // (["Língua Portuguesa", "Língua Portuguesa", ...]), é
-        // normalizado antes de comparar.
+        // entram). Caminho selecionado antigo — com a matéria repetida,
+        // sinônimo ou pai de antes da normalização — é normalizado
+        // antes de comparar, então filtro salvo continua valendo.
         function questionInTopicPath(q, selectedPath) {
           if (!selectedPath || !selectedPath.length) return true;
           var subject = q && q.subject;
-          var selected = normalizeText(selectedPath[0]) === normalizeText(subject)
+          var selected = normalizeText(selectedPath[0]) === normalizeText(canonicalSubjectName(subject))
             ? [canonicalSubject(subject)].concat(canonicalTopicPath(subject, selectedPath.slice(1)))
             : selectedPath.map(cleanTopicPart);
           var full = fullTopicPathOf(q);
           if (full.length < selected.length) return false;
           for (var i = 0; i < selected.length; i++) {
-            if (normalizeText(full[i]) !== normalizeText(selected[i])) return false;
+            if (topicKeyOf(full[i]) !== topicKeyOf(selected[i])) return false;
           }
           return true;
         }
         function sameTopicPath(a, b) {
           return (a || []).length === (b || []).length &&
             (a || []).every(function (part, i) {
-              return normalizeText(part) === normalizeText(b[i]);
+              return topicKeyOf(part) === topicKeyOf(b[i]);
             });
         }
         // Busca na árvore de assuntos: casa pelo nome do nó (todas as
-        // palavras, sem acento/caixa). Buscar o nome da matéria mostra
-        // os assuntos-raiz dela, em vez de um nó com o nome da matéria.
+        // palavras, sem acento/caixa), pelo sinônimo antigo ("acentuação
+        // gráfica" acha "Acentuação") e, em Língua Portuguesa, por
+        // "gramática", que hoje é o conjunto Sintaxe/Morfologia/
+        // Ortografia/Pontuação/Semântica/Fonética. Buscar o nome da
+        // matéria mostra os assuntos-raiz dela.
+        var TOPIC_SEARCH_ALIASES = {
+          "lingua portuguesa": {
+            "gramatica": ["sintaxe", "morfologia", "ortografia", "pontuacao",
+              "semantica", "fonetica e fonologia"]
+          }
+        };
         function topicNodeMatchesQuery(node, query) {
-          if (!query) return false;
-          var name = normalizeText(node && node.name);
-          return query.split(" ").every(function (token) {
+          if (!query || !node) return false;
+          var name = normalizeText(node.name);
+          if (query.split(" ").every(function (token) {
             return !token || name.indexOf(token) >= 0;
-          });
+          })) return true;
+          var queryKey = topicKeyOf(query);
+          var subjectKey = topicKeyOf(node.subject);
+          var bySubject = TOPIC_SYNONYMS_BY_SUBJECT[subjectKey];
+          var synonym = (bySubject && bySubject[queryKey]) || TOPIC_SYNONYMS[queryKey];
+          if (synonym) {
+            var target = Array.isArray(synonym) ? synonym[synonym.length - 1] : synonym;
+            if (topicKeyOf(target) === topicKeyOf(node.name)) return true;
+          }
+          var aliases = TOPIC_SEARCH_ALIASES[subjectKey];
+          return !!(aliases && aliases[queryKey] &&
+            aliases[queryKey].indexOf(topicKeyOf(node.name)) >= 0);
         }
         function topicSubjectMatchesQuery(subject, query) {
           return !!query && normalizeText(subject).indexOf(query) >= 0;
@@ -2646,7 +3203,7 @@
               questions.push({
                 id: q.id, pack: nome, packId: meta.id,
                 number: q.numero != null ? q.numero : q.number,
-                subject: q.materia || q.subject || "",
+                subject: canonicalSubjectName(q.materia || q.subject || ""),
                 topic: q.assunto || q.topic || "",
                 caminhoAssunto: q.caminhoAssunto || [],
                 difficulty: difficultyKey(q.dificuldade || q.difficulty),
@@ -3234,12 +3791,12 @@
         function topicNodeKey(subject, path) { return JSON.stringify([subject].concat(path)); }
         // O nó ancestral cobre o outro quando é ele mesmo ou um pai dele
         // na árvore (mesma matéria, caminho é o começo do outro caminho;
-        // comparação sem acento/caixa, para grafias fundidas cobrirem).
+        // comparação pela chave do nó, para grafias fundidas cobrirem).
         function topicNodeCovers(ancestor, node) {
           return normalizeText(ancestor.subject) === normalizeText(node.subject) &&
             ancestor.path.length <= node.path.length &&
             ancestor.path.every(function (part, i) {
-              return normalizeText(node.path[i]) === normalizeText(part);
+              return topicKeyOf(node.path[i]) === topicKeyOf(part);
             });
         }
         // Limpa a seleção de assuntos: tira inválidos e repetidos, e o
@@ -3274,7 +3831,9 @@
           var out = defaultFilters();
           if (!raw || typeof raw !== "object") return out;
           out.search = typeof raw.search === "string" ? raw.search : "";
-          out.subjects = sanitizeStringArray(raw.subjects);
+          // Matéria salva com nome antigo (ex.: "Língua Inglesa") vira
+          // o nome único atual, igual ao da carga dos pacotes.
+          out.subjects = unique(sanitizeStringArray(raw.subjects).map(canonicalSubjectName));
           out.packs = sanitizeStringArray(raw.packs);
           out.years = sanitizeStringArray(raw.years);
           out.institutions = sanitizeStringArray(raw.institutions);
@@ -3449,7 +4008,7 @@
               return normalizeText(node.subject) === normalizeText(subject) &&
                 node.path.length <= topicPath.length &&
                 node.path.every(function (part, i) {
-                  return normalizeText(topicPath[i]) === normalizeText(part);
+                  return topicKeyOf(topicPath[i]) === topicKeyOf(part);
                 });
             });
           }
