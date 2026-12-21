@@ -4312,6 +4312,160 @@
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
    "versao": "e2d8b9b44854"
+  },
+  {
+   "id": "ifsuldeminas-2027-1",
+   "arquivo": "ifsuldeminas-2027-1.json",
+   "nome": "IFSULDEMINAS 2027/1 — Técnico Integrado",
+   "ano": 2027,
+   "instituicao": "IFSULDEMINAS",
+   "banca": "IFSULDEMINAS",
+   "modalidade": "Técnico Integrado",
+   "questoes": 25,
+   "versao": "5de1cf1a0fee"
+  },
+  {
+   "id": "ifsc-2027-1",
+   "arquivo": "ifsc-2027-1.json",
+   "nome": "IFSC 2027/1 — Técnico Integrado",
+   "ano": 2027,
+   "instituicao": "IFSC",
+   "banca": "DEING/IFSC",
+   "modalidade": "Técnico Integrado",
+   "questoes": 28,
+   "versao": "56b31b75f9d4"
+  },
+  {
+   "id": "ifrs-2027-1",
+   "arquivo": "ifrs-2027-1.json",
+   "nome": "IFRS 2027/1 — Técnico Integrado",
+   "ano": 2027,
+   "instituicao": "IFRS",
+   "banca": "IFRS",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "b9d24e8f6239"
+  },
+  {
+   "id": "ifgoiano-hidrolandia-2026",
+   "arquivo": "ifgoiano-hidrolandia-2026.json",
+   "nome": "IF Goiano (Campus Hidrolândia) 2026 — Técnico Integrado",
+   "ano": 2026,
+   "instituicao": "IF Goiano",
+   "banca": "IF Goiano",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "ec0842153b4c"
+  },
+  {
+   "id": "ifgoiano-hidrolandia-2027",
+   "arquivo": "ifgoiano-hidrolandia-2027.json",
+   "nome": "IF Goiano (Campus Hidrolândia) 2027 — Técnico Integrado",
+   "ano": 2027,
+   "instituicao": "IF Goiano",
+   "banca": "IF Goiano",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "e04b701aad6b"
+  },
+  {
+   "id": "ifpe-2027-1",
+   "arquivo": "ifpe-2027-1.json",
+   "nome": "IFPE 2027.1 — Técnico Integrado",
+   "ano": 2027,
+   "instituicao": "IFPE",
+   "banca": "FUNCERN",
+   "modalidade": "Técnico Integrado",
+   "questoes": 30,
+   "versao": "434c5986a030"
+  },
+  {
+   "id": "ifal-2027-1-1",
+   "arquivo": "ifal-2027-1-1.json",
+   "nome": "IFAL 2027.1.1 — Técnico Integrado (Tipo 1)",
+   "ano": 2027,
+   "instituicao": "IFAL",
+   "banca": "COPEVE/FUNDEPES",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "999d2d68ab94"
+  },
+  {
+   "id": "ifce-2027-1-fortaleza",
+   "arquivo": "ifce-2027-1-fortaleza.json",
+   "nome": "IFCE 2027.1 Fortaleza — Técnico Integrado",
+   "ano": 2027,
+   "instituicao": "IFCE",
+   "banca": "FAIFCE",
+   "modalidade": "Técnico Integrado",
+   "questoes": 45,
+   "versao": "35d13ef85701"
+  },
+  {
+   "id": "ifce-2027-1-caucaia",
+   "arquivo": "ifce-2027-1-caucaia.json",
+   "nome": "IFCE 2027.1 Caucaia — Técnico Integrado",
+   "ano": 2027,
+   "instituicao": "IFCE",
+   "banca": "FAIFCE",
+   "modalidade": "Técnico Integrado",
+   "questoes": 45,
+   "versao": "9969b51c61d2"
+  },
+  {
+   "id": "ifce-2027-1-interior",
+   "arquivo": "ifce-2027-1-interior.json",
+   "nome": "IFCE 2027.1 Interior (Aracati, Horizonte, Juazeiro do Norte, Limoeiro do Norte e Maranguape) — Técnico Integrado",
+   "ano": 2027,
+   "instituicao": "IFCE",
+   "banca": "FAIFCE",
+   "modalidade": "Técnico Integrado",
+   "questoes": 40,
+   "versao": "f10ae94df4a8"
+  },
+  {
+   "id": "cefet-rj-2027",
+   "arquivo": "cefet-rj-2027.json",
+   "nome": "CEFET-RJ 2027 — Cursos Técnicos Integrados",
+   "ano": 2027,
+   "instituicao": "CEFET-RJ",
+   "banca": "Selecon",
+   "modalidade": "Técnico Integrado",
+   "questoes": 30,
+   "versao": "0ab004117d73"
+  },
+  {
+   "id": "coluni-2027",
+   "arquivo": "coluni-2027.json",
+   "nome": "COLUNI-UFV 2027 — 1ª série do ensino médio",
+   "ano": 2027,
+   "instituicao": "COLUNI/UFV",
+   "banca": "UFV",
+   "modalidade": "Técnico Integrado",
+   "questoes": 38,
+   "versao": "17ce7f071546"
+  },
+  {
+   "id": "cotuca-2027",
+   "arquivo": "cotuca-2027.json",
+   "nome": "COTUCA 2027 — Vestibulinho",
+   "ano": 2027,
+   "instituicao": "COTUCA/Unicamp",
+   "banca": "Unicamp",
+   "modalidade": "Técnico Integrado",
+   "questoes": 36,
+   "versao": "e8ebaa1978bd"
+  },
+  {
+   "id": "utfpr-2027",
+   "arquivo": "utfpr-2027.json",
+   "nome": "UTFPR Campo Mourão 2027 — Técnico Integrado em Informática para a Internet",
+   "ano": 2027,
+   "instituicao": "UTFPR",
+   "banca": "UTFPR",
+   "modalidade": "Técnico Integrado",
+   "questoes": 26,
+   "versao": "4e855754c3d2"
   }
  ]
 }
