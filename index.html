@@ -142,7 +142,7 @@
       @keyframes update-spin { to { transform: rotate(360deg); } }
       .hero {
         display: grid;
-        grid-template-columns: minmax(0, 1.35fr) minmax(240px, .65fr);
+        grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
         gap: 22px;
         align-items: end;
         margin: 8px 0 20px;
@@ -220,10 +220,10 @@
       body.sim-focus .app { padding-top: 14px; padding-bottom: 42px; }
       .view { display: none; }
       .view.active { display: block; }
-      .view.slide-from-right { animation: view-from-right .28s ease both; }
-      .view.slide-from-left { animation: view-from-left .28s ease both; }
-      @keyframes view-from-right { from { opacity: .35; transform: translateX(16px); } to { opacity: 1; transform: translateX(0); } }
-      @keyframes view-from-left { from { opacity: .35; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }
+      .view.slide-from-right { animation: view-from-right .18s ease both; }
+      .view.slide-from-left { animation: view-from-left .18s ease both; }
+      @keyframes view-from-right { from { opacity: .4; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+      @keyframes view-from-left { from { opacity: .4; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
       .panel {
         min-width: 0;
         background: var(--surface);
@@ -673,7 +673,10 @@
       .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
       footer { color: var(--muted); text-align: center; margin-top: 24px; font-size: .92rem; }
       .exam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 14px; margin-top: 18px; }
-      .exam-card { min-width: 0; border: 1px solid var(--line); border-radius: 18px; padding: 18px; background: var(--surface); display: grid; gap: 10px; align-content: start; }
+      .exam-card { min-width: 0; border: 1px solid var(--line); border-radius: 18px; padding: 18px; background: var(--surface); display: grid; gap: 10px; align-content: start;
+        /* São 350+ cards: fora da tela, o navegador pula o desenho deles
+           e a troca de aba/rolagem fica leve no celular. */
+        content-visibility: auto; contain-intrinsic-size: auto 250px; }
       .exam-card h3 { margin: 0; font-size: 1.18rem; letter-spacing: -.02em; overflow-wrap: anywhere; }
       .exam-meta { display: flex; flex-wrap: wrap; gap: 7px; min-width: 0; }
       .exam-last { color: var(--muted); font-size: .92rem; overflow-wrap: anywhere; }
@@ -866,18 +869,127 @@
       .hero-top { flex-wrap: wrap; }
       .hero-actions { display: inline-flex; gap: 8px; align-items: center; margin-left: auto; flex-wrap: wrap; }
 
-      /* Meta do dia: barrinha fina dentro do bloco de resumo que já
-         existe — nada de cartão novo empurrando a tela pra baixo. */
-      .daily-goal {
-        grid-column: 1 / -1; display: flex; align-items: center; gap: 12px;
-        background: var(--surface); border: 1px solid var(--line);
-        border-radius: 14px; padding: 9px 14px;
+      /* ---- Home (Início): moeda do BanQuest, resumo e meta do dia.
+         Tudo numa tela só no celular — informação bonita sem virar
+         página de rolar e sem atalho repetindo o menu de baixo. ---- */
+      .home-status {
+        display: flex; align-items: center; gap: 8px;
+        margin: 10px 0 0; color: var(--brand-strong); font-weight: 800; font-size: .96rem;
       }
-      .daily-goal strong { font-size: .92rem; white-space: nowrap; }
-      .daily-goal .goal-track { flex: 1 1 auto; height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
-      .daily-goal .goal-bar { height: 100%; width: 0; border-radius: inherit; background: var(--accent); transition: width .35s ease; }
-      .daily-goal.done .goal-bar { background: var(--success); }
-      .daily-goal .goal-done { color: var(--success); font-weight: 900; font-size: .9rem; white-space: nowrap; }
+      .home-status::before {
+        content: ""; flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%;
+        background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+      }
+      .hero-card { display: flex; gap: 16px; align-items: flex-start; }
+      .hero-card-main { min-width: 0; flex: 1 1 auto; }
+      /* Moeda dourada com o Q e o selinho de check — a cara do ícone. */
+      .coin {
+        position: relative; flex: 0 0 auto; width: 62px; height: 62px;
+        display: grid; place-items: center; border-radius: 50%;
+        background: var(--accent); color: #084c3e;
+        border: 3px solid color-mix(in srgb, var(--accent) 55%, #7a4a00);
+        box-shadow: inset 0 0 0 3px color-mix(in srgb, #ffffff 45%, transparent);
+        font-size: 1.9rem; font-weight: 900; line-height: 1;
+      }
+      .coin i {
+        position: absolute; top: -7px; right: -7px; width: 24px; height: 24px;
+        display: grid; place-items: center; border-radius: 50%;
+        background: #e97c2b; color: #ffffff; border: 2px solid var(--brand);
+        font-size: .78rem; font-style: normal; font-weight: 900; line-height: 1;
+      }
+      .hero-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+      .hero-chips span {
+        padding: 2px 7px; border-radius: 999px; font-size: .72rem; font-weight: 800; white-space: nowrap;
+        background: color-mix(in srgb, var(--on-brand) 16%, transparent);
+        border: 1px solid color-mix(in srgb, var(--on-brand) 28%, transparent);
+      }
+      .stat b { font-variant-numeric: tabular-nums; }
+      .stat .stat-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); margin-bottom: 7px; }
+      .stat:nth-child(2) .stat-dot { background: var(--accent); }
+      .stat:nth-child(3) .stat-dot { background: var(--success); }
+      .stat:nth-child(4) .stat-dot { background: var(--danger); }
+
+      /* Meta do dia editável: anel de progresso, status, semana e o
+         botão de mudar a meta — num cartão só, logo abaixo do resumo. */
+      .goal-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 18px; padding: 16px 18px; margin-bottom: 16px;
+        box-shadow: 0 8px 28px rgba(13, 60, 48, .06);
+      }
+      .goal-main { display: flex; align-items: flex-start; gap: 16px; }
+      .goal-ring { position: relative; flex: 0 0 auto; width: 76px; height: 76px; }
+      .goal-ring svg { width: 76px; height: 76px; transform: rotate(-90deg); }
+      .goal-ring .ring-track { fill: none; stroke: var(--surface-2); stroke-width: 8; }
+      .goal-ring .ring-bar {
+        fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: round;
+        transition: stroke-dashoffset .45s ease;
+      }
+      .goal-card.done .ring-bar { stroke: var(--success); }
+      .goal-ring-center {
+        position: absolute; inset: 0; display: grid; place-items: center;
+        text-align: center; line-height: 1.05;
+      }
+      .goal-ring-center strong { font-size: 1.02rem; font-variant-numeric: tabular-nums; }
+      .goal-ring-center small { color: var(--muted); font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+      .goal-info { min-width: 0; flex: 1 1 auto; display: grid; gap: 5px; }
+      .goal-title { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 1.02rem; }
+      .goal-title .goal-edit-btn { margin-left: auto; }
+      .goal-week-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+      .goal-streak {
+        padding: 2px 8px; border-radius: 999px; background: var(--accent-soft);
+        color: var(--warn-ink); font-size: .74rem; font-weight: 900; white-space: nowrap;
+      }
+      .goal-status { color: var(--muted); font-size: .94rem; }
+      .goal-status strong { color: var(--ink); }
+      .goal-card.done .goal-status strong { color: var(--success); }
+      .goal-track { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+      .goal-bar { height: 100%; width: 0; border-radius: inherit; background: var(--accent); transition: width .45s ease; }
+      .goal-card.done .goal-bar { background: var(--success); }
+      .goal-week { display: flex; align-items: center; gap: 7px; margin-top: 3px; }
+      .goal-week-label { color: var(--muted); font-size: .78rem; font-weight: 750; margin-right: 2px; }
+      .week-dot {
+        width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%;
+        background: var(--surface-2); color: var(--muted); font-size: .68rem; font-weight: 900;
+      }
+      .week-dot.on { background: var(--brand); color: var(--on-brand); }
+      .week-dot.today { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+      .goal-edit-btn {
+        flex: 0 0 auto;
+        display: inline-flex; align-items: center; gap: 6px;
+        min-height: 2.5rem; padding: 7px 13px; border: 1px solid var(--line);
+        border-radius: 999px; background: var(--surface); color: var(--brand-strong);
+        font-size: .88rem; font-weight: 800;
+      }
+      .goal-edit-btn:hover { border-color: var(--brand); background: var(--brand-soft); }
+      .goal-editor { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); display: grid; gap: 11px; }
+      .goal-editor p { margin: 0; font-weight: 850; }
+      .goal-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+      .goal-presets .fchip { min-width: 3.4rem; justify-content: center; }
+      .goal-custom { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .goal-custom label { color: var(--muted); font-weight: 750; font-size: .92rem; }
+      .goal-custom input {
+        width: 92px; border: 1px solid var(--line); border-radius: 12px;
+        background: var(--surface); color: var(--ink); padding: 10px 12px; font-weight: 800;
+      }
+      .goal-custom .btn { min-height: 2.75rem; }
+      @media (max-width: 560px) {
+        .coin { width: 44px; height: 44px; font-size: 1.4rem; border-width: 2.5px; }
+        .coin i { width: 20px; height: 20px; top: -6px; right: -6px; font-size: .68rem; }
+        .hero-card { gap: 10px; }
+        .home-status { font-size: .9rem; margin-top: 8px; }
+        .goal-card { padding: 13px 14px; border-radius: 16px; margin-bottom: 12px; }
+        .goal-main { gap: 12px; }
+        .goal-ring, .goal-ring svg { width: 58px; height: 58px; }
+        .goal-main { gap: 11px; }
+        .goal-week-label { display: none; }
+        .week-dot { width: 18px; height: 18px; }
+        .goal-week { gap: 3px; }
+        .goal-streak { font-size: .7rem; padding: 2px 7px; }
+        .goal-ring-center strong { font-size: .92rem; }
+        .goal-edit-btn { padding: 6px 10px; font-size: .82rem; min-height: 2.3rem; }
+        .week-dot { font-size: .64rem; }
+        .stat .stat-dot { margin-bottom: 4px; }
+      }
 
       /* Alternativas maiores, letra em círculo e a tesoura de cortar
          coladinha na bolinha da letra, do lado esquerdo dela. */
@@ -919,8 +1031,6 @@
         .stat { padding: 9px 4px 8px; border-radius: 13px; text-align: center; }
         .stat b { font-size: 1.08rem; }
         .stat span { font-size: .68rem; line-height: 1.2; display: block; margin-top: 2px; }
-        .daily-goal { padding: 7px 12px; border-radius: 12px; gap: 10px; }
-        .daily-goal strong { font-size: .86rem; }
         .update-btn { min-height: 2.25rem; padding: 5px 12px; }
         .theme-btn { min-height: 2.25rem; padding: 5px 11px; font-size: .84rem; }
       }
@@ -1110,7 +1220,7 @@
         <header class="hero">
           <div>
             <div class="hero-top">
-              <span class="eyebrow">Prática rápida</span>
+              <span class="eyebrow">BanQuest · prática rápida</span>
               <span class="hero-actions">
                 <button id="themeToggle" class="theme-btn" type="button" aria-label="Tema: automático. Toque para mudar."><span aria-hidden="true">☾</span> <span id="themeToggleLabel">Automático</span></button>
                 <button id="updateApp" class="update-btn" type="button" aria-label="Atualizar o app e buscar questões novas">
@@ -1120,23 +1230,66 @@
             </div>
             <h1>Um pouco de questão, todo dia.</h1>
             <p>Escolha uma matéria, responda no seu ritmo e revise o que errou.</p>
+            <p class="home-status" id="homeStatus">Carregando seu resumo de hoje…</p>
           </div>
           <aside class="hero-card" aria-label="Pacote atual">
-            <strong id="heroPackTitle">Carregando as provas…</strong>
-            <span id="heroPackDesc">Buscando os pacotes de questões guardados neste aparelho.</span>
-            <button class="btn hero-list-btn" type="button" data-go="list">Montar lista pra imprimir →</button>
+            <span class="coin" aria-hidden="true">Q<i>✓</i></span>
+            <div class="hero-card-main">
+              <strong id="heroPackTitle">Carregando as provas…</strong>
+              <span id="heroPackDesc">Buscando os pacotes de questões guardados neste aparelho.</span>
+              <div class="hero-chips" aria-hidden="true">
+                <span>Gabarito oficial</span><span>Textos e imagens</span>
+              </div>
+              <button class="btn hero-list-btn" type="button" data-go="list">Montar lista pra imprimir →</button>
+            </div>
           </aside>
         </header>
 
         <section class="stats" aria-label="Resumo">
-          <div class="stat"><b id="statQuestions">0</b><span>no banco</span></div>
-          <div class="stat"><b id="statAnswered">0</b><span>respondidas</span></div>
-          <div class="stat"><b id="statAccuracy">—</b><span>de acerto</span></div>
-          <div class="stat"><b id="statReview">0</b><span>p/ revisar</span></div>
-          <div class="daily-goal" id="dailyGoal">
-            <strong id="dailyGoalText">Hoje: 0/10</strong>
-            <span class="goal-track" role="progressbar" id="dailyGoalTrack" aria-label="Meta do dia: 10 questões" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span class="goal-bar" id="dailyGoalBar" style="display:block"></span></span>
-            <span class="goal-done" id="dailyGoalDone" hidden>Meta batida ✓</span>
+          <div class="stat"><i class="stat-dot" aria-hidden="true"></i><b id="statQuestions">0</b><span>no banco</span></div>
+          <div class="stat"><i class="stat-dot" aria-hidden="true"></i><b id="statAnswered">0</b><span>respondidas</span></div>
+          <div class="stat"><i class="stat-dot" aria-hidden="true"></i><b id="statAccuracy">—</b><span>de acerto</span></div>
+          <div class="stat"><i class="stat-dot" aria-hidden="true"></i><b id="statReview">0</b><span>p/ revisar</span></div>
+        </section>
+
+        <section class="goal-card" id="dailyGoal" aria-label="Meta do dia">
+          <div class="goal-main">
+            <div class="goal-ring" aria-hidden="true">
+              <svg viewBox="0 0 76 76">
+                <circle class="ring-track" cx="38" cy="38" r="32"></circle>
+                <circle class="ring-bar" id="dailyGoalRing" cx="38" cy="38" r="32"
+                  stroke-dasharray="201.06" stroke-dashoffset="201.06"></circle>
+              </svg>
+              <span class="goal-ring-center"><span><strong id="dailyGoalText">0/10</strong><br /><small>hoje</small></span></span>
+            </div>
+            <div class="goal-info">
+              <div class="goal-title">Meta de hoje
+                <button class="goal-edit-btn" id="dailyGoalEdit" type="button" aria-expanded="false" aria-controls="dailyGoalEditor"><span aria-hidden="true">✎</span> Mudar meta</button>
+              </div>
+              <div class="goal-status" id="dailyGoalStatus">Carregando…</div>
+              <span class="goal-track" role="progressbar" id="dailyGoalTrack" aria-label="Meta do dia: 10 questões" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span class="goal-bar" id="dailyGoalBar" style="display:block"></span></span>
+              <div class="goal-week-row">
+                <div class="goal-week" id="goalWeek" aria-label="Questões nos últimos 7 dias"></div>
+                <span class="goal-streak" id="dailyGoalStreak" hidden></span>
+              </div>
+            </div>
+          </div>
+          <div class="goal-editor" id="dailyGoalEditor" hidden data-no-swipe>
+            <p>Quantas questões por dia você quer fazer?</p>
+            <div class="goal-presets" role="group" aria-label="Metas rápidas">
+              <button class="fchip" type="button" data-goal-preset="5" aria-pressed="false">5</button>
+              <button class="fchip" type="button" data-goal-preset="10" aria-pressed="false">10</button>
+              <button class="fchip" type="button" data-goal-preset="15" aria-pressed="false">15</button>
+              <button class="fchip" type="button" data-goal-preset="20" aria-pressed="false">20</button>
+              <button class="fchip" type="button" data-goal-preset="30" aria-pressed="false">30</button>
+              <button class="fchip" type="button" data-goal-preset="50" aria-pressed="false">50</button>
+            </div>
+            <div class="goal-custom">
+              <label for="dailyGoalCustom">Outro número:</label>
+              <input id="dailyGoalCustom" type="number" min="1" max="200" step="1" inputmode="numeric" placeholder="Ex.: 12" />
+              <button class="btn btn-primary" id="dailyGoalSave" type="button">Salvar meta</button>
+              <button class="btn btn-secondary" id="dailyGoalCancel" type="button">Cancelar</button>
+            </div>
           </div>
         </section>
         </section>
@@ -1604,7 +1757,7 @@
           // progressHiddenSubjects: null = automático (barrinhas só das
           // matérias já feitas); lista = matérias que a pessoa escondeu
           // no seletor da Evolução ([] mostra todas).
-          settings: { autoBackup: true, intervalDays: 2, progressHiddenSubjects: null },
+          settings: { autoBackup: true, intervalDays: 2, progressHiddenSubjects: null, dailyGoal: 10 },
           savedFilters: [],
           mainSave: null,
           snapshots: [],
@@ -1835,7 +1988,7 @@
         }
 
         var els = {};
-        ["themeToggle","themeToggleLabel","dailyGoal","dailyGoalText","dailyGoalTrack","dailyGoalBar","dailyGoalDone","statQuestions","statAnswered","statAccuracy","statReview","filterPanel","filterForm","difficultyChips","modeChips","contentChips","qtyFilter","orderFilter","searchFilter","activeFilterChips","savedFilterChips","saveFilterBtn","saveFilterForm","saveFilterName","confirmSaveFilter","cancelSaveFilter","filterCount","filterSummary","clearFilters","startSession","sessionPanel","simTime","simSearch","simFilter","simResultCount","examList","simPanel","weekChart","chartDesc","chartPeriodSelect","chartSummary","chartDetail","subjectChart","subjectPickerSummary","subjectPickerList","subjectPickerAuto","subjectPickerAll","simHistory","journeySummary","reviewWrong","saveTab","saveTabBadge","autoBackupNotice","autoBackupNoticeText","autoBackupSaveNow","saveSlot","saveGame","loadSave","saveFileStatus","storageStatus","autoBackupToggle","autoBackupStatus","backupInterval","lastBackup","backupNow","backupFile","snapshotList","toast","confirmDialog","confirmTitle","confirmText","confirmYes","confirmNo","imageDialog","imageDialogImg","imageDialogCaption","imageDialogClose","simListPanel","updateApp","heroPackTitle","heroPackDesc","offlineNotice","appUpdateBanner","appUpdateTitle","appUpdateText","appUpdateDownload","appUpdateLater","packLoading","packLoadingTitle","packLoadingText","packLoadingBar","packLoadingCount","packLoadingRetry","goListFromFilter","listQtyChips","listQtyCustom","listDiffChips","listSubjectInput","listSubjectList","listSubjectChips","listTopicInput","listTopicList","listTopicChips","listModeChips","listOrder","listTitleInput","listKeyToggle","listKeyCommentsToggle","listNameToggle","listScratchToggle","listAnnulledToggle","listAvailability","generateList","listPreviewPanel","listPreviewMeta","printList","downloadList","shareList","regenList","listSheetHost","printRoot"].forEach(function (id) {
+        ["themeToggle","themeToggleLabel","dailyGoal","dailyGoalText","dailyGoalTrack","dailyGoalBar","dailyGoalRing","dailyGoalStatus","dailyGoalStreak","goalWeek","dailyGoalEdit","dailyGoalEditor","dailyGoalCustom","dailyGoalSave","dailyGoalCancel","homeStatus","statQuestions","statAnswered","statAccuracy","statReview","filterPanel","filterForm","difficultyChips","modeChips","contentChips","qtyFilter","orderFilter","searchFilter","activeFilterChips","savedFilterChips","saveFilterBtn","saveFilterForm","saveFilterName","confirmSaveFilter","cancelSaveFilter","filterCount","filterSummary","clearFilters","startSession","sessionPanel","simTime","simSearch","simFilter","simResultCount","examList","simPanel","weekChart","chartDesc","chartPeriodSelect","chartSummary","chartDetail","subjectChart","subjectPickerSummary","subjectPickerList","subjectPickerAuto","subjectPickerAll","simHistory","journeySummary","reviewWrong","saveTab","saveTabBadge","autoBackupNotice","autoBackupNoticeText","autoBackupSaveNow","saveSlot","saveGame","loadSave","saveFileStatus","storageStatus","autoBackupToggle","autoBackupStatus","backupInterval","lastBackup","backupNow","backupFile","snapshotList","toast","confirmDialog","confirmTitle","confirmText","confirmYes","confirmNo","imageDialog","imageDialogImg","imageDialogCaption","imageDialogClose","simListPanel","updateApp","heroPackTitle","heroPackDesc","offlineNotice","appUpdateBanner","appUpdateTitle","appUpdateText","appUpdateDownload","appUpdateLater","packLoading","packLoadingTitle","packLoadingText","packLoadingBar","packLoadingCount","packLoadingRetry","goListFromFilter","listQtyChips","listQtyCustom","listDiffChips","listSubjectInput","listSubjectList","listSubjectChips","listTopicInput","listTopicList","listTopicChips","listModeChips","listOrder","listTitleInput","listKeyToggle","listKeyCommentsToggle","listNameToggle","listScratchToggle","listAnnulledToggle","listAvailability","generateList","listPreviewPanel","listPreviewMeta","printList","downloadList","shareList","regenList","listSheetHost","printRoot"].forEach(function (id) {
           els[id] = document.getElementById(id);
         });
 
@@ -1934,9 +2087,11 @@
           return clean;
         }
         function questionById(id) {
+          if (questionIndex.questions === state.questions) return questionIndex.byId[id];
           return state.questions.find(function (q) { return q.id === id; });
         }
         function textById(id) {
+          if (questionIndex.texts === state.texts) return questionIndex.textById[id] || null;
           return (state.texts || []).find(function (t) { return t.id === id; }) || null;
         }
         // Letra da alternativa pelo índice: A–D nas provas de 4 opções,
@@ -1953,11 +2108,25 @@
             (image.caption ? "<figcaption>" + esc(image.caption) + "</figcaption>" : "") + "</figure>";
         }
         function baseTextRange(textId, pack) {
-          var nums = state.questions.filter(function (q) {
+          var cacheKey = textId + "\n" + (pack || "");
+          if (questionIndex.questions === state.questions &&
+              Object.prototype.hasOwnProperty.call(questionIndex.baseRange, cacheKey)) {
+            return questionIndex.baseRange[cacheKey];
+          }
+          var pool = pack && questionIndex.questions === state.questions && questionIndex.byPack[pack]
+            ? questionIndex.byPack[pack] : state.questions;
+          var nums = pool.filter(function (q) {
             return (q.textId === textId || q.alsoTextId === textId) && (!pack || q.pack === pack) && typeof q.number === "number";
           }).map(function (q) { return q.number; }).sort(function (a, b) { return a - b; });
-          if (!nums.length) return "";
-          if (nums.length === 1) return "Questão " + nums[0];
+          if (!nums.length) {
+            if (questionIndex.questions === state.questions) questionIndex.baseRange[cacheKey] = "";
+            return "";
+          }
+          if (nums.length === 1) {
+            var single = "Questão " + nums[0];
+            if (questionIndex.questions === state.questions) questionIndex.baseRange[cacheKey] = single;
+            return single;
+          }
           var groups = [];
           var groupStart = nums[0];
           var previous = nums[0];
@@ -1970,7 +2139,9 @@
             }
           }
           groups.push(groupStart === previous ? String(groupStart) : groupStart + " a " + previous);
-          return "Questões " + groups.join(", ");
+          var range = "Questões " + groups.join(", ");
+          if (questionIndex.questions === state.questions) questionIndex.baseRange[cacheKey] = range;
+          return range;
         }
         function baseTextHtml(q, open, summaryLabel, chipLabel, extraClass) {
           var base = q && q.textId ? textById(q.textId) : null;
@@ -2062,6 +2233,90 @@
         // tentativa mais recente entre todas as cópias idênticas.
         var fingerprintByQuestionId = {};
         var questionsVersion = 0;
+        var questionIndex = {
+          questions: null, texts: null, byId: {}, textById: {},
+          byPack: {}, packStats: {}, packMetaByName: {},
+          packs: [], subjects: [], years: [], institutions: [],
+          baseRange: {}, topicTree: null
+        };
+        function buildQuestionIndex() {
+          var byId = {}, textByIdMap = {}, byPackRaw = {}, packStats = {};
+          var subjectsSeen = {}, yearsSeen = {}, institutionsSeen = {};
+          (state.texts || []).forEach(function (t) {
+            if (t && t.id && !textByIdMap[t.id]) textByIdMap[t.id] = t;
+          });
+          var packMetaByName = {};
+          loadedPacks.forEach(function (meta) {
+            if (meta && meta.nome && !packMetaByName[meta.nome]) packMetaByName[meta.nome] = meta;
+          });
+          state.questions.forEach(function (q, i) {
+            if (q.id && !byId[q.id]) byId[q.id] = q;
+            if (q.subject) subjectsSeen[q.subject] = true;
+            var year = packYearOf(q);
+            if (year) yearsSeen[year] = true;
+            var institution = institutionOf(q);
+            if (institution) institutionsSeen[institution] = true;
+            if (!byPackRaw[q.pack]) {
+              byPackRaw[q.pack] = [];
+              packStats[q.pack] = {
+                subjects: [], subjectCounts: {}, textIds: {}, imageCount: 0,
+                diffCounts: {}, annulled: []
+              };
+            }
+            byPackRaw[q.pack].push({ q: q, i: i });
+            var stats = packStats[q.pack];
+            if (stats.subjectCounts[q.subject] == null) {
+              stats.subjectCounts[q.subject] = 0;
+              stats.subjects.push(q.subject);
+            }
+            stats.subjectCounts[q.subject]++;
+            if (q.textId) stats.textIds[q.textId] = true;
+            if (q.image && q.image.src) stats.imageCount++;
+            var diff = difficultyOf(q);
+            stats.diffCounts[diff] = (stats.diffCounts[diff] || 0) + 1;
+            if (isAnnulled(q)) stats.annulled.push(q.number);
+          });
+          var byPack = {};
+          Object.keys(byPackRaw).forEach(function (pack) {
+            byPack[pack] = byPackRaw[pack].sort(function (a, b) {
+              var na = typeof a.q.number === "number" ? a.q.number : 9999;
+              var nb = typeof b.q.number === "number" ? b.q.number : 9999;
+              return na - nb || a.i - b.i;
+            }).map(function (item) { return item.q; });
+            var stats = packStats[pack];
+            var meta = packMetaByName[pack] || null;
+            stats.count = byPack[pack].length;
+            stats.subjectLabels = stats.subjects.map(function (subject) {
+              return subject + ": " + stats.subjectCounts[subject];
+            });
+            stats.subjectsMeta = stats.subjects.join(" · ");
+            stats.textCount = Object.keys(stats.textIds).length;
+            stats.diffSummary = Object.keys(difficultyMeta).map(function (key) {
+              var n = stats.diffCounts[key] || 0;
+              return n ? difficultyMeta[key].label + ": " + n : "";
+            }).filter(Boolean).join(" · ");
+            stats.simHay = normalizeText([pack,
+              meta && meta.instituicao, meta && meta.banca,
+              meta && meta.modalidade, meta && meta.ano].filter(Boolean).join(" "));
+          });
+          var packs = Object.keys(byPack).filter(Boolean).sort(function (a, b) {
+            var ya = (a.match(/(20\d{2})/) || [])[1], yb = (b.match(/(20\d{2})/) || [])[1];
+            if (ya && yb && ya !== yb) return Number(yb) - Number(ya);
+            if (ya && !yb) return -1;
+            if (!ya && yb) return 1;
+            return a.localeCompare(b, "pt-BR");
+          });
+          questionIndex = {
+            questions: state.questions, texts: state.texts,
+            byId: byId, textById: textByIdMap, byPack: byPack,
+            packStats: packStats, packMetaByName: packMetaByName,
+            packs: packs,
+            subjects: Object.keys(subjectsSeen).sort(function (a, b) { return a.localeCompare(b, "pt-BR"); }),
+            years: Object.keys(yearsSeen).sort(function (a, b) { return Number(b) - Number(a); }),
+            institutions: Object.keys(institutionsSeen).sort(function (a, b) { return a.localeCompare(b, "pt-BR"); }),
+            baseRange: {}, topicTree: null
+          };
+        }
         var attemptFingerprintCache = { attempts: null, length: -1, version: -1, byFingerprint: {} };
         function fingerprintText(value) {
           return normalizeText(value)
@@ -2087,6 +2342,7 @@
             q._fp = questionFingerprint(q);
             fingerprintByQuestionId[q.id] = q._fp;
           });
+          buildQuestionIndex();
           questionsVersion++;
         }
         // Mantém a primeira cópia de cada questão idêntica, na ordem da
@@ -2129,22 +2385,35 @@
           if (!q._fp) return latestAttempt(q.id);
           return latestAttemptByFingerprint()[q._fp] || null;
         }
-        function answeredQuestionCount() {
-          var seen = {}, count = 0;
+        var statsCountCache = { attempts: null, length: -1, version: -1, answered: 0, review: 0 };
+        function refreshStatsCounts() {
+          var cache = statsCountCache;
+          if (cache.attempts === state.attempts &&
+              cache.length === state.attempts.length &&
+              cache.version === questionsVersion) return cache;
+          var seen = {}, answered = 0;
           state.attempts.forEach(function (attempt) {
             var key = fingerprintByQuestionId[attempt.questionId] || ("id:" + attempt.questionId);
             if (seen[key]) return;
             seen[key] = true;
-            count++;
+            answered++;
           });
-          return count;
+          // P/ revisar = questões (sem repetir cópia) cuja tentativa mais
+          // recente foi erro — sai direto do mapa de tentativas, sem
+          // varrer o banco inteiro.
+          var byFingerprint = latestAttemptByFingerprint();
+          var review = 0;
+          Object.keys(byFingerprint).forEach(function (fp) {
+            if (byFingerprint[fp] && !byFingerprint[fp].correct) review++;
+          });
+          statsCountCache = {
+            attempts: state.attempts, length: state.attempts.length,
+            version: questionsVersion, answered: answered, review: review
+          };
+          return statsCountCache;
         }
-        function reviewQuestionCount() {
-          return dedupeQuestions(state.questions.filter(function (q) {
-            var latest = latestSharedAttempt(q);
-            return latest && !latest.correct;
-          })).length;
-        }
+        function answeredQuestionCount() { return refreshStatsCounts().answered; }
+        function reviewQuestionCount() { return refreshStatsCounts().review; }
         function toast(message) {
           els.toast.textContent = message;
           els.toast.classList.add("show");
@@ -2427,9 +2696,11 @@
           els.heroPackTitle.textContent = loadedPacks.length +
             (loadedPacks.length === 1 ? " prova real" : " provas reais") +
             (range ? " · " + range : "");
+          var subjectCount = questionIndex.subjects.length;
           els.heroPackDesc.textContent =
-            state.questions.length.toLocaleString("pt-BR") +
-            " questões com textos-base, imagens e gabarito oficial. Pratique misturado, por prova ou como simulado.";
+            state.questions.length.toLocaleString("pt-BR") + " questões" +
+            (subjectCount ? " em " + subjectCount + " matérias" : "") +
+            ", pra praticar misturado ou como simulado.";
           if (els.offlineNotice) els.offlineNotice.hidden = !packsOffline;
         }
         // Busca o catálogo e baixa só o que falta/mudou. Resolve com
@@ -2522,24 +2793,56 @@
         }
         function refreshAfterPacks() {
           renderPackHero();
-          renderFilters();
           renderStats();
-          renderProgress();
-          renderBackup();
-          renderExamList();
+          if (practiceReady && currentView === "practice") {
+            renderFilters();
+            if (!state.session) startSession();
+            else renderSession({ preserveScroll: true });
+          } else if (practiceReady) {
+            practiceFiltersDirty = true;
+            practiceSessionDirty = true;
+          }
+          if (currentView === "progress") renderProgress();
+          if (currentView === "backup") renderBackup();
+          if (currentView === "simulados") renderExamList();
           if (currentView === "list") renderListBuilder();
-          if (!state.session) startSession();
-          else renderSession({ preserveScroll: true });
         }
 
         var VIEW_ORDER = ["home", "practice", "simulados", "list", "progress", "backup"];
         var currentView = "home";
+        // O Praticar (filtros + sessão) só monta na primeira vez que a
+        // aba abre: abrir o app na Home não precisa construir isso tudo.
+        var practiceReady = false;
+        var practiceFiltersDirty = false;
+        var practiceSessionDirty = false;
+        function ensurePractice() {
+          if (!practiceReady) {
+            practiceReady = true;
+            practiceFiltersDirty = false;
+            practiceSessionDirty = false;
+            renderFilters();
+            if (!state.session) startSession();
+            return;
+          }
+          if (practiceFiltersDirty) renderFilters();
+          if (practiceSessionDirty) {
+            practiceSessionDirty = false;
+            if (state.session) renderSession({ preserveScroll: true });
+            else startSession();
+          } else if (!state.session) {
+            startSession();
+          }
+        }
         function switchView(name, direction) {
           var nextIndex = VIEW_ORDER.indexOf(name);
           if (nextIndex < 0) return;
           var previousView = currentView;
+          if (name === previousView) {
+            window.scrollTo({ top: 0, behavior: "instant" });
+            return;
+          }
           if (typeof direction !== "number") {
-            direction = nextIndex > VIEW_ORDER.indexOf(previousView) ? 1 : (nextIndex < VIEW_ORDER.indexOf(previousView) ? -1 : 0);
+            direction = nextIndex > VIEW_ORDER.indexOf(previousView) ? 1 : -1;
           }
           document.querySelectorAll(".tab").forEach(function (tab) {
             tab.setAttribute("aria-selected", tab.dataset.view === name ? "true" : "false");
@@ -2548,19 +2851,21 @@
             var isActive = view.id === "view-" + name;
             view.classList.toggle("active", isActive);
             view.classList.remove("slide-from-right", "slide-from-left");
-            if (isActive && direction !== 0 && name !== previousView) {
-              // Força o navegador a reiniciar a animação de entrada
-              void view.offsetWidth;
+            if (isActive) {
+              // A página estava escondida (display:none), então a
+              // animação de entrada recomeça sozinha ao aparecer —
+              // nada de forçar redesenho aqui, que travava a troca.
               view.classList.add(direction > 0 ? "slide-from-right" : "slide-from-left");
             }
           });
           currentView = name;
+          window.scrollTo({ top: 0, behavior: "instant" });
           if (name === "home") renderStats();
+          if (name === "practice") ensurePractice();
           if (name === "progress") renderProgress();
           if (name === "backup") renderBackup();
           if (name === "simulados") renderExamList();
           if (name === "list") renderListBuilder();
-          window.scrollTo({ top: 0, behavior: "smooth" });
         }
         document.querySelectorAll(".tab").forEach(function (tab) {
           tab.addEventListener("click", function () { switchView(tab.dataset.view); });
@@ -2719,40 +3024,158 @@
           els.simListPanel.hidden = false;
         }
 
-        var DAILY_GOAL = 10;
-        function answeredTodayCount() {
-          var start = new Date();
-          start.setHours(0, 0, 0, 0);
-          var end = new Date(start);
-          end.setDate(end.getDate() + 1);
-          return state.attempts.filter(function (a) {
-            if (!a || a.selected === null) return false; // em branco no simulado não conta
-            var at = a.at ? new Date(a.at) : null;
-            return at && !isNaN(at.getTime()) && at >= start && at < end;
-          }).length;
+        // Meta do dia: quem define é a pessoa (botão "Mudar meta" na
+        // Home). Fica nas settings, então vai junto no save e volta
+        // ao carregar; save antigo sem meta cai no padrão de 10.
+        function sanitizeDailyGoal(value) {
+          var n = Math.round(Number(value));
+          return isFinite(n) && n >= 1 ? Math.min(n, 200) : 10;
         }
+        function dailyGoal() {
+          return sanitizeDailyGoal(state.settings && state.settings.dailyGoal);
+        }
+        function dayKeyOf(date) {
+          return date.getFullYear() + "-" + (date.getMonth() + 1) + "-" + date.getDate();
+        }
+        var statsRenderCache = { signature: "" };
         function renderStats() {
-          var correct = state.attempts.filter(function (a) { return a.correct; }).length;
-          els.statQuestions.textContent = state.questions.length;
-          els.statAnswered.textContent = answeredQuestionCount();
+          var goal = dailyGoal();
+          var todayKey = dayKeyOf(new Date());
+          var signature = [questionsVersion, state.attempts.length, goal, todayKey].join("|");
+          // Tentativas trocadas por um save carregado têm outro tamanho
+          // ou vêm com o banco recarregado; se nada mudou, não redesenha.
+          if (statsRenderCache.signature === signature &&
+              statsRenderCache.attempts === state.attempts) return;
+          statsRenderCache = { signature: signature, attempts: state.attempts };
+
+          var correct = 0;
+          var perDay = {};
+          state.attempts.forEach(function (a) {
+            if (!a) return;
+            if (a.correct) correct++;
+            if (a.selected === null) return; // em branco no simulado não conta
+            var at = a.at ? new Date(a.at) : null;
+            if (at && !isNaN(at.getTime())) {
+              var key = dayKeyOf(at);
+              perDay[key] = (perDay[key] || 0) + 1;
+            }
+          });
+          var today = perDay[todayKey] || 0;
+          var review = reviewQuestionCount();
+          var fmt = function (n) { return n.toLocaleString("pt-BR"); };
+          els.statQuestions.textContent = fmt(state.questions.length);
+          els.statAnswered.textContent = fmt(answeredQuestionCount());
           els.statAccuracy.textContent = state.attempts.length ? Math.round(correct / state.attempts.length * 100) + "%" : "—";
-          els.statReview.textContent = reviewQuestionCount();
-          // Meta do dia na barrinha fina do resumo (sem cartão novo).
-          var today = answeredTodayCount();
+          els.statReview.textContent = fmt(review);
+
+          var done = today >= goal;
+          var missing = Math.max(0, goal - today);
+          if (els.homeStatus) {
+            els.homeStatus.textContent = !state.questions.length
+              ? "Carregando as provas pra você começar…"
+              : done
+                ? "Meta de hoje batida — " + today + (today === 1 ? " questão" : " questões") + ". Mandou bem!"
+                : today > 0
+                  ? "Você já fez " + today + " hoje — faltam " + missing + " pra meta."
+                  : review > 0
+                    ? "Nenhuma hoje ainda — " + review + " pra revisar. Bora?"
+                    : "Nenhuma questão hoje ainda. Bora começar?";
+          }
           if (els.dailyGoalText) {
-            els.dailyGoalText.textContent = "Hoje: " + today + "/" + DAILY_GOAL;
-            els.dailyGoalBar.style.width = Math.min(100, Math.round(today / DAILY_GOAL * 100)) + "%";
-            els.dailyGoalTrack.setAttribute("aria-valuenow", String(Math.min(today, DAILY_GOAL)));
-            els.dailyGoal.classList.toggle("done", today >= DAILY_GOAL);
-            els.dailyGoalDone.hidden = today < DAILY_GOAL;
+            els.dailyGoalText.textContent = today + "/" + goal;
+            els.dailyGoalBar.style.width = Math.min(100, Math.round(today / goal * 100)) + "%";
+            els.dailyGoalTrack.setAttribute("aria-label", "Meta do dia: " + goal + (goal === 1 ? " questão" : " questões"));
+            els.dailyGoalTrack.setAttribute("aria-valuemax", String(goal));
+            els.dailyGoalTrack.setAttribute("aria-valuenow", String(Math.min(today, goal)));
+            els.dailyGoal.classList.toggle("done", done);
+            if (els.dailyGoalRing) {
+              var circumference = 201.06;
+              els.dailyGoalRing.style.strokeDashoffset =
+                String(Math.round(circumference * (1 - Math.min(1, today / goal)) * 100) / 100);
+            }
+            els.dailyGoalStatus.innerHTML = done
+              ? "<strong>Meta batida ✓</strong> O que vier agora é bônus."
+              : today > 0
+                ? "<strong>Faltam " + missing + (missing === 1 ? " questão" : " questões") + "</strong> pra fechar a meta de hoje."
+                : "Meta de <strong>" + goal + (goal === 1 ? " questão" : " questões") + "</strong> pra hoje — no seu ritmo.";
+          }
+          // Últimos 7 dias em bolinhas + sequência de dias seguidos.
+          if (els.goalWeek) {
+            var initials = ["D", "S", "T", "Q", "Q", "S", "S"];
+            var dots = '<span class="goal-week-label">7 dias</span>';
+            for (var i = 6; i >= 0; i--) {
+              var day = new Date();
+              day.setHours(0, 0, 0, 0);
+              day.setDate(day.getDate() - i);
+              var count = perDay[dayKeyOf(day)] || 0;
+              dots += '<span class="week-dot' + (count ? " on" : "") + (i === 0 ? " today" : "") +
+                '" title="' + day.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) +
+                ": " + count + (count === 1 ? " questão" : " questões") + '">' +
+                initials[day.getDay()] + "</span>";
+            }
+            els.goalWeek.innerHTML = dots;
+          }
+          if (els.dailyGoalStreak) {
+            var streak = 0;
+            var cursor = new Date();
+            cursor.setHours(0, 0, 0, 0);
+            if (!perDay[dayKeyOf(cursor)]) cursor.setDate(cursor.getDate() - 1);
+            while (perDay[dayKeyOf(cursor)]) {
+              streak++;
+              cursor.setDate(cursor.getDate() - 1);
+            }
+            els.dailyGoalStreak.hidden = streak < 2;
+            if (streak >= 2) els.dailyGoalStreak.textContent = streak + " dias seguidos";
           }
         }
-
-        // Contadores do Praticar contam a questão repetida entre
-        // provas uma vez só, igual à lista de encontradas.
-        function countWhere(fn) {
-          return dedupeQuestions(state.questions.filter(fn)).length;
+        function closeGoalEditor() {
+          if (els.dailyGoalEditor) els.dailyGoalEditor.hidden = true;
+          if (els.dailyGoalEdit) els.dailyGoalEdit.setAttribute("aria-expanded", "false");
         }
+        function setDailyGoal(value) {
+          var goal = sanitizeDailyGoal(value);
+          state.settings.dailyGoal = goal;
+          closeGoalEditor();
+          renderStats();
+          persistNow();
+          toast("Meta do dia: " + goal + (goal === 1 ? " questão." : " questões."));
+        }
+        if (els.dailyGoalEdit && els.dailyGoalEditor) {
+          els.dailyGoalEdit.addEventListener("click", function () {
+            var opening = els.dailyGoalEditor.hidden;
+            if (!opening) { closeGoalEditor(); return; }
+            var goal = dailyGoal();
+            els.dailyGoalEditor.querySelectorAll("[data-goal-preset]").forEach(function (button) {
+              button.setAttribute("aria-pressed",
+                Number(button.dataset.goalPreset) === goal ? "true" : "false");
+            });
+            var isPreset = [5, 10, 15, 20, 30, 50].indexOf(goal) >= 0;
+            els.dailyGoalCustom.value = isPreset ? "" : goal;
+            els.dailyGoalEditor.hidden = false;
+            els.dailyGoalEdit.setAttribute("aria-expanded", "true");
+            els.dailyGoal.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          });
+          els.dailyGoalEditor.querySelectorAll("[data-goal-preset]").forEach(function (button) {
+            button.addEventListener("click", function () {
+              setDailyGoal(Number(button.dataset.goalPreset));
+            });
+          });
+          function saveCustomGoal() {
+            var value = Math.round(Number(els.dailyGoalCustom.value));
+            if (!isFinite(value) || value < 1 || value > 200) {
+              toast("Digite um número de 1 a 200 pra meta.");
+              els.dailyGoalCustom.focus();
+              return;
+            }
+            setDailyGoal(value);
+          }
+          els.dailyGoalSave.addEventListener("click", saveCustomGoal);
+          els.dailyGoalCustom.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") { event.preventDefault(); saveCustomGoal(); }
+          });
+          els.dailyGoalCancel.addEventListener("click", closeGoalEditor);
+        }
+
         function chipHtml(value, label, count, pressed, extra, attrs) {
           return '<button class="fchip" type="button" data-value="' + esc(value) + '" ' + (attrs || "") +
             ' aria-pressed="' + (pressed ? "true" : "false") + '">' +
@@ -2911,31 +3334,17 @@
           });
         }
 
-        function sortedPacks() {
-          return unique(state.questions.map(function (q) { return q.pack; }).filter(Boolean)).sort(function (a, b) {
-            var ya = (a.match(/(20\d{2})/) || [])[1], yb = (b.match(/(20\d{2})/) || [])[1];
-            if (ya && yb && ya !== yb) return Number(yb) - Number(ya);
-            if (ya && !yb) return -1;
-            if (!ya && yb) return 1;
-            return a.localeCompare(b, "pt-BR");
-          });
-        }
-        function allSubjects() {
-          return unique(state.questions.map(function (q) { return q.subject; }).filter(Boolean))
-            .sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
-        }
-        function allYears() {
-          return unique(state.questions.map(packYearOf).filter(Boolean))
-            .sort(function (a, b) { return Number(b) - Number(a); });
-        }
-        function allInstitutions() {
-          return unique(state.questions.map(institutionOf).filter(Boolean))
-            .sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
-        }
+        function sortedPacks() { return questionIndex.packs.slice(); }
+        function allSubjects() { return questionIndex.subjects.slice(); }
+        function allYears() { return questionIndex.years.slice(); }
+        function allInstitutions() { return questionIndex.institutions.slice(); }
         // Árvore de assuntos por matéria, montada dos caminhos das
         // questões: raiz = assunto principal, filhos = subassuntos e
         // detalhes, na profundidade que o caminho tiver.
         function buildTopicTree() {
+          if (questionIndex.questions === state.questions && questionIndex.topicTree) {
+            return questionIndex.topicTree;
+          }
           var bySubject = {}, subjectOrder = [];
           state.questions.forEach(function (q) {
             // Caminho já normalizado (sem a matéria repetida, grafias
@@ -2960,8 +3369,26 @@
               return { subject: node.subject, name: node.name, path: node.path, children: toArray(node.childrenMap) };
             }).sort(function (a, b) { return a.name.localeCompare(b.name, "pt-BR"); });
           }
-          return subjectOrder.sort(function (a, b) { return a.localeCompare(b, "pt-BR"); })
+          var tree = subjectOrder.sort(function (a, b) { return a.localeCompare(b, "pt-BR"); })
             .map(function (subject) { return { subject: subject, roots: toArray(bySubject[subject]) }; });
+          if (questionIndex.questions === state.questions) questionIndex.topicTree = tree;
+          return tree;
+        }
+        function topicNodeKeys() {
+          if (questionIndex.questions === state.questions && questionIndex.topicNodeKeys) {
+            return questionIndex.topicNodeKeys;
+          }
+          var keys = {};
+          buildTopicTree().forEach(function (group) {
+            (function walk(nodes) {
+              nodes.forEach(function (node) {
+                keys[topicNodeKey(node.subject, node.path)] = true;
+                walk(node.children);
+              });
+            })(group.roots);
+          });
+          if (questionIndex.questions === state.questions) questionIndex.topicNodeKeys = keys;
+          return keys;
         }
         // Tira seleção que não existe mais no banco e resolve dependência:
         // nó de assunto fora das matérias escolhidas sai. Assim o filtro
@@ -2973,15 +3400,7 @@
           filters.packs = filters.packs.filter(function (value) { return packs.indexOf(value) >= 0; });
           filters.years = filters.years.filter(function (value) { return years.indexOf(value) >= 0; });
           filters.institutions = filters.institutions.filter(function (value) { return institutions.indexOf(value) >= 0; });
-          var nodeKeys = {};
-          buildTopicTree().forEach(function (group) {
-            (function walk(nodes) {
-              nodes.forEach(function (node) {
-                nodeKeys[topicNodeKey(node.subject, node.path)] = true;
-                walk(node.children);
-              });
-            })(group.roots);
-          });
+          var nodeKeys = topicNodeKeys();
           filters.topicNodes = normalizeTopicNodes(filters.topicNodes).filter(function (node) {
             // Caminho vazio = matéria inteira (nó antigo que era só a
             // matéria): vale enquanto a matéria existir no banco.
@@ -3000,12 +3419,30 @@
         // A questão passa nos filtros? E entre campos, OU dentro do campo.
         // "exclude" pula um campo — é assim que cada listinha mostra a
         // contagem respeitando todos os outros campos, sem se filtrar.
-        function passesFilters(q, exclude) {
-          if (exclude !== "subject" && filters.subjects.length && filters.subjects.indexOf(q.subject) < 0) return false;
-          if (exclude !== "topic" && filters.topicNodes.length) {
+        // Cada campo vira uma flag calculada uma vez por questão, para
+        // os contadores reaproveitarem sem varrer o banco de novo.
+        var normalizedSearchCache = { raw: null, value: "" };
+        function normalizedSearch() {
+          if (normalizedSearchCache.raw !== filters.search) {
+            normalizedSearchCache = { raw: filters.search, value: normalizeText(filters.search) };
+          }
+          return normalizedSearchCache.value;
+        }
+        function questionSearchHay(q) {
+          if (q._hay && q._hayQuestions === state.questions) return q._hay;
+          var hay = normalizeText([q.text, q.excerpt || "", q.topic || "", topicPathOf(q).join(" "),
+            q.subject, q.pack, packYearOf(q), institutionOf(q)]
+            .concat((q.options || []).map(optionText)).join(" "));
+          q._hay = hay;
+          q._hayQuestions = state.questions;
+          return hay;
+        }
+        function filterFlags(q) {
+          var topic = true;
+          if (filters.topicNodes.length) {
             var topicPath = topicPathOf(q);
             var subject = canonicalSubject(q && q.subject);
-            if (!filters.topicNodes.some(function (node) {
+            topic = filters.topicNodes.some(function (node) {
               // Nó de caminho vazio é a matéria inteira; os demais
               // casam pelo começo do caminho normalizado, pegando os
               // dois formatos de pacote.
@@ -3014,30 +3451,56 @@
                 node.path.every(function (part, i) {
                   return normalizeText(topicPath[i]) === normalizeText(part);
                 });
-            })) return false;
+            });
           }
-          if (exclude !== "pack" && filters.packs.length && filters.packs.indexOf(q.pack) < 0) return false;
-          if (exclude !== "year" && filters.years.length && filters.years.indexOf(packYearOf(q)) < 0) return false;
-          if (exclude !== "institution" && filters.institutions.length && filters.institutions.indexOf(institutionOf(q)) < 0) return false;
-          if (exclude !== "difficulty" && filters.difficulties.length && filters.difficulties.indexOf(difficultyOf(q)) < 0) return false;
-          if (exclude !== "mode" && filters.modes.length && !filters.modes.some(function (mode) { return modeMatches(q, mode); })) return false;
-          if (exclude !== "annulled" && filters.excludeAnnulled && isAnnulled(q)) return false;
-          if (exclude !== "content" && filters.contents.length && !filters.contents.some(function (value) { return contentMatches(q, value); })) return false;
-          if (exclude !== "search" && filters.search.trim()) {
-            var hay = normalizeText([q.text, q.excerpt || "", q.topic || "", topicPathOf(q).join(" "),
-              q.subject, q.pack, packYearOf(q), institutionOf(q)]
-              .concat(q.options.map(optionText)).join(" "));
-            if (hay.indexOf(normalizeText(filters.search)) < 0) return false;
+          return {
+            subject: !filters.subjects.length || filters.subjects.indexOf(q.subject) >= 0,
+            topic: topic,
+            pack: !filters.packs.length || filters.packs.indexOf(q.pack) >= 0,
+            year: !filters.years.length || filters.years.indexOf(packYearOf(q)) >= 0,
+            institution: !filters.institutions.length || filters.institutions.indexOf(institutionOf(q)) >= 0,
+            difficulty: !filters.difficulties.length || filters.difficulties.indexOf(difficultyOf(q)) >= 0,
+            mode: !filters.modes.length || filters.modes.some(function (mode) { return modeMatches(q, mode); }),
+            annulled: !filters.excludeAnnulled || !isAnnulled(q),
+            content: !filters.contents.length || filters.contents.some(function (value) { return contentMatches(q, value); }),
+            search: !filters.search.trim() || questionSearchHay(q).indexOf(normalizedSearch()) >= 0
+          };
+        }
+        function flagsPass(flags, exclude) {
+          for (var key in flags) {
+            if (key !== exclude && !flags[key]) return false;
           }
           return true;
         }
-        function filteredQuestions() {
+        function passesFilters(q, exclude) {
+          return flagsPass(filterFlags(q), exclude);
+        }
+        // Resultado do filtro com cache: trocar de aba, voltar e
+        // redesenhar contadores não refiltra as 16 mil+ questões.
+        // Muda o filtro, responde uma questão ou troca o banco, refaz.
+        var filteredCache = { key: "", attempts: null, list: [], passing: 0 };
+        function filteredQuestionsInfo() {
+          var key = questionsVersion + "|" + state.attempts.length + "|" + JSON.stringify(filters);
+          if (filteredCache.key === key && filteredCache.attempts === state.attempts) {
+            return filteredCache;
+          }
           // Deduplica depois de filtrar: com filtro de prova, fica a
           // cópia daquela prova; sem filtro (ou com vários cargos),
           // a questão comum aparece uma vez só nas avulsas.
-          return dedupeQuestions(state.questions.filter(function (q) {
-            return passesFilters(q, null);
-          }));
+          var seen = {}, list = [], passing = 0;
+          state.questions.forEach(function (q) {
+            if (!passesFilters(q, null)) return;
+            passing++;
+            var fp = q._fp || ("id:" + q.id);
+            if (seen[fp]) return;
+            seen[fp] = true;
+            list.push(q);
+          });
+          filteredCache = { key: key, attempts: state.attempts, list: list, passing: passing };
+          return filteredCache;
+        }
+        function filteredQuestions() {
+          return filteredQuestionsInfo().list;
         }
 
         var COMBO_FIELDS = ["subject", "topic", "pack", "year", "institution"];
@@ -3055,27 +3518,38 @@
           };
         }
         function comboOptions(field) {
-          var base = state.questions.filter(function (q) { return passesFilters(q, field); });
-          function countWhereOption(fn) {
-            return dedupeQuestions(base.filter(fn)).length;
+          if (field === "topic") return []; // árvore própria: renderTopicTreeList
+          // Uma passada só contando questões distintas por opção
+          // (antes era uma varredura do banco para cada opção —
+          // 350 varreduras só na listinha de provas).
+          var sets = {};
+          state.questions.forEach(function (q) {
+            if (!passesFilters(q, field)) return;
+            var value = field === "subject" ? q.subject
+              : field === "pack" ? q.pack
+              : field === "year" ? packYearOf(q)
+              : institutionOf(q);
+            if (!sets[value]) sets[value] = {};
+            sets[value][q._fp || ("id:" + q.id)] = true;
+          });
+          function countOf(value) {
+            return sets[value] ? Object.keys(sets[value]).length : 0;
           }
           if (field === "subject") {
             return allSubjects().map(function (subject) {
               return {
                 key: subject, label: subject, meta: "",
-                count: countWhereOption(function (q) { return q.subject === subject; }),
+                count: countOf(subject),
                 selected: filters.subjects.indexOf(subject) >= 0
               };
             });
           }
-          if (field === "topic") return []; // árvore própria: renderTopicTreeList
           if (field === "pack") {
             return sortedPacks().map(function (pack) {
-              var subjects = unique(state.questions.filter(function (q) { return q.pack === pack; })
-                .map(function (q) { return q.subject; })).join(" · ");
+              var stats = questionIndex.packStats[pack];
               return {
-                key: pack, label: pack, meta: subjects,
-                count: countWhereOption(function (q) { return q.pack === pack; }),
+                key: pack, label: pack, meta: stats ? stats.subjectsMeta : "",
+                count: countOf(pack),
                 selected: filters.packs.indexOf(pack) >= 0
               };
             });
@@ -3084,7 +3558,7 @@
             return allYears().map(function (year) {
               return {
                 key: year, label: year, meta: "ano da prova",
-                count: countWhereOption(function (q) { return packYearOf(q) === year; }),
+                count: countOf(year),
                 selected: filters.years.indexOf(year) >= 0
               };
             });
@@ -3092,7 +3566,7 @@
           return allInstitutions().map(function (institution) {
             return {
               key: institution, label: institution, meta: "instituição / banca",
-              count: countWhereOption(function (q) { return institutionOf(q) === institution; }),
+              count: countOf(institution),
               selected: filters.institutions.indexOf(institution) >= 0
             };
           });
@@ -3356,30 +3830,41 @@
           COMBO_FIELDS.forEach(renderComboList);
         }
         function renderToggleChips() {
+          // Todos os contadores numa passada só pelo banco, contando
+          // questão repetida entre provas uma vez só, igual à lista
+          // de encontradas. Antes eram 10 varreduras completas.
+          var diffSets = { facil: {}, medio: {}, dificil: {} };
+          var modeSets = { new: {}, wrong: {}, correct: {} };
+          var contentSets = { image: {}, text: {}, plain: {} };
+          var annulledSet = {};
+          state.questions.forEach(function (q) {
+            var flags = filterFlags(q);
+            var fp = q._fp || ("id:" + q.id);
+            if (flagsPass(flags, "difficulty")) diffSets[difficultyOf(q)][fp] = true;
+            if (flagsPass(flags, "annulled") && isAnnulled(q)) annulledSet[fp] = true;
+            if (flagsPass(flags, "mode")) {
+              var latest = latestSharedAttempt(q);
+              modeSets[!latest ? "new" : latest.correct ? "correct" : "wrong"][fp] = true;
+            }
+            if (flagsPass(flags, "content")) {
+              CONTENT_OPTIONS.forEach(function (item) {
+                if (contentMatches(q, item.value)) contentSets[item.value][fp] = true;
+              });
+            }
+          });
+          function setCount(set) { return Object.keys(set).length; }
           els.difficultyChips.innerHTML = Object.keys(difficultyMeta).map(function (key) {
-            var n = countWhere(function (q) {
-              return passesFilters(q, "difficulty") && difficultyOf(q) === key;
-            });
-            return chipHtml(key, difficultyMeta[key].label, n,
+            return chipHtml(key, difficultyMeta[key].label, setCount(diffSets[key]),
               filters.difficulties.indexOf(key) >= 0, diffBarsHtml(key), 'data-toggle-group="difficulties"');
           }).join("");
-          var annulledCount = countWhere(function (q) {
-            return passesFilters(q, "annulled") && isAnnulled(q);
-          });
           els.modeChips.innerHTML = MODE_OPTIONS.map(function (mode) {
-            var n = countWhere(function (q) {
-              return passesFilters(q, "mode") && modeMatches(q, mode.value);
-            });
-            return chipHtml(mode.value, mode.label, n,
+            return chipHtml(mode.value, mode.label, setCount(modeSets[mode.value]),
               filters.modes.indexOf(mode.value) >= 0, "", 'data-toggle-group="modes"');
           }).join("") +
             '<button class="fchip exclude-chip" type="button" data-toggle-annulled="1" aria-pressed="' +
-            filters.excludeAnnulled + '"><span>Excluir anuladas</span><span class="n">' + annulledCount + "</span></button>";
+            filters.excludeAnnulled + '"><span>Excluir anuladas</span><span class="n">' + setCount(annulledSet) + "</span></button>";
           els.contentChips.innerHTML = CONTENT_OPTIONS.map(function (item) {
-            var n = countWhere(function (q) {
-              return passesFilters(q, "content") && contentMatches(q, item.value);
-            });
-            return chipHtml(item.value, item.label, n,
+            return chipHtml(item.value, item.label, setCount(contentSets[item.value]),
               filters.contents.indexOf(item.value) >= 0, "", 'data-toggle-group="contents"');
           }).join("");
         }
@@ -3436,6 +3921,13 @@
           els.orderFilter.value = filters.order;
         }
         function renderFilters() {
+          if (currentView !== "practice") {
+            // Filtro mudou com a aba fechada (revisar erros, restaurar
+            // save): monta quando o Praticar abrir, não agora.
+            practiceFiltersDirty = true;
+            return;
+          }
+          practiceFiltersDirty = false;
           pruneFilters();
           COMBO_FIELDS.forEach(renderComboField);
           renderToggleChips();
@@ -3445,10 +3937,9 @@
           updateFilterSummary();
         }
         function updateFilterSummary() {
-          var found = filteredQuestions();
-          var repeatedCopies = state.questions.filter(function (q) {
-            return passesFilters(q, null);
-          }).length - found.length;
+          var info = filteredQuestionsInfo();
+          var found = info.list;
+          var repeatedCopies = info.passing - found.length;
           els.filterCount.textContent = found.length;
           var sessionSize = filters.qty === "all" ? found.length : Math.min(Number(filters.qty), found.length);
           var pageCount = Math.max(1, Math.ceil(sessionSize / 10));
@@ -3476,7 +3967,7 @@
           openComboField = null;
           COMBO_FIELDS.forEach(function (field) { comboEls(field).input.value = ""; });
           els.searchFilter.value = "";
-          renderFilters();
+          if (practiceReady) renderFilters();
         }
         function setPracticeFilter(partial) {
           partial = partial || {};
@@ -3497,6 +3988,7 @@
           openComboField = null;
           COMBO_FIELDS.forEach(function (field) { comboEls(field).input.value = ""; });
           els.searchFilter.value = filters.search;
+          practiceReady = true;
           renderFilters();
         }
         function markSavedFiltersChanged() {
@@ -4047,8 +4539,8 @@
         initFilterControls();
         els.reviewWrong.addEventListener("click", function () {
           setPracticeFilter({ mode: "wrong" });
-          switchView("practice");
           startSession();
+          switchView("practice");
         });
 
         // ---- Lista de exercícios para imprimir / PDF ----
@@ -4113,8 +4605,9 @@
           if (wanted > got) parts.push("pedidas " + wanted + ", o filtro só tinha " + got);
           return parts.join(" · ");
         }
+        var listBuilderRendered = { signature: "", attempts: null };
         function renderListBuilder() {
-          if (!els.listQtyChips) return;
+          if (!els.listQtyChips || currentView !== "list") return;
           // Seleção normalizada igual à do Praticar (sem a matéria
           // repetida no caminho, duplicados fundidos). Assunto fora
           // das matérias escolhidas sai da seleção — a lista nunca
@@ -4127,6 +4620,11 @@
               });
             });
           }
+          var signature = [questionsVersion, state.attempts.length,
+            JSON.stringify(listOpts), JSON.stringify(filters), openListCombo || ""].join("|");
+          if (listBuilderRendered.signature === signature &&
+              listBuilderRendered.attempts === state.attempts) return;
+          listBuilderRendered = { signature: signature, attempts: state.attempts };
           els.listQtyChips.innerHTML = LIST_QTY_PRESETS.map(function (n) {
             return '<button class="fchip" type="button" data-list-qty="' + n +
               '" aria-pressed="' + (listOpts.qty === n) + '"><span>' + n + "</span></button>";
@@ -4134,17 +4632,23 @@
           if (document.activeElement !== els.listQtyCustom) {
             els.listQtyCustom.value = LIST_QTY_PRESETS.indexOf(listOpts.qty) >= 0 ? "" : listOpts.qty;
           }
-          var diffBase = listPool({ difficulties: [] });
+          var diffCounts = {};
+          listPool({ difficulties: [] }).forEach(function (q) {
+            var key = difficultyOf(q);
+            diffCounts[key] = (diffCounts[key] || 0) + 1;
+          });
           els.listDiffChips.innerHTML = Object.keys(difficultyMeta).map(function (key) {
-            var n = diffBase.filter(function (q) { return difficultyOf(q) === key; }).length;
-            return chipHtml(key, difficultyMeta[key].label, n,
+            return chipHtml(key, difficultyMeta[key].label, diffCounts[key] || 0,
               listOpts.difficulties.indexOf(key) >= 0, diffBarsHtml(key), 'data-list-diff="1"');
           }).join("");
           renderListComboFields();
-          var modeBase = listPool({ modes: [] });
+          var modeCounts = { new: 0, wrong: 0, correct: 0 };
+          listPool({ modes: [] }).forEach(function (q) {
+            var latest = latestSharedAttempt(q);
+            modeCounts[!latest ? "new" : latest.correct ? "correct" : "wrong"]++;
+          });
           els.listModeChips.innerHTML = MODE_OPTIONS.map(function (mode) {
-            var n = modeBase.filter(function (q) { return modeMatches(q, mode.value); }).length;
-            return chipHtml(mode.value, mode.label, n,
+            return chipHtml(mode.value, mode.label, modeCounts[mode.value],
               listOpts.modes.indexOf(mode.value) >= 0, "", 'data-list-mode="1"');
           }).join("");
           els.listOrder.value = listOpts.order;
@@ -4187,11 +4691,14 @@
           };
         }
         function listSubjectOptions() {
-          var base = listPool({ subjects: [] });
+          var counts = {};
+          listPool({ subjects: [] }).forEach(function (q) {
+            counts[q.subject] = (counts[q.subject] || 0) + 1;
+          });
           return allSubjects().map(function (subject) {
             return {
               key: subject, label: subject,
-              count: base.filter(function (q) { return q.subject === subject; }).length,
+              count: counts[subject] || 0,
               selected: listOpts.subjects.indexOf(subject) >= 0
             };
           });
@@ -5564,31 +6071,16 @@
         initListControls();
 
         function examQuestions(pack) {
-          return state.questions
-            .map(function (q, i) { return { q: q, i: i }; })
-            .filter(function (item) { return item.q.pack === pack; })
-            .sort(function (a, b) {
-              var na = typeof a.q.number === "number" ? a.q.number : 9999;
-              var nb = typeof b.q.number === "number" ? b.q.number : 9999;
-              return na - nb || a.i - b.i;
-            })
-            .map(function (item) { return item.q; });
+          return questionIndex.byPack[pack] || [];
         }
         function examPacks() {
-          return unique(state.questions.map(function (q) { return q.pack; })).sort(function (a, b) {
-            var ya = (a.match(/(20\d{2})/) || [])[1];
-            var yb = (b.match(/(20\d{2})/) || [])[1];
-            if (ya && yb && ya !== yb) return Number(yb) - Number(ya);
-            if (ya && !yb) return -1;
-            if (!ya && yb) return 1;
-            return a.localeCompare(b, "pt-BR");
-          });
+          return questionIndex.packs.slice();
         }
         var simSearchQuery = "";
         var simFilterValue = "";
         var simFilterSignature = "";
         function packMetaByName(pack) {
-          return loadedPacks.filter(function (p) { return p.nome === pack; })[0] || null;
+          return questionIndex.packMetaByName[pack] || null;
         }
         // Opções do filtro (instituições e tipos) vêm dos pacotes
         // carregados; só reconstrói quando o conjunto de provas muda,
@@ -5618,7 +6110,7 @@
           if (!stillThere) simFilterValue = "";
           els.simFilter.value = simFilterValue;
         }
-        function simMatches(pack) {
+        function simMatches(pack, query) {
           var meta = packMetaByName(pack);
           if (simFilterValue) {
             var sep = simFilterValue.indexOf(":");
@@ -5628,19 +6120,44 @@
             if (kind === "inst" && meta.instituicao !== wanted) return false;
             if (kind === "mod" && meta.modalidade !== wanted) return false;
           }
-          var query = normalizeText(simSearchQuery);
           if (!query) return true;
-          var haystack = normalizeText([pack,
-            meta && meta.instituicao, meta && meta.banca,
-            meta && meta.modalidade, meta && meta.ano].filter(Boolean).join(" "));
+          var stats = questionIndex.packStats[pack];
+          var haystack = stats ? stats.simHay : normalizeText(pack);
           return query.split(" ").every(function (term) {
             return haystack.indexOf(term) >= 0;
           });
         }
+        // Assinatura do que a lista de simulados mostra: voltar pra aba
+        // sem nada ter mudado não reconstrói os 350 cards.
+        var examListRenderedSignature = "";
+        function examListSignature() {
+          var sims = (state.simulados || []).map(function (sim) {
+            return [sim.pack, sim.correct, sim.total, sim.at].join(":");
+          }).join(";");
+          var paused = Object.keys(state.pausedSims || {}).sort().map(function (pack) {
+            var item = state.pausedSims[pack];
+            var answered = item && item.queue
+              ? item.queue.filter(function (id) { return typeof item.answers[id] === "number"; }).length
+              : 0;
+            return [pack, item && item.index, answered,
+              Math.round((item && item.accumulatedSec) || 0),
+              (item && item.limitSec) || 0, (item && item.pausedAt) || ""].join(":");
+          }).join(";");
+          return [questionsVersion, loadedPacks.length, simSearchQuery,
+            simFilterValue, sims, paused].join("|");
+        }
         function renderExamList() {
+          // Com a aba fechada ou no meio de um simulado, a lista espera:
+          // ela redesenha ao voltar, se algo tiver mudado.
+          if (currentView !== "simulados" ||
+              document.body.classList.contains("sim-focus")) return;
+          var signature = examListSignature();
+          if (signature === examListRenderedSignature) return;
+          examListRenderedSignature = signature;
           populateSimFilter();
           var allPacks = examPacks();
-          var packs = allPacks.filter(simMatches);
+          var query = normalizeText(simSearchQuery);
+          var packs = allPacks.filter(function (pack) { return simMatches(pack, query); });
           if (els.simResultCount) {
             els.simResultCount.textContent = !allPacks.length ? ""
               : packs.length === allPacks.length
@@ -5657,16 +6174,13 @@
             return;
           }
           function examCardHtml(pack) {
-            var qs = examQuestions(pack);
-            var subjects = unique(qs.map(function (q) { return q.subject; })).map(function (subject) {
-              return subject + ": " + qs.filter(function (q) { return q.subject === subject; }).length;
-            });
-            var textCount = unique(qs.filter(function (q) { return q.textId; }).map(function (q) { return q.textId; })).length;
-            var imageCount = qs.filter(function (q) { return q.image && q.image.src; }).length;
-            var diffSummary = Object.keys(difficultyMeta).map(function (key) {
-              var n = qs.filter(function (q) { return difficultyOf(q) === key; }).length;
-              return n ? difficultyMeta[key].label + ": " + n : "";
-            }).filter(Boolean).join(" · ");
+            // Contagens do card vêm prontas do índice do banco.
+            var stats = questionIndex.packStats[pack] ||
+              { count: 0, subjectLabels: [], textCount: 0, imageCount: 0, diffSummary: "", annulled: [] };
+            var subjects = stats.subjectLabels;
+            var textCount = stats.textCount;
+            var imageCount = stats.imageCount;
+            var diffSummary = stats.diffSummary;
             var last = (state.simulados || []).find(function (s) { return s.pack === pack; });
             var paused = (state.pausedSims || {})[pack] || null;
             var pausedAnswered = paused ? paused.queue.filter(function (id) { return typeof paused.answers[id] === "number"; }).length : 0;
@@ -5675,7 +6189,7 @@
               ? (paused.limitSec ? "restam " + formatClock(Math.max(0, paused.limitSec - paused.accumulatedSec)) : "tempo até aqui " + formatClock(paused.accumulatedSec))
               : "";
             return '<article class="exam-card"><h3>' + esc(pack) + "</h3>" +
-              '<div class="exam-meta"><span class="chip">' + qs.length + " questões</span>" +
+              '<div class="exam-meta"><span class="chip">' + stats.count + " questões</span>" +
               subjects.map(function (s) { return '<span class="chip">' + esc(s) + "</span>"; }).join("") +
               (textCount ? '<span class="chip">' + textCount + " texto(s)-base</span>" : "") +
               (imageCount ? '<span class="chip">' + imageCount + " com imagem</span>" : "") +
@@ -5683,7 +6197,7 @@
               (paused ? '<span class="chip warn">Pausado</span>' : "") + "</div>" +
               (function () {
                 var meta = packMetaByName(pack);
-                var annulled = qs.filter(isAnnulled).map(function (q) { return q.number; });
+                var annulled = stats.annulled;
                 var note = annulled.length
                   ? " Questão(ões) anulada(s): " + annulled.join(", ") + " — conta ponto para todo mundo."
                   : "";
@@ -5712,18 +6226,14 @@
           // Lista corrida de provas, como era: a busca e o filtro
           // acima estreitam, e nenhuma prova fica escondida recolhida.
           els.examList.innerHTML = '<div class="exam-grid">' + packs.map(examCardHtml).join("") + "</div>";
-          els.examList.querySelectorAll("[data-start-sim]").forEach(function (button) {
-            button.addEventListener("click", function () { startSim(button.dataset.startSim); });
-          });
-          els.examList.querySelectorAll("[data-resume-sim]").forEach(function (button) {
-            button.addEventListener("click", function () { resumeSim(button.dataset.resumeSim); });
-          });
         }
 
+        var simSearchTimer = null;
         if (els.simSearch) {
           els.simSearch.addEventListener("input", function () {
             simSearchQuery = els.simSearch.value;
-            renderExamList();
+            clearTimeout(simSearchTimer);
+            simSearchTimer = setTimeout(renderExamList, 120);
           });
         }
         if (els.simFilter) {
@@ -5732,7 +6242,12 @@
             renderExamList();
           });
         }
+        // Um ouvinte só para todos os cards (antes eram 350+).
         els.examList.addEventListener("click", function (event) {
+          var startButton = event.target.closest("[data-start-sim]");
+          if (startButton) { startSim(startButton.dataset.startSim); return; }
+          var resumeButton = event.target.closest("[data-resume-sim]");
+          if (resumeButton) { resumeSim(resumeButton.dataset.resumeSim); return; }
           if (!event.target.closest("[data-clear-sim-filter]")) return;
           simSearchQuery = "";
           simFilterValue = "";
@@ -6181,9 +6696,9 @@
           var reviewBtn = document.getElementById("simReviewWrong");
           if (reviewBtn) reviewBtn.addEventListener("click", function () {
             setPracticeFilter({ pack: record.pack, mode: "wrong" });
+            startSession();
             exitSimFocus();
             switchView("practice");
-            startSession();
           });
           document.getElementById("simBack").addEventListener("click", function () {
             state.sim = null;
@@ -6412,6 +6927,10 @@
           }
           updateSubjectPickerSummary(next);
           renderSubjectChart(next);
+          progressRendered = {
+            signature: progressSignature(), attempts: state.attempts,
+            simulados: state.simulados
+          };
         }
         function setProgressSubjectsMode(hidden) {
           state.settings.progressHiddenSubjects = hidden;
@@ -6419,7 +6938,21 @@
           persistNow();
           renderProgress();
         }
+        var progressRendered = { signature: "", attempts: null, simulados: null };
+        function progressSignature() {
+          return [questionsVersion, state.attempts.length, state.simulados.length,
+            JSON.stringify(state.settings.progressHiddenSubjects),
+            dayKeyOf(new Date())].join("|");
+        }
         function renderProgress() {
+          if (currentView !== "progress") return;
+          var signature = progressSignature();
+          if (progressRendered.signature === signature &&
+              progressRendered.attempts === state.attempts &&
+              progressRendered.simulados === state.simulados) return;
+          progressRendered = {
+            signature: signature, attempts: state.attempts, simulados: state.simulados
+          };
           renderChart();
 
           var subjectData = progressSubjectsData();
@@ -6625,12 +7158,8 @@
               ? { preparedAt: payload.autoBackupPending.preparedAt, reason: payload.autoBackupPending.reason || "" }
               : null;
             state.unsavedProgress = payload.unsavedProgress === true || hadLegacyDemo;
-            renderFilters();
             renderStats();
-            renderProgress();
-            renderBackup();
-            renderExamList();
-            startSession();
+            renderAutoBackupNotice();
           }
           loadingPersisted = false;
           return ok;
@@ -6939,24 +7468,52 @@
             data.settings && Array.isArray(data.settings.progressHiddenSubjects)
               ? sanitizeStringArray(data.settings.progressHiddenSubjects)
               : null;
+          state.settings.dailyGoal =
+            sanitizeDailyGoal(data.settings && data.settings.dailyGoal);
           state.savedFilters = sanitizeSavedFilters(data.savedFilters);
           state.lastAutoBackupAt = data.autoBackup && data.autoBackup.lastAt ? data.autoBackup.lastAt : null;
           state.lastAutoBackupFileAt = data.autoBackup && data.autoBackup.fileAt ? data.autoBackup.fileAt : null;
           state.autoBackupPending = null;
           state.unsavedProgress = true;
           clearFilters();
+          state.session = null;
           renderStats();
-          renderProgress();
-          renderBackup();
-          renderExamList();
-          startSession();
+          renderAutoBackupNotice();
+          if (currentView === "progress") renderProgress();
+          if (currentView === "backup") renderBackup();
+          if (currentView === "simulados") renderExamList();
+          if (currentView === "list") renderListBuilder();
+          if (practiceReady && currentView === "practice") startSession();
+          else if (practiceReady) practiceSessionDirty = true;
           persistNow();
           return true;
         }
         function formatDate(iso) {
           return new Date(iso).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
         }
+        var backupRendered = { signature: "", attempts: null, snapshots: null };
         function renderBackup() {
+          if (currentView !== "backup") {
+            renderAutoBackupNotice();
+            return;
+          }
+          var signature = [
+            state.attempts.length, state.simulados.length,
+            Object.keys(state.pausedSims || {}).length,
+            state.mainSave ? state.mainSave.savedAt : "",
+            JSON.stringify(state.settings),
+            state.snapshots.map(function (snap) { return snap.createdAt; }).join(";"),
+            state.lastAutoBackupAt || "", state.lastAutoBackupFileAt || "",
+            state.autoBackupPending ? state.autoBackupPending.preparedAt : "",
+            storageOk, storageTrimmed,
+            saveFileHandle ? saveFileHandle.name : ""
+          ].join("|");
+          if (backupRendered.signature === signature &&
+              backupRendered.attempts === state.attempts &&
+              backupRendered.snapshots === state.snapshots) return;
+          backupRendered = {
+            signature: signature, attempts: state.attempts, snapshots: state.snapshots
+          };
           renderSaveSlot();
           els.autoBackupToggle.setAttribute("aria-pressed", state.settings.autoBackup ? "true" : "false");
           els.autoBackupStatus.textContent = state.settings.autoBackup
@@ -7062,12 +7619,8 @@
             packsReady = true;
             renderPackHero();
             loadPersistedState();
-            renderFilters();
             renderStats();
-            renderProgress();
-            renderBackup();
-            renderExamList();
-            startSession();
+            renderAutoBackupNotice();
             persistNow();
             maybeAutoBackup("abertura do app");
           }, function () {
