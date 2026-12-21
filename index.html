@@ -101,6 +101,9 @@
       p, li, h1, h2, h3, .btn { overflow-wrap: break-word; }
       body {
         margin: 0;
+        /* Página curta (a Home) ocupa a tela toda: o menu fixo de baixo
+           fica dentro da página, sem área morta depois do rodapé. */
+        min-height: 100dvh;
         background: var(--bg);
         color: var(--ink);
         font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -189,11 +192,6 @@
         border-radius: 18px;
         box-shadow: 0 10px 30px rgba(0,0,0,.10);
       }
-      /* Botão Atualizar no site: logo abaixo do menu, no canto direito
-         (abaixo do Save). No APK ele volta para o cabeçalho (ver JS) e
-         esta linha vazia some. */
-      .update-row { display: flex; justify-content: flex-end; margin: -6px 0 16px; }
-      .update-row:empty { display: none; }
       .tab {
         position: relative;
         flex: 1 1 0;
@@ -218,7 +216,7 @@
       }
       .tab[aria-selected="true"] { background: var(--brand); color: var(--on-brand); }
       [hidden] { display: none !important; }
-      body.sim-focus .hero, body.sim-focus .stats, body.sim-focus .tabs, body.sim-focus .update-row, body.sim-focus footer, body.sim-focus .app-update-banner { display: none; }
+      body.sim-focus .tabs, body.sim-focus footer, body.sim-focus .app-update-banner, body.sim-focus .offline-notice { display: none; }
       body.sim-focus .app { padding-top: 14px; padding-bottom: 42px; }
       .view { display: none; }
       .view.active { display: block; }
@@ -773,10 +771,10 @@
           top: auto;
           z-index: 40;
           display: grid;
-          grid-template-columns: repeat(5, minmax(0, 1fr));
+          grid-template-columns: repeat(6, minmax(0, 1fr));
           gap: 2px;
           margin-bottom: 0;
-          padding: 8px max(12px, calc((100% - 720px) / 2)) calc(8px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+          padding: 8px max(6px, calc((100% - 720px) / 2)) calc(8px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
           background: var(--surface);
           border: 0;
           border-top: 1px solid var(--line);
@@ -787,13 +785,14 @@
           min-width: 0;
           flex-direction: column;
           gap: 2px;
-          font-size: .78rem;
-          padding: 7px 2px 6px;
+          font-size: .72rem;
+          padding: 7px 1px 6px;
           min-height: 3.5rem;
           border-radius: 16px;
+          white-space: nowrap;
         }
-        .tab svg { width: 22px; height: 22px; }
-        .tab-badge { right: calc(50% - 26px); }
+        .tab svg { width: 20px; height: 20px; }
+        .tab-badge { right: calc(50% - 22px); }
         .tab[aria-selected="true"] { background: var(--brand-soft); color: var(--brand-strong); }
         .tab[aria-selected="true"]::after {
           content: "";
@@ -922,7 +921,6 @@
         .stat span { font-size: .68rem; line-height: 1.2; display: block; margin-top: 2px; }
         .daily-goal { padding: 7px 12px; border-radius: 12px; gap: 10px; }
         .daily-goal strong { font-size: .86rem; }
-        .update-row { margin: -4px 0 10px; }
         .update-btn { min-height: 2.25rem; padding: 5px 12px; }
         .theme-btn { min-height: 2.25rem; padding: 5px 11px; font-size: .84rem; }
       }
@@ -1063,24 +1061,6 @@
   </head>
   <body>
     <div class="app">
-      <header class="hero">
-        <div>
-          <div class="hero-top">
-            <span class="eyebrow">Prática rápida</span>
-            <span class="hero-actions">
-              <button id="themeToggle" class="theme-btn" type="button" aria-label="Tema: automático. Toque para mudar."><span aria-hidden="true">☾</span> <span id="themeToggleLabel">Automático</span></button>
-            </span>
-          </div>
-          <h1>Um pouco de questão, todo dia.</h1>
-          <p>Escolha uma matéria, responda no seu ritmo e revise o que errou.</p>
-        </div>
-        <aside class="hero-card" aria-label="Pacote atual">
-          <strong id="heroPackTitle">Carregando as provas…</strong>
-          <span id="heroPackDesc">Buscando os pacotes de questões guardados neste aparelho.</span>
-          <button class="btn hero-list-btn" type="button" data-go="list">Montar lista pra imprimir →</button>
-        </aside>
-      </header>
-
       <p id="offlineNotice" class="offline-notice" role="status" hidden>Sem internet agora — usando as provas guardadas neste aparelho. Quando a conexão voltar, toque em ⟳ Atualizar para buscar provas novas.</p>
 
       <div id="appUpdateBanner" class="app-update-banner" role="status" hidden>
@@ -1098,13 +1078,17 @@
       </div>
 
       <nav class="tabs" aria-label="Áreas do banco">
-        <button class="tab" type="button" data-view="practice" aria-selected="true">
+        <button class="tab" type="button" data-view="home" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+          Início
+        </button>
+        <button class="tab" type="button" data-view="practice" aria-selected="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           Praticar
         </button>
         <button class="tab" type="button" data-view="simulados" aria-selected="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
-          Simulados
+          Simulado
         </button>
         <button class="tab" type="button" data-view="list" aria-selected="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -1121,31 +1105,43 @@
         </button>
       </nav>
 
-      <!-- No site, o Atualizar fica logo abaixo do menu, no canto
-           direito (abaixo do Save). No APK, o JS devolve o botão para
-           o cabeçalho, como era. -->
-      <div class="update-row">
-        <button id="updateApp" class="update-btn" type="button" aria-label="Atualizar o app e buscar questões novas">
-          <span class="update-icon" aria-hidden="true">⟳</span> Atualizar
-        </button>
-      </div>
-
-      <section class="stats" aria-label="Resumo">
-        <div class="stat"><b id="statQuestions">0</b><span>no banco</span></div>
-        <div class="stat"><b id="statAnswered">0</b><span>respondidas</span></div>
-        <div class="stat"><b id="statAccuracy">—</b><span>de acerto</span></div>
-        <div class="stat"><b id="statReview">0</b><span>p/ revisar</span></div>
-        <div class="daily-goal" id="dailyGoal">
-          <strong id="dailyGoalText">Hoje: 0/10</strong>
-          <span class="goal-track" role="progressbar" id="dailyGoalTrack" aria-label="Meta do dia: 10 questões" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span class="goal-bar" id="dailyGoalBar" style="display:block"></span></span>
-          <span class="goal-done" id="dailyGoalDone" hidden>Meta batida ✓</span>
-        </div>
-      </section>
-
-
-
       <main>
-        <section id="view-practice" class="view active" aria-labelledby="practiceTitle">
+        <section id="view-home" class="view active" aria-label="Início">
+        <header class="hero">
+          <div>
+            <div class="hero-top">
+              <span class="eyebrow">Prática rápida</span>
+              <span class="hero-actions">
+                <button id="themeToggle" class="theme-btn" type="button" aria-label="Tema: automático. Toque para mudar."><span aria-hidden="true">☾</span> <span id="themeToggleLabel">Automático</span></button>
+                <button id="updateApp" class="update-btn" type="button" aria-label="Atualizar o app e buscar questões novas">
+                  <span class="update-icon" aria-hidden="true">⟳</span> Atualizar
+                </button>
+              </span>
+            </div>
+            <h1>Um pouco de questão, todo dia.</h1>
+            <p>Escolha uma matéria, responda no seu ritmo e revise o que errou.</p>
+          </div>
+          <aside class="hero-card" aria-label="Pacote atual">
+            <strong id="heroPackTitle">Carregando as provas…</strong>
+            <span id="heroPackDesc">Buscando os pacotes de questões guardados neste aparelho.</span>
+            <button class="btn hero-list-btn" type="button" data-go="list">Montar lista pra imprimir →</button>
+          </aside>
+        </header>
+
+        <section class="stats" aria-label="Resumo">
+          <div class="stat"><b id="statQuestions">0</b><span>no banco</span></div>
+          <div class="stat"><b id="statAnswered">0</b><span>respondidas</span></div>
+          <div class="stat"><b id="statAccuracy">—</b><span>de acerto</span></div>
+          <div class="stat"><b id="statReview">0</b><span>p/ revisar</span></div>
+          <div class="daily-goal" id="dailyGoal">
+            <strong id="dailyGoalText">Hoje: 0/10</strong>
+            <span class="goal-track" role="progressbar" id="dailyGoalTrack" aria-label="Meta do dia: 10 questões" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span class="goal-bar" id="dailyGoalBar" style="display:block"></span></span>
+            <span class="goal-done" id="dailyGoalDone" hidden>Meta batida ✓</span>
+          </div>
+        </section>
+        </section>
+
+        <section id="view-practice" class="view" aria-labelledby="practiceTitle">
           <div class="panel filter-panel" id="filterPanel">
             <div class="filter-head">
               <div>
@@ -1845,14 +1841,10 @@
 
         // Dentro do APK existe a ponte nativa AndroidSave; no navegador
         // (site no PC ou no celular) ela não existe. É isso que separa
-        // "app" de "site" aqui: banner de APK novo só no app, e o botão
-        // Atualizar no cabeçalho só no app (no site ele fica abaixo do
-        // menu, no canto direito, onde já nasce no HTML).
+        // "app" de "site" aqui: o banner de APK novo só aparece no app.
+        // O botão Atualizar mora na Home (junto do botão de tema), nos
+        // dois casos — as outras páginas abrem direto no conteúdo.
         function isNativeApp() { return !!window.AndroidSave; }
-        if (isNativeApp() && els.updateApp) {
-          var heroActions = document.querySelector(".hero-actions");
-          if (heroActions) heroActions.appendChild(els.updateApp);
-        }
 
         // Tema: automático (segue o aparelho) → claro → escuro.
         // A preferência fica neste aparelho; o <head> já aplicou a
@@ -2540,8 +2532,8 @@
           else renderSession({ preserveScroll: true });
         }
 
-        var VIEW_ORDER = ["practice", "simulados", "list", "progress", "backup"];
-        var currentView = "practice";
+        var VIEW_ORDER = ["home", "practice", "simulados", "list", "progress", "backup"];
+        var currentView = "home";
         function switchView(name, direction) {
           var nextIndex = VIEW_ORDER.indexOf(name);
           if (nextIndex < 0) return;
@@ -2563,6 +2555,7 @@
             }
           });
           currentView = name;
+          if (name === "home") renderStats();
           if (name === "progress") renderProgress();
           if (name === "backup") renderBackup();
           if (name === "simulados") renderExamList();
@@ -2576,8 +2569,8 @@
           button.addEventListener("click", function () { switchView(button.dataset.go); });
         });
 
-        // Botão Atualizar (no site, abaixo do menu no canto direito; no
-        // APK, no cabeçalho — fora da área das questões nos dois casos):
+        // Botão Atualizar (na Home, junto do botão de tema — fora da
+        // área das questões):
         // no APK chama a ponte Android, que busca a versão nova sem
         // reinstalar; no navegador recarrega ignorando o cache. Nos dois
         // casos o progresso guardado não é apagado.
@@ -2655,8 +2648,9 @@
         }
         if (els.updateApp) els.updateApp.addEventListener("click", handleUpdateApp);
 
-        // Arrastar para o lado troca de aba (Praticar ↔ Simulados ↔
-        // Evolução ↔ Save). Só vale nas telas principais: nunca durante um
+        // Arrastar para o lado troca de aba, na ordem do menu (Início ↔
+        // Praticar ↔ Simulado ↔ Lista ↔ Evolução ↔ Save). Só vale nas
+        // telas principais: nunca durante um
         // simulado em andamento, com janela aberta, nem a partir de campos,
         // filtros, mapa de questões, gráfico ou algo que role na horizontal.
         // E só quando o gesto é claramente horizontal, para não brigar com
