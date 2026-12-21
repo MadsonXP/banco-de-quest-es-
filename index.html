@@ -554,6 +554,15 @@
       .subject-row:last-child { border-bottom: 0; }
       .meter { height: 12px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
       .meter > div { height: 100%; background: var(--accent); border-radius: inherit; }
+      .subject-picker { margin-top: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); }
+      .subject-picker > summary { cursor: pointer; padding: 12px 14px; font-weight: 850; list-style-position: inside; }
+      .subject-picker > summary .muted { font-weight: 600; font-size: .92rem; }
+      .subject-picker-body { padding: 0 14px 14px; display: grid; gap: 12px; }
+      .subject-picker-body p { margin: 0; }
+      .subject-picker-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .subject-picker-actions .btn { padding: 9px 14px; }
+      .subject-picker .fchip .check { font-weight: 900; }
+      .subject-picker .fchip[aria-pressed="false"] { color: var(--muted); }
       .snapshot-list { display: grid; gap: 10px; margin-top: 14px; }
       .snapshot-item {
         border: 1px solid var(--line);
@@ -1434,6 +1443,17 @@
             <div class="panel">
               <h2>Acerto por matéria</h2>
               <p class="muted">Para enxergar onde vale revisar primeiro.</p>
+              <details class="subject-picker" id="subjectPicker">
+                <summary id="subjectPickerSummary">Escolher matérias</summary>
+                <div class="subject-picker-body">
+                  <p class="muted small">Marque as matérias que aparecem nas barrinhas aqui embaixo — o número no chip é quantas tentativas você já fez nela. A escolha fica guardada neste aparelho e no arquivo do save.</p>
+                  <div class="subject-picker-actions">
+                    <button class="btn btn-secondary" type="button" id="subjectPickerAuto">Só as que já fiz</button>
+                    <button class="btn btn-secondary" type="button" id="subjectPickerAll">Mostrar todas</button>
+                  </div>
+                  <div class="toggle-chips" id="subjectPickerList" role="group" aria-label="Matérias mostradas nas barrinhas"></div>
+                </div>
+              </details>
               <div id="subjectChart"></div>
             </div>
           </div>
@@ -1585,7 +1605,10 @@
           attempts: [],
           simulados: [],
           pausedSims: {},
-          settings: { autoBackup: true, intervalDays: 2 },
+          // progressHiddenSubjects: null = automático (barrinhas só das
+          // matérias já feitas); lista = matérias que a pessoa escondeu
+          // no seletor da Evolução ([] mostra todas).
+          settings: { autoBackup: true, intervalDays: 2, progressHiddenSubjects: null },
           savedFilters: [],
           mainSave: null,
           snapshots: [],
@@ -1816,7 +1839,7 @@
         }
 
         var els = {};
-        ["themeToggle","themeToggleLabel","dailyGoal","dailyGoalText","dailyGoalTrack","dailyGoalBar","dailyGoalDone","statQuestions","statAnswered","statAccuracy","statReview","filterPanel","filterForm","difficultyChips","modeChips","contentChips","qtyFilter","orderFilter","searchFilter","activeFilterChips","savedFilterChips","saveFilterBtn","saveFilterForm","saveFilterName","confirmSaveFilter","cancelSaveFilter","filterCount","filterSummary","clearFilters","startSession","sessionPanel","simTime","simSearch","simFilter","simResultCount","examList","simPanel","weekChart","chartDesc","chartPeriodSelect","chartSummary","chartDetail","subjectChart","simHistory","journeySummary","reviewWrong","saveTab","saveTabBadge","autoBackupNotice","autoBackupNoticeText","autoBackupSaveNow","saveSlot","saveGame","loadSave","saveFileStatus","storageStatus","autoBackupToggle","autoBackupStatus","backupInterval","lastBackup","backupNow","backupFile","snapshotList","toast","confirmDialog","confirmTitle","confirmText","confirmYes","confirmNo","imageDialog","imageDialogImg","imageDialogCaption","imageDialogClose","simListPanel","updateApp","heroPackTitle","heroPackDesc","offlineNotice","appUpdateBanner","appUpdateTitle","appUpdateText","appUpdateDownload","appUpdateLater","packLoading","packLoadingTitle","packLoadingText","packLoadingBar","packLoadingCount","packLoadingRetry","goListFromFilter","listQtyChips","listQtyCustom","listDiffChips","listSubjectInput","listSubjectList","listSubjectChips","listTopicInput","listTopicList","listTopicChips","listModeChips","listOrder","listTitleInput","listKeyToggle","listKeyCommentsToggle","listNameToggle","listScratchToggle","listAnnulledToggle","listAvailability","generateList","listPreviewPanel","listPreviewMeta","printList","downloadList","shareList","regenList","listSheetHost","printRoot"].forEach(function (id) {
+        ["themeToggle","themeToggleLabel","dailyGoal","dailyGoalText","dailyGoalTrack","dailyGoalBar","dailyGoalDone","statQuestions","statAnswered","statAccuracy","statReview","filterPanel","filterForm","difficultyChips","modeChips","contentChips","qtyFilter","orderFilter","searchFilter","activeFilterChips","savedFilterChips","saveFilterBtn","saveFilterForm","saveFilterName","confirmSaveFilter","cancelSaveFilter","filterCount","filterSummary","clearFilters","startSession","sessionPanel","simTime","simSearch","simFilter","simResultCount","examList","simPanel","weekChart","chartDesc","chartPeriodSelect","chartSummary","chartDetail","subjectChart","subjectPickerSummary","subjectPickerList","subjectPickerAuto","subjectPickerAll","simHistory","journeySummary","reviewWrong","saveTab","saveTabBadge","autoBackupNotice","autoBackupNoticeText","autoBackupSaveNow","saveSlot","saveGame","loadSave","saveFileStatus","storageStatus","autoBackupToggle","autoBackupStatus","backupInterval","lastBackup","backupNow","backupFile","snapshotList","toast","confirmDialog","confirmTitle","confirmText","confirmYes","confirmNo","imageDialog","imageDialogImg","imageDialogCaption","imageDialogClose","simListPanel","updateApp","heroPackTitle","heroPackDesc","offlineNotice","appUpdateBanner","appUpdateTitle","appUpdateText","appUpdateDownload","appUpdateLater","packLoading","packLoadingTitle","packLoadingText","packLoadingBar","packLoadingCount","packLoadingRetry","goListFromFilter","listQtyChips","listQtyCustom","listDiffChips","listSubjectInput","listSubjectList","listSubjectChips","listTopicInput","listTopicList","listTopicChips","listModeChips","listOrder","listTitleInput","listKeyToggle","listKeyCommentsToggle","listNameToggle","listScratchToggle","listAnnulledToggle","listAvailability","generateList","listPreviewPanel","listPreviewMeta","printList","downloadList","shareList","regenList","listSheetHost","printRoot"].forEach(function (id) {
           els[id] = document.getElementById(id);
         });
 
@@ -6300,20 +6323,114 @@
           }
           els.chartDetail.innerHTML = detail;
         }
+        // Barrinhas por matéria da Evolução: a pessoa escolhe quais
+        // matérias aparecem. Sem escolha manual (progressHiddenSubjects
+        // null), o automático mostra só as matérias com tentativa — as
+        // que ela não faz não ocupam a tela. Na primeira marcação
+        // manual, a lista de escondidas nasce desse automático, então
+        // nada some nem aparece de repente além do toque dela.
+        function progressSubjectsData() {
+          var subjects = allSubjects();
+          var counts = {}, correctCounts = {};
+          state.attempts.forEach(function (a) {
+            if (!a || !a.subject) return;
+            counts[a.subject] = (counts[a.subject] || 0) + 1;
+            if (a.correct) correctCounts[a.subject] = (correctCounts[a.subject] || 0) + 1;
+          });
+          var hidden = state.settings.progressHiddenSubjects;
+          var shown = {};
+          subjects.forEach(function (subject) {
+            shown[subject] = Array.isArray(hidden)
+              ? hidden.indexOf(subject) < 0
+              : !!counts[subject];
+          });
+          return { subjects: subjects, counts: counts, correctCounts: correctCounts, shown: shown };
+        }
+        function progressSubjectChipLabel(subject, on, count) {
+          return (on ? "Esconder " : "Mostrar ") + subject + " nas barrinhas · " +
+            count + (count === 1 ? " tentativa" : " tentativas");
+        }
+        function updateSubjectPickerSummary(data) {
+          if (!data.subjects.length) {
+            els.subjectPickerSummary.textContent = "Escolher matérias";
+            return;
+          }
+          var visible = data.subjects.filter(function (s) { return data.shown[s]; }).length;
+          var auto = !Array.isArray(state.settings.progressHiddenSubjects);
+          els.subjectPickerSummary.innerHTML = "Escolher matérias " +
+            '<span class="muted">· mostrando ' + visible + " de " + data.subjects.length +
+            (auto ? " · só as que você já fez" : "") + "</span>";
+        }
+        function renderSubjectPicker(data) {
+          updateSubjectPickerSummary(data);
+          if (!data.subjects.length) {
+            els.subjectPickerList.innerHTML = '<span class="muted small">As matérias aparecem quando as provas terminarem de carregar.</span>';
+            return;
+          }
+          els.subjectPickerList.innerHTML = data.subjects.map(function (subject) {
+            var on = !!data.shown[subject];
+            var count = data.counts[subject] || 0;
+            return '<button type="button" class="fchip" data-progress-subject="' + esc(subject) +
+              '" aria-pressed="' + on + '" aria-label="' + esc(progressSubjectChipLabel(subject, on, count)) +
+              '"><span class="check" aria-hidden="true">' + (on ? "✓" : "○") + "</span>" + esc(subject) +
+              '<span class="n" aria-hidden="true">' + count + "</span></button>";
+          }).join("");
+        }
+        function renderSubjectChart(data) {
+          var visible = data.subjects.filter(function (s) { return data.shown[s]; });
+          if (!visible.length) {
+            var auto = !Array.isArray(state.settings.progressHiddenSubjects);
+            els.subjectChart.innerHTML = '<div class="notice info">' +
+              (!state.attempts.length && auto
+                ? "Responda algumas questões e o desempenho por matéria aparece aqui. Se quiser, já marque em “Escolher matérias” as que você pretende acompanhar."
+                : "Nenhuma matéria selecionada para mostrar. Toque em “Escolher matérias” aqui em cima e marque as que você quer acompanhar.") +
+              "</div>";
+            return;
+          }
+          els.subjectChart.innerHTML = visible.map(function (subject) {
+            var total = data.counts[subject] || 0;
+            var correct = data.correctCounts[subject] || 0;
+            var pct = total ? Math.round(correct / total * 100) : 0;
+            return '<div class="subject-row"><strong>' + esc(subject) + '</strong><div class="meter" aria-hidden="true"><div style="width:' + pct + '%"></div></div><span>' + (total ? pct + "% · " + correct + "/" + total : "sem tentativas") + "</span></div>";
+          }).join("");
+        }
+        function toggleProgressSubject(subject, button) {
+          var data = progressSubjectsData();
+          var hidden = state.settings.progressHiddenSubjects;
+          hidden = Array.isArray(hidden)
+            ? hidden.slice()
+            : data.subjects.filter(function (s) { return !data.counts[s]; });
+          var index = hidden.indexOf(subject);
+          if (index >= 0) hidden.splice(index, 1);
+          else hidden.push(subject);
+          state.settings.progressHiddenSubjects = hidden;
+          state.unsavedProgress = true;
+          persistNow();
+          // Atualiza só o chip tocado, o resumo e as barrinhas — sem
+          // remontar a lista, para o toque não perder o lugar.
+          var next = progressSubjectsData();
+          if (button) {
+            var on = !!next.shown[subject];
+            button.setAttribute("aria-pressed", on ? "true" : "false");
+            button.setAttribute("aria-label", progressSubjectChipLabel(subject, on, next.counts[subject] || 0));
+            var check = button.querySelector(".check");
+            if (check) check.textContent = on ? "✓" : "○";
+          }
+          updateSubjectPickerSummary(next);
+          renderSubjectChart(next);
+        }
+        function setProgressSubjectsMode(hidden) {
+          state.settings.progressHiddenSubjects = hidden;
+          state.unsavedProgress = true;
+          persistNow();
+          renderProgress();
+        }
         function renderProgress() {
           renderChart();
 
-          var subjects = unique(state.questions.map(function (q) { return q.subject; })).sort();
-          if (!state.attempts.length) {
-            els.subjectChart.innerHTML = '<div class="notice info">Responda algumas questões e o desempenho por matéria aparece aqui.</div>';
-          } else {
-            els.subjectChart.innerHTML = subjects.map(function (subject) {
-              var attempts = state.attempts.filter(function (a) { return a.subject === subject; });
-              var correct = attempts.filter(function (a) { return a.correct; }).length;
-              var pct = attempts.length ? Math.round(correct / attempts.length * 100) : 0;
-              return '<div class="subject-row"><strong>' + esc(subject) + '</strong><div class="meter" aria-hidden="true"><div style="width:' + pct + '%"></div></div><span>' + (attempts.length ? pct + "% · " + correct + "/" + attempts.length : "sem tentativas") + "</span></div>";
-            }).join("");
-          }
+          var subjectData = progressSubjectsData();
+          renderSubjectPicker(subjectData);
+          renderSubjectChart(subjectData);
 
           if (!(state.simulados || []).length) {
             els.simHistory.innerHTML = '<div class="notice info">Nenhum simulado entregue ainda. Escolha uma prova na aba Simulados e faça do começo ao fim.</div>';
@@ -6822,6 +6939,12 @@
             state.settings.autoBackup = data.settings.autoBackup !== false;
             state.settings.intervalDays = [1,2,3,7].indexOf(Number(data.settings.intervalDays)) >= 0 ? Number(data.settings.intervalDays) : 2;
           }
+          // Save antigo não tem a escolha de matérias: volta ao
+          // automático em vez de herdar a escolha do save anterior.
+          state.settings.progressHiddenSubjects =
+            data.settings && Array.isArray(data.settings.progressHiddenSubjects)
+              ? sanitizeStringArray(data.settings.progressHiddenSubjects)
+              : null;
           state.savedFilters = sanitizeSavedFilters(data.savedFilters);
           state.lastAutoBackupAt = data.autoBackup && data.autoBackup.lastAt ? data.autoBackup.lastAt : null;
           state.lastAutoBackupFileAt = data.autoBackup && data.autoBackup.fileAt ? data.autoBackup.fileAt : null;
@@ -6925,6 +7048,17 @@
           chartPeriod = els.chartPeriodSelect.value;
           chartSelected = null;
           renderChart();
+        });
+        els.subjectPickerList.addEventListener("click", function (event) {
+          var button = event.target.closest("[data-progress-subject]");
+          if (!button) return;
+          toggleProgressSubject(button.dataset.progressSubject, button);
+        });
+        els.subjectPickerAuto.addEventListener("click", function () {
+          setProgressSubjectsMode(null);
+        });
+        els.subjectPickerAll.addEventListener("click", function () {
+          setProgressSubjectsMode([]);
         });
 
         function startApp() {
