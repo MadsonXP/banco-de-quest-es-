@@ -847,30 +847,6 @@
         margin-top: 14px; width: 100%;
         background: var(--accent); color: #2b1a02; border: 0;
       }
-      .quick-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
-      .quick-action {
-        display: grid; gap: 3px; align-content: start; text-align: left;
-        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-        padding: 15px 16px; color: var(--ink); min-height: 0;
-        transition: border-color .15s ease, box-shadow .15s ease, transform .1s ease;
-      }
-      .quick-action:hover { border-color: var(--brand); box-shadow: 0 10px 26px rgba(13, 60, 48, .10); }
-      .quick-action:active { transform: scale(.99); }
-      .quick-action .qa-icon {
-        width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
-        background: var(--brand-soft); color: var(--brand-strong); margin-bottom: 5px;
-      }
-      .quick-action .qa-icon svg { width: 20px; height: 20px; }
-      .quick-action.qa-accent .qa-icon { background: var(--accent-soft); color: var(--warn-ink); }
-      .quick-action strong { font-size: 1rem; letter-spacing: -.01em; }
-      .quick-action span { color: var(--muted); font-size: .88rem; line-height: 1.35; }
-      @media (max-width: 820px) { .quick-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-      @media (max-width: 560px) {
-        .quick-actions { gap: 9px; }
-        .quick-action { padding: 13px; }
-        .quick-action span { font-size: .83rem; }
-      }
-
       /* Botão de tema discreto no topo: automático → claro → escuro. */
       .theme-btn {
         flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
@@ -895,16 +871,18 @@
       .daily-goal.done .goal-bar { background: var(--success); }
       .daily-goal .goal-done { color: var(--success); font-weight: 900; font-size: .9rem; white-space: nowrap; }
 
-      /* Alternativas maiores, letra em círculo, tesoura de cortar. */
+      /* Alternativas maiores, letra em círculo e a tesoura de cortar
+         coladinha na bolinha da letra, do lado esquerdo dela. */
       .options { gap: 10px; }
-      .option-row { display: grid; grid-template-columns: minmax(0, 1fr) 46px; gap: 8px; align-items: stretch; }
+      .option-row { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 7px; align-items: center; }
       .option-row.no-cut { grid-template-columns: minmax(0, 1fr); }
       .option { min-height: 64px; padding: 14px 16px; grid-template-columns: 48px minmax(0, 1fr); font-size: 1.02rem; line-height: 1.45; }
       .option .letter { width: 48px; height: 48px; border-radius: 50%; font-size: 1.08rem; border: 1.5px solid var(--line); }
       .option.selected .letter, .option.correct .letter, .option.wrong .letter { border-color: transparent; }
       .cut-btn {
-        border: 1.5px dashed var(--line); border-radius: 16px; background: var(--surface);
-        color: var(--muted); font-size: 1.15rem; line-height: 1; padding: 0; min-height: 64px;
+        width: 42px; height: 42px; min-height: 42px; justify-self: center;
+        border: 1.5px dashed var(--line); border-radius: 50%; background: var(--surface);
+        color: var(--muted); font-size: 1rem; line-height: 1; padding: 0;
       }
       .cut-btn:hover { border-color: var(--danger); color: var(--danger); }
       .cut-btn[aria-pressed="true"] { background: var(--danger-soft); border-color: var(--danger); border-style: solid; color: var(--danger); }
@@ -926,9 +904,8 @@
         0% { transform: scale(.4); } 55% { transform: scale(1.18); } 100% { transform: scale(1); }
       }
 
-      /* Celular: topo enxuto pra rolar menos — resumo numa linha só,
-         atalhos numa fileira compacta, hero curto. Nada some: o que
-         sai é só respiro e descrição repetida (as abas já dizem). */
+      /* Celular: topo enxuto pra rolar menos — resumo numa linha só
+         e hero curto. Nada some: o que sai é só respiro. */
       @media (max-width: 820px) {
         .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-bottom: 10px; }
         .stat { padding: 9px 4px 8px; border-radius: 13px; text-align: center; }
@@ -936,11 +913,6 @@
         .stat span { font-size: .68rem; line-height: 1.2; display: block; margin-top: 2px; }
         .daily-goal { padding: 7px 12px; border-radius: 12px; gap: 10px; }
         .daily-goal strong { font-size: .86rem; }
-        .quick-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-bottom: 12px; }
-        .quick-action { padding: 10px 4px 8px; justify-items: center; text-align: center; gap: 2px; border-radius: 14px; }
-        .quick-action .qa-icon { width: 34px; height: 34px; border-radius: 11px; margin-bottom: 2px; }
-        .quick-action strong { font-size: .8rem; line-height: 1.15; }
-        .quick-action > span:not(.qa-icon) { display: none; }
         .update-row { margin: -4px 0 10px; }
         .update-btn { min-height: 2.25rem; padding: 5px 12px; }
         .theme-btn { min-height: 2.25rem; padding: 5px 11px; font-size: .84rem; }
@@ -962,138 +934,9 @@
         .filter-body { padding: 14px; gap: 14px; }
         .option { min-height: 60px; padding: 12px 13px; grid-template-columns: 44px minmax(0, 1fr); gap: 11px; }
         .option .letter { width: 44px; height: 44px; }
-        .option-row { grid-template-columns: minmax(0, 1fr) 44px; gap: 7px; }
-        .cut-btn { min-height: 60px; }
+        .option-row { grid-template-columns: 40px minmax(0, 1fr); gap: 6px; }
+        .cut-btn { width: 40px; height: 40px; min-height: 40px; }
         .q-item { padding: 20px 0 22px; }
-      }
-
-      /* ---- Anti-rolagem (teste): barras baixas, nada espremido ---- */
-      .practice-bar { display: none; }
-      .filter-close { display: none; }
-      .filter-backdrop { display: none; }
-      .page-bar { display: none; }
-      .to-top {
-        position: fixed; right: 14px; z-index: 45;
-        bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-        width: 46px; height: 46px; min-height: 46px; border-radius: 50%;
-        border: 1px solid var(--line); background: var(--surface); color: var(--brand-strong);
-        font-size: 1.15rem; font-weight: 900; box-shadow: 0 10px 26px rgba(13,60,48,.18);
-        opacity: 0; pointer-events: none; transform: translateY(8px); transition: .2s ease;
-      }
-      .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
-      body.has-page-bar .to-top { bottom: calc(158px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
-      body.sim-focus .to-top { display: none; }
-      .q-summary {
-        width: 100%; display: flex; align-items: center; gap: 10px; text-align: left;
-        border: 1px solid var(--line); border-radius: 14px; background: var(--surface);
-        color: var(--ink); padding: 11px 14px; font-weight: 800; min-height: 3rem;
-      }
-      .q-summary .q-sum-mark { flex: 0 0 auto; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; font-weight: 900; }
-      .q-summary.ok .q-sum-mark { background: var(--success-soft); color: var(--success); }
-      .q-summary.no .q-sum-mark { background: var(--danger-soft); color: var(--danger); }
-      .q-summary .q-sum-text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
-      .q-summary .q-sum-open { color: var(--muted); font-size: .85rem; white-space: nowrap; }
-      .collapse-q-btn { margin-top: 10px; }
-      .exam-group { border: 1px solid var(--line); border-radius: 16px; margin-top: 12px; background: var(--surface); overflow: hidden; }
-      .exam-group > summary {
-        cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px;
-        padding: 14px 16px; font-weight: 900; font-size: 1.02rem; min-height: 3.25rem;
-      }
-      .exam-group > summary::-webkit-details-marker { display: none; }
-      .exam-group > summary .group-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
-      .exam-group > summary .group-chev { color: var(--muted); transition: transform .15s ease; }
-      .exam-group[open] > summary .group-chev { transform: rotate(90deg); }
-      .exam-group .exam-grid { margin: 0; padding: 0 14px 14px; }
-      .list-form-toggle { margin-top: 12px; }
-      #listFormPanel.collapsed .list-builder, #listFormPanel.collapsed .list-intro { display: none; }
-
-      @media (max-width: 820px) {
-        /* Fora do Praticar, a tela abre direto no conteúdo da aba:
-           hero/resumo/atalhos são da tela inicial. */
-        body:not([data-view="practice"]) .hero,
-        body:not([data-view="practice"]) .stats,
-        body:not([data-view="practice"]) .quick-actions,
-        body:not([data-view="practice"]) .update-row { display: none; }
-        body:not([data-view="practice"]) .app { padding-top: 14px; }
-
-        /* Cabeçalho do Praticar encolhe ao rolar e vira barrinha baixa. */
-        .hero { position: sticky; top: 0; z-index: 25; background: var(--bg); padding: 8px 0 4px; transition: padding .2s ease; }
-        body.scrolled .hero { padding: 6px 0 2px; }
-        body.scrolled .hero p, body.scrolled .hero-card, body.scrolled .eyebrow { display: none; }
-        body.scrolled .hero h1 { font-size: 1.08rem; margin: 2px 0; }
-        #sessionPanel, #listPreviewPanel { scroll-margin-top: 76px; }
-
-        /* Filtros: botão compacto + painel por cima (gaveta de baixo). */
-        .practice-bar {
-          display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
-        }
-        .practice-bar .btn { min-height: 2.9rem; padding: 9px 16px; }
-        .practice-bar .found-count { color: var(--muted); font-weight: 750; font-size: .92rem; }
-        .filter-backdrop {
-          display: block; position: fixed; inset: 0; z-index: 54;
-          background: rgba(5,18,14,.5); opacity: 0; pointer-events: none; transition: opacity .2s ease;
-        }
-        body.filters-open .filter-backdrop { opacity: 1; pointer-events: auto; }
-        #filterPanel {
-          position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
-          max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain;
-          border-radius: 22px 22px 0 0; margin: 0;
-          padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
-          display: none;
-          box-shadow: 0 -18px 50px rgba(13,60,48,.25);
-        }
-        body.filters-open #filterPanel { display: block; animation: drawer-up .25s ease both; }
-        @keyframes drawer-up { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
-        .filter-close { display: inline-flex; flex: 0 0 auto; }
-        .filter-head { position: sticky; top: 0; background: var(--surface); z-index: 5; padding-bottom: 10px; }
-
-        /* Barra de páginas fixa, logo acima do menu inferior. */
-        .page-nav { display: none; }
-        .page-bar {
-          position: fixed; left: 0; right: 0; z-index: 39;
-          bottom: calc(80px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-          display: none; align-items: center; gap: 8px;
-          padding: 7px 12px; background: var(--surface); border-top: 1px solid var(--line);
-          box-shadow: 0 -8px 24px rgba(13,60,48,.10);
-        }
-        body.has-page-bar .page-bar { display: flex; }
-        .page-bar .btn { min-height: 2.75rem; padding: 8px 14px; flex: 0 0 auto; }
-        .page-bar .page-bar-info { flex: 1 1 auto; text-align: center; color: var(--muted); font-weight: 800; font-size: .9rem; line-height: 1.25; }
-        .page-bar .page-bar-info b { color: var(--ink); }
-        body.has-page-bar .app { padding-bottom: calc(194px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
-        body.sim-focus .page-bar { display: none !important; }
-
-        /* Simulados: busca+filtro grudados no topo da lista. */
-        .sim-intro { display: none; }
-        .sim-sticky {
-          position: sticky; top: 0; z-index: 20; background: var(--surface);
-          padding: 10px 0 8px; margin-top: 6px;
-        }
-        .sim-toolbar { margin-top: 0; gap: 9px; }
-        .sim-count { margin-top: 8px; }
-        .exam-group .exam-grid { padding: 0 10px 12px; }
-
-        /* Lista: prévia com ações grudadas no topo da folha. */
-        .list-preview-head {
-          position: sticky; top: 0; z-index: 20; background: var(--surface);
-          padding: 10px 0; margin: 0 0 10px;
-        }
-        .list-toolbar .btn { min-height: 2.75rem; padding: 8px 13px; }
-
-        /* Evolução: gráfico + resumo numa tela só. */
-        #view-progress .panel { padding: 14px; }
-        #view-progress h2 { font-size: 1.22rem; }
-        #chartDesc { font-size: .88rem; margin: 0 0 8px; }
-        .chart-period { display: flex; align-items: center; gap: 10px; max-width: none; margin-top: 8px; }
-        .chart-period select { width: auto; flex: 1 1 auto; min-height: 2.6rem; padding: 7px 10px; }
-        .chart-summary { margin-top: 10px; gap: 7px; }
-        .chart-summary div { padding: 8px 4px; }
-        .chart-summary b { font-size: 1.08rem; }
-        .chart { min-height: 128px; margin-top: 10px; }
-        .bar-track { height: 82px; }
-        .chart-legend { margin-top: 8px; font-size: .8rem; }
-        .chart-detail { margin-top: 9px; padding: 10px 12px; font-size: .93rem; }
-        .subject-row { padding: 9px 0; }
       }
 
       /* ---- Lista de exercícios para imprimir ---- */
@@ -1209,7 +1052,7 @@
       }
     </style>
   </head>
-  <body data-view="practice">
+  <body>
     <div class="app">
       <header class="hero">
         <div>
@@ -1291,40 +1134,16 @@
       </section>
 
 
-      <section class="quick-actions" aria-label="Atalhos">
-        <button class="quick-action" type="button" data-go="practice">
-          <span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-          <strong>Praticar</strong><span>Questões avulsas com filtro e correção na hora.</span>
-        </button>
-        <button class="quick-action" type="button" data-go="simulados">
-          <span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span>
-          <strong>Simulados</strong><span>A prova inteira, com relógio e correção no fim.</span>
-        </button>
-        <button class="quick-action qa-accent" type="button" data-go="list">
-          <span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>
-          <strong>Lista</strong><span>Escolha quantidade e dificuldade e gere o PDF.</span>
-        </button>
-        <button class="quick-action" type="button" data-go="progress">
-          <span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></span>
-          <strong>Evolução</strong><span>Acertos por dia e por matéria, pra revisar certo.</span>
-        </button>
-      </section>
 
       <main>
         <section id="view-practice" class="view active" aria-labelledby="practiceTitle">
-          <div class="practice-bar">
-            <button id="openFilters" class="btn btn-secondary" type="button" aria-haspopup="dialog">⚙ Filtros<span id="filterActiveCount"></span></button>
-            <span class="found-count" id="practiceFoundCount" aria-live="polite"></span>
-          </div>
-          <div class="filter-backdrop" id="filterBackdrop" aria-hidden="true"></div>
-          <div class="panel filter-panel" id="filterPanel" role="dialog" aria-label="Filtrar questões">
+          <div class="panel filter-panel" id="filterPanel">
             <div class="filter-head">
               <div>
                 <h2 id="practiceTitle"><span class="filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 5h16M7 12h10M10 19h4"/></svg></span>Filtrar questões</h2>
                 <p class="muted" style="margin:0">Como nos bancos profissionais: digite em cada campo, escolha na listinha e combine os critérios — pode marcar vários por campo. As questões aparecem <strong>10 por página</strong>, com correção na hora, sem relógio.</p>
               </div>
               <div class="filter-count" aria-live="polite"><b id="filterCount">0</b><span>questões<br />encontradas</span></div>
-              <button id="closeFilters" class="btn btn-secondary filter-close" type="button" aria-label="Fechar filtros">Fechar ✕</button>
             </div>
             <div class="filter-body">
               <form class="filter-form" id="filterForm" autocomplete="off">
@@ -1467,8 +1286,7 @@
         <section id="view-simulados" class="view" aria-labelledby="simuladosTitle">
           <div class="panel" id="simListPanel">
             <h2 id="simuladosTitle">Simulado por prova</h2>
-            <p class="muted sim-intro" style="margin:0">A prova inteira, na ordem, sem mostrar o gabarito no caminho. Você pode voltar, pular e marcar questões para revisar — a correção só aparece quando entregar. Entram só as questões objetivas que estão no banco. Se precisar parar no meio, pause: respostas, questão atual e tempo ficam guardados para continuar depois, com o relógio parado enquanto estiver pausado.</p>
-            <div class="sim-sticky">
+            <p class="muted" style="margin:0">A prova inteira, na ordem, sem mostrar o gabarito no caminho. Você pode voltar, pular e marcar questões para revisar — a correção só aparece quando entregar. Entram só as questões objetivas que estão no banco. Se precisar parar no meio, pause: respostas, questão atual e tempo ficam guardados para continuar depois, com o relógio parado enquanto estiver pausado.</p>
             <div class="sim-toolbar">
               <label class="field sim-search-field">Buscar prova
                 <span class="search-wrap">
@@ -1491,7 +1309,6 @@
               </label>
             </div>
             <p class="sim-count" id="simResultCount" aria-live="polite"></p>
-            </div>
             <div id="examList"></div>
           </div>
           <div class="panel" id="simPanel" hidden aria-live="polite"></div>
@@ -1501,7 +1318,6 @@
           <div class="panel" id="listFormPanel">
             <h2 id="listTitle">Lista de exercícios pra imprimir</h2>
             <p class="muted list-intro" style="margin:0">Monte a lista do seu jeito — por exemplo, <strong>15 questões fáceis e médias</strong> de um assunto — confira a prévia da folha e toque em <strong>Imprimir / Salvar PDF</strong>. O gabarito vai numa página separada, no final. Prova, ano, banca e palavra-chave que estiverem no filtro do <strong>Praticar</strong> também valem aqui.</p>
-            <button id="toggleListForm" class="btn btn-secondary list-form-toggle" type="button" hidden aria-expanded="true">Recolher formulário ▴</button>
             <div class="list-builder" style="margin-top:20px">
               <div class="list-grid">
                 <div class="field-block">
@@ -1712,13 +1528,6 @@
           </details>
         </section>
       </main>
-
-      <nav class="page-bar" id="pageBar" aria-label="Páginas das questões">
-        <button class="btn btn-secondary" type="button" id="pageBarPrev">← Anterior</button>
-        <span class="page-bar-info" id="pageBarInfo" aria-live="polite"></span>
-        <button class="btn btn-primary" type="button" id="pageBarNext">Próxima →</button>
-      </nav>
-      <button class="to-top" id="toTop" type="button" aria-label="Voltar ao topo" hidden>↑</button>
 
       <footer>Feito para praticar sem burocracia: entrou o pacote, começou a responder.</footer>
     </div>
@@ -2007,7 +1816,7 @@
         }
 
         var els = {};
-        ["openFilters","closeFilters","filterBackdrop","filterActiveCount","practiceFoundCount","pageBar","pageBarPrev","pageBarNext","pageBarInfo","toTop","listFormPanel","toggleListForm","themeToggle","themeToggleLabel","dailyGoal","dailyGoalText","dailyGoalTrack","dailyGoalBar","dailyGoalDone","statQuestions","statAnswered","statAccuracy","statReview","filterPanel","filterForm","difficultyChips","modeChips","contentChips","qtyFilter","orderFilter","searchFilter","activeFilterChips","savedFilterChips","saveFilterBtn","saveFilterForm","saveFilterName","confirmSaveFilter","cancelSaveFilter","filterCount","filterSummary","clearFilters","startSession","sessionPanel","simTime","simSearch","simFilter","simResultCount","examList","simPanel","weekChart","chartDesc","chartPeriodSelect","chartSummary","chartDetail","subjectChart","simHistory","journeySummary","reviewWrong","saveTab","saveTabBadge","autoBackupNotice","autoBackupNoticeText","autoBackupSaveNow","saveSlot","saveGame","loadSave","saveFileStatus","storageStatus","autoBackupToggle","autoBackupStatus","backupInterval","lastBackup","backupNow","backupFile","snapshotList","toast","confirmDialog","confirmTitle","confirmText","confirmYes","confirmNo","imageDialog","imageDialogImg","imageDialogCaption","imageDialogClose","simListPanel","updateApp","heroPackTitle","heroPackDesc","offlineNotice","appUpdateBanner","appUpdateTitle","appUpdateText","appUpdateDownload","appUpdateLater","packLoading","packLoadingTitle","packLoadingText","packLoadingBar","packLoadingCount","packLoadingRetry","goListFromFilter","listQtyChips","listQtyCustom","listDiffChips","listSubjectInput","listSubjectList","listSubjectChips","listTopicInput","listTopicList","listTopicChips","listModeChips","listOrder","listTitleInput","listKeyToggle","listKeyCommentsToggle","listNameToggle","listScratchToggle","listAnnulledToggle","listAvailability","generateList","listPreviewPanel","listPreviewMeta","printList","downloadList","shareList","regenList","listSheetHost","printRoot"].forEach(function (id) {
+        ["themeToggle","themeToggleLabel","dailyGoal","dailyGoalText","dailyGoalTrack","dailyGoalBar","dailyGoalDone","statQuestions","statAnswered","statAccuracy","statReview","filterPanel","filterForm","difficultyChips","modeChips","contentChips","qtyFilter","orderFilter","searchFilter","activeFilterChips","savedFilterChips","saveFilterBtn","saveFilterForm","saveFilterName","confirmSaveFilter","cancelSaveFilter","filterCount","filterSummary","clearFilters","startSession","sessionPanel","simTime","simSearch","simFilter","simResultCount","examList","simPanel","weekChart","chartDesc","chartPeriodSelect","chartSummary","chartDetail","subjectChart","simHistory","journeySummary","reviewWrong","saveTab","saveTabBadge","autoBackupNotice","autoBackupNoticeText","autoBackupSaveNow","saveSlot","saveGame","loadSave","saveFileStatus","storageStatus","autoBackupToggle","autoBackupStatus","backupInterval","lastBackup","backupNow","backupFile","snapshotList","toast","confirmDialog","confirmTitle","confirmText","confirmYes","confirmNo","imageDialog","imageDialogImg","imageDialogCaption","imageDialogClose","simListPanel","updateApp","heroPackTitle","heroPackDesc","offlineNotice","appUpdateBanner","appUpdateTitle","appUpdateText","appUpdateDownload","appUpdateLater","packLoading","packLoadingTitle","packLoadingText","packLoadingBar","packLoadingCount","packLoadingRetry","goListFromFilter","listQtyChips","listQtyCustom","listDiffChips","listSubjectInput","listSubjectList","listSubjectChips","listTopicInput","listTopicList","listTopicChips","listModeChips","listOrder","listTitleInput","listKeyToggle","listKeyCommentsToggle","listNameToggle","listScratchToggle","listAnnulledToggle","listAvailability","generateList","listPreviewPanel","listPreviewMeta","printList","downloadList","shareList","regenList","listSheetHost","printRoot"].forEach(function (id) {
           els[id] = document.getElementById(id);
         });
 
@@ -2731,9 +2540,6 @@
             }
           });
           currentView = name;
-          document.body.dataset.view = name;
-          closeFilterDrawer();
-          updatePageBar();
           if (name === "progress") renderProgress();
           if (name === "backup") renderBackup();
           if (name === "simulados") renderExamList();
@@ -2746,62 +2552,6 @@
         document.querySelectorAll("[data-go]").forEach(function (button) {
           button.addEventListener("click", function () { switchView(button.dataset.go); });
         });
-
-        // ---- Anti-rolagem: gaveta de filtros, barra de páginas,
-        // voltar ao topo e cabeçalho que encolhe ao rolar (celular).
-        function closeFilterDrawer() {
-          document.body.classList.remove("filters-open");
-        }
-        function updatePageBar() {
-          var session = state.session;
-          var show = currentView === "practice" && session && session.queue.length > (session.perPage || 10);
-          document.body.classList.toggle("has-page-bar", !!show);
-          if (!show || !els.pageBarInfo) return;
-          var perPage = session.perPage || 10;
-          var pageCount = Math.max(1, Math.ceil(session.queue.length / perPage));
-          var start = session.page * perPage + 1;
-          var end = Math.min(session.page * perPage + perPage, session.queue.length);
-          els.pageBarInfo.innerHTML = "Página <b>" + (session.page + 1) + " de " + pageCount + "</b><br />questões " + start + " a " + end;
-          els.pageBarPrev.disabled = session.page === 0;
-          els.pageBarNext.disabled = session.page >= pageCount - 1;
-        }
-        if (els.openFilters) {
-          els.openFilters.addEventListener("click", function () {
-            document.body.classList.add("filters-open");
-          });
-        }
-        if (els.closeFilters) els.closeFilters.addEventListener("click", closeFilterDrawer);
-        if (els.filterBackdrop) els.filterBackdrop.addEventListener("click", closeFilterDrawer);
-        document.addEventListener("keydown", function (event) {
-          if (event.key === "Escape") closeFilterDrawer();
-        });
-        function goSessionPage(delta) {
-          var session = state.session;
-          if (!session) return;
-          var pageCount = Math.max(1, Math.ceil(session.queue.length / (session.perPage || 10)));
-          var next = session.page + delta;
-          if (next < 0 || next > pageCount - 1) return;
-          session.page = next;
-          renderSession();
-          els.sessionPanel.scrollIntoView({ behavior: "instant", block: "start" });
-        }
-        if (els.pageBarPrev) els.pageBarPrev.addEventListener("click", function () { goSessionPage(-1); });
-        if (els.pageBarNext) els.pageBarNext.addEventListener("click", function () { goSessionPage(1); });
-        if (els.toTop) {
-          els.toTop.addEventListener("click", function () {
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          });
-        }
-        var scrollTicking = false;
-        window.addEventListener("scroll", function () {
-          if (scrollTicking) return;
-          scrollTicking = true;
-          window.requestAnimationFrame(function () {
-            scrollTicking = false;
-            document.body.classList.toggle("scrolled", window.scrollY > 60);
-            if (els.toTop) { els.toTop.hidden = window.scrollY <= 700; els.toTop.classList.toggle("show", window.scrollY > 700); }
-          });
-        }, { passive: true });
 
         // Botão Atualizar (no site, abaixo do menu no canto direito; no
         // APK, no cabeçalho — fora da área das questões nos dois casos):
@@ -3643,9 +3393,6 @@
         }
         function renderActiveFilterChips() {
           var items = activeFilterItems();
-          if (els.filterActiveCount) {
-            els.filterActiveCount.textContent = items.length ? " (" + items.length + ")" : "";
-          }
           els.activeFilterChips.innerHTML = items.length ? items.map(function (item) {
             return '<span class="sel-chip"><span class="sel-label">' + esc(item.label) + "</span>" +
               '<button type="button" data-active-remove="' + item.kind + '"' +
@@ -3686,11 +3433,6 @@
             return passesFilters(q, null);
           }).length - found.length;
           els.filterCount.textContent = found.length;
-          if (els.practiceFoundCount) {
-            els.practiceFoundCount.textContent = found.length
-              ? found.length + (found.length === 1 ? " questão encontrada" : " questões encontradas")
-              : "nenhuma questão encontrada";
-          }
           var sessionSize = filters.qty === "all" ? found.length : Math.min(Number(filters.qty), found.length);
           var pageCount = Math.max(1, Math.ceil(sessionSize / 10));
           var paging = pageCount > 1 ? ", em <strong>" + pageCount + " páginas de até 10</strong>" : ", numa página só";
@@ -3977,7 +3719,6 @@
             // { pos: { indice: true } }. Fica na sessão, então
             // sobrevive à troca de página; não entra no progresso.
             cuts: {},
-            collapsed: {},
             justAnsweredPos: null,
             correct: 0,
             answered: 0,
@@ -4005,7 +3746,6 @@
               clearFilters();
               startSession(true);
             });
-            updatePageBar();
             return;
           }
 
@@ -4044,14 +3784,6 @@
             var q = questionById(session.queue[pos]);
             if (!q) return "";
             var ans = session.answers[pos] || null;
-            if (ans && session.collapsed && session.collapsed[pos]) {
-              return '<article class="q-item" data-q-pos="' + pos + '">' +
-                '<button class="q-summary ' + (ans.correct ? "ok" : "no") + '" type="button" data-expand-pos="' + pos + '" aria-expanded="false">' +
-                '<span class="q-sum-mark" aria-hidden="true">' + (ans.correct ? "✓" : "✗") + "</span>" +
-                '<span class="q-sum-text">Questão ' + (pos + 1) + " · " + esc(q.subject) + " — " +
-                (isAnnulled(q) ? "anulada, ponto pra todo mundo" : ans.correct ? "acertou (letra " + letterOf(ans.selected) + ")" : "errou: marcou " + letterOf(ans.selected) + ", certa é " + letterOf(q.answer)) +
-                '</span><span class="q-sum-open">abrir ▾</span></button></article>';
-            }
             var pending = !ans && session.pending && typeof session.pending[pos] === "number"
               ? session.pending[pos] : null;
             var prior = session.priorStatus[pos];
@@ -4091,12 +3823,12 @@
                   var optImage = option && typeof option === "object" && option.image
                     ? '<img src="' + esc(option.image.src || option.image) + '" alt="' + esc(option.image.alt || "") + '" loading="lazy" />' : "";
                   return '<div class="option-row' + (ans ? " no-cut" : "") + '">' +
-                    '<button class="' + cls + '" type="button" data-q-pos="' + pos + '" data-option="' + i + '" ' + (ans ? "disabled" : "") + ' aria-pressed="' + ((!!ans && ans.selected === i) || pending === i) + '">' +
-                    '<span class="letter">' + letterOf(i) + '</span><span class="opt-text">' + esc(optionText(option)) + optImage + "</span></button>" +
                     (ans ? "" :
                       '<button class="cut-btn" type="button" data-cut-pos="' + pos + '" data-cut-option="' + i + '" aria-pressed="' + cut + '" aria-label="' +
                       (cut ? "Descortar" : "Cortar") + " a alternativa " + letterOf(i) + " da questão " + (pos + 1) +
                       '" title="' + (cut ? "Descortar" : "Cortar") + " alternativa " + letterOf(i) + '">✂</button>') +
+                    '<button class="' + cls + '" type="button" data-q-pos="' + pos + '" data-option="' + i + '" ' + (ans ? "disabled" : "") + ' aria-pressed="' + ((!!ans && ans.selected === i) || pending === i) + '">' +
+                    '<span class="letter">' + letterOf(i) + '</span><span class="opt-text">' + esc(optionText(option)) + optImage + "</span></button>" +
                     "</div>";
                 }).join("") +
               "</div>";
@@ -4117,7 +3849,7 @@
                 (isAnnulled(q) ? "Questão anulada — ponto para todo mundo!" : ans.correct ? "Acertou!" : "Não foi dessa vez.") + "</strong>" +
                 (ans.correct ? "" : "A resposta certa é a letra " + letterOf(q.answer) + ". ") +
                 esc(q.explanation || "") +
-                '<br /><button class="btn btn-secondary collapse-q-btn" type="button" data-collapse-pos="' + pos + '">Encolher questão ▴</button></div>';
+                "</div>";
             }
             return html + "</article>";
           }
@@ -4278,20 +4010,6 @@
           var progressBtn = document.getElementById("seeProgress");
           if (progressBtn) progressBtn.addEventListener("click", function () { switchView("progress"); });
 
-          els.sessionPanel.querySelectorAll("[data-collapse-pos]").forEach(function (button) {
-            button.addEventListener("click", function () {
-              if (!session.collapsed) session.collapsed = {};
-              session.collapsed[Number(button.dataset.collapsePos)] = true;
-              renderSession({ preserveScroll: true });
-            });
-          });
-          els.sessionPanel.querySelectorAll("[data-expand-pos]").forEach(function (button) {
-            button.addEventListener("click", function () {
-              if (session.collapsed) delete session.collapsed[Number(button.dataset.expandPos)];
-              renderSession({ preserveScroll: true });
-            });
-          });
-          updatePageBar();
           // O pulinho do acerto é só neste desenho; trocar de página
           // ou redesenhar não repete a animação.
           session.justAnsweredPos = null;
@@ -4306,7 +4024,7 @@
           }
         }
 
-        els.startSession.addEventListener("click", function () { closeFilterDrawer(); startSession(true); });
+        els.startSession.addEventListener("click", function () { startSession(true); });
         els.clearFilters.addEventListener("click", function () { clearFilters(); toast("Filtros limpos."); });
         // Campos pesquisáveis do filtro (listinhas, chips, filtros salvos).
         initFilterControls();
@@ -4816,7 +4534,6 @@
           };
           els.listSheetHost.innerHTML = buildSheetHtml(currentList);
           els.listPreviewPanel.hidden = false;
-          setListFormCollapsed(true);
           els.listPreviewMeta.textContent = currentList.criteria +
             (listOpts.includeKey ? " · gabarito na última página" : " · sem gabarito");
           syncPrintRoot();
@@ -4827,15 +4544,6 @@
           }
           if (scrollToPreview) {
             els.listPreviewPanel.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        }
-        function setListFormCollapsed(collapsed) {
-          if (!els.listFormPanel) return;
-          els.listFormPanel.classList.toggle("collapsed", !!collapsed);
-          if (els.toggleListForm) {
-            els.toggleListForm.hidden = false;
-            els.toggleListForm.textContent = collapsed ? "Ajustar lista ▾" : "Recolher formulário ▴";
-            els.toggleListForm.setAttribute("aria-expanded", collapsed ? "false" : "true");
           }
         }
         function syncPrintRoot() {
@@ -5750,11 +5458,6 @@
           bindToggle(els.listScratchToggle, "scratch");
           bindToggle(els.listAnnulledToggle, "includeAnnulled", renderListBuilder);
           els.generateList.addEventListener("click", function () { generateList(true); });
-          if (els.toggleListForm) {
-            els.toggleListForm.addEventListener("click", function () {
-              setListFormCollapsed(!els.listFormPanel.classList.contains("collapsed"));
-            });
-          }
           els.regenList.addEventListener("click", function () { generateList(false); });
           els.printList.addEventListener("click", function () {
             if (!currentList || els.printList.disabled) return;
@@ -5866,7 +5569,6 @@
         }
         var simSearchQuery = "";
         var simFilterValue = "";
-        var simOpenGroups = {}; // grupos abertos, mantidos entre desenhos
         var simFilterSignature = "";
         function packMetaByName(pack) {
           return loadedPacks.filter(function (p) { return p.nome === pack; })[0] || null;
@@ -5990,47 +5692,9 @@
                 : '<button class="btn btn-primary" type="button" data-start-sim="' + esc(pack) + '">Começar simulado</button>') +
               "</div></article>";
           }
-          // Agrupado por instituição (ou tipo): abre só o grupo que
-          // interessa. Buscando/filtrando, os grupos com resultado
-          // abrem sozinhos — a busca acha em todos. Grupo com
-          // simulado pausado abre também, pra continuar sem caçar.
-          var groups = [];
-          var groupByName = {};
-          packs.forEach(function (pack) {
-            var meta = packMetaByName(pack);
-            var name = (meta && (meta.instituicao || meta.modalidade)) || "Outras provas";
-            if (!groupByName[name]) {
-              groupByName[name] = { name: name, packs: [] };
-              groups.push(groupByName[name]);
-            }
-            groupByName[name].packs.push(pack);
-          });
-          groups.sort(function (a, b) {
-            var aPaused = a.packs.some(function (pack) { return (state.pausedSims || {})[pack]; });
-            var bPaused = b.packs.some(function (pack) { return (state.pausedSims || {})[pack]; });
-            if (aPaused !== bPaused) return aPaused ? -1 : 1;
-            if (a.name === "Outras provas") return 1;
-            if (b.name === "Outras provas") return -1;
-            return a.name.localeCompare(b.name, "pt-BR");
-          });
-          var searching = !!(simSearchQuery.trim() || simFilterValue);
-          els.examList.innerHTML = groups.map(function (group, groupIndex) {
-            var hasPaused = group.packs.some(function (pack) { return (state.pausedSims || {})[pack]; });
-            var open = searching || hasPaused || simOpenGroups[group.name] === true ||
-              (simOpenGroups[group.name] === undefined && groupIndex === 0 && groups.length > 1) ||
-              groups.length === 1;
-            return '<details class="exam-group" data-exam-group="' + esc(group.name) + '"' + (open ? " open" : "") + ">" +
-              "<summary><span class=\"group-name\">" + esc(group.name) + "</span>" +
-              (hasPaused ? '<span class="chip warn">pausado</span>' : "") +
-              '<span class="chip">' + group.packs.length + (group.packs.length === 1 ? " prova" : " provas") + "</span>" +
-              '<span class="group-chev" aria-hidden="true">▸</span></summary>' +
-              '<div class="exam-grid">' + group.packs.map(examCardHtml).join("") + "</div></details>";
-          }).join("");
-          els.examList.querySelectorAll("[data-exam-group]").forEach(function (details) {
-            details.addEventListener("toggle", function () {
-              simOpenGroups[details.dataset.examGroup] = details.open;
-            });
-          });
+          // Lista corrida de provas, como era: a busca e o filtro
+          // acima estreitam, e nenhuma prova fica escondida recolhida.
+          els.examList.innerHTML = '<div class="exam-grid">' + packs.map(examCardHtml).join("") + "</div>";
           els.examList.querySelectorAll("[data-start-sim]").forEach(function (button) {
             button.addEventListener("click", function () { startSim(button.dataset.startSim); });
           });
@@ -6317,11 +5981,11 @@
                 var optImage = option && typeof option === "object" && option.image
                   ? '<img src="' + esc(option.image.src || option.image) + '" alt="' + esc(option.image.alt || "") + '" loading="lazy" />' : "";
                 return '<div class="option-row">' +
-                  '<button class="option' + (selected ? " selected" : "") + (cut ? " cut" : "") + '" type="button" data-sim-option="' + i + '" aria-pressed="' + selected + '">' +
-                  '<span class="letter">' + letterOf(i) + '</span><span class="opt-text">' + esc(optionText(option)) + optImage + "</span></button>" +
                   '<button class="cut-btn" type="button" data-sim-cut="' + i + '" aria-pressed="' + cut + '" aria-label="' +
                   (cut ? "Descortar" : "Cortar") + " a alternativa " + letterOf(i) +
-                  '" title="' + (cut ? "Descortar" : "Cortar") + " alternativa " + letterOf(i) + '">✂</button></div>';
+                  '" title="' + (cut ? "Descortar" : "Cortar") + " alternativa " + letterOf(i) + '">✂</button>' +
+                  '<button class="option' + (selected ? " selected" : "") + (cut ? " cut" : "") + '" type="button" data-sim-option="' + i + '" aria-pressed="' + selected + '">' +
+                  '<span class="letter">' + letterOf(i) + '</span><span class="opt-text">' + esc(optionText(option)) + optImage + "</span></button></div>";
               }).join("") +
             "</div>" +
             '<div class="sim-nav">' +
