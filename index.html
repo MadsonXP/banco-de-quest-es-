@@ -6,6 +6,16 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>Banco de Questões</title>
+    <script>
+      // Tema salvo neste aparelho: automático (segue o aparelho),
+      // claro ou escuro. Aplicado já no <head> para não piscar.
+      try {
+        var temaSalvo = window.localStorage.getItem("banco-de-questoes:tema:v1");
+        if (temaSalvo === "light" || temaSalvo === "dark") {
+          document.documentElement.dataset.theme = temaSalvo;
+        }
+      } catch (e) { /* sem armazenamento: fica no automático */ }
+    </script>
     <style>
       :root {
         color-scheme: light dark;
@@ -26,9 +36,18 @@
         --success-soft: #dcf2e4;
         --shadow: 0 18px 45px rgba(13, 60, 48, .12);
         --radius: 20px;
+        --on-brand: #ffffff;
+        --on-success: #ffffff;
+        --on-danger: #ffffff;
+        --warn-ink: #7a4a00;
       }
+      :root[data-theme="light"] { color-scheme: light; }
+      :root[data-theme="dark"] { color-scheme: dark; }
+      /* Escuro: automático segue o aparelho; o botão de tema pode
+         forçar claro ou escuro (data-theme no <html>). A folha da
+         Lista continua branca — é papel, sai igual no PDF. */
       @media (prefers-color-scheme: dark) {
-        :root {
+        :root:not([data-theme="light"]) {
           --bg: #0d1513;
           --surface: #16211e;
           --surface-2: #1e2d29;
@@ -45,7 +64,33 @@
           --success: #75d6a4;
           --success-soft: #173b2a;
           --shadow: 0 18px 45px rgba(0, 0, 0, .35);
+          --on-brand: #07130f;
+          --on-success: #07130f;
+          --on-danger: #2b0d0a;
+          --warn-ink: #f2b65c;
         }
+      }
+      :root[data-theme="dark"] {
+        --bg: #0d1513;
+        --surface: #16211e;
+        --surface-2: #1e2d29;
+        --ink: #edf5f1;
+        --muted: #a9bcb4;
+        --line: #2c4039;
+        --brand: #35b48f;
+        --brand-strong: #7bd8bc;
+        --brand-soft: #173b31;
+        --accent: #f2b65c;
+        --accent-soft: #3d2d14;
+        --danger: #ff9a8f;
+        --danger-soft: #45211d;
+        --success: #75d6a4;
+        --success-soft: #173b2a;
+        --shadow: 0 18px 45px rgba(0, 0, 0, .35);
+        --on-brand: #07130f;
+        --on-success: #07130f;
+        --on-danger: #2b0d0a;
+        --warn-ink: #f2b65c;
       }
       * { box-sizing: border-box; }
       /* Nada pode empurrar a página para o lado: texto longo (URL da
@@ -115,12 +160,11 @@
       .hero-card {
         min-width: 0;
         background: var(--brand);
-        color: #fff;
+        color: var(--on-brand);
         border-radius: var(--radius);
         padding: 20px;
         box-shadow: var(--shadow);
       }
-      @media (prefers-color-scheme: dark) { .hero-card { color: #07130f; } }
       .hero-card strong { display: block; font-size: 1.05rem; margin-bottom: 6px; overflow-wrap: anywhere; }
       .hero-card span { opacity: .88; overflow-wrap: anywhere; }
       .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
@@ -172,8 +216,7 @@
         border-radius: 999px; background: var(--accent); color: #2b1a02;
         font-size: .74rem; font-weight: 900; line-height: 1;
       }
-      .tab[aria-selected="true"] { background: var(--brand); color: #fff; }
-      @media (prefers-color-scheme: dark) { .tab[aria-selected="true"] { color: #07130f; } }
+      .tab[aria-selected="true"] { background: var(--brand); color: var(--on-brand); }
       [hidden] { display: none !important; }
       body.sim-focus .hero, body.sim-focus .stats, body.sim-focus .tabs, body.sim-focus .update-row, body.sim-focus footer, body.sim-focus .app-update-banner { display: none; }
       body.sim-focus .app { padding-top: 14px; padding-bottom: 42px; }
@@ -217,8 +260,7 @@
         gap: 8px;
         text-decoration: none;
       }
-      .btn-primary { background: var(--brand); color: #fff; }
-      @media (prefers-color-scheme: dark) { .btn-primary { color: #07130f; } }
+      .btn-primary { background: var(--brand); color: var(--on-brand); }
       .btn-secondary { background: var(--surface-2); color: var(--ink); border-color: var(--line); }
       .btn-accent { background: var(--accent); color: #2b1a02; }
       .btn-danger { background: var(--danger-soft); color: var(--danger); }
@@ -233,8 +275,7 @@
       .filter-head { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; padding:clamp(18px,3vw,28px) clamp(18px,3vw,28px) 0; }
       .filter-head > div { min-width:0; }
       .filter-head h2 { display:flex; align-items:center; gap:10px; }
-      .filter-icon { width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:var(--brand); color:#fff; flex:0 0 auto; }
-      @media (prefers-color-scheme: dark) { .filter-icon { color:#07130f; } }
+      .filter-icon { width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:var(--brand); color:var(--on-brand); flex:0 0 auto; }
       .filter-icon svg { width:20px; height:20px; }
       .filter-count { text-align:center; background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius:16px; padding:10px 16px; min-width:132px; flex:0 0 auto; }
       .filter-count b { display:block; font-size:1.7rem; line-height:1; letter-spacing:-.03em; }
@@ -267,8 +308,7 @@
       }
       .combo-option:hover, .combo-option.active { background:var(--brand-soft); }
       .combo-option .check { flex:0 0 20px; width:20px; height:20px; display:grid; place-items:center; border:1.5px solid var(--line); border-radius:6px; color:transparent; font-size:.8rem; font-weight:900; line-height:1; }
-      .combo-option[aria-selected="true"] .check { background:var(--brand); border-color:var(--brand); color:#fff; }
-      @media (prefers-color-scheme: dark) { .combo-option[aria-selected="true"] .check { color:#07130f; } }
+      .combo-option[aria-selected="true"] .check { background:var(--brand); border-color:var(--brand); color:var(--on-brand); }
       .combo-option .opt-main { flex:1 1 auto; min-width:0; }
       .combo-option .opt-label { display:block; font-weight:750; line-height:1.3; overflow-wrap:anywhere; }
       .combo-option .opt-meta { display:block; color:var(--muted); font-size:.82rem; line-height:1.3; overflow-wrap:anywhere; }
@@ -287,8 +327,7 @@
       .topic-toggle { flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:10px; text-align:left; border:0; background:transparent; color:var(--ink); border-radius:10px; padding:8px 10px 8px 4px; min-height:2.75rem; }
       .topic-row:hover .topic-toggle, .topic-row.active .topic-toggle { background:var(--brand-soft); }
       .topic-toggle .check { flex:0 0 20px; width:20px; height:20px; display:grid; place-items:center; border:1.5px solid var(--line); border-radius:6px; color:transparent; font-size:.8rem; font-weight:900; line-height:1; }
-      .topic-row.selected .check { background:var(--brand); border-color:var(--brand); color:#fff; }
-      @media (prefers-color-scheme: dark) { .topic-row.selected .check { color:#07130f; } }
+      .topic-row.selected .check { background:var(--brand); border-color:var(--brand); color:var(--on-brand); }
       .topic-row.covered .check { background:var(--brand-soft); border-color:color-mix(in srgb, var(--brand) 55%, transparent); color:var(--brand-strong); }
       .topic-row.covered .opt-label { color:var(--muted); }
       .topic-toggle .opt-main { flex:1 1 auto; min-width:0; }
@@ -310,8 +349,7 @@
       .toggle-chips { display:flex; flex-wrap:wrap; gap:8px; }
       .fchip { border:1.5px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:8px 13px; font-weight:800; display:inline-flex; align-items:center; gap:8px; min-height:2.75rem; }
       .fchip .n { background:var(--surface-2); color:var(--muted); border-radius:999px; padding:1px 8px; font-size:.8rem; font-weight:900; }
-      .fchip[aria-pressed="true"] { background:var(--brand); border-color:var(--brand); color:#fff; }
-      @media (prefers-color-scheme: dark) { .fchip[aria-pressed="true"] { color:#07130f; } }
+      .fchip[aria-pressed="true"] { background:var(--brand); border-color:var(--brand); color:var(--on-brand); }
       .fchip[aria-pressed="true"] .n { background:rgba(255,255,255,.25); color:inherit; }
       .fchip.exclude-chip { border-style:dashed; }
       .diff-bars { display:inline-flex; align-items:flex-end; gap:2.5px; height:14px; }
@@ -319,8 +357,7 @@
       .diff-bars i:nth-child(1){height:5px}.diff-bars i:nth-child(2){height:9px}.diff-bars i:nth-child(3){height:14px}
       .diff-bars i.on { opacity:1; }
       .chip.diff-facil { background:var(--success-soft); color:var(--success); }
-      .chip.diff-medio { background:var(--accent-soft); color:#7a4a00; }
-      @media (prefers-color-scheme: dark) { .chip.diff-medio { color:var(--accent); } }
+      .chip.diff-medio { background:var(--accent-soft); color:var(--warn-ink); }
       .chip.diff-dificil { background:var(--danger-soft); color:var(--danger); }
       .search-wrap { position:relative; display:block; }
       .search-wrap svg { position:absolute; left:12px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--muted); pointer-events:none; }
@@ -374,9 +411,8 @@
         font-weight: 800;
       }
       .chip.topic-path { overflow-wrap: anywhere; text-align: left; }
-      .chip.warn { background: var(--accent-soft); color: #7a4a00; }
+      .chip.warn { background: var(--accent-soft); color: var(--warn-ink); }
       .chip.anulada { background: var(--danger-soft); color: var(--danger); }
-      @media (prefers-color-scheme: dark) { .chip.warn { color: var(--accent); } }
       .progress-wrap { margin: 20px 0; }
       .progress-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: .92rem; margin-bottom: 8px; }
       .progress { height: 10px; overflow: hidden; border-radius: 999px; background: var(--surface-2); }
@@ -406,11 +442,11 @@
         font-weight: 900;
       }
       .option.selected { border-color: var(--brand); background: var(--brand-soft); }
-      .option.selected .letter { background: var(--brand); color: #fff; }
+      .option.selected .letter { background: var(--brand); color: var(--on-brand); }
       .option.correct { border-color: var(--success); background: var(--success-soft); }
-      .option.correct .letter { background: var(--success); color: #fff; }
+      .option.correct .letter { background: var(--success); color: var(--on-success); }
       .option.wrong { border-color: var(--danger); background: var(--danger-soft); }
-      .option.wrong .letter { background: var(--danger); color: #fff; }
+      .option.wrong .letter { background: var(--danger); color: var(--on-danger); }
       .feedback { display: none; margin-top: 18px; border-radius: 16px; padding: 16px; }
       .feedback.show { display: block; }
       .feedback.good { background: var(--success-soft); }
@@ -432,9 +468,8 @@
       .q-item-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 6px; }
       .q-num {
         flex: 0 0 auto; width: 40px; height: 40px; display: grid; place-items: center;
-        border-radius: 13px; background: var(--brand); color: #fff; font-weight: 900; font-size: 1.05rem;
+        border-radius: 13px; background: var(--brand); color: var(--on-brand); font-weight: 900; font-size: 1.05rem;
       }
-      @media (prefers-color-scheme: dark) { .q-num { color: #07130f; } }
       .q-item-head .chips { padding-top: 5px; }
       .q-item .question-text { font-size: clamp(1.12rem, 2.6vw, 1.35rem); margin: 10px 0 18px; }
       .q-item .base-text { margin: 12px 0 4px; }
@@ -826,8 +861,7 @@
         background: var(--brand-soft); color: var(--brand-strong); margin-bottom: 5px;
       }
       .quick-action .qa-icon svg { width: 20px; height: 20px; }
-      .quick-action.qa-accent .qa-icon { background: var(--accent-soft); color: #7a4a00; }
-      @media (prefers-color-scheme: dark) { .quick-action.qa-accent .qa-icon { color: var(--accent); } }
+      .quick-action.qa-accent .qa-icon { background: var(--accent-soft); color: var(--warn-ink); }
       .quick-action strong { font-size: 1rem; letter-spacing: -.01em; }
       .quick-action span { color: var(--muted); font-size: .88rem; line-height: 1.35; }
       @media (max-width: 820px) { .quick-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -835,6 +869,231 @@
         .quick-actions { gap: 9px; }
         .quick-action { padding: 13px; }
         .quick-action span { font-size: .83rem; }
+      }
+
+      /* Botão de tema discreto no topo: automático → claro → escuro. */
+      .theme-btn {
+        flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+        min-height: 2.5rem; padding: 7px 13px; border: 1px solid var(--line);
+        border-radius: 999px; background: var(--surface); color: var(--brand-strong);
+        font-size: .88rem; font-weight: 800; box-shadow: 0 4px 14px rgba(13, 60, 48, .07);
+      }
+      .theme-btn:hover { border-color: var(--brand); background: var(--brand-soft); }
+      .hero-top { flex-wrap: wrap; }
+      .hero-actions { display: inline-flex; gap: 8px; align-items: center; margin-left: auto; flex-wrap: wrap; }
+
+      /* Meta do dia: barrinha fina dentro do bloco de resumo que já
+         existe — nada de cartão novo empurrando a tela pra baixo. */
+      .daily-goal {
+        grid-column: 1 / -1; display: flex; align-items: center; gap: 12px;
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 14px; padding: 9px 14px;
+      }
+      .daily-goal strong { font-size: .92rem; white-space: nowrap; }
+      .daily-goal .goal-track { flex: 1 1 auto; height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+      .daily-goal .goal-bar { height: 100%; width: 0; border-radius: inherit; background: var(--accent); transition: width .35s ease; }
+      .daily-goal.done .goal-bar { background: var(--success); }
+      .daily-goal .goal-done { color: var(--success); font-weight: 900; font-size: .9rem; white-space: nowrap; }
+
+      /* Alternativas maiores, letra em círculo, tesoura de cortar. */
+      .options { gap: 10px; }
+      .option-row { display: grid; grid-template-columns: minmax(0, 1fr) 46px; gap: 8px; align-items: stretch; }
+      .option-row.no-cut { grid-template-columns: minmax(0, 1fr); }
+      .option { min-height: 64px; padding: 14px 16px; grid-template-columns: 48px minmax(0, 1fr); font-size: 1.02rem; line-height: 1.45; }
+      .option .letter { width: 48px; height: 48px; border-radius: 50%; font-size: 1.08rem; border: 1.5px solid var(--line); }
+      .option.selected .letter, .option.correct .letter, .option.wrong .letter { border-color: transparent; }
+      .cut-btn {
+        border: 1.5px dashed var(--line); border-radius: 16px; background: var(--surface);
+        color: var(--muted); font-size: 1.15rem; line-height: 1; padding: 0; min-height: 64px;
+      }
+      .cut-btn:hover { border-color: var(--danger); color: var(--danger); }
+      .cut-btn[aria-pressed="true"] { background: var(--danger-soft); border-color: var(--danger); border-style: solid; color: var(--danger); }
+      .option.cut { opacity: .52; }
+      .option.cut .opt-text { text-decoration: line-through; text-decoration-thickness: 2px; }
+      .option.cut .letter { text-decoration: line-through; }
+
+      /* Acerto: check verde com um pulinho discreto, só na hora. */
+      .feedback strong { display: flex; align-items: center; gap: 9px; }
+      .feedback-check {
+        flex: 0 0 auto; width: 30px; height: 30px; display: grid; place-items: center;
+        border-radius: 50%; background: var(--success); color: var(--on-success);
+        font-size: 1.05rem; font-weight: 900; line-height: 1;
+      }
+      .feedback.bad .feedback-check { background: var(--danger); color: var(--on-danger); }
+      .feedback.celebrate .feedback-check { animation: check-pop .45s ease both; }
+      .option.celebrate .letter { animation: check-pop .45s ease both; }
+      @keyframes check-pop {
+        0% { transform: scale(.4); } 55% { transform: scale(1.18); } 100% { transform: scale(1); }
+      }
+
+      /* Celular: topo enxuto pra rolar menos — resumo numa linha só,
+         atalhos numa fileira compacta, hero curto. Nada some: o que
+         sai é só respiro e descrição repetida (as abas já dizem). */
+      @media (max-width: 820px) {
+        .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-bottom: 10px; }
+        .stat { padding: 9px 4px 8px; border-radius: 13px; text-align: center; }
+        .stat b { font-size: 1.08rem; }
+        .stat span { font-size: .68rem; line-height: 1.2; display: block; margin-top: 2px; }
+        .daily-goal { padding: 7px 12px; border-radius: 12px; gap: 10px; }
+        .daily-goal strong { font-size: .86rem; }
+        .quick-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-bottom: 12px; }
+        .quick-action { padding: 10px 4px 8px; justify-items: center; text-align: center; gap: 2px; border-radius: 14px; }
+        .quick-action .qa-icon { width: 34px; height: 34px; border-radius: 11px; margin-bottom: 2px; }
+        .quick-action strong { font-size: .8rem; line-height: 1.15; }
+        .quick-action > span:not(.qa-icon) { display: none; }
+        .update-row { margin: -4px 0 10px; }
+        .update-btn { min-height: 2.25rem; padding: 5px 12px; }
+        .theme-btn { min-height: 2.25rem; padding: 5px 11px; font-size: .84rem; }
+      }
+      @media (max-width: 560px) {
+        .app { padding-top: 12px; }
+        .hero { gap: 10px; margin: 0 0 12px; }
+        .hero h1 { font-size: 1.5rem; margin: 5px 0 4px; }
+        .hero p { font-size: .93rem; }
+        .eyebrow { font-size: .76rem; }
+        .hero-card { padding: 13px 15px; border-radius: 16px; }
+        .hero-card strong { font-size: 1rem; margin-bottom: 3px; }
+        .hero-card span { font-size: .92rem; }
+        .hero-card .hero-list-btn { margin-top: 10px; padding: 10px 14px; min-height: 2.75rem; }
+        .panel { padding: 16px 14px; }
+        .panel h2 { font-size: 1.28rem; }
+        .filter-head { padding: 16px 14px 0; }
+        .filter-head p { font-size: .9rem; }
+        .filter-body { padding: 14px; gap: 14px; }
+        .option { min-height: 60px; padding: 12px 13px; grid-template-columns: 44px minmax(0, 1fr); gap: 11px; }
+        .option .letter { width: 44px; height: 44px; }
+        .option-row { grid-template-columns: minmax(0, 1fr) 44px; gap: 7px; }
+        .cut-btn { min-height: 60px; }
+        .q-item { padding: 20px 0 22px; }
+      }
+
+      /* ---- Anti-rolagem (teste): barras baixas, nada espremido ---- */
+      .practice-bar { display: none; }
+      .filter-close { display: none; }
+      .filter-backdrop { display: none; }
+      .page-bar { display: none; }
+      .to-top {
+        position: fixed; right: 14px; z-index: 45;
+        bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        width: 46px; height: 46px; min-height: 46px; border-radius: 50%;
+        border: 1px solid var(--line); background: var(--surface); color: var(--brand-strong);
+        font-size: 1.15rem; font-weight: 900; box-shadow: 0 10px 26px rgba(13,60,48,.18);
+        opacity: 0; pointer-events: none; transform: translateY(8px); transition: .2s ease;
+      }
+      .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+      body.has-page-bar .to-top { bottom: calc(158px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      body.sim-focus .to-top { display: none; }
+      .q-summary {
+        width: 100%; display: flex; align-items: center; gap: 10px; text-align: left;
+        border: 1px solid var(--line); border-radius: 14px; background: var(--surface);
+        color: var(--ink); padding: 11px 14px; font-weight: 800; min-height: 3rem;
+      }
+      .q-summary .q-sum-mark { flex: 0 0 auto; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; font-weight: 900; }
+      .q-summary.ok .q-sum-mark { background: var(--success-soft); color: var(--success); }
+      .q-summary.no .q-sum-mark { background: var(--danger-soft); color: var(--danger); }
+      .q-summary .q-sum-text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+      .q-summary .q-sum-open { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+      .collapse-q-btn { margin-top: 10px; }
+      .exam-group { border: 1px solid var(--line); border-radius: 16px; margin-top: 12px; background: var(--surface); overflow: hidden; }
+      .exam-group > summary {
+        cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px;
+        padding: 14px 16px; font-weight: 900; font-size: 1.02rem; min-height: 3.25rem;
+      }
+      .exam-group > summary::-webkit-details-marker { display: none; }
+      .exam-group > summary .group-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+      .exam-group > summary .group-chev { color: var(--muted); transition: transform .15s ease; }
+      .exam-group[open] > summary .group-chev { transform: rotate(90deg); }
+      .exam-group .exam-grid { margin: 0; padding: 0 14px 14px; }
+      .list-form-toggle { margin-top: 12px; }
+      #listFormPanel.collapsed .list-builder, #listFormPanel.collapsed .list-intro { display: none; }
+
+      @media (max-width: 820px) {
+        /* Fora do Praticar, a tela abre direto no conteúdo da aba:
+           hero/resumo/atalhos são da tela inicial. */
+        body:not([data-view="practice"]) .hero,
+        body:not([data-view="practice"]) .stats,
+        body:not([data-view="practice"]) .quick-actions,
+        body:not([data-view="practice"]) .update-row { display: none; }
+        body:not([data-view="practice"]) .app { padding-top: 14px; }
+
+        /* Cabeçalho do Praticar encolhe ao rolar e vira barrinha baixa. */
+        .hero { position: sticky; top: 0; z-index: 25; background: var(--bg); padding: 8px 0 4px; transition: padding .2s ease; }
+        body.scrolled .hero { padding: 6px 0 2px; }
+        body.scrolled .hero p, body.scrolled .hero-card, body.scrolled .eyebrow { display: none; }
+        body.scrolled .hero h1 { font-size: 1.08rem; margin: 2px 0; }
+        #sessionPanel, #listPreviewPanel { scroll-margin-top: 76px; }
+
+        /* Filtros: botão compacto + painel por cima (gaveta de baixo). */
+        .practice-bar {
+          display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+        }
+        .practice-bar .btn { min-height: 2.9rem; padding: 9px 16px; }
+        .practice-bar .found-count { color: var(--muted); font-weight: 750; font-size: .92rem; }
+        .filter-backdrop {
+          display: block; position: fixed; inset: 0; z-index: 54;
+          background: rgba(5,18,14,.5); opacity: 0; pointer-events: none; transition: opacity .2s ease;
+        }
+        body.filters-open .filter-backdrop { opacity: 1; pointer-events: auto; }
+        #filterPanel {
+          position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
+          max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain;
+          border-radius: 22px 22px 0 0; margin: 0;
+          padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+          display: none;
+          box-shadow: 0 -18px 50px rgba(13,60,48,.25);
+        }
+        body.filters-open #filterPanel { display: block; animation: drawer-up .25s ease both; }
+        @keyframes drawer-up { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+        .filter-close { display: inline-flex; flex: 0 0 auto; }
+        .filter-head { position: sticky; top: 0; background: var(--surface); z-index: 5; padding-bottom: 10px; }
+
+        /* Barra de páginas fixa, logo acima do menu inferior. */
+        .page-nav { display: none; }
+        .page-bar {
+          position: fixed; left: 0; right: 0; z-index: 39;
+          bottom: calc(80px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+          display: none; align-items: center; gap: 8px;
+          padding: 7px 12px; background: var(--surface); border-top: 1px solid var(--line);
+          box-shadow: 0 -8px 24px rgba(13,60,48,.10);
+        }
+        body.has-page-bar .page-bar { display: flex; }
+        .page-bar .btn { min-height: 2.75rem; padding: 8px 14px; flex: 0 0 auto; }
+        .page-bar .page-bar-info { flex: 1 1 auto; text-align: center; color: var(--muted); font-weight: 800; font-size: .9rem; line-height: 1.25; }
+        .page-bar .page-bar-info b { color: var(--ink); }
+        body.has-page-bar .app { padding-bottom: calc(194px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        body.sim-focus .page-bar { display: none !important; }
+
+        /* Simulados: busca+filtro grudados no topo da lista. */
+        .sim-intro { display: none; }
+        .sim-sticky {
+          position: sticky; top: 0; z-index: 20; background: var(--surface);
+          padding: 10px 0 8px; margin-top: 6px;
+        }
+        .sim-toolbar { margin-top: 0; gap: 9px; }
+        .sim-count { margin-top: 8px; }
+        .exam-group .exam-grid { padding: 0 10px 12px; }
+
+        /* Lista: prévia com ações grudadas no topo da folha. */
+        .list-preview-head {
+          position: sticky; top: 0; z-index: 20; background: var(--surface);
+          padding: 10px 0; margin: 0 0 10px;
+        }
+        .list-toolbar .btn { min-height: 2.75rem; padding: 8px 13px; }
+
+        /* Evolução: gráfico + resumo numa tela só. */
+        #view-progress .panel { padding: 14px; }
+        #view-progress h2 { font-size: 1.22rem; }
+        #chartDesc { font-size: .88rem; margin: 0 0 8px; }
+        .chart-period { display: flex; align-items: center; gap: 10px; max-width: none; margin-top: 8px; }
+        .chart-period select { width: auto; flex: 1 1 auto; min-height: 2.6rem; padding: 7px 10px; }
+        .chart-summary { margin-top: 10px; gap: 7px; }
+        .chart-summary div { padding: 8px 4px; }
+        .chart-summary b { font-size: 1.08rem; }
+        .chart { min-height: 128px; margin-top: 10px; }
+        .bar-track { height: 82px; }
+        .chart-legend { margin-top: 8px; font-size: .8rem; }
+        .chart-detail { margin-top: 9px; padding: 10px 12px; font-size: .93rem; }
+        .subject-row { padding: 9px 0; }
       }
 
       /* ---- Lista de exercícios para imprimir ---- */
@@ -950,12 +1209,15 @@
       }
     </style>
   </head>
-  <body>
+  <body data-view="practice">
     <div class="app">
       <header class="hero">
         <div>
           <div class="hero-top">
             <span class="eyebrow">Prática rápida</span>
+            <span class="hero-actions">
+              <button id="themeToggle" class="theme-btn" type="button" aria-label="Tema: automático. Toque para mudar."><span aria-hidden="true">☾</span> <span id="themeToggleLabel">Automático</span></button>
+            </span>
           </div>
           <h1>Um pouco de questão, todo dia.</h1>
           <p>Escolha uma matéria, responda no seu ritmo e revise o que errou.</p>
@@ -1017,10 +1279,15 @@
       </div>
 
       <section class="stats" aria-label="Resumo">
-        <div class="stat"><b id="statQuestions">0</b><span>questões no banco</span></div>
-        <div class="stat"><b id="statAnswered">0</b><span>questões respondidas</span></div>
+        <div class="stat"><b id="statQuestions">0</b><span>no banco</span></div>
+        <div class="stat"><b id="statAnswered">0</b><span>respondidas</span></div>
         <div class="stat"><b id="statAccuracy">—</b><span>de acerto</span></div>
-        <div class="stat"><b id="statReview">0</b><span>para revisar</span></div>
+        <div class="stat"><b id="statReview">0</b><span>p/ revisar</span></div>
+        <div class="daily-goal" id="dailyGoal">
+          <strong id="dailyGoalText">Hoje: 0/10</strong>
+          <span class="goal-track" role="progressbar" id="dailyGoalTrack" aria-label="Meta do dia: 10 questões" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span class="goal-bar" id="dailyGoalBar" style="display:block"></span></span>
+          <span class="goal-done" id="dailyGoalDone" hidden>Meta batida ✓</span>
+        </div>
       </section>
 
 
@@ -1035,7 +1302,7 @@
         </button>
         <button class="quick-action qa-accent" type="button" data-go="list">
           <span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>
-          <strong>Lista pra imprimir</strong><span>Escolha quantidade e dificuldade e gere o PDF.</span>
+          <strong>Lista</strong><span>Escolha quantidade e dificuldade e gere o PDF.</span>
         </button>
         <button class="quick-action" type="button" data-go="progress">
           <span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></span>
@@ -1045,13 +1312,19 @@
 
       <main>
         <section id="view-practice" class="view active" aria-labelledby="practiceTitle">
-          <div class="panel filter-panel" id="filterPanel">
+          <div class="practice-bar">
+            <button id="openFilters" class="btn btn-secondary" type="button" aria-haspopup="dialog">⚙ Filtros<span id="filterActiveCount"></span></button>
+            <span class="found-count" id="practiceFoundCount" aria-live="polite"></span>
+          </div>
+          <div class="filter-backdrop" id="filterBackdrop" aria-hidden="true"></div>
+          <div class="panel filter-panel" id="filterPanel" role="dialog" aria-label="Filtrar questões">
             <div class="filter-head">
               <div>
                 <h2 id="practiceTitle"><span class="filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 5h16M7 12h10M10 19h4"/></svg></span>Filtrar questões</h2>
                 <p class="muted" style="margin:0">Como nos bancos profissionais: digite em cada campo, escolha na listinha e combine os critérios — pode marcar vários por campo. As questões aparecem <strong>10 por página</strong>, com correção na hora, sem relógio.</p>
               </div>
               <div class="filter-count" aria-live="polite"><b id="filterCount">0</b><span>questões<br />encontradas</span></div>
+              <button id="closeFilters" class="btn btn-secondary filter-close" type="button" aria-label="Fechar filtros">Fechar ✕</button>
             </div>
             <div class="filter-body">
               <form class="filter-form" id="filterForm" autocomplete="off">
@@ -1194,7 +1467,8 @@
         <section id="view-simulados" class="view" aria-labelledby="simuladosTitle">
           <div class="panel" id="simListPanel">
             <h2 id="simuladosTitle">Simulado por prova</h2>
-            <p class="muted" style="margin:0">A prova inteira, na ordem, sem mostrar o gabarito no caminho. Você pode voltar, pular e marcar questões para revisar — a correção só aparece quando entregar. Entram só as questões objetivas que estão no banco. Se precisar parar no meio, pause: respostas, questão atual e tempo ficam guardados para continuar depois, com o relógio parado enquanto estiver pausado.</p>
+            <p class="muted sim-intro" style="margin:0">A prova inteira, na ordem, sem mostrar o gabarito no caminho. Você pode voltar, pular e marcar questões para revisar — a correção só aparece quando entregar. Entram só as questões objetivas que estão no banco. Se precisar parar no meio, pause: respostas, questão atual e tempo ficam guardados para continuar depois, com o relógio parado enquanto estiver pausado.</p>
+            <div class="sim-sticky">
             <div class="sim-toolbar">
               <label class="field sim-search-field">Buscar prova
                 <span class="search-wrap">
@@ -1217,15 +1491,17 @@
               </label>
             </div>
             <p class="sim-count" id="simResultCount" aria-live="polite"></p>
-            <div id="examList" class="exam-grid"></div>
+            </div>
+            <div id="examList"></div>
           </div>
           <div class="panel" id="simPanel" hidden aria-live="polite"></div>
         </section>
 
         <section id="view-list" class="view" aria-labelledby="listTitle">
-          <div class="panel">
+          <div class="panel" id="listFormPanel">
             <h2 id="listTitle">Lista de exercícios pra imprimir</h2>
-            <p class="muted" style="margin:0">Monte a lista do seu jeito — por exemplo, <strong>15 questões fáceis e médias</strong> de um assunto — confira a prévia da folha e toque em <strong>Imprimir / Salvar PDF</strong>. O gabarito vai numa página separada, no final. Prova, ano, banca e palavra-chave que estiverem no filtro do <strong>Praticar</strong> também valem aqui.</p>
+            <p class="muted list-intro" style="margin:0">Monte a lista do seu jeito — por exemplo, <strong>15 questões fáceis e médias</strong> de um assunto — confira a prévia da folha e toque em <strong>Imprimir / Salvar PDF</strong>. O gabarito vai numa página separada, no final. Prova, ano, banca e palavra-chave que estiverem no filtro do <strong>Praticar</strong> também valem aqui.</p>
+            <button id="toggleListForm" class="btn btn-secondary list-form-toggle" type="button" hidden aria-expanded="true">Recolher formulário ▴</button>
             <div class="list-builder" style="margin-top:20px">
               <div class="list-grid">
                 <div class="field-block">
@@ -1436,6 +1712,13 @@
           </details>
         </section>
       </main>
+
+      <nav class="page-bar" id="pageBar" aria-label="Páginas das questões">
+        <button class="btn btn-secondary" type="button" id="pageBarPrev">← Anterior</button>
+        <span class="page-bar-info" id="pageBarInfo" aria-live="polite"></span>
+        <button class="btn btn-primary" type="button" id="pageBarNext">Próxima →</button>
+      </nav>
+      <button class="to-top" id="toTop" type="button" aria-label="Voltar ao topo" hidden>↑</button>
 
       <footer>Feito para praticar sem burocracia: entrou o pacote, começou a responder.</footer>
     </div>
@@ -1724,7 +2007,7 @@
         }
 
         var els = {};
-        ["statQuestions","statAnswered","statAccuracy","statReview","filterPanel","filterForm","difficultyChips","modeChips","contentChips","qtyFilter","orderFilter","searchFilter","activeFilterChips","savedFilterChips","saveFilterBtn","saveFilterForm","saveFilterName","confirmSaveFilter","cancelSaveFilter","filterCount","filterSummary","clearFilters","startSession","sessionPanel","simTime","simSearch","simFilter","simResultCount","examList","simPanel","weekChart","chartDesc","chartPeriodSelect","chartSummary","chartDetail","subjectChart","simHistory","journeySummary","reviewWrong","saveTab","saveTabBadge","autoBackupNotice","autoBackupNoticeText","autoBackupSaveNow","saveSlot","saveGame","loadSave","saveFileStatus","storageStatus","autoBackupToggle","autoBackupStatus","backupInterval","lastBackup","backupNow","backupFile","snapshotList","toast","confirmDialog","confirmTitle","confirmText","confirmYes","confirmNo","imageDialog","imageDialogImg","imageDialogCaption","imageDialogClose","simListPanel","updateApp","heroPackTitle","heroPackDesc","offlineNotice","appUpdateBanner","appUpdateTitle","appUpdateText","appUpdateDownload","appUpdateLater","packLoading","packLoadingTitle","packLoadingText","packLoadingBar","packLoadingCount","packLoadingRetry","goListFromFilter","listQtyChips","listQtyCustom","listDiffChips","listSubjectInput","listSubjectList","listSubjectChips","listTopicInput","listTopicList","listTopicChips","listModeChips","listOrder","listTitleInput","listKeyToggle","listKeyCommentsToggle","listNameToggle","listScratchToggle","listAnnulledToggle","listAvailability","generateList","listPreviewPanel","listPreviewMeta","printList","downloadList","shareList","regenList","listSheetHost","printRoot"].forEach(function (id) {
+        ["openFilters","closeFilters","filterBackdrop","filterActiveCount","practiceFoundCount","pageBar","pageBarPrev","pageBarNext","pageBarInfo","toTop","listFormPanel","toggleListForm","themeToggle","themeToggleLabel","dailyGoal","dailyGoalText","dailyGoalTrack","dailyGoalBar","dailyGoalDone","statQuestions","statAnswered","statAccuracy","statReview","filterPanel","filterForm","difficultyChips","modeChips","contentChips","qtyFilter","orderFilter","searchFilter","activeFilterChips","savedFilterChips","saveFilterBtn","saveFilterForm","saveFilterName","confirmSaveFilter","cancelSaveFilter","filterCount","filterSummary","clearFilters","startSession","sessionPanel","simTime","simSearch","simFilter","simResultCount","examList","simPanel","weekChart","chartDesc","chartPeriodSelect","chartSummary","chartDetail","subjectChart","simHistory","journeySummary","reviewWrong","saveTab","saveTabBadge","autoBackupNotice","autoBackupNoticeText","autoBackupSaveNow","saveSlot","saveGame","loadSave","saveFileStatus","storageStatus","autoBackupToggle","autoBackupStatus","backupInterval","lastBackup","backupNow","backupFile","snapshotList","toast","confirmDialog","confirmTitle","confirmText","confirmYes","confirmNo","imageDialog","imageDialogImg","imageDialogCaption","imageDialogClose","simListPanel","updateApp","heroPackTitle","heroPackDesc","offlineNotice","appUpdateBanner","appUpdateTitle","appUpdateText","appUpdateDownload","appUpdateLater","packLoading","packLoadingTitle","packLoadingText","packLoadingBar","packLoadingCount","packLoadingRetry","goListFromFilter","listQtyChips","listQtyCustom","listDiffChips","listSubjectInput","listSubjectList","listSubjectChips","listTopicInput","listTopicList","listTopicChips","listModeChips","listOrder","listTitleInput","listKeyToggle","listKeyCommentsToggle","listNameToggle","listScratchToggle","listAnnulledToggle","listAvailability","generateList","listPreviewPanel","listPreviewMeta","printList","downloadList","shareList","regenList","listSheetHost","printRoot"].forEach(function (id) {
           els[id] = document.getElementById(id);
         });
 
@@ -1735,8 +2018,40 @@
         // menu, no canto direito, onde já nasce no HTML).
         function isNativeApp() { return !!window.AndroidSave; }
         if (isNativeApp() && els.updateApp) {
-          var heroTop = document.querySelector(".hero-top");
-          if (heroTop) heroTop.appendChild(els.updateApp);
+          var heroActions = document.querySelector(".hero-actions");
+          if (heroActions) heroActions.appendChild(els.updateApp);
+        }
+
+        // Tema: automático (segue o aparelho) → claro → escuro.
+        // A preferência fica neste aparelho; o <head> já aplicou a
+        // salva antes de pintar. A folha da Lista/PDF é sempre clara.
+        var THEME_KEY = "banco-de-questoes:tema:v1";
+        var THEME_ORDER = ["auto", "light", "dark"];
+        var THEME_LABELS = { auto: "Automático", light: "Claro", dark: "Escuro" };
+        var themePref = (function () {
+          try {
+            var saved = window.localStorage.getItem(THEME_KEY);
+            return THEME_ORDER.indexOf(saved) >= 0 ? saved : "auto";
+          } catch (e) { return "auto"; }
+        })();
+        function applyTheme() {
+          if (themePref === "auto") delete document.documentElement.dataset.theme;
+          else document.documentElement.dataset.theme = themePref;
+          if (els.themeToggleLabel) els.themeToggleLabel.textContent = THEME_LABELS[themePref];
+          if (els.themeToggle) {
+            els.themeToggle.setAttribute("aria-label",
+              "Tema: " + THEME_LABELS[themePref].toLowerCase() + ". Toque para mudar.");
+          }
+        }
+        applyTheme();
+        if (els.themeToggle) {
+          els.themeToggle.addEventListener("click", function () {
+            themePref = THEME_ORDER[(THEME_ORDER.indexOf(themePref) + 1) % THEME_ORDER.length];
+            try { window.localStorage.setItem(THEME_KEY, themePref); } catch (e) { /* segue sem salvar */ }
+            applyTheme();
+            toast("Tema: " + THEME_LABELS[themePref].toLowerCase() +
+              (themePref === "auto" ? " (segue o aparelho)" : "") + ".");
+          });
         }
 
         var confirmAction = null;
@@ -2416,6 +2731,9 @@
             }
           });
           currentView = name;
+          document.body.dataset.view = name;
+          closeFilterDrawer();
+          updatePageBar();
           if (name === "progress") renderProgress();
           if (name === "backup") renderBackup();
           if (name === "simulados") renderExamList();
@@ -2428,6 +2746,62 @@
         document.querySelectorAll("[data-go]").forEach(function (button) {
           button.addEventListener("click", function () { switchView(button.dataset.go); });
         });
+
+        // ---- Anti-rolagem: gaveta de filtros, barra de páginas,
+        // voltar ao topo e cabeçalho que encolhe ao rolar (celular).
+        function closeFilterDrawer() {
+          document.body.classList.remove("filters-open");
+        }
+        function updatePageBar() {
+          var session = state.session;
+          var show = currentView === "practice" && session && session.queue.length > (session.perPage || 10);
+          document.body.classList.toggle("has-page-bar", !!show);
+          if (!show || !els.pageBarInfo) return;
+          var perPage = session.perPage || 10;
+          var pageCount = Math.max(1, Math.ceil(session.queue.length / perPage));
+          var start = session.page * perPage + 1;
+          var end = Math.min(session.page * perPage + perPage, session.queue.length);
+          els.pageBarInfo.innerHTML = "Página <b>" + (session.page + 1) + " de " + pageCount + "</b><br />questões " + start + " a " + end;
+          els.pageBarPrev.disabled = session.page === 0;
+          els.pageBarNext.disabled = session.page >= pageCount - 1;
+        }
+        if (els.openFilters) {
+          els.openFilters.addEventListener("click", function () {
+            document.body.classList.add("filters-open");
+          });
+        }
+        if (els.closeFilters) els.closeFilters.addEventListener("click", closeFilterDrawer);
+        if (els.filterBackdrop) els.filterBackdrop.addEventListener("click", closeFilterDrawer);
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") closeFilterDrawer();
+        });
+        function goSessionPage(delta) {
+          var session = state.session;
+          if (!session) return;
+          var pageCount = Math.max(1, Math.ceil(session.queue.length / (session.perPage || 10)));
+          var next = session.page + delta;
+          if (next < 0 || next > pageCount - 1) return;
+          session.page = next;
+          renderSession();
+          els.sessionPanel.scrollIntoView({ behavior: "instant", block: "start" });
+        }
+        if (els.pageBarPrev) els.pageBarPrev.addEventListener("click", function () { goSessionPage(-1); });
+        if (els.pageBarNext) els.pageBarNext.addEventListener("click", function () { goSessionPage(1); });
+        if (els.toTop) {
+          els.toTop.addEventListener("click", function () {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+        var scrollTicking = false;
+        window.addEventListener("scroll", function () {
+          if (scrollTicking) return;
+          scrollTicking = true;
+          window.requestAnimationFrame(function () {
+            scrollTicking = false;
+            document.body.classList.toggle("scrolled", window.scrollY > 60);
+            if (els.toTop) { els.toTop.hidden = window.scrollY <= 700; els.toTop.classList.toggle("show", window.scrollY > 700); }
+          });
+        }, { passive: true });
 
         // Botão Atualizar (no site, abaixo do menu no canto direito; no
         // APK, no cabeçalho — fora da área das questões nos dois casos):
@@ -2578,12 +2952,33 @@
           els.simListPanel.hidden = false;
         }
 
+        var DAILY_GOAL = 10;
+        function answeredTodayCount() {
+          var start = new Date();
+          start.setHours(0, 0, 0, 0);
+          var end = new Date(start);
+          end.setDate(end.getDate() + 1);
+          return state.attempts.filter(function (a) {
+            if (!a || a.selected === null) return false; // em branco no simulado não conta
+            var at = a.at ? new Date(a.at) : null;
+            return at && !isNaN(at.getTime()) && at >= start && at < end;
+          }).length;
+        }
         function renderStats() {
           var correct = state.attempts.filter(function (a) { return a.correct; }).length;
           els.statQuestions.textContent = state.questions.length;
           els.statAnswered.textContent = answeredQuestionCount();
           els.statAccuracy.textContent = state.attempts.length ? Math.round(correct / state.attempts.length * 100) + "%" : "—";
           els.statReview.textContent = reviewQuestionCount();
+          // Meta do dia na barrinha fina do resumo (sem cartão novo).
+          var today = answeredTodayCount();
+          if (els.dailyGoalText) {
+            els.dailyGoalText.textContent = "Hoje: " + today + "/" + DAILY_GOAL;
+            els.dailyGoalBar.style.width = Math.min(100, Math.round(today / DAILY_GOAL * 100)) + "%";
+            els.dailyGoalTrack.setAttribute("aria-valuenow", String(Math.min(today, DAILY_GOAL)));
+            els.dailyGoal.classList.toggle("done", today >= DAILY_GOAL);
+            els.dailyGoalDone.hidden = today < DAILY_GOAL;
+          }
         }
 
         // Contadores do Praticar contam a questão repetida entre
@@ -3248,6 +3643,9 @@
         }
         function renderActiveFilterChips() {
           var items = activeFilterItems();
+          if (els.filterActiveCount) {
+            els.filterActiveCount.textContent = items.length ? " (" + items.length + ")" : "";
+          }
           els.activeFilterChips.innerHTML = items.length ? items.map(function (item) {
             return '<span class="sel-chip"><span class="sel-label">' + esc(item.label) + "</span>" +
               '<button type="button" data-active-remove="' + item.kind + '"' +
@@ -3288,6 +3686,11 @@
             return passesFilters(q, null);
           }).length - found.length;
           els.filterCount.textContent = found.length;
+          if (els.practiceFoundCount) {
+            els.practiceFoundCount.textContent = found.length
+              ? found.length + (found.length === 1 ? " questão encontrada" : " questões encontradas")
+              : "nenhuma questão encontrada";
+          }
           var sessionSize = filters.qty === "all" ? found.length : Math.min(Number(filters.qty), found.length);
           var pageCount = Math.max(1, Math.ceil(sessionSize / 10));
           var paging = pageCount > 1 ? ", em <strong>" + pageCount + " páginas de até 10</strong>" : ", numa página só";
@@ -3570,6 +3973,12 @@
             // Alternativa tocada mas ainda não confirmada, por posição.
             // Não entra no progresso nem mostra gabarito até confirmar.
             pending: {},
+            // Alternativas cortadas com a tesoura, por posição:
+            // { pos: { indice: true } }. Fica na sessão, então
+            // sobrevive à troca de página; não entra no progresso.
+            cuts: {},
+            collapsed: {},
+            justAnsweredPos: null,
             correct: 0,
             answered: 0,
             wrongIds: [],
@@ -3596,6 +4005,7 @@
               clearFilters();
               startSession(true);
             });
+            updatePageBar();
             return;
           }
 
@@ -3634,6 +4044,14 @@
             var q = questionById(session.queue[pos]);
             if (!q) return "";
             var ans = session.answers[pos] || null;
+            if (ans && session.collapsed && session.collapsed[pos]) {
+              return '<article class="q-item" data-q-pos="' + pos + '">' +
+                '<button class="q-summary ' + (ans.correct ? "ok" : "no") + '" type="button" data-expand-pos="' + pos + '" aria-expanded="false">' +
+                '<span class="q-sum-mark" aria-hidden="true">' + (ans.correct ? "✓" : "✗") + "</span>" +
+                '<span class="q-sum-text">Questão ' + (pos + 1) + " · " + esc(q.subject) + " — " +
+                (isAnnulled(q) ? "anulada, ponto pra todo mundo" : ans.correct ? "acertou (letra " + letterOf(ans.selected) + ")" : "errou: marcou " + letterOf(ans.selected) + ", certa é " + letterOf(q.answer)) +
+                '</span><span class="q-sum-open">abrir ▾</span></button></article>';
+            }
             var pending = !ans && session.pending && typeof session.pending[pos] === "number"
               ? session.pending[pos] : null;
             var prior = session.priorStatus[pos];
@@ -3662,14 +4080,24 @@
               imageHtml(q.image) +
               '<div class="options" role="group" aria-label="Alternativas da questão ' + (pos + 1) + '">' +
                 q.options.map(function (option, i) {
+                  var cut = !ans && !!(session.cuts && session.cuts[pos] && session.cuts[pos][i]);
                   var cls = "option";
                   if ((ans && ans.selected === i) || pending === i) cls += " selected";
                   if (ans && (i === q.answer || (isAnnulled(q) && ans.selected === i))) cls += " correct";
                   if (ans && ans.selected === i && i !== q.answer && !isAnnulled(q)) cls += " wrong";
+                  if (cut) cls += " cut";
+                  if (ans && ans.correct && session.justAnsweredPos === pos &&
+                      (i === q.answer || (isAnnulled(q) && ans.selected === i))) cls += " celebrate";
                   var optImage = option && typeof option === "object" && option.image
                     ? '<img src="' + esc(option.image.src || option.image) + '" alt="' + esc(option.image.alt || "") + '" loading="lazy" />' : "";
-                  return '<button class="' + cls + '" type="button" data-q-pos="' + pos + '" data-option="' + i + '" ' + (ans ? "disabled" : "") + ' aria-pressed="' + ((!!ans && ans.selected === i) || pending === i) + '">' +
-                    '<span class="letter">' + letterOf(i) + "</span><span>" + esc(optionText(option)) + optImage + "</span></button>";
+                  return '<div class="option-row' + (ans ? " no-cut" : "") + '">' +
+                    '<button class="' + cls + '" type="button" data-q-pos="' + pos + '" data-option="' + i + '" ' + (ans ? "disabled" : "") + ' aria-pressed="' + ((!!ans && ans.selected === i) || pending === i) + '">' +
+                    '<span class="letter">' + letterOf(i) + '</span><span class="opt-text">' + esc(optionText(option)) + optImage + "</span></button>" +
+                    (ans ? "" :
+                      '<button class="cut-btn" type="button" data-cut-pos="' + pos + '" data-cut-option="' + i + '" aria-pressed="' + cut + '" aria-label="' +
+                      (cut ? "Descortar" : "Cortar") + " a alternativa " + letterOf(i) + " da questão " + (pos + 1) +
+                      '" title="' + (cut ? "Descortar" : "Cortar") + " alternativa " + letterOf(i) + '">✂</button>') +
+                    "</div>";
                 }).join("") +
               "</div>";
             if (!ans) {
@@ -3682,10 +4110,14 @@
                 "</span></div>";
             }
             if (ans) {
-              html += '<div class="feedback show ' + (ans.correct ? "good" : "bad") + '" id="feedback-' + pos + '" tabindex="-1">' +
-                "<strong>" + (isAnnulled(q) ? "Questão anulada — ponto para todo mundo!" : ans.correct ? "Acertou!" : "Não foi dessa vez.") + "</strong>" +
+              html += '<div class="feedback show ' + (ans.correct ? "good" : "bad") +
+                (ans.correct && session.justAnsweredPos === pos ? " celebrate" : "") +
+                '" id="feedback-' + pos + '" tabindex="-1">' +
+                '<strong><span class="feedback-check" aria-hidden="true">' + (ans.correct ? "✓" : "✗") + "</span>" +
+                (isAnnulled(q) ? "Questão anulada — ponto para todo mundo!" : ans.correct ? "Acertou!" : "Não foi dessa vez.") + "</strong>" +
                 (ans.correct ? "" : "A resposta certa é a letra " + letterOf(q.answer) + ". ") +
-                esc(q.explanation || "") + "</div>";
+                esc(q.explanation || "") +
+                '<br /><button class="btn btn-secondary collapse-q-btn" type="button" data-collapse-pos="' + pos + '">Encolher questão ▴</button></div>';
             }
             return html + "</article>";
           }
@@ -3749,13 +4181,22 @@
               var selected = Number(button.dataset.option);
               if (!session.pending) session.pending = {};
               session.pending[qPos] = selected;
+              // Selecionar uma cortada descorta: mudou de ideia, ela volta.
+              if (session.cuts && session.cuts[qPos]) delete session.cuts[qPos][selected];
               var item = button.closest ? button.closest(".q-item") : null;
               if (!item) return;
               item.querySelectorAll("[data-option]").forEach(function (optionButton) {
                 var isSelected = Number(optionButton.dataset.option) === selected;
                 optionButton.classList.toggle("selected", isSelected);
+                if (isSelected) optionButton.classList.remove("cut");
                 optionButton.setAttribute("aria-pressed", isSelected ? "true" : "false");
               });
+              var cutButton = item.querySelector('[data-cut-option="' + selected + '"]');
+              if (cutButton) {
+                cutButton.setAttribute("aria-pressed", "false");
+                cutButton.setAttribute("aria-label", "Cortar a alternativa " + letterOf(selected) + " da questão " + (qPos + 1));
+                cutButton.title = "Cortar alternativa " + letterOf(selected);
+              }
               var confirmButton = item.querySelector("[data-confirm-pos]");
               if (confirmButton) confirmButton.disabled = false;
               var hint = item.querySelector("[data-confirm-hint]");
@@ -3763,6 +4204,28 @@
                 hint.textContent = "Letra " + letterOf(selected) +
                   " selecionada — pode trocar antes de confirmar.";
               }
+            });
+          });
+
+          // Tesoura: corta/descorta a alternativa (risca e esmaece)
+          // sem selecionar nem confirmar — só pra não se atrapalhar.
+          els.sessionPanel.querySelectorAll("[data-cut-pos]").forEach(function (button) {
+            button.addEventListener("click", function () {
+              var qPos = Number(button.dataset.cutPos);
+              var optionIndex = Number(button.dataset.cutOption);
+              if (session.answers[qPos]) return;
+              if (!session.cuts) session.cuts = {};
+              if (!session.cuts[qPos]) session.cuts[qPos] = {};
+              var nowCut = !session.cuts[qPos][optionIndex];
+              if (nowCut) session.cuts[qPos][optionIndex] = true;
+              else delete session.cuts[qPos][optionIndex];
+              button.setAttribute("aria-pressed", nowCut ? "true" : "false");
+              button.setAttribute("aria-label",
+                (nowCut ? "Descortar" : "Cortar") + " a alternativa " + letterOf(optionIndex) + " da questão " + (qPos + 1));
+              button.title = (nowCut ? "Descortar" : "Cortar") + " alternativa " + letterOf(optionIndex);
+              var row = button.closest ? button.closest(".option-row") : null;
+              var optionButton = row ? row.querySelector("[data-option]") : null;
+              if (optionButton) optionButton.classList.toggle("cut", nowCut);
             });
           });
 
@@ -3780,6 +4243,7 @@
               delete session.pending[qPos];
               var isCorrect = answerIsCorrect(q, selected);
               session.answers[qPos] = { selected: selected, correct: isCorrect };
+              session.justAnsweredPos = qPos;
               session.answered++;
               if (isCorrect) session.correct++;
               else session.wrongIds.push(q.id);
@@ -3814,6 +4278,23 @@
           var progressBtn = document.getElementById("seeProgress");
           if (progressBtn) progressBtn.addEventListener("click", function () { switchView("progress"); });
 
+          els.sessionPanel.querySelectorAll("[data-collapse-pos]").forEach(function (button) {
+            button.addEventListener("click", function () {
+              if (!session.collapsed) session.collapsed = {};
+              session.collapsed[Number(button.dataset.collapsePos)] = true;
+              renderSession({ preserveScroll: true });
+            });
+          });
+          els.sessionPanel.querySelectorAll("[data-expand-pos]").forEach(function (button) {
+            button.addEventListener("click", function () {
+              if (session.collapsed) delete session.collapsed[Number(button.dataset.expandPos)];
+              renderSession({ preserveScroll: true });
+            });
+          });
+          updatePageBar();
+          // O pulinho do acerto é só neste desenho; trocar de página
+          // ou redesenhar não repete a animação.
+          session.justAnsweredPos = null;
           if (savedOpen) {
             var details = els.sessionPanel.querySelectorAll("details.base-text");
             details.forEach(function (d, i) { if (i < savedOpen.length) d.open = savedOpen[i]; });
@@ -3825,7 +4306,7 @@
           }
         }
 
-        els.startSession.addEventListener("click", function () { startSession(true); });
+        els.startSession.addEventListener("click", function () { closeFilterDrawer(); startSession(true); });
         els.clearFilters.addEventListener("click", function () { clearFilters(); toast("Filtros limpos."); });
         // Campos pesquisáveis do filtro (listinhas, chips, filtros salvos).
         initFilterControls();
@@ -4335,6 +4816,7 @@
           };
           els.listSheetHost.innerHTML = buildSheetHtml(currentList);
           els.listPreviewPanel.hidden = false;
+          setListFormCollapsed(true);
           els.listPreviewMeta.textContent = currentList.criteria +
             (listOpts.includeKey ? " · gabarito na última página" : " · sem gabarito");
           syncPrintRoot();
@@ -4345,6 +4827,15 @@
           }
           if (scrollToPreview) {
             els.listPreviewPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+        function setListFormCollapsed(collapsed) {
+          if (!els.listFormPanel) return;
+          els.listFormPanel.classList.toggle("collapsed", !!collapsed);
+          if (els.toggleListForm) {
+            els.toggleListForm.hidden = false;
+            els.toggleListForm.textContent = collapsed ? "Ajustar lista ▾" : "Recolher formulário ▴";
+            els.toggleListForm.setAttribute("aria-expanded", collapsed ? "false" : "true");
           }
         }
         function syncPrintRoot() {
@@ -5259,6 +5750,11 @@
           bindToggle(els.listScratchToggle, "scratch");
           bindToggle(els.listAnnulledToggle, "includeAnnulled", renderListBuilder);
           els.generateList.addEventListener("click", function () { generateList(true); });
+          if (els.toggleListForm) {
+            els.toggleListForm.addEventListener("click", function () {
+              setListFormCollapsed(!els.listFormPanel.classList.contains("collapsed"));
+            });
+          }
           els.regenList.addEventListener("click", function () { generateList(false); });
           els.printList.addEventListener("click", function () {
             if (!currentList || els.printList.disabled) return;
@@ -5370,6 +5866,7 @@
         }
         var simSearchQuery = "";
         var simFilterValue = "";
+        var simOpenGroups = {}; // grupos abertos, mantidos entre desenhos
         var simFilterSignature = "";
         function packMetaByName(pack) {
           return loadedPacks.filter(function (p) { return p.nome === pack; })[0] || null;
@@ -5440,7 +5937,7 @@
               '<button class="btn btn-secondary" type="button" data-clear-sim-filter="1" style="margin-left:6px">Limpar busca e filtro</button></div>';
             return;
           }
-          els.examList.innerHTML = packs.map(function (pack) {
+          function examCardHtml(pack) {
             var qs = examQuestions(pack);
             var subjects = unique(qs.map(function (q) { return q.subject; })).map(function (subject) {
               return subject + ": " + qs.filter(function (q) { return q.subject === subject; }).length;
@@ -5492,7 +5989,48 @@
                   '<button class="btn btn-secondary" type="button" data-start-sim="' + esc(pack) + '">Começar do zero</button>'
                 : '<button class="btn btn-primary" type="button" data-start-sim="' + esc(pack) + '">Começar simulado</button>') +
               "</div></article>";
+          }
+          // Agrupado por instituição (ou tipo): abre só o grupo que
+          // interessa. Buscando/filtrando, os grupos com resultado
+          // abrem sozinhos — a busca acha em todos. Grupo com
+          // simulado pausado abre também, pra continuar sem caçar.
+          var groups = [];
+          var groupByName = {};
+          packs.forEach(function (pack) {
+            var meta = packMetaByName(pack);
+            var name = (meta && (meta.instituicao || meta.modalidade)) || "Outras provas";
+            if (!groupByName[name]) {
+              groupByName[name] = { name: name, packs: [] };
+              groups.push(groupByName[name]);
+            }
+            groupByName[name].packs.push(pack);
+          });
+          groups.sort(function (a, b) {
+            var aPaused = a.packs.some(function (pack) { return (state.pausedSims || {})[pack]; });
+            var bPaused = b.packs.some(function (pack) { return (state.pausedSims || {})[pack]; });
+            if (aPaused !== bPaused) return aPaused ? -1 : 1;
+            if (a.name === "Outras provas") return 1;
+            if (b.name === "Outras provas") return -1;
+            return a.name.localeCompare(b.name, "pt-BR");
+          });
+          var searching = !!(simSearchQuery.trim() || simFilterValue);
+          els.examList.innerHTML = groups.map(function (group, groupIndex) {
+            var hasPaused = group.packs.some(function (pack) { return (state.pausedSims || {})[pack]; });
+            var open = searching || hasPaused || simOpenGroups[group.name] === true ||
+              (simOpenGroups[group.name] === undefined && groupIndex === 0 && groups.length > 1) ||
+              groups.length === 1;
+            return '<details class="exam-group" data-exam-group="' + esc(group.name) + '"' + (open ? " open" : "") + ">" +
+              "<summary><span class=\"group-name\">" + esc(group.name) + "</span>" +
+              (hasPaused ? '<span class="chip warn">pausado</span>' : "") +
+              '<span class="chip">' + group.packs.length + (group.packs.length === 1 ? " prova" : " provas") + "</span>" +
+              '<span class="group-chev" aria-hidden="true">▸</span></summary>' +
+              '<div class="exam-grid">' + group.packs.map(examCardHtml).join("") + "</div></details>";
           }).join("");
+          els.examList.querySelectorAll("[data-exam-group]").forEach(function (details) {
+            details.addEventListener("toggle", function () {
+              simOpenGroups[details.dataset.examGroup] = details.open;
+            });
+          });
           els.examList.querySelectorAll("[data-start-sim]").forEach(function (button) {
             button.addEventListener("click", function () { startSim(button.dataset.startSim); });
           });
@@ -5557,6 +6095,7 @@
               index: 0,
               answers: {},
               flags: {},
+              cuts: {},
               baseOpen: true,
               accumulatedSec: 0,
               segmentStartedAt: Date.now(),
@@ -5592,6 +6131,7 @@
             index: sim.index,
             answers: clone(sim.answers),
             flags: clone(sim.flags),
+            cuts: clone(sim.cuts || {}),
             baseOpen: sim.baseOpen !== false,
             accumulatedSec: Math.round(elapsedSec * 10) / 10,
             limitSec: sim.limitSec || 0,
@@ -5634,6 +6174,7 @@
               index: Math.min(Math.max(0, paused.index || 0), paused.queue.length - 1),
               answers: clone(paused.answers || {}),
               flags: clone(paused.flags || {}),
+              cuts: clone(paused.cuts || {}),
               baseOpen: paused.baseOpen !== false,
               accumulatedSec: Math.max(0, Number(paused.accumulatedSec) || 0),
               segmentStartedAt: Date.now(),
@@ -5653,6 +6194,25 @@
           if (state.sim && !state.sim.finished) {
             confirmDialog("Trocar de simulado?", "Há um simulado em andamento (" + state.sim.pack + "). Retomar o pausado descarta as respostas dele.", beginResume);
           } else beginResume();
+        }
+        // Cortes da tesoura no simulado: { questaoId: { indice: true } }.
+        function sanitizeCuts(raw) {
+          var clean = {};
+          if (!raw || typeof raw !== "object" || Array.isArray(raw)) return clean;
+          Object.keys(raw).forEach(function (id) {
+            var item = raw[id];
+            if (!item || typeof item !== "object" || Array.isArray(item)) return;
+            var q = questionById(id);
+            var entry = {};
+            Object.keys(item).forEach(function (key) {
+              var index = Number(key);
+              if (item[key] && Number.isInteger(index) && index >= 0 && (!q || index < q.options.length)) {
+                entry[index] = true;
+              }
+            });
+            if (Object.keys(entry).length) clean[id] = entry;
+          });
+          return clean;
         }
         function sanitizePausedSims(raw) {
           var clean = {};
@@ -5675,6 +6235,7 @@
               index: Math.min(Math.max(0, Number(item.index) || 0), item.queue.length - 1),
               answers: cleanAnswers,
               flags: item.flags && typeof item.flags === "object" ? clone(item.flags) : {},
+              cuts: sanitizeCuts(item.cuts),
               baseOpen: item.baseOpen !== false,
               accumulatedSec: Math.max(0, Number(item.accumulatedSec) || 0),
               limitSec: Math.max(0, Number(item.limitSec) || 0),
@@ -5690,9 +6251,18 @@
           var sim = state.sim;
           var q = questionById(sim.queue[sim.index]);
           els.simPanel.querySelectorAll("[data-sim-option]").forEach(function (button) {
-            var selected = sim.answers[q.id] === Number(button.dataset.simOption);
+            var optionIndex = Number(button.dataset.simOption);
+            var selected = sim.answers[q.id] === optionIndex;
             button.classList.toggle("selected", selected);
+            button.classList.toggle("cut", !!(sim.cuts && sim.cuts[q.id] && sim.cuts[q.id][optionIndex]));
             button.setAttribute("aria-pressed", selected ? "true" : "false");
+          });
+          els.simPanel.querySelectorAll("[data-sim-cut]").forEach(function (button) {
+            var cutIndex = Number(button.dataset.simCut);
+            var isCut = !!(sim.cuts && sim.cuts[q.id] && sim.cuts[q.id][cutIndex]);
+            button.setAttribute("aria-pressed", isCut ? "true" : "false");
+            button.setAttribute("aria-label", (isCut ? "Descortar" : "Cortar") + " a alternativa " + letterOf(cutIndex));
+            button.title = (isCut ? "Descortar" : "Cortar") + " alternativa " + letterOf(cutIndex);
           });
           els.simPanel.querySelectorAll("[data-sim-go]").forEach(function (button) {
             var id = sim.queue[Number(button.dataset.simGo)];
@@ -5743,10 +6313,15 @@
             '<div class="options" role="listbox" aria-label="Alternativas">' +
               q.options.map(function (option, i) {
                 var selected = sim.answers[q.id] === i;
+                var cut = !!(sim.cuts && sim.cuts[q.id] && sim.cuts[q.id][i]);
                 var optImage = option && typeof option === "object" && option.image
                   ? '<img src="' + esc(option.image.src || option.image) + '" alt="' + esc(option.image.alt || "") + '" loading="lazy" />' : "";
-                return '<button class="option' + (selected ? " selected" : "") + '" type="button" data-sim-option="' + i + '" aria-pressed="' + selected + '">' +
-                  '<span class="letter">' + letterOf(i) + "</span><span>" + esc(optionText(option)) + optImage + "</span></button>";
+                return '<div class="option-row">' +
+                  '<button class="option' + (selected ? " selected" : "") + (cut ? " cut" : "") + '" type="button" data-sim-option="' + i + '" aria-pressed="' + selected + '">' +
+                  '<span class="letter">' + letterOf(i) + '</span><span class="opt-text">' + esc(optionText(option)) + optImage + "</span></button>" +
+                  '<button class="cut-btn" type="button" data-sim-cut="' + i + '" aria-pressed="' + cut + '" aria-label="' +
+                  (cut ? "Descortar" : "Cortar") + " a alternativa " + letterOf(i) +
+                  '" title="' + (cut ? "Descortar" : "Cortar") + " alternativa " + letterOf(i) + '">✂</button></div>';
               }).join("") +
             "</div>" +
             '<div class="sim-nav">' +
@@ -5756,7 +6331,7 @@
               '<button class="btn btn-secondary" type="button" id="simPause">Pausar e continuar depois</button>' +
               '<button class="btn btn-accent sim-deliver" type="button" id="simDeliver">Entregar simulado</button>' +
             "</div>" +
-            '<p class="muted small">Sem gabarito no caminho: a correção aparece só depois de entregar. Questões em branco contam como erro — exceto questão anulada, que conta ponto para todo mundo, mesmo em branco. Ao pausar, respostas, questão atual e tempo ficam guardados neste navegador para continuar depois, mesmo fechando a página — e o arquivo do save também leva o simulado pausado.</p>';
+            '<p class="muted small">Sem gabarito no caminho: a correção aparece só depois de entregar. Questões em branco contam como erro — exceto questão anulada, que conta ponto para todo mundo, mesmo em branco. A tesoura ✂ corta a alternativa que você descartou (toque de novo pra descortar). Ao pausar, respostas, cortes, questão atual e tempo ficam guardados neste navegador para continuar depois, mesmo fechando a página — e o arquivo do save também leva o simulado pausado.</p>';
 
           bindZoomImages(els.simPanel);
           els.simPanel.querySelectorAll("[data-base-text]").forEach(function (baseDetails) {
@@ -5764,7 +6339,21 @@
           });
           els.simPanel.querySelectorAll("[data-sim-option]").forEach(function (button) {
             button.addEventListener("click", function () {
-              sim.answers[q.id] = Number(button.dataset.simOption);
+              var optionIndex = Number(button.dataset.simOption);
+              sim.answers[q.id] = optionIndex;
+              // Selecionar uma cortada descorta: mudou de ideia, ela volta.
+              if (sim.cuts && sim.cuts[q.id]) delete sim.cuts[q.id][optionIndex];
+              refreshSimMarks();
+              schedulePersist();
+            });
+          });
+          els.simPanel.querySelectorAll("[data-sim-cut]").forEach(function (button) {
+            button.addEventListener("click", function () {
+              var optionIndex = Number(button.dataset.simCut);
+              if (!sim.cuts) sim.cuts = {};
+              if (!sim.cuts[q.id]) sim.cuts[q.id] = {};
+              if (sim.cuts[q.id][optionIndex]) delete sim.cuts[q.id][optionIndex];
+              else sim.cuts[q.id][optionIndex] = true;
               refreshSimMarks();
               schedulePersist();
             });
@@ -6174,7 +6763,10 @@
           if (state.sim && !state.sim.finished) {
             var answered = Object.keys(state.sim.answers || {}).filter(function (id) { return typeof state.sim.answers[id] === "number"; }).length;
             var flagged = Object.keys(state.sim.flags || {}).filter(function (id) { return state.sim.flags[id]; }).length;
-            if (answered || flagged || state.sim.index > 0) {
+            var cutCount = Object.keys(state.sim.cuts || {}).filter(function (id) {
+              return state.sim.cuts[id] && Object.keys(state.sim.cuts[id]).length;
+            }).length;
+            if (answered || flagged || cutCount || state.sim.index > 0) {
               paused[state.sim.pack] = serializePausedSim(state.sim, simElapsedSec());
             } else {
               delete paused[state.sim.pack];
