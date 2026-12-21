@@ -263,7 +263,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public int versaoApp() {
-            return 2;
+            return 3;
         }
 
         @JavascriptInterface
@@ -301,7 +301,13 @@ public class MainActivity extends Activity {
                 }
                 ContentValues values = new ContentValues();
                 values.put(MediaStore.Downloads.DISPLAY_NAME, filename);
-                values.put(MediaStore.Downloads.MIME_TYPE, "application/json");
+                // MIME pela extensão: com application/json fixo o Android
+                // renomeava lista.pdf para lista.pdf.json.
+                String lower = filename.toLowerCase(java.util.Locale.ROOT);
+                String mime = lower.endsWith(".pdf") ? "application/pdf"
+                        : lower.endsWith(".html") ? "text/html"
+                        : "application/json";
+                values.put(MediaStore.Downloads.MIME_TYPE, mime);
                 values.put(MediaStore.Downloads.RELATIVE_PATH,
                         Environment.DIRECTORY_DOWNLOADS);
                 Uri uri = getContentResolver().insert(
