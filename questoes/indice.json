@@ -10,7 +10,7 @@
    "banca": "FUNCERN",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "dc2005c3fa27"
+   "versao": "bce3999b5e9b"
   },
   {
    "id": "ifrn-2026",
@@ -21,7 +21,7 @@
    "banca": "FUNCERN",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "144016d5b992"
+   "versao": "0b925fb303ff"
   },
   {
    "id": "ifrn-2025",
@@ -32,7 +32,7 @@
    "banca": "FUNCERN",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "0685ca2faf52"
+   "versao": "8a94a77cf422"
   },
   {
    "id": "ifrn-2024",
@@ -43,7 +43,7 @@
    "banca": "FUNCERN",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "622a66a4fe62"
+   "versao": "147b4658a222"
   },
   {
    "id": "ifrn-2023",
@@ -54,7 +54,7 @@
    "banca": "FUNCERN",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "1cd5d49374ad"
+   "versao": "f86c6b2c14fd"
   },
   {
    "id": "ifrn-2022",
@@ -65,7 +65,7 @@
    "banca": "FUNCERN",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "22eecb13af84"
+   "versao": "8f0ce86080c4"
   },
   {
    "id": "ifrn-2020",
@@ -76,7 +76,7 @@
    "banca": "FUNCERN",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "8a243757d109"
+   "versao": "6fe7f9055030"
   },
   {
    "id": "ifrn-2019",
@@ -87,7 +87,7 @@
    "banca": "FUNCERN",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "cdb055bfcbe1"
+   "versao": "5b6fb0fab4ba"
   },
   {
    "id": "ifrn-2018",
@@ -98,7 +98,7 @@
    "banca": "FUNCERN",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "ee6498f5b55e"
+   "versao": "af197eec2b93"
   },
   {
    "id": "ifrn-2017",
@@ -109,7 +109,7 @@
    "banca": "FUNCERN",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "eab18567560d"
+   "versao": "53128d8afccf"
   },
   {
    "id": "ifrn-2016",
@@ -120,7 +120,7 @@
    "banca": "FUNCERN",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "9b9a09d8499c"
+   "versao": "b84b02ad4e22"
   },
   {
    "id": "ifrn-2016-canguaretama",
@@ -131,7 +131,7 @@
    "banca": "FUNCERN",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "57d05001e5ae"
+   "versao": "39458fe0829a"
   },
   {
    "id": "ifrn-2015",
@@ -142,7 +142,7 @@
    "banca": "FUNCERN",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "2876bd924eba"
+   "versao": "2896590b4acf"
   },
   {
    "id": "ifrn-2014",
@@ -153,7 +153,7 @@
    "banca": "FUNCERN",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "92ac852d577c"
+   "versao": "25cec5ddde0e"
   },
   {
    "id": "ifrn-2013",
@@ -164,7 +164,7 @@
    "banca": "FUNCERN",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "f1e8c6810390"
+   "versao": "1ae5ae1842ea"
   },
   {
    "id": "ifal-2026-1-1-reaplicacao",
@@ -175,7 +175,7 @@
    "banca": "COPEVE/FUNDEPES",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "3723547ba21d"
+   "versao": "378885050b9d"
   },
   {
    "id": "ifal-2026-1-1",
@@ -186,7 +186,7 @@
    "banca": "COPEVE/FUNDEPES",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "49538e8420ab"
+   "versao": "085789413f2e"
   },
   {
    "id": "ifal-2025-1-2",
@@ -197,7 +197,7 @@
    "banca": "COPEVE/FUNDEPES",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "28cc758b4fe9"
+   "versao": "5ff0c775b827"
   },
   {
    "id": "ifal-2024-1-1-maceio",
@@ -208,7 +208,7 @@
    "banca": "COPEVE/FUNDEPES",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "e0cdfddab197"
+   "versao": "e17e9d10f205"
   },
   {
    "id": "ifba-2026",
@@ -219,7 +219,7 @@
    "banca": "Fundação CEFETMINAS",
    "modalidade": "Técnico Integrado",
    "questoes": 36,
-   "versao": "d5b65eb47d65"
+   "versao": "7356f04230e1"
   },
   {
    "id": "ifba-2025",
@@ -230,7 +230,7 @@
    "banca": "Fundação CEFETMINAS",
    "modalidade": "Técnico Integrado",
    "questoes": 36,
-   "versao": "ea49710469ab"
+   "versao": "a9cbd5559481"
   },
   {
    "id": "ifba-2024",
@@ -241,7 +241,7 @@
    "banca": "Fundação CEFETMINAS",
    "modalidade": "Técnico Integrado",
    "questoes": 36,
-   "versao": "fc9d72e4d6e1"
+   "versao": "9b7b0164c149"
   },
   {
    "id": "ifpe-2026-1",
@@ -252,7 +252,7 @@
    "banca": "FUNCERN",
    "modalidade": "Técnico Integrado",
    "questoes": 30,
-   "versao": "09c92e536bb1"
+   "versao": "805e586df088"
   },
   {
    "id": "ifpe-2025-2",
@@ -263,7 +263,7 @@
    "banca": "FUNCERN",
    "modalidade": "Técnico Integrado",
    "questoes": 30,
-   "versao": "53176a911a04"
+   "versao": "fd57c443c32f"
   },
   {
    "id": "ifpe-2025-1",
@@ -274,7 +274,7 @@
    "banca": "FUNCERN",
    "modalidade": "Técnico Integrado",
    "questoes": 30,
-   "versao": "3b5b120b7417"
+   "versao": "cbe71d74793d"
   },
   {
    "id": "ifce-2026-1-horizonte",
@@ -285,7 +285,7 @@
    "banca": "IFCE (PROEN/DI)",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "a2d3bc05a59f"
+   "versao": "7003a9fd0547"
   },
   {
    "id": "ifce-2025-1-fortaleza-caucaia",
@@ -296,7 +296,7 @@
    "banca": "FUNETEC",
    "modalidade": "Técnico Integrado",
    "questoes": 45,
-   "versao": "59de6fa8a9f8"
+   "versao": "2aa641fc39f6"
   },
   {
    "id": "faetec-2026-1",
@@ -307,7 +307,7 @@
    "banca": "COSEAC/UFF",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "d0df5956cd93"
+   "versao": "4cbc73da8028"
   },
   {
    "id": "faetec-2025-1",
@@ -318,7 +318,7 @@
    "banca": "COSEAC/UFF",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "53ed65d47ef6"
+   "versao": "da9902df640f"
   },
   {
    "id": "etec-2027-1",
@@ -329,7 +329,7 @@
    "banca": "Fundação FAT",
    "modalidade": "Vestibulinho",
    "questoes": 50,
-   "versao": "bcf63f6512e5"
+   "versao": "3d1ce92ebb51"
   },
   {
    "id": "etec-2026-1",
@@ -340,7 +340,7 @@
    "banca": "Fundação FAT",
    "modalidade": "Vestibulinho",
    "questoes": 50,
-   "versao": "3e49aeba4d4b"
+   "versao": "8c8f6d6134aa"
   },
   {
    "id": "etec-2025-1",
@@ -351,7 +351,7 @@
    "banca": "Fundação FAT",
    "modalidade": "Vestibulinho",
    "questoes": 50,
-   "versao": "fbf68f2186d4"
+   "versao": "b6ca3afe5a4a"
   },
   {
    "id": "etec-2024-1",
@@ -362,7 +362,7 @@
    "banca": "Fundação FAT",
    "modalidade": "Vestibulinho",
    "questoes": 50,
-   "versao": "db7f7355395e"
+   "versao": "59fd2224472d"
   },
   {
    "id": "etec-2023-1",
@@ -373,7 +373,7 @@
    "banca": "Fundação FAT",
    "modalidade": "Vestibulinho",
    "questoes": 40,
-   "versao": "1a38448a440d"
+   "versao": "f12e96860768"
   },
   {
    "id": "epcar-2027",
@@ -384,7 +384,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio",
    "questoes": 48,
-   "versao": "177ea8f141a5"
+   "versao": "d75207047781"
   },
   {
    "id": "epcar-2026",
@@ -395,7 +395,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio",
    "questoes": 48,
-   "versao": "058bb8e48da3"
+   "versao": "ea7d51331bde"
   },
   {
    "id": "epcar-2025",
@@ -406,7 +406,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio",
    "questoes": 48,
-   "versao": "6c81d628ab97"
+   "versao": "39af102a77ef"
   },
   {
    "id": "epcar-2024",
@@ -417,7 +417,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio",
    "questoes": 48,
-   "versao": "82c1dcc017bf"
+   "versao": "a495d94c4ec3"
   },
   {
    "id": "epcar-2023",
@@ -428,7 +428,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio",
    "questoes": 48,
-   "versao": "26c842019a7c"
+   "versao": "fd0210cc6d99"
   },
   {
    "id": "colegio-naval-2026",
@@ -439,7 +439,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 90,
-   "versao": "a518c6efe241"
+   "versao": "782adc5b4707"
   },
   {
    "id": "colegio-naval-2025",
@@ -450,7 +450,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 90,
-   "versao": "e4c2eefd6170"
+   "versao": "e5c77f474880"
   },
   {
    "id": "colegio-naval-2024",
@@ -461,7 +461,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 90,
-   "versao": "ceb9a2689393"
+   "versao": "fb9c6c78f235"
   },
   {
    "id": "colegio-naval-2023",
@@ -472,7 +472,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 90,
-   "versao": "5cdc5c5464e1"
+   "versao": "7f80571937ca"
   },
   {
    "id": "ifto-2027",
@@ -483,7 +483,7 @@
    "banca": "IFTO",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "5b631c118e8b"
+   "versao": "4f3381a144fe"
   },
   {
    "id": "ifto-2026-1",
@@ -494,7 +494,7 @@
    "banca": "IFTO",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "4927e4aa3712"
+   "versao": "118fa5624c09"
   },
   {
    "id": "ifto-2024-1",
@@ -505,7 +505,7 @@
    "banca": "IFTO",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "efd32638d535"
+   "versao": "4d15a07690e3"
   },
   {
    "id": "eam-2026",
@@ -516,7 +516,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 50,
-   "versao": "fa20432f2366"
+   "versao": "7e0a60dcd602"
   },
   {
    "id": "eam-2025",
@@ -527,7 +527,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 50,
-   "versao": "35908bbff31a"
+   "versao": "6a98254ad167"
   },
   {
    "id": "eam-2024",
@@ -538,7 +538,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 50,
-   "versao": "5cacde556bcf"
+   "versao": "a1875e6e6c87"
   },
   {
    "id": "eam-2023",
@@ -549,7 +549,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 50,
-   "versao": "d867d391f0e9"
+   "versao": "e3efffc49ae1"
   },
   {
    "id": "ifpi-2023-1",
@@ -560,7 +560,7 @@
    "banca": "IFPI",
    "modalidade": "Técnico Integrado",
    "questoes": 60,
-   "versao": "17fb7e62c36a"
+   "versao": "2e99e1bf8655"
   },
   {
    "id": "esa-2026",
@@ -571,7 +571,7 @@
    "banca": "ESA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 50,
-   "versao": "15dba09ec781"
+   "versao": "71f0442410f6"
   },
   {
    "id": "esa-2025",
@@ -582,7 +582,7 @@
    "banca": "ESA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 50,
-   "versao": "bbf09acef1d4"
+   "versao": "d3b2ada5093d"
   },
   {
    "id": "esa-2024",
@@ -593,7 +593,7 @@
    "banca": "ESA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 50,
-   "versao": "f599b8390d95"
+   "versao": "5e5b1db204f3"
   },
   {
    "id": "esa-2023",
@@ -604,7 +604,7 @@
    "banca": "ESA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 50,
-   "versao": "826eec453b1e"
+   "versao": "dd0202476c5f"
   },
   {
    "id": "eear-2-2027",
@@ -615,7 +615,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "5ce1617da48c"
+   "versao": "58911a525a1f"
   },
   {
    "id": "eear-2-2025",
@@ -626,7 +626,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "fe948945d3ae"
+   "versao": "25a8fe4c23be"
   },
   {
    "id": "eear-1-2024",
@@ -637,7 +637,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "8e6409c0aeb8"
+   "versao": "256514009f25"
   },
   {
    "id": "eear-2-2023",
@@ -648,7 +648,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "3c3cce6b581c"
+   "versao": "612a2e23ebc4"
   },
   {
    "id": "efomm-2027",
@@ -659,7 +659,7 @@
    "banca": "CIAGA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 80,
-   "versao": "586382f330e7"
+   "versao": "37f2512e6c5b"
   },
   {
    "id": "efomm-2026",
@@ -670,7 +670,7 @@
    "banca": "CIAGA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 80,
-   "versao": "8c00cf77eac3"
+   "versao": "c6fe99ac0995"
   },
   {
    "id": "efomm-2025",
@@ -681,7 +681,7 @@
    "banca": "CIAGA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 80,
-   "versao": "87d7d9eb76d9"
+   "versao": "c059e1a1d082"
   },
   {
    "id": "efomm-2024",
@@ -692,7 +692,7 @@
    "banca": "CIAGA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 80,
-   "versao": "f17ce6b00261"
+   "versao": "80ab40bba9ef"
   },
   {
    "id": "espcex-2027",
@@ -703,7 +703,7 @@
    "banca": "Vunesp",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "8bf9a41c9786"
+   "versao": "74e9c5316956"
   },
   {
    "id": "espcex-2026",
@@ -714,7 +714,7 @@
    "banca": "Vunesp",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "dafd01f243b1"
+   "versao": "f8bab1b14ac4"
   },
   {
    "id": "espcex-2025",
@@ -725,7 +725,7 @@
    "banca": "Vunesp",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "19b7d72a1d3a"
+   "versao": "eeff4199f496"
   },
   {
    "id": "espcex-2024",
@@ -736,7 +736,7 @@
    "banca": "Vunesp",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "dccb8f180b9e"
+   "versao": "bfe4c52e3294"
   },
   {
    "id": "afa-2027",
@@ -747,7 +747,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 64,
-   "versao": "fdb31c9fb0d5"
+   "versao": "e2d15cf1fdd5"
   },
   {
    "id": "afa-2026",
@@ -758,7 +758,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 64,
-   "versao": "c1c558515465"
+   "versao": "3e2f79deefed"
   },
   {
    "id": "afa-2025",
@@ -769,7 +769,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 64,
-   "versao": "4a23b8236088"
+   "versao": "cb6f3669b59d"
   },
   {
    "id": "afa-2024",
@@ -780,7 +780,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 64,
-   "versao": "8fd8f995ec27"
+   "versao": "034a15bfec85"
   },
   {
    "id": "afa-2023",
@@ -791,7 +791,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 64,
-   "versao": "276507f24c42"
+   "versao": "0a7f2c8f1839"
   },
   {
    "id": "ime-2027",
@@ -802,7 +802,7 @@
    "banca": "IME",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 40,
-   "versao": "3ef81d522d8f"
+   "versao": "b05c13986dd7"
   },
   {
    "id": "ime-2026",
@@ -813,7 +813,7 @@
    "banca": "IME",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 40,
-   "versao": "12dc786f447e"
+   "versao": "351de307a19a"
   },
   {
    "id": "ime-2025",
@@ -824,7 +824,7 @@
    "banca": "IME",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 40,
-   "versao": "8214ed656eae"
+   "versao": "4a1684c6fb7c"
   },
   {
    "id": "ime-2024",
@@ -835,7 +835,7 @@
    "banca": "IME",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 40,
-   "versao": "953c5f2a4341"
+   "versao": "fd9c9757cbd8"
   },
   {
    "id": "ime-2023",
@@ -846,7 +846,7 @@
    "banca": "IME",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 40,
-   "versao": "e10ead13f43c"
+   "versao": "c118f3102526"
   },
   {
    "id": "ita-2027",
@@ -857,7 +857,7 @@
    "banca": "ITA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 48,
-   "versao": "e71c9c1f0bf5"
+   "versao": "833506d530d4"
   },
   {
    "id": "ita-2026",
@@ -868,7 +868,7 @@
    "banca": "ITA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 48,
-   "versao": "1037b1edb740"
+   "versao": "332a425f32d2"
   },
   {
    "id": "ita-2025",
@@ -879,7 +879,7 @@
    "banca": "ITA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 48,
-   "versao": "11a49264ef14"
+   "versao": "8ea72589077b"
   },
   {
    "id": "ita-2024",
@@ -890,7 +890,7 @@
    "banca": "ITA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 60,
-   "versao": "85751a0533c9"
+   "versao": "afe3db89cb75"
   },
   {
    "id": "ita-2023",
@@ -901,7 +901,7 @@
    "banca": "ITA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 60,
-   "versao": "fcf6ddf5606e"
+   "versao": "af390b0884ad"
   },
   {
    "id": "ifrn-tae-ti-2023",
@@ -912,7 +912,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 40,
-   "versao": "d8b4e0d480e1"
+   "versao": "a3c891692c4e"
   },
   {
    "id": "ifrn-tae-assistente-administracao-2023",
@@ -923,7 +923,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 40,
-   "versao": "c60db224c945"
+   "versao": "b2a89c6100cd"
   },
   {
    "id": "ifpe-tae-ti-2025",
@@ -934,7 +934,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 50,
-   "versao": "b21eec80b434"
+   "versao": "07f076fa4a35"
   },
   {
    "id": "ifpe-tae-manutencao-2025",
@@ -945,7 +945,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 50,
-   "versao": "77ba93f521c4"
+   "versao": "91040b09c67c"
   },
   {
    "id": "ifpe-tae-redes-2025",
@@ -956,7 +956,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 50,
-   "versao": "fb2bd73966d6"
+   "versao": "47c5518a6914"
   },
   {
    "id": "ifpe-tae-lab-ti-2025",
@@ -967,7 +967,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 50,
-   "versao": "9b92d8ec4c2c"
+   "versao": "b6198f0a1f79"
   },
   {
    "id": "caixa-tecnico-bancario-2024",
@@ -978,7 +978,7 @@
    "banca": "Cesgranrio",
    "modalidade": "Concurso — bancário",
    "questoes": 60,
-   "versao": "b723869d1383"
+   "versao": "d5cc1ae379f4"
   },
   {
    "id": "caixa-ti-2024",
@@ -989,7 +989,7 @@
    "banca": "Cesgranrio",
    "modalidade": "Concurso — bancário",
    "questoes": 60,
-   "versao": "37a7241451dc"
+   "versao": "140f23eddbe7"
   },
   {
    "id": "bb-agente-comercial-2023",
@@ -1000,7 +1000,7 @@
    "banca": "Cesgranrio",
    "modalidade": "Concurso — bancário",
    "questoes": 70,
-   "versao": "550ff5b350a6"
+   "versao": "2cccc690c06c"
   },
   {
    "id": "bb-agente-tecnologia-2023",
@@ -1011,7 +1011,7 @@
    "banca": "Cesgranrio",
    "modalidade": "Concurso — bancário",
    "questoes": 70,
-   "versao": "a8bd196a884c"
+   "versao": "b97f947df56f"
   },
   {
    "id": "goianinha-agente-de-endemias-2026",
@@ -1022,7 +1022,7 @@
    "banca": "IDIB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 60,
-   "versao": "c69c91e6c88c"
+   "versao": "4f2d2ee88d44"
   },
   {
    "id": "guarabira-agente-administrativo-2026",
@@ -1033,7 +1033,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "38cdf50970f6"
+   "versao": "3eca409613ed"
   },
   {
    "id": "guarabira-agente-de-transito-2026",
@@ -1044,7 +1044,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "a0114bd08da4"
+   "versao": "07b80841e228"
   },
   {
    "id": "guarabira-educador-social-2026",
@@ -1055,7 +1055,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "24ad06a72fd5"
+   "versao": "126862b4d593"
   },
   {
    "id": "guarabira-fiscal-de-obras-2026",
@@ -1066,7 +1066,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "2f355c8f3d45"
+   "versao": "7c221aebb595"
   },
   {
    "id": "guarabira-programador-2026",
@@ -1077,7 +1077,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "a2938545590b"
+   "versao": "7b05c825793b"
   },
   {
    "id": "guarabira-tecnico-em-informatica-2026",
@@ -1088,7 +1088,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "7b2c1d43bdaf"
+   "versao": "fc15aa01828c"
   },
   {
    "id": "junco-do-serido-agente-administrativo-2023",
@@ -1099,7 +1099,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "cbadc345f57e"
+   "versao": "ed202f09a75d"
   },
   {
    "id": "junco-do-serido-agente-comunitario-de-saude-2023",
@@ -1110,7 +1110,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "3bfaf19d8d21"
+   "versao": "9fc07f8ad46a"
   },
   {
    "id": "junco-do-serido-auxiliar-de-infraestrutura-2023",
@@ -1121,7 +1121,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "9f8370093384"
+   "versao": "cbfa455143df"
   },
   {
    "id": "equador-auxiliar-administrativo-2026",
@@ -1132,7 +1132,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "4205bd9faec6"
+   "versao": "f6a81165f52e"
   },
   {
    "id": "equador-orientador-social-2026",
@@ -1143,7 +1143,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "af91d0e48e7d"
+   "versao": "a8700f0d95fb"
   },
   {
    "id": "equador-tecnico-de-enfermagem-2026",
@@ -1154,7 +1154,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "bf94714b63ca"
+   "versao": "f5a2340f7b7f"
   },
   {
    "id": "parnamirim-guarda-2024",
@@ -1165,7 +1165,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 50,
-   "versao": "de648b7db11b"
+   "versao": "1e33c65900fd"
   },
   {
    "id": "pau-dos-ferros-agente-comunitario-de-saude-2023",
@@ -1176,7 +1176,7 @@
    "banca": "COMPERVE/UFRN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "0a1c4022dbb7"
+   "versao": "3b60f1859dfc"
   },
   {
    "id": "pau-dos-ferros-agente-de-gestao-de-residuos-solidos-2023",
@@ -1187,7 +1187,7 @@
    "banca": "COMPERVE/UFRN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "0fda506a7e16"
+   "versao": "b39a93fce0b4"
   },
   {
    "id": "pau-dos-ferros-agente-de-transito-2023",
@@ -1198,7 +1198,7 @@
    "banca": "COMPERVE/UFRN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "0b8cc9f905b7"
+   "versao": "e6c2d0dc1dff"
   },
   {
    "id": "pau-dos-ferros-assistente-administrativo-2023",
@@ -1209,7 +1209,7 @@
    "banca": "COMPERVE/UFRN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "7aecdfc1f3f5"
+   "versao": "09f2914740be"
   },
   {
    "id": "pau-dos-ferros-fiscal-de-obras-2023",
@@ -1220,7 +1220,7 @@
    "banca": "COMPERVE/UFRN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "6a13cf185463"
+   "versao": "1b4239e5bcb5"
   },
   {
    "id": "pau-dos-ferros-fiscal-de-servicos-urbanos-2023",
@@ -1231,7 +1231,7 @@
    "banca": "COMPERVE/UFRN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "0e2924f920b2"
+   "versao": "ad46b365cdc6"
   },
   {
    "id": "pau-dos-ferros-tecnico-de-nivel-medio-2023",
@@ -1242,7 +1242,7 @@
    "banca": "COMPERVE/UFRN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "4947a0ceb28f"
+   "versao": "bcde423c61bf"
   },
   {
    "id": "pau-dos-ferros-tecnico-em-guia-de-turismo-2023",
@@ -1253,7 +1253,7 @@
    "banca": "COMPERVE/UFRN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "a44c9a18112c"
+   "versao": "8925491adcaa"
   },
   {
    "id": "carnauba-dos-dantas-auxiliar-de-saude-bucal-2024",
@@ -1264,7 +1264,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "c888e288e9a9"
+   "versao": "be4ea0185c1a"
   },
   {
    "id": "currais-novos-auxiliar-de-saude-bucal-2024",
@@ -1275,7 +1275,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "5b507c95b31d"
+   "versao": "d5ae061c6c9f"
   },
   {
    "id": "guarabira-auxiliar-de-saude-bucal-2026",
@@ -1286,7 +1286,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "f53cbb51066b"
+   "versao": "76ddd59a32d3"
   },
   {
    "id": "mataraca-auxiliar-de-saude-bucal-2025",
@@ -1297,7 +1297,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "769260dbd0b8"
+   "versao": "16723ec1495a"
   },
   {
    "id": "olivedos-auxiliar-de-saude-bucal-2025",
@@ -1308,7 +1308,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "23082c12c707"
+   "versao": "c1203a92169e"
   },
   {
    "id": "cnu-bloco8-2024",
@@ -1319,7 +1319,7 @@
    "banca": "Cesgranrio",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 60,
-   "versao": "e95646556b1e"
+   "versao": "c33d8d35295d"
   },
   {
    "id": "cnu-bloco8-2025",
@@ -1330,7 +1330,7 @@
    "banca": "FGV",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 68,
-   "versao": "8245e1be49ae"
+   "versao": "eebf5a1b89cc"
   },
   {
    "id": "cnu-bloco9-2025",
@@ -1341,7 +1341,7 @@
    "banca": "FGV",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 68,
-   "versao": "eaafbf0c69d0"
+   "versao": "9482557739ef"
   },
   {
    "id": "ebserh-assistente-administrativo-2025",
@@ -1352,7 +1352,7 @@
    "banca": "FGV",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 60,
-   "versao": "f4cdd5ee7037"
+   "versao": "d0523c679e08"
   },
   {
    "id": "tjrn-tecnico-judiciario-2023",
@@ -1363,7 +1363,7 @@
    "banca": "FGV",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 60,
-   "versao": "fa66878748b7"
+   "versao": "0003203d8f78"
   },
   {
    "id": "ufersa-assistente-administracao-2024",
@@ -1374,7 +1374,7 @@
    "banca": "COMPERVE/UFRN",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 50,
-   "versao": "84d9bbb67865"
+   "versao": "d83dfc020456"
   },
   {
    "id": "ufrn-assistente-administracao-2025",
@@ -1385,7 +1385,7 @@
    "banca": "COMPERVE/UFRN",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 55,
-   "versao": "2b5788b6da12"
+   "versao": "babf21801b6f"
   },
   {
    "id": "ufrn-tecnico-ti-suporte-redes-2024",
@@ -1396,7 +1396,7 @@
    "banca": "COMPERVE/UFRN",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 50,
-   "versao": "cc6d975561ac"
+   "versao": "99e2e03c3b27"
   },
   {
    "id": "amcevale-agente-administrativo-2024",
@@ -1407,7 +1407,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "959067ada830"
+   "versao": "70c5d445b3bb"
   },
   {
    "id": "amcevale-agente-comunitario-de-saude-2024",
@@ -1418,7 +1418,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "3e922135c1fe"
+   "versao": "5b1e5d89f1ab"
   },
   {
    "id": "amcevale-agente-de-combate-as-endemias-2024",
@@ -1429,7 +1429,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "d7f72cd9686d"
+   "versao": "27204df1ba06"
   },
   {
    "id": "amcevale-agente-de-vigilancia-sanitaria-2024",
@@ -1440,7 +1440,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "35086c2f59a1"
+   "versao": "7f1cb92bde4a"
   },
   {
    "id": "amcevale-auxiliar-de-saude-bucal-2024",
@@ -1451,7 +1451,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "ad0fd08a059c"
+   "versao": "7ee0d807cbeb"
   },
   {
    "id": "amcevale-motorista-2024",
@@ -1462,7 +1462,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "b36eeb8e4e17"
+   "versao": "1519d4dcf02c"
   },
   {
    "id": "amcevale-operador-de-maquinas-2024",
@@ -1473,7 +1473,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "0b13d533b865"
+   "versao": "92b83d6a223d"
   },
   {
    "id": "amcevale-tecnico-de-laboratorio-2024",
@@ -1484,7 +1484,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "4760b81feb11"
+   "versao": "152264174144"
   },
   {
    "id": "amcevale-tecnico-em-enfermagem-2024",
@@ -1495,7 +1495,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "0e1fbba9a2d4"
+   "versao": "bf5ee44ddf7d"
   },
   {
    "id": "amcevale-tecnico-em-informatica-2024",
@@ -1506,7 +1506,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "e5152467e450"
+   "versao": "87d8605a4d14"
   },
   {
    "id": "amcevale-tecnico-em-raio-x-2024",
@@ -1517,7 +1517,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "8068c05dc00f"
+   "versao": "1deb76a4c3e5"
   },
   {
    "id": "amcevale-tecnico-em-saude-bucal-2024",
@@ -1528,7 +1528,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "0597c1adc256"
+   "versao": "a761f571a742"
   },
   {
    "id": "barra-de-santana-agente-administrativo-2024",
@@ -1539,7 +1539,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "ad55a64b5854"
+   "versao": "21f0778e3f57"
   },
   {
    "id": "barra-de-santana-agente-comunitario-de-saude-2024",
@@ -1550,7 +1550,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "f947a24b82e9"
+   "versao": "12446020de2a"
   },
   {
    "id": "barra-de-santana-agente-condutor-de-veiculos-d-2024",
@@ -1561,7 +1561,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "124c0faaf212"
+   "versao": "5140c6bec596"
   },
   {
    "id": "barra-de-santana-agente-de-combate-as-endemias-2024",
@@ -1572,7 +1572,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "284bcf192362"
+   "versao": "b920f1d98313"
   },
   {
    "id": "barra-de-santana-agente-de-limpeza-urbana-2024",
@@ -1583,7 +1583,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "03a1b5b5eb3d"
+   "versao": "bedc996c5733"
   },
   {
    "id": "barra-de-santana-agente-mantenedor-predial-2024",
@@ -1594,7 +1594,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "80608c305f47"
+   "versao": "8ce07fccfe51"
   },
   {
    "id": "barra-de-santana-auxiliar-de-consultorio-dentario-2024",
@@ -1605,7 +1605,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "2047f12bc0be"
+   "versao": "ea0e9ffff956"
   },
   {
    "id": "barra-de-santana-auxiliar-de-sala-de-aula-2024",
@@ -1616,7 +1616,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "c893fe8a48e2"
+   "versao": "d5a508a7f7e4"
   },
   {
    "id": "barra-de-santana-eletricista-2024",
@@ -1627,7 +1627,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "6da845a15e90"
+   "versao": "bf9b51e482c9"
   },
   {
    "id": "barra-de-santana-operador-de-maquinas-pesadas-2024",
@@ -1638,7 +1638,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "12d034bda92f"
+   "versao": "7eaaaf24b5bd"
   },
   {
    "id": "barra-de-santana-tecnico-de-laboratorio-de-analises-2024",
@@ -1649,7 +1649,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "f2d13cae5d03"
+   "versao": "c60bb1b508bb"
   },
   {
    "id": "barra-de-santana-tecnico-de-seguranca-do-trabalho-2024",
@@ -1660,7 +1660,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "9363d21ac582"
+   "versao": "1cded4d69ecc"
   },
   {
    "id": "currais-novos-agente-administrativo-2024",
@@ -1671,7 +1671,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "2c88ea6e7f1e"
+   "versao": "2aa956499e2e"
   },
   {
    "id": "currais-novos-agente-comunitario-de-saude-2024",
@@ -1682,7 +1682,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "68d86f848f65"
+   "versao": "b4bad2e51c9b"
   },
   {
    "id": "currais-novos-agente-de-controle-de-endemias-2024",
@@ -1693,7 +1693,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "b11e28c15c4a"
+   "versao": "faa928795013"
   },
   {
    "id": "currais-novos-fiscal-de-obras-2024",
@@ -1704,7 +1704,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "a4f9d226364a"
+   "versao": "79fef437d675"
   },
   {
    "id": "currais-novos-fiscal-de-tributos-2024",
@@ -1715,7 +1715,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "e5b95f8e5a27"
+   "versao": "422caba2fb1d"
   },
   {
    "id": "currais-novos-tecnico-agropecuario-2024",
@@ -1726,7 +1726,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "8a5e47cf0f8a"
+   "versao": "9255a3abcb56"
   },
   {
    "id": "currais-novos-tecnico-em-enfermagem-2024",
@@ -1737,7 +1737,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "03a6ed9993f5"
+   "versao": "2ad88fbdb527"
   },
   {
    "id": "pianco-agente-administrativo-2024",
@@ -1748,7 +1748,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "69485ef9f4e6"
+   "versao": "3aff2c74bef7"
   },
   {
    "id": "pianco-agente-comunitario-de-saude-2024",
@@ -1759,7 +1759,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "a51b63a61bb5"
+   "versao": "9b8a7e8be867"
   },
   {
    "id": "pianco-agente-de-transito-2024",
@@ -1770,7 +1770,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "c45a9a3600b0"
+   "versao": "8a9504c2cab7"
   },
   {
    "id": "pianco-auxiliar-em-saude-bucal-2024",
@@ -1781,7 +1781,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "a2605f4cd358"
+   "versao": "d8d618f3d3a8"
   },
   {
    "id": "pianco-tecnico-em-enfermagem-2024",
@@ -1792,7 +1792,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "2c8ac34c0097"
+   "versao": "803e69f5cd36"
   },
   {
    "id": "pianco-tecnico-em-raio-x-2024",
@@ -1803,7 +1803,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "b8e51b1d1b43"
+   "versao": "9099ac40415d"
   },
   {
    "id": "ceara-mirim-guarda-municipal-2024",
@@ -1814,7 +1814,7 @@
    "banca": "IDIB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 50,
-   "versao": "80cf2d526293"
+   "versao": "a1ac2b1a633a"
   },
   {
    "id": "correios-carteiro-2024",
@@ -1825,7 +1825,7 @@
    "banca": "IBFC",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 50,
-   "versao": "b2ec13f4d93f"
+   "versao": "55db1402b114"
   },
   {
    "id": "ibge-apm-2026",
@@ -1836,7 +1836,7 @@
    "banca": "FGV",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 60,
-   "versao": "27f84a473582"
+   "versao": "e280bfca026f"
   },
   {
    "id": "ibge-supervisor-2026",
@@ -1847,7 +1847,7 @@
    "banca": "FGV",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 60,
-   "versao": "2886c3b3f31e"
+   "versao": "b003b2385870"
   },
   {
    "id": "lagoa-de-pedras-auxiliar-administrativo-2026",
@@ -1858,7 +1858,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "45f74f0a5414"
+   "versao": "7c3101c81873"
   },
   {
    "id": "lagoa-de-pedras-ensino-fundamental-2026",
@@ -1869,7 +1869,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "4dfdd399304e"
+   "versao": "50964c4292c8"
   },
   {
    "id": "lagoa-de-pedras-tecnico-de-enfermagem-2026",
@@ -1880,7 +1880,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "c6f9bad6b222"
+   "versao": "f61fd330a4a8"
   },
   {
    "id": "poco-dantas-agente-administrativo-2026",
@@ -1891,7 +1891,7 @@
    "banca": "IGECAP",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "d04fb206218d"
+   "versao": "81ffdc7114b4"
   },
   {
    "id": "poco-dantas-agente-de-combate-as-endemias-2026",
@@ -1902,7 +1902,7 @@
    "banca": "IGECAP",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "be47a3841fe7"
+   "versao": "f9aa458c9c3f"
   },
   {
    "id": "poco-dantas-auxiliar-de-saude-bucal-2026",
@@ -1913,7 +1913,7 @@
    "banca": "IGECAP",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "71414ee0d852"
+   "versao": "6105f0807ee3"
   },
   {
    "id": "poco-dantas-tecnico-em-enfermagem-2026",
@@ -1924,7 +1924,7 @@
    "banca": "IGECAP",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "1f3a0a98b2fc"
+   "versao": "9dfff05d16c1"
   },
   {
    "id": "etec-2019-1",
@@ -1935,7 +1935,7 @@
    "banca": "Fundação FAT",
    "modalidade": "Vestibulinho",
    "questoes": 50,
-   "versao": "cb5aa2ffeeb0"
+   "versao": "6ebb27576261"
   },
   {
    "id": "etec-2020-1",
@@ -1946,7 +1946,7 @@
    "banca": "Fundação FAT",
    "modalidade": "Vestibulinho",
    "questoes": 50,
-   "versao": "69d6ad8e8ac6"
+   "versao": "6f17af260750"
   },
   {
    "id": "ifrn-tae-assistente-aluno-2023",
@@ -1957,7 +1957,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 40,
-   "versao": "86c7a83f8549"
+   "versao": "bd21c158641a"
   },
   {
    "id": "ifrn-tae-tecnico-laboratorio-informatica-2023",
@@ -1968,7 +1968,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 40,
-   "versao": "fea0eb6c9cb1"
+   "versao": "2be849c44572"
   },
   {
    "id": "ifpe-tae-assistente-alunos-2025",
@@ -1979,7 +1979,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 50,
-   "versao": "9ff39e604dbe"
+   "versao": "3574d30c8305"
   },
   {
    "id": "ifpe-tae-assistente-administracao-2025",
@@ -1990,7 +1990,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 50,
-   "versao": "d7e24cd01c76"
+   "versao": "f3bffaaf1682"
   },
   {
    "id": "junco-do-serido-auxiliar-infraestrutura-elementar-2023",
@@ -2001,7 +2001,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "cf3c303bd758"
+   "versao": "74ed201f781d"
   },
   {
    "id": "guarabira-tecnico-em-enfermagem-2026",
@@ -2012,7 +2012,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "24bc46ddb3af"
+   "versao": "917ae75fe6dc"
   },
   {
    "id": "epcar-2020",
@@ -2023,7 +2023,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio",
    "questoes": 48,
-   "versao": "22efdee9ba67"
+   "versao": "9ea55b34ae8c"
   },
   {
    "id": "epcar-2021",
@@ -2034,7 +2034,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio",
    "questoes": 48,
-   "versao": "e3b8522089f5"
+   "versao": "b43f08a72f8a"
   },
   {
    "id": "epcar-2022",
@@ -2045,7 +2045,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio",
    "questoes": 48,
-   "versao": "c64189b4c5b0"
+   "versao": "41431a08d09f"
   },
   {
    "id": "afa-2020",
@@ -2056,7 +2056,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 64,
-   "versao": "48f5affad501"
+   "versao": "e5ba9f3742d7"
   },
   {
    "id": "afa-2021",
@@ -2067,7 +2067,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 64,
-   "versao": "bd9bfbe3e932"
+   "versao": "b0393d2446b8"
   },
   {
    "id": "afa-2022",
@@ -2078,7 +2078,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 64,
-   "versao": "753aa03bdc87"
+   "versao": "9c2e4114c260"
   },
   {
    "id": "colegio-naval-2020",
@@ -2089,7 +2089,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 90,
-   "versao": "80e461f5ad14"
+   "versao": "60c1313bd392"
   },
   {
    "id": "colegio-naval-2021",
@@ -2100,7 +2100,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 90,
-   "versao": "490cbfba5917"
+   "versao": "c7ee3754d8f9"
   },
   {
    "id": "colegio-naval-2022",
@@ -2111,7 +2111,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 90,
-   "versao": "bf75adc005e9"
+   "versao": "2f3e9777e857"
   },
   {
    "id": "eam-2020",
@@ -2122,7 +2122,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 50,
-   "versao": "b5a1aa807969"
+   "versao": "30308694f4fd"
   },
   {
    "id": "eam-2021",
@@ -2133,7 +2133,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 50,
-   "versao": "8dbb3ee5a691"
+   "versao": "ec500fcbea5e"
   },
   {
    "id": "eam-2022",
@@ -2144,7 +2144,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 50,
-   "versao": "099ce1632683"
+   "versao": "8d2313955986"
   },
   {
    "id": "esa-2020",
@@ -2155,7 +2155,7 @@
    "banca": "ESA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 40,
-   "versao": "97c4e02387ab"
+   "versao": "e6d01421ae70"
   },
   {
    "id": "esa-2021",
@@ -2166,7 +2166,7 @@
    "banca": "ESA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 50,
-   "versao": "92718dc37652"
+   "versao": "bd81a36d42b1"
   },
   {
    "id": "esa-2022",
@@ -2177,7 +2177,7 @@
    "banca": "ESA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 50,
-   "versao": "8a0a660a4405"
+   "versao": "215ad3e00ecb"
   },
   {
    "id": "espcex-2021",
@@ -2188,7 +2188,7 @@
    "banca": "Vunesp",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "ad4a568acb8e"
+   "versao": "14179d55c99b"
   },
   {
    "id": "espcex-2022",
@@ -2199,7 +2199,7 @@
    "banca": "Vunesp",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "fbf7c4c75ed5"
+   "versao": "de21799b1664"
   },
   {
    "id": "espcex-2023",
@@ -2210,7 +2210,7 @@
    "banca": "Vunesp",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "f73ff7cce7dc"
+   "versao": "8f562d30e069"
   },
   {
    "id": "efomm-2020",
@@ -2221,7 +2221,7 @@
    "banca": "CIAGA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 80,
-   "versao": "6dd00c9b9dc0"
+   "versao": "d31d67021075"
   },
   {
    "id": "efomm-2022",
@@ -2232,7 +2232,7 @@
    "banca": "CIAGA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 80,
-   "versao": "5a82df9d78a0"
+   "versao": "c005ae33b098"
   },
   {
    "id": "efomm-2023",
@@ -2243,7 +2243,7 @@
    "banca": "CIAGA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 80,
-   "versao": "02f474f17502"
+   "versao": "f610d5ce4ab4"
   },
   {
    "id": "ime-2020",
@@ -2254,7 +2254,7 @@
    "banca": "IME",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 40,
-   "versao": "b5f9274db3ff"
+   "versao": "2c233d32d936"
   },
   {
    "id": "ime-2021",
@@ -2265,7 +2265,7 @@
    "banca": "IME",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 40,
-   "versao": "55a03900ef10"
+   "versao": "8b75bf88a5c9"
   },
   {
    "id": "ime-2022",
@@ -2276,7 +2276,7 @@
    "banca": "IME",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 40,
-   "versao": "2291112f9093"
+   "versao": "7fa8e54ed682"
   },
   {
    "id": "ita-2020",
@@ -2287,7 +2287,7 @@
    "banca": "ITA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 70,
-   "versao": "659a9331e238"
+   "versao": "16fa2298f5dc"
   },
   {
    "id": "ita-2021",
@@ -2298,7 +2298,7 @@
    "banca": "ITA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 70,
-   "versao": "36f093295e44"
+   "versao": "b3e3758434a8"
   },
   {
    "id": "ita-2022",
@@ -2309,7 +2309,7 @@
    "banca": "ITA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 70,
-   "versao": "52b60f8600b1"
+   "versao": "5853ebcff164"
   },
   {
    "id": "eear-1-2023",
@@ -2320,7 +2320,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "051171883fc3"
+   "versao": "e4f22bce8c14"
   },
   {
    "id": "eear-2-2024",
@@ -2331,7 +2331,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "e643738a97c8"
+   "versao": "6510246bc166"
   },
   {
    "id": "eear-1-2025",
@@ -2342,7 +2342,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "c25bfcec73e2"
+   "versao": "21335ab97147"
   },
   {
    "id": "eear-1-2026",
@@ -2353,7 +2353,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "d44193df35b8"
+   "versao": "5953eaf0f3f3"
   },
   {
    "id": "eear-2-2026",
@@ -2364,7 +2364,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "100bfd09ad1b"
+   "versao": "60ee7937bb3f"
   },
   {
    "id": "eear-1-2027",
@@ -2375,7 +2375,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "f7610370f30c"
+   "versao": "8f8f1654831a"
   },
   {
    "id": "amcevale-agente-fiscal-ambiental-2024",
@@ -2386,7 +2386,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "e2063bc9a9b6"
+   "versao": "c69ce3853a9c"
   },
   {
    "id": "amcevale-almoxarife-2024",
@@ -2397,7 +2397,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "f20a8f27a9f3"
+   "versao": "4ae4c922ed3f"
   },
   {
    "id": "amcevale-assistente-de-servicos-operacionais-2024",
@@ -2408,7 +2408,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "36f9471d8ffa"
+   "versao": "251ae5d72922"
   },
   {
    "id": "amcevale-auxiliar-de-recursos-humanos-2024",
@@ -2419,7 +2419,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "a67ad903e8d1"
+   "versao": "1b821fe4eca3"
   },
   {
    "id": "amcevale-fiscal-de-obras-2024",
@@ -2430,7 +2430,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "862333f7dc79"
+   "versao": "910a136a1a7c"
   },
   {
    "id": "amcevale-motorista-categoria-d-2024",
@@ -2441,7 +2441,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "692c8dc11984"
+   "versao": "7b72daa4ce20"
   },
   {
    "id": "amcevale-orientador-social-2024",
@@ -2452,7 +2452,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "2faf7aca0e1e"
+   "versao": "93d0a81e8f13"
   },
   {
    "id": "amcevale-recepcionista-2024",
@@ -2463,7 +2463,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "15e801f45711"
+   "versao": "2b3240cc8c9f"
   },
   {
    "id": "amcevale-secretario-escolar-2024",
@@ -2474,7 +2474,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "f9fedba3a5c6"
+   "versao": "e618371128aa"
   },
   {
    "id": "amcevale-tecnico-agricola-2024",
@@ -2485,7 +2485,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "84d9bc4e3930"
+   "versao": "31a83156dddf"
   },
   {
    "id": "amcevale-tecnico-de-nivel-medio-socioassistencial-2024",
@@ -2496,7 +2496,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "752eb03f96fd"
+   "versao": "86793f73cd4c"
   },
   {
    "id": "amcevale-tecnico-em-cadastro-imobiliario-2024",
@@ -2507,7 +2507,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "ca7c5f77badd"
+   "versao": "69e4a520118a"
   },
   {
    "id": "amcevale-tecnico-em-edificacoes-2024",
@@ -2518,7 +2518,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "48a1734ed614"
+   "versao": "8b4631180d6f"
   },
   {
    "id": "cotil-2023",
@@ -2529,7 +2529,7 @@
    "banca": "COTIL/Unicamp",
    "modalidade": "Vestibulinho",
    "questoes": 40,
-   "versao": "09cecf42a120"
+   "versao": "00c1a7aeeef8"
   },
   {
    "id": "cotil-2024",
@@ -2540,7 +2540,7 @@
    "banca": "COTIL/Unicamp",
    "modalidade": "Vestibulinho",
    "questoes": 48,
-   "versao": "4baf9e69b20b"
+   "versao": "7d5d480b96fc"
   },
   {
    "id": "cotil-2025",
@@ -2551,7 +2551,7 @@
    "banca": "COTIL/Unicamp",
    "modalidade": "Vestibulinho",
    "questoes": 48,
-   "versao": "0656904c363b"
+   "versao": "a5f8c5717844"
   },
   {
    "id": "cotil-2026",
@@ -2562,7 +2562,7 @@
    "banca": "COTIL/Unicamp",
    "modalidade": "Vestibulinho",
    "questoes": 48,
-   "versao": "fb1bef170ed3"
+   "versao": "ddb7249eb3fe"
   },
   {
    "id": "cotil-2027",
@@ -2573,7 +2573,7 @@
    "banca": "COTIL/Unicamp",
    "modalidade": "Vestibulinho",
    "questoes": 48,
-   "versao": "874296e04b9d"
+   "versao": "d6b72ceca63a"
   },
   {
    "id": "guarabira-fiscal-de-urbanismo-e-meio-ambiente-2026",
@@ -2584,7 +2584,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "a2b6a1d856f2"
+   "versao": "6d2720c92da2"
   },
   {
    "id": "guarabira-tecnico-em-agropecuaria-2026",
@@ -2595,7 +2595,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "f1f94181a3d1"
+   "versao": "51125b58b877"
   },
   {
    "id": "guarabira-tecnico-em-edificacoes-2026",
@@ -2606,7 +2606,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "259dccb46fd3"
+   "versao": "0c1cf50b5afb"
   },
   {
    "id": "itabaiana-tecnico-em-suporte-de-ti-2026",
@@ -2617,7 +2617,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "c93484d0e4e2"
+   "versao": "8257c7e0fc2a"
   },
   {
    "id": "maxaranguape-guarda-municipal-2026",
@@ -2628,7 +2628,7 @@
    "banca": "IDIB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 50,
-   "versao": "c6ae38126b60"
+   "versao": "b34a9500064a"
   },
   {
    "id": "nova-palmeira-auxiliar-de-consultorio-dentario-2025",
@@ -2639,7 +2639,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "7eb097bf678f"
+   "versao": "5eb380823255"
   },
   {
    "id": "pombal-agente-administrativo-2025",
@@ -2650,7 +2650,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "069139db3153"
+   "versao": "4898322f4196"
   },
   {
    "id": "sao-bentinho-auxiliar-de-servicos-gerais-2025",
@@ -2661,7 +2661,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "bdc57df7c726"
+   "versao": "9e4159053b60"
   },
   {
    "id": "upe-aplicacao-2026",
@@ -2672,7 +2672,7 @@
    "banca": "UPE",
    "modalidade": "Vestibulinho",
    "questoes": 40,
-   "versao": "81ec959c7ebf"
+   "versao": "6e0c140215d3"
   },
   {
    "id": "afa-2018",
@@ -2683,7 +2683,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 64,
-   "versao": "c1542087b1e1"
+   "versao": "a434e215781d"
   },
   {
    "id": "afa-2019",
@@ -2694,7 +2694,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 64,
-   "versao": "0549f37585b3"
+   "versao": "cbb87f625571"
   },
   {
    "id": "areia-agente-comunitario-de-saude-2026",
@@ -2705,7 +2705,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "97258dc48ee0"
+   "versao": "a3e6bf9c82dc"
   },
   {
    "id": "areia-agente-de-combate-as-endemias-2026",
@@ -2716,7 +2716,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "a2f353ebb969"
+   "versao": "cf15147d6f30"
   },
   {
    "id": "areia-agente-de-transito-2026",
@@ -2727,7 +2727,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "6b69320335e4"
+   "versao": "8e4216df5b18"
   },
   {
    "id": "areia-auxiliar-administrativo-2026",
@@ -2738,7 +2738,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "5e38bd69d3bf"
+   "versao": "ed5031c387ee"
   },
   {
    "id": "areia-eletricista-2026",
@@ -2749,7 +2749,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "2c9c5c2acc22"
+   "versao": "535f01db907b"
   },
   {
    "id": "areia-ensino-fundamental-incompleto-2026",
@@ -2760,7 +2760,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "10b7d708b349"
+   "versao": "e1fccc283c93"
   },
   {
    "id": "areia-tecnico-de-enfermagem-2026",
@@ -2771,7 +2771,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "287a5e90387d"
+   "versao": "9fb8a0d56bae"
   },
   {
    "id": "colegio-naval-2019",
@@ -2782,7 +2782,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 90,
-   "versao": "432dc11ddc0c"
+   "versao": "6bd669c3ebbf"
   },
   {
    "id": "cuite-de-mamanguape-agente-comunitario-de-saude-2026",
@@ -2793,7 +2793,7 @@
    "banca": "EducaPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "f5151046d00e"
+   "versao": "675321ca8b77"
   },
   {
    "id": "cuite-de-mamanguape-agente-de-combate-as-endemias-2026",
@@ -2804,7 +2804,7 @@
    "banca": "EducaPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "aa5a37f2f51e"
+   "versao": "6ba04d1818a5"
   },
   {
    "id": "cuite-de-mamanguape-auxiliar-saude-bucal-2026",
@@ -2815,7 +2815,7 @@
    "banca": "EducaPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "8eef2319b660"
+   "versao": "c07ecc398017"
   },
   {
    "id": "cuite-de-mamanguape-tecnico-em-enfermagem-ubs-2026",
@@ -2826,7 +2826,7 @@
    "banca": "EducaPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "226dbed3f585"
+   "versao": "0179f35355a7"
   },
   {
    "id": "eear-2-2018",
@@ -2837,7 +2837,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "4f7fa94a7946"
+   "versao": "bb0f250e6d32"
   },
   {
    "id": "eear-2-2019",
@@ -2848,7 +2848,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "8652f055b638"
+   "versao": "ff0219828c2b"
   },
   {
    "id": "epcar-2018",
@@ -2859,7 +2859,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio",
    "questoes": 48,
-   "versao": "6172d129f43e"
+   "versao": "94d1d5a09e04"
   },
   {
    "id": "epcar-2019",
@@ -2870,7 +2870,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio",
    "questoes": 48,
-   "versao": "8bc73b224db7"
+   "versao": "a65ba72b0e93"
   },
   {
    "id": "ifrn-subsequente-2015-2",
@@ -2881,7 +2881,7 @@
    "banca": "FUNCERN",
    "modalidade": "Subsequente — desafio",
    "questoes": 40,
-   "versao": "7c1f42b4311f"
+   "versao": "7d601e565fd0"
   },
   {
    "id": "ifrn-subsequente-2017-2",
@@ -2892,7 +2892,7 @@
    "banca": "FUNCERN",
    "modalidade": "Subsequente — desafio",
    "questoes": 40,
-   "versao": "262869d0c2cf"
+   "versao": "e4b5177ead46"
   },
   {
    "id": "ifrn-subsequente-2018-1",
@@ -2903,7 +2903,7 @@
    "banca": "FUNCERN",
    "modalidade": "Subsequente — desafio",
    "questoes": 40,
-   "versao": "4badaea7c56e"
+   "versao": "1f8c4cdbc4c5"
   },
   {
    "id": "ifrn-subsequente-2018-2",
@@ -2914,7 +2914,7 @@
    "banca": "FUNCERN",
    "modalidade": "Subsequente — desafio",
    "questoes": 40,
-   "versao": "c2383762c774"
+   "versao": "406533843fd6"
   },
   {
    "id": "ifrn-subsequente-2023-1",
@@ -2925,7 +2925,7 @@
    "banca": "FUNCERN",
    "modalidade": "Subsequente — desafio",
    "questoes": 40,
-   "versao": "b47c9dc88c85"
+   "versao": "80faad4f2e63"
   },
   {
    "id": "ifrn-subsequente-2023-2",
@@ -2936,7 +2936,7 @@
    "banca": "FUNCERN",
    "modalidade": "Subsequente — desafio",
    "questoes": 40,
-   "versao": "3bba695502ee"
+   "versao": "b16908c6b48e"
   },
   {
    "id": "ifrn-subsequente-2024-1",
@@ -2947,7 +2947,7 @@
    "banca": "FUNCERN",
    "modalidade": "Subsequente — desafio",
    "questoes": 40,
-   "versao": "d405f9bd6825"
+   "versao": "2a7a641e63a9"
   },
   {
    "id": "nazarezinho-agente-administrativo-2025",
@@ -2958,7 +2958,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "865a11379f5c"
+   "versao": "95e62323165c"
   },
   {
    "id": "nazarezinho-agente-comunitario-de-saude-2025",
@@ -2969,7 +2969,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "d617c1592c17"
+   "versao": "60831120a2c2"
   },
   {
    "id": "nazarezinho-agente-de-combate-as-endemias-2025",
@@ -2980,7 +2980,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "fd71b978def8"
+   "versao": "556e3d377968"
   },
   {
    "id": "nazarezinho-atendente-2025",
@@ -2991,7 +2991,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "482abb903a9e"
+   "versao": "930babc162ca"
   },
   {
    "id": "nazarezinho-ensino-fundamental-incompleto-2025",
@@ -3002,7 +3002,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "07aedac27049"
+   "versao": "15cacac97549"
   },
   {
    "id": "nazarezinho-monitor-de-creche-2025",
@@ -3013,7 +3013,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "0bc4586c1467"
+   "versao": "6a16da7bd571"
   },
   {
    "id": "nazarezinho-tecnico-em-enfermagem-2025",
@@ -3024,7 +3024,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "1e6e77fe50ce"
+   "versao": "60262e136e84"
   },
   {
    "id": "camara-caico-auxiliar-servicos-gerais-2024",
@@ -3035,7 +3035,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — câmara",
    "questoes": 30,
-   "versao": "05182b17243a"
+   "versao": "75a0ea9029d9"
   },
   {
    "id": "camara-caico-tecnico-legislativo-apoio-informatica-2024",
@@ -3046,7 +3046,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — câmara",
    "questoes": 30,
-   "versao": "ff4d1dce3c62"
+   "versao": "535e6e439484"
   },
   {
    "id": "camara-caico-tecnico-legislativo-area-legislativa-2024",
@@ -3057,7 +3057,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — câmara",
    "questoes": 30,
-   "versao": "60e2113f2f99"
+   "versao": "7552f372dfde"
   },
   {
    "id": "camara-currais-novos-agente-de-portaria-2024",
@@ -3068,7 +3068,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — câmara",
    "questoes": 30,
-   "versao": "f2a66b4868a6"
+   "versao": "d79d195976d2"
   },
   {
    "id": "camara-currais-novos-cinegrafista-legislativo-2024",
@@ -3079,7 +3079,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — câmara",
    "questoes": 30,
-   "versao": "72ab8d7554c0"
+   "versao": "6b6b3c07efe9"
   },
   {
    "id": "camara-currais-novos-operador-de-midia-2024",
@@ -3090,7 +3090,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — câmara",
    "questoes": 30,
-   "versao": "3ae9a8f897a2"
+   "versao": "edb2fe712435"
   },
   {
    "id": "camara-currais-novos-recepcionista-legislativo-2024",
@@ -3101,7 +3101,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — câmara",
    "questoes": 30,
-   "versao": "43bea098cf85"
+   "versao": "531f18333db5"
   },
   {
    "id": "camara-currais-novos-tecnico-legislativo-2024",
@@ -3112,7 +3112,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — câmara",
    "questoes": 30,
-   "versao": "93a50dfbdc5b"
+   "versao": "aa511a15e5fb"
   },
   {
    "id": "carnauba-dos-dantas-agente-comunitario-de-saude-2024",
@@ -3123,7 +3123,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "66b56afa6b57"
+   "versao": "d0e059e3bb88"
   },
   {
    "id": "carnauba-dos-dantas-agente-de-combate-as-endemias-2024",
@@ -3134,7 +3134,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "845acd1ec498"
+   "versao": "e2612d80caa2"
   },
   {
    "id": "carnauba-dos-dantas-assistente-administrativo-2024",
@@ -3145,7 +3145,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "a90d68a6995d"
+   "versao": "05b7a5458bfb"
   },
   {
    "id": "carnauba-dos-dantas-auxiliar-de-apoio-pedagogico-2024",
@@ -3156,7 +3156,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "74ad86729423"
+   "versao": "2c8537cb8b1c"
   },
   {
    "id": "carnauba-dos-dantas-cuidador-2024",
@@ -3167,7 +3167,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "b672dffe1da2"
+   "versao": "64eeec958617"
   },
   {
    "id": "carnauba-dos-dantas-ensino-fundamental-incompleto-2024",
@@ -3178,7 +3178,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "7ad5a3b27928"
+   "versao": "6a2868e5bca2"
   },
   {
    "id": "carnauba-dos-dantas-motorista-categoria-d-2024",
@@ -3189,7 +3189,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "bc2f53b2b9d8"
+   "versao": "c9fc6cca53f6"
   },
   {
    "id": "carnauba-dos-dantas-orientador-social-2024",
@@ -3200,7 +3200,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "77ba62e80e7f"
+   "versao": "1b9b1a1d51f1"
   },
   {
    "id": "carnauba-dos-dantas-tecnico-em-analises-clinicas-2024",
@@ -3211,7 +3211,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "4a04e4150602"
+   "versao": "ac5f3eb7f686"
   },
   {
    "id": "carnauba-dos-dantas-tecnico-em-edificacoes-2024",
@@ -3222,7 +3222,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "69d61e5429f4"
+   "versao": "a12c7fb2199a"
   },
   {
    "id": "carnauba-dos-dantas-tecnico-em-enfermagem-2024",
@@ -3233,7 +3233,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "8e8cbf3027c9"
+   "versao": "485b89b67915"
   },
   {
    "id": "carnauba-dos-dantas-tecnico-em-manutencao-de-computadores-2024",
@@ -3244,7 +3244,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "31ad1101b354"
+   "versao": "6a1aafdf434b"
   },
   {
    "id": "carnauba-dos-dantas-tradutor-interprete-libras-2024",
@@ -3255,7 +3255,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "5d8de522cf27"
+   "versao": "01eb1c6e18b1"
   },
   {
    "id": "colegio-naval-2018",
@@ -3266,7 +3266,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 90,
-   "versao": "94b479b3432d"
+   "versao": "b91f59a12ce5"
   },
   {
    "id": "eam-2018",
@@ -3277,7 +3277,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 50,
-   "versao": "d5e9112f7918"
+   "versao": "7f847f2a69d0"
   },
   {
    "id": "eam-2019",
@@ -3288,7 +3288,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 50,
-   "versao": "a0449c5d908c"
+   "versao": "04f45f4fccfe"
   },
   {
    "id": "eear-1-2018",
@@ -3299,7 +3299,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "1246e273bea3"
+   "versao": "101706313573"
   },
   {
    "id": "eear-1-2019",
@@ -3310,7 +3310,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "9f20bacfbc4f"
+   "versao": "14f26e88341b"
   },
   {
    "id": "efomm-2018",
@@ -3321,7 +3321,7 @@
    "banca": "CIAGA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 80,
-   "versao": "de49467d876d"
+   "versao": "2c5841dcac2f"
   },
   {
    "id": "efomm-2019",
@@ -3332,7 +3332,7 @@
    "banca": "CIAGA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 80,
-   "versao": "dc75c38a4909"
+   "versao": "dcab2db90fe2"
   },
   {
    "id": "esa-2019",
@@ -3343,7 +3343,7 @@
    "banca": "ESA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 40,
-   "versao": "9fdfcebb70bd"
+   "versao": "d110f5e3555d"
   },
   {
    "id": "espcex-2018",
@@ -3354,7 +3354,7 @@
    "banca": "Vunesp",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "ab83f847a116"
+   "versao": "d7114417ff33"
   },
   {
    "id": "espcex-2019",
@@ -3365,7 +3365,7 @@
    "banca": "Vunesp",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "681c8b48d06b"
+   "versao": "5a764641ed9b"
   },
   {
    "id": "ime-2018",
@@ -3376,7 +3376,7 @@
    "banca": "IME",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 40,
-   "versao": "13230d071513"
+   "versao": "068d1647d8c5"
   },
   {
    "id": "ime-2019",
@@ -3387,7 +3387,7 @@
    "banca": "IME",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 40,
-   "versao": "dc84cd531af7"
+   "versao": "346bcc22dd7b"
   },
   {
    "id": "ita-2018",
@@ -3398,7 +3398,7 @@
    "banca": "ITA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "9ee9889f81d1"
+   "versao": "ef1985ab255a"
   },
   {
    "id": "ita-2019",
@@ -3409,7 +3409,7 @@
    "banca": "ITA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 60,
-   "versao": "bd86b47f778e"
+   "versao": "77e55428496a"
   },
   {
    "id": "junco-do-serido-orientador-social-2023",
@@ -3420,7 +3420,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "0e13c5f3d56a"
+   "versao": "d6388c3e90a4"
   },
   {
    "id": "junco-do-serido-tecnico-de-enfermagem-2023",
@@ -3431,7 +3431,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "55665688e24c"
+   "versao": "76f935fee98a"
   },
   {
    "id": "pirpirituba-agente-administrativo-2026",
@@ -3442,7 +3442,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "babe77c1832d"
+   "versao": "6b351c869cf0"
   },
   {
    "id": "pirpirituba-agente-comunitario-de-saude-2026",
@@ -3453,7 +3453,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "a148dd441123"
+   "versao": "0cffad9656bd"
   },
   {
    "id": "pirpirituba-ensino-fundamental-completo-2026",
@@ -3464,7 +3464,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "3b4be89d4c75"
+   "versao": "5cbad67c8fcc"
   },
   {
    "id": "pirpirituba-tecnico-de-enfermagem-2026",
@@ -3475,7 +3475,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "5b8be7cf343d"
+   "versao": "22d1cc7d869e"
   },
   {
    "id": "afa-2017",
@@ -3486,7 +3486,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 64,
-   "versao": "8a6ae9fe0637"
+   "versao": "7087e89ff615"
   },
   {
    "id": "camara-natal-tecnico-em-administracao-2023",
@@ -3497,7 +3497,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — câmara",
    "questoes": 40,
-   "versao": "72f950c45422"
+   "versao": "9aebcd4c0993"
   },
   {
    "id": "camara-natal-tecnico-em-eletroeletronica-2023",
@@ -3508,7 +3508,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — câmara",
    "questoes": 40,
-   "versao": "28f93b86c5c1"
+   "versao": "7ce623fcb609"
   },
   {
    "id": "camara-natal-tecnico-em-eventos-2023",
@@ -3519,7 +3519,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — câmara",
    "questoes": 40,
-   "versao": "a178b0c254ab"
+   "versao": "f6ea6525c87d"
   },
   {
    "id": "camara-natal-tecnico-em-manutencao-e-suporte-em-informatica-2023",
@@ -3530,7 +3530,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — câmara",
    "questoes": 40,
-   "versao": "8c1b274be93c"
+   "versao": "ca7580260ed2"
   },
   {
    "id": "camara-natal-tecnico-em-rede-de-computadores-2023",
@@ -3541,7 +3541,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — câmara",
    "questoes": 40,
-   "versao": "b891bba2f86a"
+   "versao": "3296cceb9880"
   },
   {
    "id": "carnauba-dos-dantas-eletricista-2024",
@@ -3552,7 +3552,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "3e57867473a0"
+   "versao": "3661ba40d727"
   },
   {
    "id": "carnauba-dos-dantas-motorista-de-ambulancia-2024",
@@ -3563,7 +3563,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "5de8257fd1cc"
+   "versao": "2be9be7c17fe"
   },
   {
    "id": "carnauba-dos-dantas-operador-de-maquinas-pesadas-2024",
@@ -3574,7 +3574,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "861f9fe9a7f0"
+   "versao": "ffca9d39a2c0"
   },
   {
    "id": "condado-agente-comunitario-de-saude-zona-urbana-2026",
@@ -3585,7 +3585,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "ad4ec1bc0999"
+   "versao": "2448494b1faa"
   },
   {
    "id": "condado-eletricista-2026",
@@ -3596,7 +3596,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "ca757bb9ff4e"
+   "versao": "0a2ef8868060"
   },
   {
    "id": "condado-ensino-fundamental-incompleto-2026",
@@ -3607,7 +3607,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "e3a8b70f7440"
+   "versao": "343d58cc95a7"
   },
   {
    "id": "condado-tecnico-em-radiologia-2026",
@@ -3618,7 +3618,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "9420a16193c2"
+   "versao": "a2486939c018"
   },
   {
    "id": "dona-ines-agente-administrativo-2023",
@@ -3629,7 +3629,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "078a035fda0d"
+   "versao": "a229875353c6"
   },
   {
    "id": "dona-ines-agente-comunitario-de-saude-2023",
@@ -3640,7 +3640,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "981ce4df9e73"
+   "versao": "2072f3b293d4"
   },
   {
    "id": "dona-ines-agente-da-guarda-municipal-2023",
@@ -3651,7 +3651,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "77650f1138be"
+   "versao": "0c874e7b031a"
   },
   {
    "id": "dona-ines-agente-de-combate-as-endemias-2023",
@@ -3662,7 +3662,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "1c820ea50c98"
+   "versao": "e498f158a23e"
   },
   {
    "id": "dona-ines-atendente-de-consultorio-dentario-2023",
@@ -3673,7 +3673,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "7ff11072dd2d"
+   "versao": "54e101382240"
   },
   {
    "id": "dona-ines-ensino-fundamental-completo-2023",
@@ -3684,7 +3684,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "5a588a155f46"
+   "versao": "9ee765597ba8"
   },
   {
    "id": "dona-ines-monitor-escolar-2023",
@@ -3695,7 +3695,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "71a2af87e610"
+   "versao": "634b096d3642"
   },
   {
    "id": "dona-ines-motorista-de-servico-de-saude-2023",
@@ -3706,7 +3706,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "cbd13fe49930"
+   "versao": "e7d1ed943e27"
   },
   {
    "id": "dona-ines-motorista-de-transporte-escolar-2023",
@@ -3717,7 +3717,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "b9fc19f10310"
+   "versao": "2c31e5f00f70"
   },
   {
    "id": "dona-ines-operador-de-sistema-de-informatica-2023",
@@ -3728,7 +3728,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "eaa82900c722"
+   "versao": "f0bbfae62fbf"
   },
   {
    "id": "dona-ines-tecnico-de-enfermagem-2023",
@@ -3739,7 +3739,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "c0d939b27ea1"
+   "versao": "1fb2888253a3"
   },
   {
    "id": "duas-estradas-agente-comunitario-de-saude-2024",
@@ -3750,7 +3750,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "f61c86bd7b7b"
+   "versao": "71a594f02952"
   },
   {
    "id": "duas-estradas-auxiliar-de-servicos-gerais-2024",
@@ -3761,7 +3761,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "2a6d55e98de1"
+   "versao": "6b4e2ad29cef"
   },
   {
    "id": "duas-estradas-guarda-municipal-2024",
@@ -3772,7 +3772,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "64c9096f177b"
+   "versao": "2adedd8604e1"
   },
   {
    "id": "duas-estradas-profissional-de-apoio-escolar-2024",
@@ -3783,7 +3783,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "9f23a78d39c8"
+   "versao": "2e7704c2b93a"
   },
   {
    "id": "eear-1-2017",
@@ -3794,7 +3794,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "3def2e8538aa"
+   "versao": "3c415e203318"
   },
   {
    "id": "eear-2-2017-sgs",
@@ -3805,7 +3805,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "6c7b5d330be0"
+   "versao": "b210949a48e6"
   },
   {
    "id": "ita-2017",
@@ -3816,7 +3816,7 @@
    "banca": "ITA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "a71ebcb16872"
+   "versao": "444f9e7517cf"
   },
   {
    "id": "malta-agente-administrativo-2026",
@@ -3827,7 +3827,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "c2a9dd69d941"
+   "versao": "cafe0ae1e3f1"
   },
   {
    "id": "malta-operador-de-maquinas-pesadas-2026",
@@ -3838,7 +3838,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "d8e58c2bdd25"
+   "versao": "1892f5fab580"
   },
   {
    "id": "malta-orientador-social-2026",
@@ -3849,7 +3849,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "8e1d6c4f099c"
+   "versao": "7774378151f5"
   },
   {
    "id": "afonso-bezerra-guarda-civil-municipal-2023",
@@ -3860,7 +3860,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "be1aeccb351f"
+   "versao": "ac130c06b061"
   },
   {
    "id": "crea-rn-assistente-administrativo-2024",
@@ -3871,7 +3871,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — autarquia",
    "questoes": 40,
-   "versao": "0600e0c8a921"
+   "versao": "01025d2075e5"
   },
   {
    "id": "currais-novos-agente-municipal-de-transito-2024",
@@ -3882,7 +3882,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "76054373c4e2"
+   "versao": "f150c277fea4"
   },
   {
    "id": "eam-2015",
@@ -3893,7 +3893,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 50,
-   "versao": "b28a0b25450c"
+   "versao": "d7e737caf737"
   },
   {
    "id": "eam-2016",
@@ -3904,7 +3904,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 50,
-   "versao": "c9ea4afd185a"
+   "versao": "641e2b5539e3"
   },
   {
    "id": "eear-1-2016",
@@ -3915,7 +3915,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "af9747579211"
+   "versao": "25c1af303a04"
   },
   {
    "id": "eear-2-2014",
@@ -3926,7 +3926,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "d36418a06300"
+   "versao": "a3eb99892ba9"
   },
   {
    "id": "eear-2-2015",
@@ -3937,7 +3937,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "8ac73e338ae9"
+   "versao": "770dc0bd6672"
   },
   {
    "id": "eear-2-2016",
@@ -3948,7 +3948,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "b22b0692f6fe"
+   "versao": "c948553c9d9d"
   },
   {
    "id": "efomm-2015",
@@ -3959,7 +3959,7 @@
    "banca": "CIAGA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 80,
-   "versao": "d20b328c12f3"
+   "versao": "6b37e9caf84b"
   },
   {
    "id": "epcar-2014",
@@ -3970,7 +3970,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio",
    "questoes": 48,
-   "versao": "a9f146edf65f"
+   "versao": "3959800cb23b"
   },
   {
    "id": "epcar-2015",
@@ -3981,7 +3981,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio",
    "questoes": 48,
-   "versao": "8a582b217983"
+   "versao": "9c0b8ffc1002"
   },
   {
    "id": "epcar-2016",
@@ -3992,7 +3992,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio",
    "questoes": 48,
-   "versao": "692500fb345c"
+   "versao": "bf899e3286e2"
   },
   {
    "id": "guamare-agente-comunitario-de-saude-2024",
@@ -4003,7 +4003,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 50,
-   "versao": "950aaa37ddeb"
+   "versao": "d6aee11fc455"
   },
   {
    "id": "guamare-tecnico-em-saude-bucal-2024",
@@ -4014,7 +4014,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 50,
-   "versao": "8d99641488d4"
+   "versao": "75e6306ab648"
   },
   {
    "id": "ifmt-2026-1",
@@ -4025,7 +4025,7 @@
    "banca": "IFMT",
    "modalidade": "Técnico Integrado",
    "questoes": 50,
-   "versao": "e6a58c8d9fce"
+   "versao": "1bd3ce3e5c0a"
   },
   {
    "id": "ifrn-tae-tecnico-em-contabilidade-2023",
@@ -4036,7 +4036,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 40,
-   "versao": "6cfdd54de87a"
+   "versao": "8b23fc73dd89"
   },
   {
    "id": "ifsertaopb-cajazeiras-2027",
@@ -4047,7 +4047,7 @@
    "banca": "FUNCERN",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "29c1f07b12d9"
+   "versao": "e045c4abbf92"
   },
   {
    "id": "ita-2014",
@@ -4058,7 +4058,7 @@
    "banca": "ITA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "ac58485af6a7"
+   "versao": "36759e1d17f7"
   },
   {
    "id": "ita-2015",
@@ -4069,7 +4069,7 @@
    "banca": "ITA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "7b55329974f0"
+   "versao": "64874c6f2fb6"
   },
   {
    "id": "ita-2016",
@@ -4080,7 +4080,7 @@
    "banca": "ITA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "d7ca1de0e476"
+   "versao": "6d02d28ddb41"
   },
   {
    "id": "jardim-do-serido-agente-comunitario-de-saude-2023",
@@ -4091,7 +4091,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "00b6423dafcd"
+   "versao": "6a09b840712f"
   },
   {
    "id": "jardim-do-serido-ensino-fundamental-2023",
@@ -4102,7 +4102,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "0f3c9dfd8bb9"
+   "versao": "29da978f6954"
   },
   {
    "id": "pombal-agente-comunitario-de-saude-2025",
@@ -4113,7 +4113,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "356f706d736d"
+   "versao": "7e3dce8a93ed"
   },
   {
    "id": "pombal-agente-de-combate-as-endemias-2025",
@@ -4124,7 +4124,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "1148bb93925c"
+   "versao": "7ae149a76ab2"
   },
   {
    "id": "pombal-agente-de-transito-2025",
@@ -4135,7 +4135,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "7fab54749d00"
+   "versao": "cdab8b8fe70c"
   },
   {
    "id": "pombal-auxiliar-de-saude-bucal-2025",
@@ -4146,7 +4146,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "f6fd1e16fb21"
+   "versao": "450e50e56e2e"
   },
   {
    "id": "pombal-cuidador-zona-urbana-2025",
@@ -4157,7 +4157,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "54272957ddb1"
+   "versao": "7ea4b8dc60a6"
   },
   {
    "id": "pombal-educador-social-2025",
@@ -4168,7 +4168,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "98f8e6b93ed4"
+   "versao": "4659d87ce290"
   },
   {
    "id": "pombal-ensino-fundamental-completo-2025",
@@ -4179,7 +4179,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "bf35b746adfa"
+   "versao": "3c9cec4ec492"
   },
   {
    "id": "pombal-ensino-fundamental-incompleto-2025",
@@ -4190,7 +4190,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "a54f97b521f0"
+   "versao": "643fc8938ed7"
   },
   {
    "id": "pombal-entrevistador-social-2025",
@@ -4201,7 +4201,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "34702ccce148"
+   "versao": "a50ad7ddc462"
   },
   {
    "id": "pombal-fiscal-ambiental-2025",
@@ -4212,7 +4212,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "fe57b6759a53"
+   "versao": "a889b3b35eb8"
   },
   {
    "id": "pombal-fiscal-de-limpeza-urbana-2025",
@@ -4223,7 +4223,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "3fad23dab71d"
+   "versao": "a549e5f14a47"
   },
   {
    "id": "pombal-fiscal-sanitario-2025",
@@ -4234,7 +4234,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "0e52d7d76584"
+   "versao": "69229ec659e0"
   },
   {
    "id": "pombal-instrutor-de-musica-2025",
@@ -4245,7 +4245,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "4e033f300246"
+   "versao": "8ef9b7dbe9df"
   },
   {
    "id": "pombal-recepcionista-2025",
@@ -4256,7 +4256,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "acc1b85bf387"
+   "versao": "d2530ca7f09f"
   },
   {
    "id": "pombal-tecnico-em-enfermagem-2025",
@@ -4267,7 +4267,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "32058426fa7f"
+   "versao": "dacbec41bd18"
   },
   {
    "id": "pombal-tecnico-em-laboratorio-analises-clinicas-2025",
@@ -4278,7 +4278,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "724929898d42"
+   "versao": "934befc47c31"
   },
   {
    "id": "pombal-tecnico-em-radiologia-2025",
@@ -4289,7 +4289,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "433bb5ea9190"
+   "versao": "5c450082887c"
   },
   {
    "id": "potengi-bom-jesus-agente-administrativo-2023",
@@ -4300,7 +4300,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "49da4f5479f5"
+   "versao": "a294d57f38ef"
   },
   {
    "id": "potengi-bom-jesus-tecnico-em-informatica-2023",
@@ -4311,7 +4311,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "07241606d2fa"
+   "versao": "75d5394561ec"
   },
   {
    "id": "ifsuldeminas-2027-1",
@@ -4322,7 +4322,7 @@
    "banca": "IFSULDEMINAS",
    "modalidade": "Técnico Integrado",
    "questoes": 25,
-   "versao": "dee7efa3e749"
+   "versao": "620e465e5e9a"
   },
   {
    "id": "ifsc-2027-1",
@@ -4333,7 +4333,7 @@
    "banca": "DEING/IFSC",
    "modalidade": "Técnico Integrado",
    "questoes": 28,
-   "versao": "1afb74465b87"
+   "versao": "0ffdee2d82e9"
   },
   {
    "id": "ifrs-2027-1",
@@ -4344,7 +4344,7 @@
    "banca": "IFRS",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "c4fbd9392558"
+   "versao": "75d95daf2a6b"
   },
   {
    "id": "ifgoiano-hidrolandia-2026",
@@ -4355,7 +4355,7 @@
    "banca": "IF Goiano",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "202e5b466df7"
+   "versao": "cb3fad920124"
   },
   {
    "id": "ifgoiano-hidrolandia-2027",
@@ -4366,7 +4366,7 @@
    "banca": "IF Goiano",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "09a2556bba6e"
+   "versao": "ea3748fefb09"
   },
   {
    "id": "ifpe-2027-1",
@@ -4377,7 +4377,7 @@
    "banca": "FUNCERN",
    "modalidade": "Técnico Integrado",
    "questoes": 30,
-   "versao": "f8c92e5376f0"
+   "versao": "e765d36fe604"
   },
   {
    "id": "ifal-2027-1-1",
@@ -4388,7 +4388,7 @@
    "banca": "COPEVE/FUNDEPES",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "69840b3e2bf5"
+   "versao": "3cbe43a1e1d4"
   },
   {
    "id": "ifce-2027-1-fortaleza",
@@ -4399,7 +4399,7 @@
    "banca": "FAIFCE",
    "modalidade": "Técnico Integrado",
    "questoes": 45,
-   "versao": "53f11d64766d"
+   "versao": "f4d3cc4125e8"
   },
   {
    "id": "ifce-2027-1-caucaia",
@@ -4410,7 +4410,7 @@
    "banca": "FAIFCE",
    "modalidade": "Técnico Integrado",
    "questoes": 45,
-   "versao": "8c7122d30ca7"
+   "versao": "64c2e2129b22"
   },
   {
    "id": "ifce-2027-1-interior",
@@ -4421,7 +4421,7 @@
    "banca": "FAIFCE",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "866d604b399b"
+   "versao": "4cc21679995d"
   },
   {
    "id": "cefet-rj-2027",
@@ -4432,7 +4432,7 @@
    "banca": "Selecon",
    "modalidade": "Técnico Integrado",
    "questoes": 30,
-   "versao": "bb20bfd57705"
+   "versao": "b546d2499cf3"
   },
   {
    "id": "coluni-2027",
@@ -4443,7 +4443,7 @@
    "banca": "UFV",
    "modalidade": "Técnico Integrado",
    "questoes": 38,
-   "versao": "bd2f2ecb4a79"
+   "versao": "0c9115660afa"
   },
   {
    "id": "cotuca-2027",
@@ -4454,7 +4454,7 @@
    "banca": "Unicamp",
    "modalidade": "Técnico Integrado",
    "questoes": 36,
-   "versao": "e8ebaa1978bd"
+   "versao": "e12452ff2f8b"
   },
   {
    "id": "utfpr-2027",
@@ -4465,7 +4465,7 @@
    "banca": "UTFPR",
    "modalidade": "Técnico Integrado",
    "questoes": 26,
-   "versao": "a6eaa2441d76"
+   "versao": "037d006bed17"
   },
   {
    "id": "eam-2013",
@@ -4476,7 +4476,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 50,
-   "versao": "ec26f5b99b4e"
+   "versao": "6345c3096360"
   },
   {
    "id": "eear-1-2-2013",
@@ -4487,7 +4487,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "139c61182181"
+   "versao": "6e66aa71c946"
   },
   {
    "id": "guamare-agente-comunitario-de-endemias-2024",
@@ -4498,7 +4498,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 50,
-   "versao": "3a6b687aba5f"
+   "versao": "c4eb1eafad07"
   },
   {
    "id": "guamare-auxiliar-de-farmacia-2024",
@@ -4509,7 +4509,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 50,
-   "versao": "52d91c877a17"
+   "versao": "8e0e1537f008"
   },
   {
    "id": "guamare-auxiliar-de-laboratorio-de-analises-clinicas-2024",
@@ -4520,7 +4520,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 50,
-   "versao": "dc67caeaca11"
+   "versao": "ef8df15d0f45"
   },
   {
    "id": "guamare-fiscal-de-meio-ambiente-2024",
@@ -4531,7 +4531,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 50,
-   "versao": "07da37e5fffc"
+   "versao": "a58c8d22df38"
   },
   {
    "id": "guamare-fiscal-de-obras-2024",
@@ -4542,7 +4542,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 50,
-   "versao": "597267509419"
+   "versao": "a0b051296eb9"
   },
   {
    "id": "guamare-fiscal-de-vigilancia-sanitaria-2024",
@@ -4553,7 +4553,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 50,
-   "versao": "9305cf1a5a28"
+   "versao": "bff248b5fbe7"
   },
   {
    "id": "guamare-tecnico-de-enfermagem-saude-da-familia-2024",
@@ -4564,7 +4564,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 50,
-   "versao": "d3e47c057a69"
+   "versao": "896dfdc68ac3"
   },
   {
    "id": "guamare-tecnico-em-enfermagem-hospital-upa-2024",
@@ -4575,7 +4575,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 50,
-   "versao": "247fdaa70b09"
+   "versao": "846a600061b0"
   },
   {
    "id": "guamare-tecnico-em-laboratorio-de-analises-clinicas-2024",
@@ -4586,7 +4586,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 50,
-   "versao": "ee2868b0415e"
+   "versao": "09b072d19dd0"
   },
   {
    "id": "guamare-tecnico-em-radiologia-2024",
@@ -4597,7 +4597,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 50,
-   "versao": "df59761214e9"
+   "versao": "31e3496c146a"
   },
   {
    "id": "ifrn-tae-tecnico-em-enfermagem-2023",
@@ -4608,7 +4608,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 40,
-   "versao": "63e116bd9453"
+   "versao": "ab30148733d8"
   },
   {
    "id": "ifrn-tae-tecnico-laboratorio-ciencia-2023",
@@ -4619,7 +4619,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 40,
-   "versao": "073591757ae8"
+   "versao": "6ea26ec02d24"
   },
   {
    "id": "ifrn-tae-tecnico-laboratorio-edificacoes-2023",
@@ -4630,7 +4630,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 40,
-   "versao": "2c0f6ae91fdd"
+   "versao": "f65ac57f1f74"
   },
   {
    "id": "ifrn-tae-tecnico-laboratorio-eletroeletronica-2023",
@@ -4641,7 +4641,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 40,
-   "versao": "d86b58a12ac9"
+   "versao": "3f055fe47c4f"
   },
   {
    "id": "ifrn-tae-tecnico-laboratorio-multimidia-2023",
@@ -4652,7 +4652,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 40,
-   "versao": "59b455921160"
+   "versao": "b7f98ab460dd"
   },
   {
    "id": "ifrn-tae-tecnico-laboratorio-quimica-2023",
@@ -4663,7 +4663,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — técnico-administrativo",
    "questoes": 40,
-   "versao": "ef5d4bbc8306"
+   "versao": "d076cc0cb366"
   },
   {
    "id": "ita-2013",
@@ -4674,7 +4674,7 @@
    "banca": "ITA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "e06b1b4f060c"
+   "versao": "120c92d5730e"
   },
   {
    "id": "itabaiana-agente-comunitario-de-saude-2026",
@@ -4685,7 +4685,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "f8804147549b"
+   "versao": "2776f22ef4f4"
   },
   {
    "id": "itabaiana-agente-de-mobilidade-urbana-2026",
@@ -4696,7 +4696,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "5d10ebc8fd56"
+   "versao": "2d60b91ba0a3"
   },
   {
    "id": "itabaiana-agente-fiscal-de-tributos-2026",
@@ -4707,7 +4707,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "42b7ed9d22a2"
+   "versao": "7ebe8a0483ed"
   },
   {
    "id": "itabaiana-auxiliar-em-saude-bucal-2026",
@@ -4718,7 +4718,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "3634557d7095"
+   "versao": "1affa39e5085"
   },
   {
    "id": "itabaiana-condutor-socorrista-2026",
@@ -4729,7 +4729,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "57558f473d7a"
+   "versao": "8eeecf57f3da"
   },
   {
    "id": "itabaiana-tecnico-administrativo-2026",
@@ -4740,7 +4740,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "6dabb2fb6cbe"
+   "versao": "5811adf700ec"
   },
   {
    "id": "itabaiana-tecnico-de-enfermagem-2026",
@@ -4751,7 +4751,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "a27b4aa60033"
+   "versao": "6d6d229073ef"
   },
   {
    "id": "itabaiana-tecnico-de-laboratorio-de-analises-clinicas-2026",
@@ -4762,7 +4762,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "ad8b07cb053a"
+   "versao": "1e667c438b73"
   },
   {
    "id": "potengi-bom-jesus-tecnico-de-enfermagem-atencao-especializada-2023",
@@ -4773,7 +4773,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "f49dd3dd9e34"
+   "versao": "3c2219d161c6"
   },
   {
    "id": "potengi-fiscal-ambiental-2023",
@@ -4784,7 +4784,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "3c263892b108"
+   "versao": "e9e38d3f41dd"
   },
   {
    "id": "potengi-sao-tome-agente-comunitario-de-saude-2023",
@@ -4795,7 +4795,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "a65c33f504ad"
+   "versao": "133df1e8d108"
   },
   {
    "id": "potengi-sao-tome-agente-de-combate-as-endemias-2023",
@@ -4806,7 +4806,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "3553e19dbf9c"
+   "versao": "b184a4719039"
   },
   {
    "id": "potengi-sao-tome-auxiliar-de-servicos-diversos-2023",
@@ -4817,7 +4817,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "3f87db5d83f9"
+   "versao": "1b52ad905c48"
   },
   {
    "id": "potengi-sao-tome-fiscal-de-vigilancia-sanitaria-2023",
@@ -4828,7 +4828,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "672eba705767"
+   "versao": "41cdb8cabec8"
   },
   {
    "id": "potengi-sao-tome-recepcionista-2023",
@@ -4839,7 +4839,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "f80d25ffb77d"
+   "versao": "b5bb35777c9e"
   },
   {
    "id": "potengi-sao-tome-tecnico-agricola-2023",
@@ -4850,7 +4850,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "d6e7720414c5"
+   "versao": "772a73282331"
   },
   {
    "id": "potengi-sao-tome-tecnico-em-edificacoes-2023",
@@ -4861,7 +4861,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "2bd67600bd33"
+   "versao": "0a0b2fd97aa4"
   },
   {
    "id": "potengi-sao-tome-tecnico-legislativo-2023",
@@ -4872,7 +4872,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "4a39d4a9b062"
+   "versao": "241f46457c48"
   },
   {
    "id": "potengi-sao-tome-vigia-2023",
@@ -4883,7 +4883,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "dbdad89744bf"
+   "versao": "fc9bf6df58a3"
   },
   {
    "id": "potengi-tecnico-de-enfermagem-esf-2023",
@@ -4894,7 +4894,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "48d64042f2d5"
+   "versao": "4680d4e0699c"
   },
   {
    "id": "potengi-tecnico-em-saude-bucal-2023",
@@ -4905,7 +4905,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "dd42c3afe17d"
+   "versao": "1f110dd17fa6"
   },
   {
    "id": "sao-bentinho-agente-administrativo-2025",
@@ -4916,7 +4916,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "3b50b05390aa"
+   "versao": "2a6abcb48a49"
   },
   {
    "id": "sao-bentinho-agente-comunitario-de-saude-2025",
@@ -4927,7 +4927,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "5b7d9d0b2686"
+   "versao": "308c0b4ac696"
   },
   {
    "id": "sao-bentinho-auxiliar-de-consultorio-dentario-2025",
@@ -4938,7 +4938,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "fd89e2b19b59"
+   "versao": "e99a25fa4932"
   },
   {
    "id": "sao-bentinho-ensino-fundamental-completo-2025",
@@ -4949,7 +4949,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "3070c0e542d2"
+   "versao": "d86e68e37b76"
   },
   {
    "id": "sao-bentinho-tecnico-em-enfermagem-2025",
@@ -4960,7 +4960,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "a2ba9a4078f7"
+   "versao": "a8830531b3aa"
   },
   {
    "id": "araruna-agente-administrativo-2024",
@@ -4971,7 +4971,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "fd1b7ac7e678"
+   "versao": "5bff657dcf53"
   },
   {
    "id": "araruna-agente-social-2024",
@@ -4982,7 +4982,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "8a42d06baa8e"
+   "versao": "6de8626d5e97"
   },
   {
    "id": "araruna-auxiliar-de-consultorio-dentario-2024",
@@ -4993,7 +4993,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "4e7ca8f6d928"
+   "versao": "44976eaeac5d"
   },
   {
    "id": "araruna-auxiliar-de-laboratorio-2024",
@@ -5004,7 +5004,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "620f98530d94"
+   "versao": "eba89226fe47"
   },
   {
    "id": "araruna-fiscal-de-servicos-urbanos-e-meio-ambiente-2024",
@@ -5015,7 +5015,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "e10227e0a8c9"
+   "versao": "ea5d6422c80c"
   },
   {
    "id": "araruna-fiscal-de-tributos-2024",
@@ -5026,7 +5026,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "d8bc8fb431b9"
+   "versao": "61c325cfdc7d"
   },
   {
    "id": "araruna-recepcionista-2024",
@@ -5037,7 +5037,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "3674a24a0de8"
+   "versao": "f3f22f91fe3f"
   },
   {
    "id": "araruna-tecnico-de-enfermagem-2024",
@@ -5048,7 +5048,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "7418218c21da"
+   "versao": "444cd0254b87"
   },
   {
    "id": "araruna-tecnico-em-manutencao-e-suporte-de-informatica-2024",
@@ -5059,7 +5059,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "a972e6ff2bf8"
+   "versao": "03caf62796ff"
   },
   {
    "id": "cabaceiras-agente-comunitario-de-saude-2023",
@@ -5070,7 +5070,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "2bb8a4ed3b5f"
+   "versao": "9857b99a8ec3"
   },
   {
    "id": "cabaceiras-agente-fiscal-de-obras-e-posturas-2023",
@@ -5081,7 +5081,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "9443c8106c31"
+   "versao": "4bd8f3167a6a"
   },
   {
    "id": "cabaceiras-auxiliar-administrativo-do-magisterio-2023",
@@ -5092,7 +5092,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "bbcb1ced11ef"
+   "versao": "d988de2f3240"
   },
   {
    "id": "cabaceiras-auxiliar-de-administracao-2023",
@@ -5103,7 +5103,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "86e327aa9229"
+   "versao": "173d0f475274"
   },
   {
    "id": "cabaceiras-ensino-fundamental-incompleto-2023",
@@ -5114,7 +5114,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "33ef5500346d"
+   "versao": "9c60765d4916"
   },
   {
    "id": "cabaceiras-secretaria-escolar-de-creche-2023",
@@ -5125,7 +5125,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "d388ac648095"
+   "versao": "572bcc0c617b"
   },
   {
    "id": "cabaceiras-tecnico-em-arquivologia-2023",
@@ -5136,7 +5136,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "91aafdefc342"
+   "versao": "ff719243547c"
   },
   {
    "id": "camara-massaranduba-arquivista-2024",
@@ -5147,7 +5147,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — câmara",
    "questoes": 40,
-   "versao": "180dd9c3a30d"
+   "versao": "403c1cc17e35"
   },
   {
    "id": "camara-massaranduba-ensino-fundamental-completo-2024",
@@ -5158,7 +5158,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — câmara",
    "questoes": 40,
-   "versao": "8f125c27f1ab"
+   "versao": "8b5fd23905ad"
   },
   {
    "id": "camara-massaranduba-motorista-2024",
@@ -5169,7 +5169,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — câmara",
    "questoes": 40,
-   "versao": "83e7d0489989"
+   "versao": "4d72b0ccc030"
   },
   {
    "id": "colegio-naval-2016",
@@ -5180,7 +5180,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 70,
-   "versao": "970768780b91"
+   "versao": "eab10d0f7897"
   },
   {
    "id": "ifes-2027-1",
@@ -5191,7 +5191,7 @@
    "banca": "IFES",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "7dc365c998bd"
+   "versao": "b5ff850e0b51"
   },
   {
    "id": "iffar-2027",
@@ -5202,7 +5202,7 @@
    "banca": "IFFar",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "3bd004953ae5"
+   "versao": "608c824819d3"
   },
   {
    "id": "ifg-2025",
@@ -5213,7 +5213,7 @@
    "banca": "IFG",
    "modalidade": "Técnico Integrado",
    "questoes": 24,
-   "versao": "8819d3bf84cc"
+   "versao": "ef880a655d16"
   },
   {
    "id": "ifg-2026",
@@ -5224,7 +5224,7 @@
    "banca": "IFG",
    "modalidade": "Técnico Integrado",
    "questoes": 24,
-   "versao": "96e1ee129ac9"
+   "versao": "800089bead12"
   },
   {
    "id": "jardim-do-serido-guarda-sanitario-2023",
@@ -5235,7 +5235,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "af059b7ddcd7"
+   "versao": "8273c1b24515"
   },
   {
    "id": "matinhas-agente-administrativo-2024",
@@ -5246,7 +5246,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "a4a626da0f2d"
+   "versao": "582cb434dab7"
   },
   {
    "id": "matinhas-agente-comunitario-de-saude-2024",
@@ -5257,7 +5257,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "343fdc6233d2"
+   "versao": "49493f9a6559"
   },
   {
    "id": "matinhas-agente-de-vigilancia-ambiental-2024",
@@ -5268,7 +5268,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "478e8c93d693"
+   "versao": "54502239c727"
   },
   {
    "id": "matinhas-agente-de-vigilancia-sanitaria-2024",
@@ -5279,7 +5279,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "95464b70e193"
+   "versao": "295fa3a885a6"
   },
   {
    "id": "matinhas-auxiliar-de-saude-bucal-2024",
@@ -5290,7 +5290,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "2c91bd259f7e"
+   "versao": "f06775f6e464"
   },
   {
    "id": "matinhas-ensino-fundamental-completo-2024",
@@ -5301,7 +5301,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "11558851706c"
+   "versao": "27649d764e20"
   },
   {
    "id": "matinhas-mecanico-2024",
@@ -5312,7 +5312,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "db7f47bb3173"
+   "versao": "fc406a802b05"
   },
   {
    "id": "matinhas-motorista-d-2024",
@@ -5323,7 +5323,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "d25ae9043d54"
+   "versao": "774fad89b3f9"
   },
   {
    "id": "matinhas-tecnico-em-enfermagem-2024",
@@ -5334,7 +5334,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "becb31706499"
+   "versao": "370dddc5b322"
   },
   {
    "id": "maxaranguape-auxiliar-de-farmacia-2022",
@@ -5345,7 +5345,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "619eed620491"
+   "versao": "834bf6330b0b"
   },
   {
    "id": "maxaranguape-fiscal-de-tributos-2022",
@@ -5356,7 +5356,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "ded302607482"
+   "versao": "ab7ab2281710"
   },
   {
    "id": "maxaranguape-tecnico-tecnologias-informacao-comunicacao-2022",
@@ -5367,7 +5367,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 30,
-   "versao": "b0fa0e73d1f2"
+   "versao": "8b34488e2adc"
   },
   {
    "id": "parnamirim-guarda-municipal-2019",
@@ -5378,7 +5378,7 @@
    "banca": "FUNCERN",
    "modalidade": "Concurso — prefeitura",
    "questoes": 50,
-   "versao": "af609588ba09"
+   "versao": "e0cd8a93514e"
   },
   {
    "id": "picui-agente-administrativo-2023",
@@ -5389,7 +5389,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "b71080c87574"
+   "versao": "a55752f76a45"
   },
   {
    "id": "picui-agente-comunitario-de-saude-2023",
@@ -5400,7 +5400,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "68b46a130f46"
+   "versao": "5fa389df5258"
   },
   {
    "id": "picui-agente-de-endemias-2023",
@@ -5411,7 +5411,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "5610a46aa647"
+   "versao": "59bdb33b24ef"
   },
   {
    "id": "picui-auxiliar-de-consultorio-dentario-2023",
@@ -5422,7 +5422,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "6958d3d9c2e2"
+   "versao": "ea937d9c4ecc"
   },
   {
    "id": "picui-ensino-fundamental-completo-2023",
@@ -5433,7 +5433,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "e026dc66baf6"
+   "versao": "df9b4af7389a"
   },
   {
    "id": "picui-ensino-fundamental-incompleto-2023",
@@ -5444,7 +5444,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "372fdcfc3e60"
+   "versao": "4cf0aa3b04a6"
   },
   {
    "id": "picui-fiscal-de-servicos-urbanos-2023",
@@ -5455,7 +5455,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "0b1550364c16"
+   "versao": "7d924dacb7ef"
   },
   {
    "id": "picui-fiscal-de-tributos-2023",
@@ -5466,7 +5466,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "73857ce10f16"
+   "versao": "d4681dd785c8"
   },
   {
    "id": "picui-fiscal-de-vigilancia-sanitaria-2023",
@@ -5477,7 +5477,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "eadaa88eecd7"
+   "versao": "156841d23652"
   },
   {
    "id": "picui-inspetor-escolar-2023",
@@ -5488,7 +5488,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "5fc1e5be6e96"
+   "versao": "a98773c29b32"
   },
   {
    "id": "picui-interprete-para-deficientes-auditivos-2023",
@@ -5499,7 +5499,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "5d77ba1b78f4"
+   "versao": "27faf8e578fc"
   },
   {
    "id": "picui-orientador-social-2023",
@@ -5510,7 +5510,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "7d2d6e81ddc0"
+   "versao": "10e9edd8ea1a"
   },
   {
    "id": "picui-profissional-de-apoio-ao-estudante-com-deficiencia-2023",
@@ -5521,7 +5521,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "4d222f29f696"
+   "versao": "5124ea496921"
   },
   {
    "id": "picui-tecnico-de-enfermagem-2023",
@@ -5532,7 +5532,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "511c6386ab9c"
+   "versao": "bb66eaf0095a"
   },
   {
    "id": "picui-tecnico-de-laboratorio-2023",
@@ -5543,7 +5543,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "84871710265c"
+   "versao": "1aeb542182ce"
   },
   {
    "id": "sao-jose-de-piranhas-agente-administrativo-2024",
@@ -5554,7 +5554,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "741d0240447b"
+   "versao": "b591a0e4ecb1"
   },
   {
    "id": "sao-jose-de-piranhas-agente-comunitario-de-saude-2024",
@@ -5565,7 +5565,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "75ec1cbe161e"
+   "versao": "05d5c551ebfc"
   },
   {
    "id": "sao-jose-de-piranhas-agente-de-combate-as-endemias-2024",
@@ -5576,7 +5576,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "86abc9be9cb4"
+   "versao": "2402826d6372"
   },
   {
    "id": "sao-jose-de-piranhas-agente-municipal-de-transito-2024",
@@ -5587,7 +5587,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "930dd3f4f6ec"
+   "versao": "6f377578ef04"
   },
   {
    "id": "sao-jose-de-piranhas-artesao-2024",
@@ -5598,7 +5598,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "a2a38d772b9c"
+   "versao": "1c69d8cae753"
   },
   {
    "id": "sao-jose-de-piranhas-auxiliar-de-consultorio-dentario-2024",
@@ -5609,7 +5609,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "8c1052b0c3e0"
+   "versao": "f12a765d1e79"
   },
   {
    "id": "sao-jose-de-piranhas-condutor-de-ambulancia-2024",
@@ -5620,7 +5620,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "d240064a9fa8"
+   "versao": "0ce01c5099e6"
   },
   {
    "id": "sao-jose-de-piranhas-condutor-de-veiculo-escolar-d-2024",
@@ -5631,7 +5631,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "8a0f470c1c3c"
+   "versao": "5bcaa134a48a"
   },
   {
    "id": "sao-jose-de-piranhas-cuidador-da-nacap-2024",
@@ -5642,7 +5642,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "49f234cf19d4"
+   "versao": "64e116b310b9"
   },
   {
    "id": "sao-jose-de-piranhas-cuidador-de-creche-2024",
@@ -5653,7 +5653,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "1246a37ec9cf"
+   "versao": "09c581767b06"
   },
   {
    "id": "sao-jose-de-piranhas-digitador-2024",
@@ -5664,7 +5664,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "54b343d43a23"
+   "versao": "a507a6a238da"
   },
   {
    "id": "sao-jose-de-piranhas-ensino-fundamental-completo-2024",
@@ -5675,7 +5675,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "b9d88003300c"
+   "versao": "c738e00ce11a"
   },
   {
    "id": "sao-jose-de-piranhas-ensino-fundamental-incompleto-2024",
@@ -5686,7 +5686,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "460234aee0e7"
+   "versao": "fd3c04fa8e92"
   },
   {
    "id": "sao-jose-de-piranhas-fiscal-de-obras-2024",
@@ -5697,7 +5697,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "3356e7d0e07d"
+   "versao": "57afde00167e"
   },
   {
    "id": "sao-jose-de-piranhas-fiscal-de-vigilancia-sanitaria-2024",
@@ -5708,7 +5708,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "fae616fe0db6"
+   "versao": "1be8c3b10e6a"
   },
   {
    "id": "sao-jose-de-piranhas-mestre-de-obras-2024",
@@ -5719,7 +5719,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "c66065536b87"
+   "versao": "7b3357fbe5ac"
   },
   {
    "id": "sao-jose-de-piranhas-monitor-de-informatica-2024",
@@ -5730,7 +5730,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "50814f6eab05"
+   "versao": "9da7108c8607"
   },
   {
    "id": "sao-jose-de-piranhas-tecnico-em-enfermagem-2024",
@@ -5741,7 +5741,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "8558707a6032"
+   "versao": "ab8ee5d1d200"
   },
   {
    "id": "soledade-assistente-administrativo-2024",
@@ -5752,7 +5752,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "3d7abc3fa2c4"
+   "versao": "1c1f8652ceb4"
   },
   {
    "id": "soledade-auxiliar-em-saude-bucal-2024",
@@ -5763,7 +5763,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "d063cbc55c5a"
+   "versao": "285a0664a861"
   },
   {
    "id": "soledade-cuidador-2024",
@@ -5774,7 +5774,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "55764c68039b"
+   "versao": "bba8c4a05b9b"
   },
   {
    "id": "soledade-ensino-fundamental-incompleto-2024",
@@ -5785,7 +5785,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "ec7adc781a22"
+   "versao": "2164f4e5195e"
   },
   {
    "id": "soledade-guarda-civil-municipal-2024",
@@ -5796,7 +5796,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "2c08e66bc5d5"
+   "versao": "882299c76da6"
   },
   {
    "id": "soledade-tecnico-de-enfermagem-2024",
@@ -5807,7 +5807,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "5838b6bd3334"
+   "versao": "588de2560d59"
   },
   {
    "id": "soledade-tecnico-de-laboratorio-2024",
@@ -5818,7 +5818,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "597256a6f7f3"
+   "versao": "e14c679931ae"
   },
   {
    "id": "soledade-tecnico-em-radiologia-2024",
@@ -5829,7 +5829,7 @@
    "banca": "CPCON/UEPB",
    "modalidade": "Concurso — prefeitura",
    "questoes": 40,
-   "versao": "44b1339482eb"
+   "versao": "c1057920a949"
   }
  ]
 }
