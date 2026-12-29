@@ -20,6 +20,7 @@ import android.webkit.DownloadListener;
 import android.webkit.JavascriptInterface;
 import android.webkit.URLUtil;
 import android.webkit.ValueCallback;
+import android.webkit.PermissionRequest;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -48,11 +49,13 @@ public class MainActivity extends Activity {
     private static final String SITE_HOST = "madsonxp.github.io";
     private static final int FILE_CHOOSER_REQUEST = 1001;
     private static final int STORAGE_PERMISSION_REQUEST = 1002;
+    private static final int CAMERA_PERMISSION_REQUEST = 1003;
 
     private WebView webView;
     private LinearLayout errorLayout;
     private ValueCallback<Uri[]> filePathCallback;
     private boolean updating;
+    private PermissionRequest pendingCameraRequest;
 
     // Download de blob: aguardando permissão de armazenamento (Android <= 9).
     private String pendingFilename;
@@ -148,6 +151,24 @@ public class MainActivity extends Activity {
         });
 
         webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onPermissionRequest(PermissionRequest request) {
+                // Correção por QR: a página pede a câmera (getUserMedia).
+                boolean wantsVideo = false;
+                for (String r : request.getResources()) {
+                    if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(r)) wantsVideo = true;
+                }
+                if (!wantsVideo) { request.deny(); return; }
+                if (checkSelfPermission(Manifest.permission.CAMERA)
+                        == PackageManager.PERMISSION_GRANTED) {
+                    request.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE});
+                } else {
+                    pendingCameraRequest = request;
+                    requestPermissions(new String[]{Manifest.permission.CAMERA},
+                            CAMERA_PERMISSION_REQUEST);
+                }
+            }
+
             @Override
             public boolean onShowFileChooser(WebView view,
                                              ValueCallback<Uri[]> callback,
@@ -263,7 +284,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public int versaoApp() {
-            return 3;
+            return 4;
         }
 
         @JavascriptInterface
@@ -372,6 +393,17 @@ public class MainActivity extends Activity {
             }
             pendingFilename = null;
             pendingBytes = null;
+        }
+        if (requestCode == CAMERA_PERMISSION_REQUEST && pendingCameraRequest != null) {
+            if (grantResults.length > 0
+                    && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                pendingCameraRequest.grant(
+                        new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE});
+            } else {
+                pendingCameraRequest.deny();
+                toast("Sem permissão de câmera, use a foto da galeria.");
+            }
+            pendingCameraRequest = null;
         }
     }
 
