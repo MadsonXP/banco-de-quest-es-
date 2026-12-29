@@ -175,7 +175,7 @@
    "banca": "COPEVE/FUNDEPES",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "d0fe57eb4c4c"
+   "versao": "317ebcccb508"
   },
   {
    "id": "ifal-2026-1-1",
@@ -186,7 +186,7 @@
    "banca": "COPEVE/FUNDEPES",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "d0c30f380f25"
+   "versao": "49538e8420ab"
   },
   {
    "id": "ifal-2025-1-2",
@@ -219,7 +219,7 @@
    "banca": "Fundação CEFETMINAS",
    "modalidade": "Técnico Integrado",
    "questoes": 36,
-   "versao": "615c4510bc60"
+   "versao": "d5b65eb47d65"
   },
   {
    "id": "ifba-2025",
@@ -230,7 +230,7 @@
    "banca": "Fundação CEFETMINAS",
    "modalidade": "Técnico Integrado",
    "questoes": 36,
-   "versao": "b14733643ce0"
+   "versao": "709597c454ed"
   },
   {
    "id": "ifba-2024",
@@ -241,7 +241,7 @@
    "banca": "Fundação CEFETMINAS",
    "modalidade": "Técnico Integrado",
    "questoes": 36,
-   "versao": "4e3d9b2a746c"
+   "versao": "fc9d72e4d6e1"
   },
   {
    "id": "ifpe-2026-1",
@@ -252,7 +252,7 @@
    "banca": "FUNCERN",
    "modalidade": "Técnico Integrado",
    "questoes": 30,
-   "versao": "612512056ed8"
+   "versao": "e7a56270a0e6"
   },
   {
    "id": "ifpe-2025-2",
@@ -263,7 +263,7 @@
    "banca": "FUNCERN",
    "modalidade": "Técnico Integrado",
    "questoes": 30,
-   "versao": "ecedcd63db49"
+   "versao": "53176a911a04"
   },
   {
    "id": "ifpe-2025-1",
@@ -274,7 +274,7 @@
    "banca": "FUNCERN",
    "modalidade": "Técnico Integrado",
    "questoes": 30,
-   "versao": "0e8e706b33b0"
+   "versao": "3b5b120b7417"
   },
   {
    "id": "ifce-2026-1-horizonte",
@@ -758,7 +758,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 64,
-   "versao": "0f5e36b76511"
+   "versao": "433bb09751d7"
   },
   {
    "id": "afa-2025",
@@ -1946,7 +1946,7 @@
    "banca": "Fundação FAT",
    "modalidade": "Vestibulinho",
    "questoes": 50,
-   "versao": "4eea0f4ed5ee"
+   "versao": "69d6ad8e8ac6"
   },
   {
    "id": "ifrn-tae-assistente-aluno-2023",
@@ -2166,7 +2166,7 @@
    "banca": "ESA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 50,
-   "versao": "258228ca6a27"
+   "versao": "cb7df8c7aa5c"
   },
   {
    "id": "esa-2022",
@@ -2188,7 +2188,7 @@
    "banca": "Vunesp",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "58fe1edceec3"
+   "versao": "4b3ddfe4f3d0"
   },
   {
    "id": "espcex-2022",
@@ -2199,7 +2199,7 @@
    "banca": "Vunesp",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "8e32875c96e4"
+   "versao": "505e94316e7c"
   },
   {
    "id": "espcex-2023",
@@ -2210,7 +2210,7 @@
    "banca": "Vunesp",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "b14e4b646e60"
+   "versao": "f01b7e27f77a"
   },
   {
    "id": "efomm-2020",
@@ -2320,7 +2320,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "48305bc3d4dc"
+   "versao": "76710d880efc"
   },
   {
    "id": "eear-2-2024",
@@ -2331,7 +2331,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "b4a6fba3f648"
+   "versao": "7bd44c9410c3"
   },
   {
    "id": "eear-1-2025",
@@ -2342,7 +2342,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "a781b747638f"
+   "versao": "1b60fb4ae351"
   },
   {
    "id": "eear-1-2026",
@@ -2353,7 +2353,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "f9bda950daca"
+   "versao": "eed9158d3189"
   },
   {
    "id": "eear-2-2026",
@@ -2364,7 +2364,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "a43974ac88f3"
+   "versao": "7a27dad68d07"
   },
   {
    "id": "eear-1-2027",
@@ -2375,7 +2375,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "23153e6c8252"
+   "versao": "cc0a515d8fef"
   },
   {
    "id": "amcevale-agente-fiscal-ambiental-2024",
@@ -2672,7 +2672,7 @@
    "banca": "UPE",
    "modalidade": "Vestibulinho",
    "questoes": 40,
-   "versao": "58b4392b1125"
+   "versao": "5e8f45882481"
   },
   {
    "id": "afa-2018",
@@ -2782,7 +2782,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 90,
-   "versao": "ec50c32cab49"
+   "versao": "432dc11ddc0c"
   },
   {
    "id": "cuite-de-mamanguape-agente-comunitario-de-saude-2026",
@@ -2837,7 +2837,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "7ab3a41727e2"
+   "versao": "ace695bfee33"
   },
   {
    "id": "eear-2-2019",
@@ -2848,7 +2848,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "6f4523a4ac9b"
+   "versao": "8652f055b638"
   },
   {
    "id": "epcar-2018",
@@ -3266,7 +3266,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 90,
-   "versao": "92e053c055ed"
+   "versao": "cf303cfcb4d8"
   },
   {
    "id": "eam-2018",
@@ -3277,7 +3277,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 50,
-   "versao": "28721bdeb479"
+   "versao": "d5e9112f7918"
   },
   {
    "id": "eam-2019",
@@ -3288,7 +3288,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 50,
-   "versao": "ea9352dda6fc"
+   "versao": "fd5c5b78d7cc"
   },
   {
    "id": "eear-1-2018",
@@ -3299,7 +3299,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "6b43666ac883"
+   "versao": "1246e273bea3"
   },
   {
    "id": "eear-1-2019",
@@ -3310,7 +3310,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "4881f21f74cb"
+   "versao": "9f20bacfbc4f"
   },
   {
    "id": "efomm-2018",
@@ -3321,7 +3321,7 @@
    "banca": "CIAGA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 80,
-   "versao": "c5f0ee244109"
+   "versao": "d6ed29a2eec5"
   },
   {
    "id": "efomm-2019",
@@ -3332,7 +3332,7 @@
    "banca": "CIAGA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 80,
-   "versao": "5f543151b86f"
+   "versao": "e69506074790"
   },
   {
    "id": "esa-2019",
@@ -3354,7 +3354,7 @@
    "banca": "Vunesp",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "d12ed8383fd1"
+   "versao": "ab83f847a116"
   },
   {
    "id": "espcex-2019",
@@ -3365,7 +3365,7 @@
    "banca": "Vunesp",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "2ed4ccd50727"
+   "versao": "681c8b48d06b"
   },
   {
    "id": "ime-2018",
@@ -3376,7 +3376,7 @@
    "banca": "IME",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 40,
-   "versao": "53e1c99cf0c0"
+   "versao": "13230d071513"
   },
   {
    "id": "ime-2019",
@@ -3387,7 +3387,7 @@
    "banca": "IME",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 40,
-   "versao": "5163e92abdb7"
+   "versao": "dc84cd531af7"
   },
   {
    "id": "ita-2018",
@@ -3398,7 +3398,7 @@
    "banca": "ITA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "f93f3848a528"
+   "versao": "0f8179f6cf16"
   },
   {
    "id": "ita-2019",
@@ -3409,7 +3409,7 @@
    "banca": "ITA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 60,
-   "versao": "d7aa5a4e14db"
+   "versao": "bd86b47f778e"
   },
   {
    "id": "junco-do-serido-orientador-social-2023",
@@ -3486,7 +3486,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 64,
-   "versao": "a51f633452d2"
+   "versao": "8a6ae9fe0637"
   },
   {
    "id": "camara-natal-tecnico-em-administracao-2023",
@@ -3794,7 +3794,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "f93187ead922"
+   "versao": "3def2e8538aa"
   },
   {
    "id": "eear-2-2017-sgs",
@@ -3805,7 +3805,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "61b93f1d7efc"
+   "versao": "e62f016af77d"
   },
   {
    "id": "ita-2017",
@@ -3816,7 +3816,7 @@
    "banca": "ITA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "be51f66d8fae"
+   "versao": "a71ebcb16872"
   },
   {
    "id": "malta-agente-administrativo-2026",
@@ -3893,7 +3893,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 50,
-   "versao": "d21b06c69485"
+   "versao": "40b63caba0a8"
   },
   {
    "id": "eam-2016",
@@ -3904,7 +3904,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 50,
-   "versao": "eddf780b09af"
+   "versao": "a0f0caf58617"
   },
   {
    "id": "eear-1-2016",
@@ -3915,7 +3915,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "0a3b5273bbbe"
+   "versao": "d5b239c4db2b"
   },
   {
    "id": "eear-2-2014",
@@ -3926,7 +3926,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "2781e16018aa"
+   "versao": "935c07e84240"
   },
   {
    "id": "eear-2-2015",
@@ -3937,7 +3937,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "6ece252294b8"
+   "versao": "8ac73e338ae9"
   },
   {
    "id": "eear-2-2016",
@@ -3948,7 +3948,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 96,
-   "versao": "f2dfb838412f"
+   "versao": "b22b0692f6fe"
   },
   {
    "id": "efomm-2015",
@@ -3959,7 +3959,7 @@
    "banca": "CIAGA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 80,
-   "versao": "d63f5ceb2006"
+   "versao": "379391e61194"
   },
   {
    "id": "epcar-2014",
@@ -4025,7 +4025,7 @@
    "banca": "IFMT",
    "modalidade": "Técnico Integrado",
    "questoes": 50,
-   "versao": "a36eaccd7dbb"
+   "versao": "4599de4a893d"
   },
   {
    "id": "ifrn-tae-tecnico-em-contabilidade-2023",
@@ -4047,7 +4047,7 @@
    "banca": "FUNCERN",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "6ec9822f259d"
+   "versao": "29c1f07b12d9"
   },
   {
    "id": "ita-2014",
@@ -4058,7 +4058,7 @@
    "banca": "ITA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "6cec3b460958"
+   "versao": "183a03e240c2"
   },
   {
    "id": "ita-2015",
@@ -4069,7 +4069,7 @@
    "banca": "ITA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "53ab0866868b"
+   "versao": "91f4bae7c5cc"
   },
   {
    "id": "ita-2016",
@@ -4080,7 +4080,7 @@
    "banca": "ITA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "af028a7f685d"
+   "versao": "d7ca1de0e476"
   },
   {
    "id": "jardim-do-serido-agente-comunitario-de-saude-2023",
@@ -4333,7 +4333,7 @@
    "banca": "DEING/IFSC",
    "modalidade": "Técnico Integrado",
    "questoes": 28,
-   "versao": "56b31b75f9d4"
+   "versao": "1afb74465b87"
   },
   {
    "id": "ifrs-2027-1",
@@ -4355,7 +4355,7 @@
    "banca": "IF Goiano",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "ec0842153b4c"
+   "versao": "202e5b466df7"
   },
   {
    "id": "ifgoiano-hidrolandia-2027",
@@ -4366,7 +4366,7 @@
    "banca": "IF Goiano",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "e04b701aad6b"
+   "versao": "09a2556bba6e"
   },
   {
    "id": "ifpe-2027-1",
@@ -4377,7 +4377,7 @@
    "banca": "FUNCERN",
    "modalidade": "Técnico Integrado",
    "questoes": 30,
-   "versao": "434c5986a030"
+   "versao": "5a5a5436de11"
   },
   {
    "id": "ifal-2027-1-1",
@@ -4388,7 +4388,7 @@
    "banca": "COPEVE/FUNDEPES",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "999d2d68ab94"
+   "versao": "69840b3e2bf5"
   },
   {
    "id": "ifce-2027-1-fortaleza",
@@ -4432,7 +4432,7 @@
    "banca": "Selecon",
    "modalidade": "Técnico Integrado",
    "questoes": 30,
-   "versao": "0ab004117d73"
+   "versao": "bb20bfd57705"
   },
   {
    "id": "coluni-2027",
@@ -4443,7 +4443,7 @@
    "banca": "UFV",
    "modalidade": "Técnico Integrado",
    "questoes": 38,
-   "versao": "17ce7f071546"
+   "versao": "bd2f2ecb4a79"
   },
   {
    "id": "cotuca-2027",
@@ -4465,7 +4465,7 @@
    "banca": "UTFPR",
    "modalidade": "Técnico Integrado",
    "questoes": 26,
-   "versao": "4e855754c3d2"
+   "versao": "a6eaa2441d76"
   },
   {
    "id": "eam-2013",
@@ -4476,7 +4476,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 50,
-   "versao": "34fd55698a8b"
+   "versao": "44ff42bf5c10"
   },
   {
    "id": "eear-1-2-2013",
@@ -4487,7 +4487,7 @@
    "banca": "FAB",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "d0f495cda464"
+   "versao": "ab7fb49d63fa"
   },
   {
    "id": "guamare-agente-comunitario-de-endemias-2024",
@@ -4674,7 +4674,7 @@
    "banca": "ITA",
    "modalidade": "Militar — desafio (nível médio)",
    "questoes": 100,
-   "versao": "b58bdf2b105d"
+   "versao": "5ab06efa7e07"
   },
   {
    "id": "itabaiana-agente-comunitario-de-saude-2026",
@@ -5180,7 +5180,7 @@
    "banca": "SSPM",
    "modalidade": "Militar — desafio",
    "questoes": 70,
-   "versao": "61bc8e97424c"
+   "versao": "970768780b91"
   },
   {
    "id": "ifes-2027-1",
@@ -5191,7 +5191,7 @@
    "banca": "IFES",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "636259d0a6fa"
+   "versao": "7dc365c998bd"
   },
   {
    "id": "iffar-2027",
@@ -5202,7 +5202,7 @@
    "banca": "IFFar",
    "modalidade": "Técnico Integrado",
    "questoes": 40,
-   "versao": "bb41f455d35e"
+   "versao": "3bd004953ae5"
   },
   {
    "id": "ifg-2025",
@@ -5213,7 +5213,7 @@
    "banca": "IFG",
    "modalidade": "Técnico Integrado",
    "questoes": 24,
-   "versao": "36d14cc8e064"
+   "versao": "8819d3bf84cc"
   },
   {
    "id": "ifg-2026",
@@ -5224,7 +5224,7 @@
    "banca": "IFG",
    "modalidade": "Técnico Integrado",
    "questoes": 24,
-   "versao": "3198cb9cba08"
+   "versao": "96e1ee129ac9"
   },
   {
    "id": "jardim-do-serido-guarda-sanitario-2023",
