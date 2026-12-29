@@ -1116,6 +1116,46 @@
       .sheet-name { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 14px; font-size: .94rem; }
       .sheet-name .fill { flex: 1 1 220px; border-bottom: 1.5px solid #9db4aa; min-height: 1.35em; }
       .sheet-name .fill.date { flex: 0 1 150px; }
+      /* Capa clássica da prova: uma página só na impressão. */
+      .sheet-cover {
+        border: 2.5px solid #0d6b57; outline: 1px solid #9db4aa; outline-offset: 5px;
+        border-radius: 4px; padding: clamp(22px, 5vw, 48px);
+        min-height: clamp(540px, 128vw, 940px);
+        display: flex; flex-direction: column; margin: 6px 6px 34px;
+        background: #fff;
+      }
+      .sheet-cover-top { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; }
+      .sheet-cover .sheet-kicker { display: block; text-align: center; }
+      .sheet-cover h2 { text-align: center; margin: 14px 0 8px; font-size: clamp(1.55rem, 4.5vw, 2.35rem); line-height: 1.15; color: #10201a; }
+      .sheet-cover-meta { text-align: center; color: #4c5d55; margin: 0 auto; max-width: 34rem; }
+      .sheet-version-badge {
+        align-self: center; margin: 18px 0 4px; padding: 6px 16px; border: 1.5px solid #0d6b57;
+        border-radius: 999px; color: #084c3e; font-weight: 900; font-size: .86rem;
+        letter-spacing: .06em; text-transform: uppercase; font-family: Arial, Helvetica, sans-serif;
+        text-align: center;
+      }
+      .cover-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 30px; margin-top: 34px; }
+      .cover-field { display: flex; align-items: baseline; gap: 9px; min-width: 0; }
+      .cover-field.wide { grid-column: 1 / -1; }
+      .cover-field label { font-weight: 800; color: #10201a; white-space: nowrap; }
+      .cover-field .fill { flex: 1; border-bottom: 1.5px solid #7d8f86; min-height: 1.45em; min-width: 40px; }
+      .cover-field .fill.has-value { border-bottom-color: #c9d8d0; padding-left: 4px; }
+      @media (max-width: 560px) { .cover-fields { grid-template-columns: minmax(0, 1fr); gap: 18px; } .cover-field.wide { grid-column: auto; } }
+      .cover-instructions { margin-top: 34px; border: 1px solid #d5e2db; border-radius: 12px; background: #f4f8f6; padding: 16px 20px; }
+      .cover-instructions h3 { margin: 0 0 8px; font-size: 1rem; color: #084c3e; }
+      .cover-instructions ul { margin: 0; padding-left: 1.25rem; display: grid; gap: 5px; }
+      .cover-signature { margin-top: auto; padding-top: 54px; width: min(420px, 88%); align-self: center; text-align: center; }
+      .cover-signature .line { border-bottom: 1.5px solid #7d8f86; min-height: 1.6em; }
+      .cover-signature small { display: block; margin-top: 7px; color: #4c5d55; font-weight: 700; }
+      .sheet-teacher { margin-bottom: 34px; }
+      .sheet-teacher h3 { margin: 26px 0 10px; color: #10201a; }
+      .teacher-summary { display: grid; gap: 6px; margin: 16px 0 4px; color: #33463d; }
+      .key-grid.compact { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+      .key-grid.compact .key-cell { padding: 6px 2px; }
+      @media (max-width: 560px) { .key-grid.compact { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+      .sheet-mode-styles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+      @media (max-width: 720px) { .sheet-mode-styles { grid-template-columns: minmax(0, 1fr); } }
+      .check-letter.invalid { border-style: dashed; color: var(--muted); }
       .sheet-q { padding: 22px 0 20px; border-bottom: 1px solid #dde7e1; break-inside: avoid; }
       .sheet-q:last-of-type { border-bottom: 0; }
       .sheet-q-head { display: flex; gap: 11px; align-items: flex-start; }
@@ -1262,6 +1302,13 @@
         .app, .toast, .modal-backdrop, .pack-loading, .tabs, .topbar, .nav-backdrop { display: none !important; }
         #printRoot { display: block !important; }
         .sheet { box-shadow: none; border-radius: 0; padding: 0; font-size: 10.6pt; }
+        .sheet-cover { height: 266mm; min-height: 0; overflow: hidden; margin: 0 0 0 5px; padding: 30px 38px; break-after: page; page-break-after: always; }
+        .sheet-cover h2 { font-size: 20pt; }
+        .sheet-cover-meta { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .cover-fields { margin-top: 24px; gap: 17px 28px; }
+        .cover-instructions { margin-top: 22px; padding: 12px 18px; }
+        .cover-signature { padding-top: 30px; }
+        .sheet-teacher { break-after: page; page-break-after: always; margin-bottom: 0; }
         .sheet-q { break-inside: avoid; }
         /* Na impressão a imagem encolhe na proporção se for maior que
            a página — nunca corta. */
@@ -1611,6 +1658,10 @@
                   <div class="toggle-chips" id="listDiffChips" role="group" aria-labelledby="listDiffLabel"></div>
                 </div>
                 <div class="field-block">
+                  <span class="field-label" id="listAltLabel">Alternativas por questão</span>
+                  <div class="toggle-chips" id="listAltChips" role="group" aria-labelledby="listAltLabel"></div>
+                </div>
+                <div class="field-block">
                   <label class="field-label" for="listSubjectInput">Matéria <small>nenhuma marcada = todas</small></label>
                   <div class="combo" data-list-combo="subject">
                     <div class="combo-input-wrap">
@@ -1654,18 +1705,18 @@
                   <div class="print-styles" role="group" aria-labelledby="listStyleLabel">
                     <button class="print-style" type="button" data-print-style="simples" aria-pressed="true">
                       <strong>Simples</strong>
-                      <small>Como sempre: questões e gabarito separado no final. Sem QR e sem bolinhas.</small>
+                      <small>Capa simples na frente, questões e gabarito separado no final. Sem QR e sem bolinhas.</small>
                     </button>
                     <button class="print-style" type="button" data-print-style="professor" aria-pressed="false">
                       <strong>Professor</strong>
-                      <small>Prova limpa + folha de respostas separada, com QR e bolinhas. O aluno entrega só a folha.</small>
+                      <small>Folha do professor com o gabarito na frente do maço, capa detalhada em cada versão e folha de respostas com QR. O aluno entrega só a folha.</small>
                     </button>
                     <button class="print-style" type="button" data-print-style="aluno" aria-pressed="false">
                       <strong>Aluno</strong>
-                      <small>Simulado com a folhinha de respostas no final, com QR. Você mesmo corrige pela câmera.</small>
+                      <small>Capa simples + simulado com a folhinha de respostas no final, com QR. Você mesmo corrige pela câmera.</small>
                     </button>
                   </div>
-                  <p class="muted small" style="margin:8px 0 0">O QR vai <strong>só na folha de respostas</strong>, nunca na frente das questões. Nos estilos Professor e Aluno o gabarito não é impresso — ele fica guardado no app, que corrige pela câmera na aba <strong>Corrigir com QR</strong>.</p>
+                  <p class="muted small" style="margin:8px 0 0">O QR vai <strong>só na folha de respostas</strong>, nunca na frente das questões. No estilo <strong>Professor</strong>, o gabarito vai na folha da frente do maço — retire essa folha antes de entregar as provas. No <strong>Aluno</strong>, o gabarito não é impresso: a correção é pela câmera, na aba <strong>Corrigir com QR</strong>.</p>
                 </div>
                 <div class="field-block wide" id="listVersionsBlock" hidden>
                   <span class="field-label" id="listVersionsLabel">Versões embaralhadas</span>
@@ -1676,6 +1727,17 @@
                     </label>
                     <span class="muted small">versões da mesma prova, com questões e alternativas embaralhadas em cada uma</span>
                   </div>
+                  <span class="field-label" id="listSheetModeLabel" style="margin-top:16px">Folha de respostas</span>
+                  <div class="sheet-mode-styles" role="group" aria-labelledby="listSheetModeLabel">
+                    <button class="print-style" type="button" data-answer-sheet-mode="fiel" aria-pressed="true">
+                      <strong>Fiel às alternativas</strong>
+                      <small>Questão de 4 alternativas mostra A–D; a de 5 mostra A–E.</small>
+                    </button>
+                    <button class="print-style" type="button" data-answer-sheet-mode="padrao" aria-pressed="false">
+                      <strong>Padronizada A–E</strong>
+                      <small>Todas as linhas com A–E, mesmo nas questões de 4 alternativas. Marcar E numa delas conta como resposta inválida.</small>
+                    </button>
+                  </div>
                 </div>
                 <div class="field-block">
                   <span class="field-label">Na folha</span>
@@ -1684,8 +1746,8 @@
                       <button class="switch" id="listKeyToggle" type="button" aria-pressed="true" aria-label="Incluir gabarito no final"><span></span></button></div>
                     <div class="list-toggle"><span><strong>Gabarito comentado</strong><small>Junta a explicação de cada questão, quando houver.</small></span>
                       <button class="switch" id="listKeyCommentsToggle" type="button" aria-pressed="false" aria-label="Incluir comentários no gabarito"><span></span></button></div>
-                    <div class="list-toggle"><span><strong>Linha de nome e data</strong><small>Pra preencher à mão no topo da folha.</small></span>
-                      <button class="switch" id="listNameToggle" type="button" aria-pressed="true" aria-label="Incluir linha de nome e data"><span></span></button></div>
+                    <div class="list-toggle"><span><strong>Nome, turma e assinatura na capa</strong><small>Campos pra preencher à mão na capa da prova.</small></span>
+                      <button class="switch" id="listNameToggle" type="button" aria-pressed="true" aria-label="Incluir nome, turma e assinatura na capa"><span></span></button></div>
                     <div class="list-toggle"><span><strong>Linhas para rascunho</strong><small>Duas linhas embaixo de cada questão.</small></span>
                       <button class="switch" id="listScratchToggle" type="button" aria-pressed="false" aria-label="Incluir linhas para rascunho"><span></span></button></div>
                     <div class="list-toggle"><span><strong>Incluir anuladas</strong><small>Por padrão elas ficam fora da lista.</small></span>
@@ -1978,7 +2040,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           // progressHiddenSubjects: null = automático (barrinhas só das
           // matérias já feitas); lista = matérias que a pessoa escondeu
           // no seletor da Evolução ([] mostra todas).
-          settings: { autoBackup: true, intervalDays: 2, progressHiddenSubjects: null, dailyGoal: 10, printStyle: "simples", printVersions: 3 },
+          settings: { autoBackup: true, intervalDays: 2, progressHiddenSubjects: null, dailyGoal: 10, printStyle: "simples", printVersions: 3, answerSheetMode: "fiel", listAltCount: "all" },
           savedFilters: [],
           mainSave: null,
           snapshots: [],
@@ -2766,7 +2828,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         }
 
         var els = {};
-        ["themeToggle","themeToggleLabel","dailyGoal","dailyGoalText","dailyGoalTrack","dailyGoalBar","dailyGoalRing","dailyGoalStatus","dailyGoalStreak","goalWeek","dailyGoalEdit","dailyGoalEditor","dailyGoalCustom","dailyGoalSave","dailyGoalCancel","homeStatus","statQuestions","statAnswered","statAccuracy","statReview","filterPanel","filterForm","difficultyChips","modeChips","contentChips","qtyFilter","orderFilter","searchFilter","activeFilterChips","savedFilterChips","saveFilterBtn","saveFilterForm","saveFilterName","confirmSaveFilter","cancelSaveFilter","filterCount","filterSummary","clearFilters","startSession","sessionPanel","simTime","simSearch","simFilter","simResultCount","examList","simPanel","weekChart","chartDesc","chartPeriodSelect","chartSummary","chartDetail","subjectChart","subjectPickerSummary","subjectPickerList","subjectPickerAuto","subjectPickerAll","simHistory","journeySummary","reviewWrong","saveTab","saveTabBadge","autoBackupNotice","autoBackupNoticeText","autoBackupSaveNow","saveSlot","saveGame","loadSave","saveFileStatus","storageStatus","autoBackupToggle","autoBackupStatus","backupInterval","lastBackup","backupNow","backupFile","snapshotList","toast","confirmDialog","confirmTitle","confirmText","confirmYes","confirmNo","imageDialog","imageDialogImg","imageDialogCaption","imageDialogClose","simListPanel","updateApp","heroPackTitle","heroPackDesc","offlineNotice","appUpdateBanner","appUpdateTitle","appUpdateText","appUpdateDownload","appUpdateLater","packLoading","packLoadingTitle","packLoadingText","packLoadingBar","packLoadingCount","packLoadingRetry","goListFromFilter","listQtyChips","listQtyCustom","listDiffChips","listSubjectInput","listSubjectList","listSubjectChips","listTopicInput","listTopicList","listTopicChips","listModeChips","listOrder","listTitleInput","listKeyToggle","listKeyCommentsToggle","listNameToggle","listScratchToggle","listAnnulledToggle","listAvailability","generateList","listPreviewPanel","listPreviewMeta","printList","downloadList","shareList","regenList","listSheetHost","printRoot","menuBtn","navClose","navBackdrop","topbarPage","listVersionsBlock","listVersionsChips","listVersionsCustom","versionPreviewBar","scanCameraBtn","scanGalleryBtn","scanFileInput","scanVideoWrap","scanVideo","scanCameraActions","scanCaptureBtn","scanCameraCloseBtn","scanStatus","scanManualPick","scanProvaSelect","scanVersionSelect","scanManualUseBtn","scanManualMarkBtn","scanCheckPanel","scanCheckMeta","scanCheckGrid","scanConfirmBtn","scanCancelBtn","scanResultPanel","savedProvas"].forEach(function (id) {
+        ["themeToggle","themeToggleLabel","dailyGoal","dailyGoalText","dailyGoalTrack","dailyGoalBar","dailyGoalRing","dailyGoalStatus","dailyGoalStreak","goalWeek","dailyGoalEdit","dailyGoalEditor","dailyGoalCustom","dailyGoalSave","dailyGoalCancel","homeStatus","statQuestions","statAnswered","statAccuracy","statReview","filterPanel","filterForm","difficultyChips","modeChips","contentChips","qtyFilter","orderFilter","searchFilter","activeFilterChips","savedFilterChips","saveFilterBtn","saveFilterForm","saveFilterName","confirmSaveFilter","cancelSaveFilter","filterCount","filterSummary","clearFilters","startSession","sessionPanel","simTime","simSearch","simFilter","simResultCount","examList","simPanel","weekChart","chartDesc","chartPeriodSelect","chartSummary","chartDetail","subjectChart","subjectPickerSummary","subjectPickerList","subjectPickerAuto","subjectPickerAll","simHistory","journeySummary","reviewWrong","saveTab","saveTabBadge","autoBackupNotice","autoBackupNoticeText","autoBackupSaveNow","saveSlot","saveGame","loadSave","saveFileStatus","storageStatus","autoBackupToggle","autoBackupStatus","backupInterval","lastBackup","backupNow","backupFile","snapshotList","toast","confirmDialog","confirmTitle","confirmText","confirmYes","confirmNo","imageDialog","imageDialogImg","imageDialogCaption","imageDialogClose","simListPanel","updateApp","heroPackTitle","heroPackDesc","offlineNotice","appUpdateBanner","appUpdateTitle","appUpdateText","appUpdateDownload","appUpdateLater","packLoading","packLoadingTitle","packLoadingText","packLoadingBar","packLoadingCount","packLoadingRetry","goListFromFilter","listQtyChips","listQtyCustom","listDiffChips","listSubjectInput","listSubjectList","listSubjectChips","listTopicInput","listTopicList","listTopicChips","listModeChips","listAltChips","listOrder","listTitleInput","listKeyToggle","listKeyCommentsToggle","listNameToggle","listScratchToggle","listAnnulledToggle","listAvailability","generateList","listPreviewPanel","listPreviewMeta","printList","downloadList","shareList","regenList","listSheetHost","printRoot","menuBtn","navClose","navBackdrop","topbarPage","listVersionsBlock","listVersionsChips","listVersionsCustom","versionPreviewBar","scanCameraBtn","scanGalleryBtn","scanFileInput","scanVideoWrap","scanVideo","scanCameraActions","scanCaptureBtn","scanCameraCloseBtn","scanStatus","scanManualPick","scanProvaSelect","scanVersionSelect","scanManualUseBtn","scanManualMarkBtn","scanCheckPanel","scanCheckMeta","scanCheckGrid","scanConfirmBtn","scanCancelBtn","scanResultPanel","savedProvas"].forEach(function (id) {
           els[id] = document.getElementById(id);
         });
 
@@ -5302,7 +5364,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           qty: 15, difficulties: [], subjects: [], topicNodes: [], modes: [],
           order: "shuffle", includeKey: true, keyComments: false,
           nameLine: true, scratch: false, includeAnnulled: false, title: "",
-          style: "simples", versions: 3
+          style: "simples", versions: 3, altCount: "all", answerSheetMode: "fiel"
         };
         var openListCombo = null; // "subject" | "topic" | null
         var listComboActiveIndex = 0;
@@ -5323,8 +5385,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           filters.subjects = overrides.subjects || listOpts.subjects;
           filters.topicNodes = overrides.topicNodes || listOpts.topicNodes;
           filters.excludeAnnulled = !listOpts.includeAnnulled;
+          var altCount = overrides.altCount !== undefined ? overrides.altCount : listOpts.altCount;
           try {
-            return filteredQuestions();
+            var pool = filteredQuestions();
+            if (altCount === 4 || altCount === 5) {
+              pool = pool.filter(function (q) { return (q.options || []).length === altCount; });
+            }
+            return pool;
           } finally {
             filters.difficulties = saved.difficulties;
             filters.modes = saved.modes;
@@ -5339,6 +5406,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           listOpts.topicNodes.forEach(function (node) {
             parts.push(topicNodeLabel(node));
           });
+          if (listOpts.altCount === 4 || listOpts.altCount === 5) {
+            parts.push("só questões de " + listOpts.altCount + " alternativas");
+          }
           parts.push(listOpts.difficulties.length
             ? listOpts.difficulties.map(function (k) { return difficultyMeta[k].label; }).join(" + ")
             : "todas as dificuldades");
@@ -5390,6 +5460,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             return chipHtml(key, difficultyMeta[key].label, diffCounts[key] || 0,
               listOpts.difficulties.indexOf(key) >= 0, diffBarsHtml(key), 'data-list-diff="1"');
           }).join("");
+          var altBase = listPool({ altCount: "all" });
+          var altCounts = { all: altBase.length, 4: 0, 5: 0 };
+          altBase.forEach(function (q) {
+            var n = (q.options || []).length;
+            if (n === 4 || n === 5) altCounts[n]++;
+          });
+          if (els.listAltChips) {
+            els.listAltChips.innerHTML = [
+              ["all", "Todas"], [4, "Só 4 (A–D)"], [5, "Só 5 (A–E)"]
+            ].map(function (item) {
+              return chipHtml(item[0], item[1], altCounts[item[0]],
+                String(listOpts.altCount) === String(item[0]), "", 'data-list-alt="1"');
+            }).join("");
+          }
           renderListComboFields();
           var modeCounts = { new: 0, wrong: 0, correct: 0 };
           listPool({ modes: [] }).forEach(function (q) {
@@ -5410,15 +5494,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           var available = listPool().length;
           var enough = available >= listOpts.qty;
           els.listAvailability.className = "list-availability" + (enough ? "" : " warn");
+          var altNote = (listOpts.altCount === 4 || listOpts.altCount === 5)
+            ? " (contando só questões de " + listOpts.altCount + " alternativas)" : "";
           els.listAvailability.innerHTML = !state.questions.length
             ? "Carregando as questões…"
             : available === 0
-              ? "<strong>Nenhuma questão</strong> com essa combinação. Tire uma dificuldade/matéria ou limpe o filtro no Praticar."
+              ? "<strong>Nenhuma questão</strong> com essa combinação" + altNote + ". Tire uma dificuldade/matéria, mude as alternativas ou limpe o filtro no Praticar."
               : enough
-                ? "<strong>" + available + " questões</strong> combinam com esses critérios — a lista sai com <strong>" +
+                ? "<strong>" + available + " questões</strong> combinam com esses critérios" + altNote + " — a lista sai com <strong>" +
                   listOpts.qty + "</strong>, sem repetir questão comum entre provas."
                 : "Só <strong>" + available + (available === 1 ? " questão combina" : " questões combinam") +
-                  "</strong> com esses critérios, menos que as " + listOpts.qty +
+                  "</strong> com esses critérios" + altNote + ", menos que as " + listOpts.qty +
                   " pedidas. A lista sai com " + available + " — ou afrouxe um critério para completar.";
           els.generateList.disabled = !available;
           els.generateList.textContent = available
@@ -5719,6 +5805,138 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           });
           return blocks.join("");
         }
+
+        // Identificação enxuta da questão na folha: só banca/instituição
+        // e ano (ex.: "IFFar 2027 · questão 12") — sem caminho de
+        // assunto e sem a palavra "Fonte:".
+        function questionSourceBase(q) {
+          var name = String((q && (q.instituicao || q.banca)) || "").trim();
+          if (!name && q && q.institution) name = String(q.institution).split(/\s+—\s+/)[0].trim();
+          if (!name && q && q.pack) name = String(q.pack).split(/\s+—\s+/)[0].trim();
+          var year = packYearOf(q);
+          if (name && year && name.indexOf(year) < 0) name += " " + year;
+          return name;
+        }
+        function questionSourceLabel(q) {
+          var parts = [questionSourceBase(q)];
+          if (q && typeof q.number === "number") parts.push("questão " + q.number);
+          if (q && isAnnulled(q)) parts.push("anulada na prova original");
+          return parts.filter(Boolean).join(" · ");
+        }
+        function coverSubjectsText(list) {
+          var seen = {}, subjects = [];
+          list.questions.forEach(function (q) {
+            if (q.subject && !seen[q.subject]) { seen[q.subject] = true; subjects.push(q.subject); }
+          });
+          if (!subjects.length) return "";
+          return subjects.length <= 3 ? subjects.join(", ") : subjects.length + " matérias";
+        }
+        function coverFieldHtml(label, wide, value) {
+          return '<div class="cover-field' + (wide ? " wide" : "") + '"><label>' + esc(label) +
+            '</label><span class="fill' + (value ? " has-value" : "") + '">' +
+            (value ? esc(value) : "") + "</span></div>";
+        }
+        // Capa clássica de prova, na frente de todos os estilos.
+        // Professor = detalhada (escola/professor/disciplina/...);
+        // Simples/Aluno = simples (aluno(a), turma, data, assinatura).
+        function sheetCoverHtml(list, versionNumber) {
+          var prova = versionNumber ? list.prova : null;
+          var style = prova ? prova.style : (list.style || "simples");
+          var detailed = style === "professor";
+          var dateText = list.createdAt.toLocaleDateString("pt-BR",
+            { day: "2-digit", month: "long", year: "numeric" });
+          var kicker = detailed ? "BanQuest · Prova"
+            : style === "aluno" ? "BanQuest · Simulado" : "BanQuest · Lista de exercícios";
+          var badge = (versionNumber
+              ? "Versão " + versionNumber + " de " + prova.versions.length + " · " : "") +
+            list.questions.length + (list.questions.length === 1 ? " questão" : " questões");
+          var fields = "";
+          if (listOpts.nameLine) {
+            fields = '<div class="cover-fields">' + (detailed
+              ? coverFieldHtml("Escola:", true) +
+                coverFieldHtml("Professor(a):", false) +
+                coverFieldHtml("Disciplina:", false, coverSubjectsText(list)) +
+                coverFieldHtml("Aluno(a):", true) +
+                coverFieldHtml("Turma:", false) +
+                coverFieldHtml("Data:", false) +
+                coverFieldHtml("Nota:", false)
+              : coverFieldHtml("Aluno(a):", true) +
+                coverFieldHtml("Turma:", false) +
+                coverFieldHtml("Data:", false)) + "</div>";
+          }
+          var instructions = detailed
+            ? ["Confira se a versão desta prova é a mesma da sua folha de respostas.",
+               "Marque as respostas na folha com QR, pintando uma bolinha por questão, bem escura.",
+               prova && prova.answerSheetMode === "padrao"
+                 ? "A folha é padronizada A–E: em questão de 4 alternativas, não marque a letra E."
+                 : "Questões de 4 alternativas vão até D; as de 5, até E.",
+               "Não dobre nem amasse os cantos da folha de respostas.",
+               "Assine a capa e confira nome, turma e data antes de entregar."]
+            : style === "aluno"
+              ? ["Marque as respostas na folhinha com QR no final, pintando uma bolinha por questão, bem escura.",
+                 prova && prova.answerSheetMode === "padrao"
+                   ? "A folha é padronizada A–E: em questão de 4 alternativas, não marque a letra E."
+                   : "Questões de 4 alternativas vão até D; as de 5, até E.",
+                 "Não dobre nem amasse os cantos da folha de respostas."]
+              : ["Responda com calma, questão por questão.",
+                 "Confira nome, turma e data na capa antes de começar."];
+          return '<section class="sheet-cover" aria-label="Capa da prova">' +
+            '<span class="sheet-kicker">' + esc(kicker) + "</span>" +
+            "<h2>" + esc(list.title) + "</h2>" +
+            '<p class="sheet-cover-meta">' + esc(list.criteria) + " · gerada em " + esc(dateText) + "</p>" +
+            '<span class="sheet-version-badge">' + esc(badge) + "</span>" +
+            fields +
+            '<div class="cover-instructions"><h3>Instruções</h3><ul>' +
+            instructions.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("") +
+            "</ul></div>" +
+            (listOpts.nameLine
+              ? '<div class="cover-signature"><div class="line"></div>' +
+                "<small>Assinatura do(a) aluno(a)</small></div>"
+              : "") +
+            "</section>";
+        }
+        // Folha do professor: vai na frente do maço, antes das versões
+        // (retirar antes de entregar). Gabarito de todas as versões.
+        function teacherFrontHtml(list) {
+          var prova = list.prova;
+          if (!prova) return "";
+          var dateText = list.createdAt.toLocaleDateString("pt-BR",
+            { day: "2-digit", month: "long", year: "numeric" });
+          var subjectCounts = {}, sources = {}, sourceList = [];
+          list.questions.forEach(function (q) {
+            if (q.subject) subjectCounts[q.subject] = (subjectCounts[q.subject] || 0) + 1;
+            var base = questionSourceBase(q);
+            if (base && !sources[base]) { sources[base] = true; sourceList.push(base); }
+          });
+          var subjectsText = Object.keys(subjectCounts).map(function (subject) {
+            return subject + " (" + subjectCounts[subject] + ")";
+          }).join(" · ");
+          var versionsHtml = prova.versions.map(function (version, vi) {
+            var compact = list.questions.length > 30;
+            return "<h3>Versão " + (vi + 1) + " de " + prova.versions.length + "</h3>" +
+              '<div class="key-grid' + (compact ? " compact" : "") + '">' +
+              version.key.map(function (key, pos) {
+                var answer = key === -1 ? "Anulada" : letterOf(key);
+                return '<div class="key-cell"><span>' + (compact ? (pos + 1) : "Questão " + (pos + 1)) +
+                  "</span><b>" + esc(answer) + "</b></div>";
+              }).join("") + "</div>";
+          }).join("");
+          return '<section class="sheet sheet-teacher" aria-label="Folha do professor com gabarito">' +
+            '<header class="sheet-head"><span class="sheet-kicker">BanQuest · Folha do professor — retire antes de entregar</span>' +
+            "<h2>Gabarito — " + esc(list.title) + "</h2>" +
+            '<p class="sheet-meta">' + esc(list.criteria) + " · " + prova.versions.length +
+            (prova.versions.length === 1 ? " versão" : " versões") + " · gerada em " + esc(dateText) + "</p></header>" +
+            '<div class="teacher-summary">' +
+            (subjectsText ? "<div><strong>Matérias:</strong> " + esc(subjectsText) + "</div>" : "") +
+            (sourceList.length ? "<div><strong>Origem das questões:</strong> " + esc(sourceList.join(" · ")) + "</div>" : "") +
+            "<div><strong>Folha de respostas:</strong> " +
+            (prova.answerSheetMode === "padrao"
+              ? "padronizada A–E em todas as linhas (E em questão de 4 alternativas conta como inválida)."
+              : "fiel às alternativas (4 → A–D, 5 → A–E).") + "</div>" +
+            "<div>Questão anulada conta ponto para todo mundo. Para corrigir pela câmera, use <strong>Corrigir com QR</strong> no app e confira se a versão da folha é a mesma da prova do aluno.</div>" +
+            "</div>" + versionsHtml +
+            '<footer class="sheet-foot">Folha do professor — não entregar aos alunos.</footer></section>';
+        }
         // Folha de questões. Sem versão = estilo Simples, como sempre.
         // Com versão (Professor/Aluno): questões e alternativas na ordem
         // embaralhada daquela versão, sem gabarito impresso, e a folha
@@ -5737,19 +5955,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             [q.textId, q.alsoTextId].forEach(function (textId) {
               if (textId && firstPosByText[textId] == null) firstPosByText[textId] = pos;
             });
-            var meta = version
-              ? [q.subject, topicPathLabel(topicPathOf(q))].filter(Boolean).join(" · ")
-              : [q.subject, topicPathLabel(topicPathOf(q)), difficultyMeta[difficultyOf(q)].label]
-                  .filter(Boolean).join(" · ");
-            var source = [q.pack, typeof q.number === "number" ? "questão " + q.number : ""]
-              .filter(Boolean).join(" · ");
+            var meta = questionSourceLabel(q);
             var perm = version ? version.perms[pos] : null;
             var options = perm
               ? perm.map(function (origIndex) { return q.options[origIndex]; })
               : q.options;
             return '<article class="sheet-q">' +
               '<div class="sheet-q-head"><span class="sheet-q-num">' + (pos + 1) + "</span>" +
-              '<span class="sheet-q-meta">' + esc(meta) + (isAnnulled(q) ? " · anulada na prova original" : "") + "</span></div>" +
+              '<span class="sheet-q-meta">' + esc(meta) + "</span></div>" +
               baseHtml + excerptHtml(q) +
               '<p class="sheet-text">' + esc(q.text) + "</p>" +
               sheetImageHtml(q.image) +
@@ -5760,7 +5973,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                   esc(optionText(option)) + optImage + "</span></li>";
               }).join("") + "</ol>" +
               (listOpts.scratch ? '<div class="sheet-scratch" aria-hidden="true"><i></i><i></i></div>' : "") +
-              (source ? '<p class="sheet-source">Fonte: ' + esc(source) + "</p>" : "") +
               "</article>";
           }).join("");
           var keyHtml = "";
@@ -5780,20 +5992,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               }).join("") + "</div>" : "") +
               "</section>";
           }
-          var kicker = version
-            ? "BanQuest · Prova · Versão " + versionNumber + " de " + prova.versions.length
-            : "BanQuest · Lista de exercícios";
           var answerHtml = version ? answerSheetHtml(prova, versionNumber) : "";
-          return '<div class="sheet">' +
-            '<header class="sheet-head"><span class="sheet-kicker">' + esc(kicker) + "</span>" +
-            "<h2>" + esc(list.title) + "</h2>" +
-            '<p class="sheet-meta">' + esc(list.criteria) + " · gerada em " + esc(dateText) +
-            (version ? " · marque as respostas na folha com QR no final" : "") + "</p>" +
-            (listOpts.nameLine
-              ? '<div class="sheet-name"><span>Nome:</span><span class="fill"></span>' +
-                '<span>Data:</span><span class="fill date"></span></div>'
-              : "") +
-            "</header>" + questionsHtml + keyHtml +
+          return '<div class="sheet">' + sheetCoverHtml(list, versionNumber) +
+            questionsHtml + keyHtml +
             '<footer class="sheet-foot">Questões de provas reais, com gabarito oficial. Bons estudos!</footer></div>' +
             answerHtml;
         }
@@ -5801,7 +6002,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         function buildFullSheetHtml() {
           if (!currentList) return "";
           if (!currentList.prova) return buildSheetHtml(currentList);
-          return currentList.prova.versions.map(function (_, i) {
+          var front = currentList.prova.style === "professor"
+            ? teacherFrontHtml(currentList) : "";
+          return front + currentList.prova.versions.map(function (_, i) {
             return buildSheetHtml(currentList, i + 1);
           }).join("");
         }
@@ -5821,13 +6024,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             els.versionPreviewBar.innerHTML = "";
           }
           els.listSheetHost.innerHTML = prova
-            ? buildSheetHtml(currentList, previewVersionIndex + 1)
+            ? (prova.style === "professor" ? teacherFrontHtml(currentList) : "") +
+              buildSheetHtml(currentList, previewVersionIndex + 1)
             : buildSheetHtml(currentList);
           els.listPreviewPanel.hidden = false;
           els.listPreviewMeta.textContent = currentList.criteria + (prova
             ? " · " + prova.versions.length + (prova.versions.length === 1 ? " versão" : " versões") +
-              " embaralhada(s) · folha de respostas com QR no final de cada versão · prova guardada em Corrigir com QR"
-            : (listOpts.includeKey ? " · gabarito na última página" : " · sem gabarito"));
+              " embaralhada(s) · " + (prova.style === "professor"
+                ? "folha do professor com gabarito na frente do maço · capa detalhada em cada versão"
+                : "capa simples na frente de cada versão") +
+              " · folha de respostas " + (prova.answerSheetMode === "padrao" ? "padronizada A–E" : "fiel às alternativas") +
+              " com QR no final de cada versão · prova guardada em Corrigir com QR"
+            : " · capa simples na frente" + (listOpts.includeKey ? " · gabarito na última página" : " · sem gabarito"));
           syncPrintRoot();
         }
         function generateList(scrollToPreview) {
@@ -5872,7 +6080,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             }
             picked = valid;
             criteria = listCriteriaText(listOpts.qty, picked.length);
-            prova = createProva(picked, title, criteria, listOpts.style, listOpts.versions);
+            prova = createProva(picked, title, criteria, listOpts.style, listOpts.versions, listOpts.answerSheetMode);
           }
           currentList = {
             questions: picked, title: title,
@@ -5922,6 +6130,26 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           ".sheet-name{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:14px}",
           ".sheet-name .fill{flex:1 1 220px;border-bottom:1.5px solid #9db4aa;min-height:1.35em}",
           ".sheet-name .fill.date{flex:0 1 150px}",
+          ".sheet-cover{border:2.5px solid #0d6b57;outline:1px solid #9db4aa;outline-offset:5px;border-radius:4px;padding:48px;min-height:940px;display:flex;flex-direction:column;margin:6px 6px 34px;background:#fff;box-sizing:border-box}",
+          ".sheet-cover .sheet-kicker{display:block;text-align:center}",
+          ".sheet-cover h2{text-align:center;margin:14px 0 8px;font-size:2.1rem;line-height:1.15;color:#10201a}",
+          ".sheet-cover-meta{text-align:center;color:#4c5d55;margin:0 auto;max-width:34rem}",
+          ".sheet-version-badge{align-self:center;margin:18px 0 4px;padding:6px 16px;border:1.5px solid #0d6b57;border-radius:999px;color:#084c3e;font-weight:900;font-size:.86rem;letter-spacing:.06em;text-transform:uppercase;font-family:Arial,sans-serif;text-align:center}",
+          ".cover-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 30px;margin-top:34px}",
+          ".cover-field{display:flex;align-items:baseline;gap:9px;min-width:0}.cover-field.wide{grid-column:1/-1}",
+          ".cover-field label{font-weight:800;color:#10201a;white-space:nowrap}",
+          ".cover-field .fill{flex:1;border-bottom:1.5px solid #7d8f86;min-height:1.45em;min-width:40px}",
+          ".cover-field .fill.has-value{border-bottom-color:#c9d8d0;padding-left:4px}",
+          ".cover-instructions{margin-top:34px;border:1px solid #d5e2db;border-radius:12px;background:#f4f8f6;padding:16px 20px}",
+          ".cover-instructions h3{margin:0 0 8px;font-size:1rem;color:#084c3e}",
+          ".cover-instructions ul{margin:0;padding-left:1.25rem;display:grid;gap:5px}",
+          ".cover-signature{margin-top:auto;padding-top:54px;width:min(420px,88%);align-self:center;text-align:center}",
+          ".cover-signature .line{border-bottom:1.5px solid #7d8f86;min-height:1.6em}",
+          ".cover-signature small{display:block;margin-top:7px;color:#4c5d55;font-weight:700}",
+          ".sheet-teacher{margin-bottom:34px}.sheet-teacher h3{margin:26px 0 10px;color:#10201a}",
+          ".teacher-summary{display:grid;gap:6px;margin:16px 0 4px;color:#33463d}",
+          ".key-grid.compact{grid-template-columns:repeat(10,minmax(0,1fr))}.key-grid.compact .key-cell{padding:6px 2px}",
+          "@media(max-width:640px){.sheet{padding:24px 18px}.sheet-cover{padding:28px 20px;min-height:640px}.cover-fields{grid-template-columns:minmax(0,1fr)}.cover-field.wide{grid-column:auto}.key-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.key-grid.compact{grid-template-columns:repeat(5,minmax(0,1fr))}}",
           ".sheet-q{padding:22px 0 20px;border-bottom:1px solid #dde7e1;break-inside:avoid}",
           ".sheet-q-head{display:flex;gap:11px;align-items:flex-start}",
           ".sheet-q-num{flex:0 0 auto;width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#0d6b57;color:#fff;font-weight:900;font-family:Arial,sans-serif}",
@@ -5961,7 +6189,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           ".as-bubble{position:absolute;border:1.8px solid #222;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#777;transform:translate(-50%,-50%);background:#fff;line-height:1}",
           ".as-foot{position:absolute;left:0;right:0;bottom:2.2%;text-align:center;font-size:11px;color:#444;font-weight:700;margin:0}",
           "@page{size:A4;margin:13mm 12mm}",
-          "@media print{body{background:#fff}.sheet{box-shadow:none;margin:0;padding:0;max-width:none;font-size:10.6pt}.sheet-figure img,.sheet-options img{max-height:230mm}.answer-sheet{box-shadow:none;margin:0;width:100%;break-before:page;page-break-before:always}}"
+          "@media print{body{background:#fff}.sheet{box-shadow:none;margin:0;padding:0;max-width:none;font-size:10.6pt}.sheet-cover{height:266mm;min-height:0;overflow:hidden;margin:0 0 0 5px;padding:30px 38px;break-after:page;page-break-after:always}.sheet-cover h2{font-size:20pt}.sheet-cover-meta{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.cover-fields{margin-top:24px;gap:17px 28px}.cover-instructions{margin-top:22px;padding:12px 18px}.cover-signature{padding-top:30px}.sheet-teacher{break-after:page;page-break-after:always;margin-bottom:0}.sheet-figure img,.sheet-options img{max-height:230mm}.answer-sheet{box-shadow:none;margin:0;width:100%;break-before:page;page-break-before:always}}"
         ].join("\n");
         function listStandaloneHtml() {
           var host = document.createElement("div");
@@ -6421,25 +6649,190 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             }
           };
         }
-        function pdfVersionBlocks(list, images, versionNumber, isFirst) {
+
+        function pdfLinesEllipsis(text, font, width, maxLines) {
+          var lines = pdfWrap(text, font, width);
+          if (lines.length <= maxLines) return lines;
+          lines = lines.slice(0, maxLines);
+          var last = lines[maxLines - 1];
+          while (last.length > 1 && pdfMeasure(last + "…", font) > width) last = last.slice(0, -1);
+          lines[maxLines - 1] = last + "…";
+          return lines;
+        }
+        // Capa clássica em UMA página só: bloco de altura fixa da
+        // página inteira, com título/critérios truncados se preciso —
+        // nunca estoura para a página seguinte.
+        function pdfCoverBlock(list, versionNumber, isFirst) {
           var prova = versionNumber ? list.prova : null;
-          var version = prova ? prova.versions[versionNumber - 1] : null;
-          var ordered = version
-            ? version.order.map(function (qIndex) { return list.questions[qIndex]; })
-            : list.questions;
+          var style = prova ? prova.style : (list.style || "simples");
+          var detailed = style === "professor";
           var dateText = list.createdAt.toLocaleDateString("pt-BR",
             { day: "2-digit", month: "long", year: "numeric" });
+          var block = {
+            height: PDF_BOTTOM - PDF_TOP,
+            isCover: true,
+            draw: function (ctx, y) {
+              var H = PDF_BOTTOM - PDF_TOP;
+              var fx = PDF_MARGIN, fw = PDF_CONTENT_W;
+              ctx.strokeStyle = PDF_GREEN; ctx.lineWidth = 2.5;
+              ctx.strokeRect(fx, y + 1, fw, H - 2);
+              ctx.strokeStyle = "#9db4aa"; ctx.lineWidth = 0.8;
+              ctx.strokeRect(fx + 6, y + 7, fw - 12, H - 14);
+              var x0 = fx + 36, w = fw - 72, cx = PDF_PAGE_W / 2;
+              var cy = y + 52;
+              ctx.textAlign = "center"; ctx.fillStyle = PDF_GREEN;
+              ctx.font = "900 9px " + PDF_SANS;
+              ctx.fillText(detailed ? "BANQUEST · PROVA"
+                : style === "aluno" ? "BANQUEST · SIMULADO" : "BANQUEST · LISTA DE EXERCÍCIOS", cx, cy);
+              cy += 16;
+              ctx.fillStyle = "#10201a";
+              pdfLinesEllipsis(list.title, "700 23px " + PDF_SERIF, w, 2).forEach(function (line) {
+                cy += 29; ctx.font = "700 23px " + PDF_SERIF; ctx.fillText(line, cx, cy);
+              });
+              cy += 10;
+              ctx.fillStyle = PDF_MUTED;
+              pdfLinesEllipsis(list.criteria + " · gerada em " + dateText,
+                "10px " + PDF_SANS, w - 30, 2).forEach(function (line) {
+                cy += 14; ctx.font = "10px " + PDF_SANS; ctx.fillText(line, cx, cy);
+              });
+              var badge = (versionNumber
+                  ? "VERSÃO " + versionNumber + " DE " + prova.versions.length + " · " : "") +
+                list.questions.length + (list.questions.length === 1 ? " QUESTÃO" : " QUESTÕES");
+              ctx.font = "900 9.5px " + PDF_SANS;
+              var badgeW = pdfMeasure(badge, ctx.font) + 34;
+              cy += 18;
+              ctx.strokeStyle = PDF_GREEN; ctx.lineWidth = 1.4;
+              pdfRoundRect(ctx, cx - badgeW / 2, cy, badgeW, 26, 13); ctx.stroke();
+              ctx.fillStyle = PDF_GREEN_DARK; ctx.textAlign = "center";
+              ctx.fillText(badge, cx, cy + 17);
+              cy += 26;
+              function field(x, fy, fw2, label, value) {
+                ctx.textAlign = "left"; ctx.fillStyle = "#10201a";
+                ctx.font = "700 11.5px " + PDF_SERIF;
+                ctx.fillText(label, x, fy);
+                var lineX = x + pdfMeasure(label, ctx.font) + 8;
+                if (value) {
+                  ctx.font = "11.5px " + PDF_SERIF; ctx.fillStyle = PDF_INK;
+                  var shown = pdfLinesEllipsis(value, ctx.font, x + fw2 - lineX - 4, 1)[0] || "";
+                  ctx.fillText(shown, lineX + 3, fy);
+                }
+                ctx.strokeStyle = "#7d8f86"; ctx.lineWidth = 1.1;
+                ctx.beginPath(); ctx.moveTo(lineX, fy + 4); ctx.lineTo(x + fw2, fy + 4); ctx.stroke();
+              }
+              var half = (w - 28) / 2;
+              if (listOpts.nameLine) {
+                cy += detailed ? 46 : 64;
+                if (detailed) {
+                  field(x0, cy, w, "Escola:"); cy += 40;
+                  field(x0, cy, half, "Professor(a):");
+                  field(x0 + half + 28, cy, half, "Disciplina:", coverSubjectsText(list)); cy += 40;
+                  field(x0, cy, w, "Aluno(a):"); cy += 40;
+                  field(x0, cy, half, "Turma:");
+                  field(x0 + half + 28, cy, half, "Data:"); cy += 40;
+                  field(x0, cy, half, "Nota:");
+                  cy += 14;
+                } else {
+                  field(x0, cy, w, "Aluno(a):"); cy += 48;
+                  field(x0, cy, half, "Turma:");
+                  field(x0 + half + 28, cy, half, "Data:");
+                  cy += 16;
+                }
+              }
+              var instructions = detailed
+                ? ["Confira se a versão desta prova é a mesma da sua folha de respostas.",
+                   "Marque as respostas na folha com QR, pintando uma bolinha por questão, bem escura.",
+                   prova && prova.answerSheetMode === "padrao"
+                     ? "A folha é padronizada A–E: em questão de 4 alternativas, não marque a letra E."
+                     : "Questões de 4 alternativas vão até D; as de 5, até E.",
+                   "Não dobre nem amasse os cantos da folha de respostas.",
+                   "Assine a capa e confira nome, turma e data antes de entregar."]
+                : style === "aluno"
+                  ? ["Marque as respostas na folhinha com QR no final, pintando uma bolinha por questão, bem escura.",
+                     prova && prova.answerSheetMode === "padrao"
+                       ? "A folha é padronizada A–E: em questão de 4 alternativas, não marque a letra E."
+                       : "Questões de 4 alternativas vão até D; as de 5, até E.",
+                     "Não dobre nem amasse os cantos da folha de respostas."]
+                  : ["Responda com calma, questão por questão.",
+                     "Confira nome, turma e data na capa antes de começar."];
+              var bulletLines = [];
+              instructions.forEach(function (item) {
+                pdfLinesEllipsis("•  " + item, "10.5px " + PDF_SERIF, w - 36, 2)
+                  .forEach(function (line) { bulletLines.push(line); });
+              });
+              cy += 30;
+              var maxBoxH = (y + H - (listOpts.nameLine ? 112 : 36)) - cy;
+              var maxBulletLines = Math.max(2, Math.floor((maxBoxH - 46) / 15));
+              if (bulletLines.length > maxBulletLines) {
+                bulletLines = bulletLines.slice(0, maxBulletLines);
+                bulletLines[maxBulletLines - 1] += "…";
+              }
+              var boxH = 34 + bulletLines.length * 15 + 12;
+              ctx.fillStyle = PDF_SOFT; ctx.strokeStyle = "#d5e2db"; ctx.lineWidth = 1;
+              pdfRoundRect(ctx, x0, cy, w, boxH, 10); ctx.fill(); ctx.stroke();
+              ctx.textAlign = "left"; ctx.fillStyle = PDF_GREEN_DARK;
+              ctx.font = "700 11px " + PDF_SERIF;
+              ctx.fillText("Instruções", x0 + 18, cy + 24);
+              ctx.fillStyle = PDF_INK; ctx.font = "10.5px " + PDF_SERIF;
+              bulletLines.forEach(function (line, i) {
+                ctx.fillText(line, x0 + 18, cy + 46 + i * 15);
+              });
+              if (listOpts.nameLine) {
+                var sigY = y + H - 78;
+                ctx.strokeStyle = "#7d8f86"; ctx.lineWidth = 1.1;
+                ctx.beginPath(); ctx.moveTo(cx - 150, sigY); ctx.lineTo(cx + 150, sigY); ctx.stroke();
+                ctx.textAlign = "center"; ctx.fillStyle = PDF_MUTED;
+                ctx.font = "700 9.5px " + PDF_SANS;
+                ctx.fillText("Assinatura do(a) aluno(a)", cx, sigY + 18);
+              }
+              ctx.textAlign = "left";
+            }
+          };
+          if (!isFirst) block.pageBreakBefore = true;
+          return block;
+        }
+        function pdfKeyCellsBlock(answers, startPos, perRow) {
+          var gap = perRow > 5 ? 5 : 8;
+          var cellW = (PDF_CONTENT_W - gap * (perRow - 1)) / perRow;
+          var cellH = perRow > 5 ? 36 : 48;
+          return {
+            height: cellH + gap,
+            draw: function (ctx, y) {
+              answers.forEach(function (answer, i) {
+                var x = PDF_MARGIN + i * (cellW + gap);
+                ctx.fillStyle = PDF_SOFT; ctx.strokeStyle = "#d5e2db"; ctx.lineWidth = 1;
+                pdfRoundRect(ctx, x, y, cellW, cellH, 9);
+                ctx.fill(); ctx.stroke();
+                ctx.textAlign = "center"; ctx.fillStyle = PDF_MUTED;
+                ctx.font = "700 8.5px " + PDF_SANS;
+                ctx.fillText(perRow > 5 ? String(startPos + i + 1) : "Questão " + (startPos + i + 1),
+                  x + cellW / 2, y + (perRow > 5 ? 14 : 17));
+                ctx.fillStyle = PDF_GREEN_DARK;
+                ctx.font = "900 " + (answer.length > 1 ? (perRow > 5 ? "8" : "11") : (perRow > 5 ? "13" : "16")) + "px " + PDF_SANS;
+                ctx.fillText(answer, x + cellW / 2, y + (perRow > 5 ? 30 : 39));
+              });
+              ctx.textAlign = "left";
+            }
+          };
+        }
+        // Folha do professor no PDF: frente do maço, gabarito de todas
+        // as versões (flui para outra página só se o gabarito for grande).
+        function pdfTeacherFrontBlocks(list) {
+          var prova = list.prova;
+          var dateText = list.createdAt.toLocaleDateString("pt-BR",
+            { day: "2-digit", month: "long", year: "numeric" });
+          var subjectCounts = {}, sources = {}, sourceList = [];
+          list.questions.forEach(function (q) {
+            if (q.subject) subjectCounts[q.subject] = (subjectCounts[q.subject] || 0) + 1;
+            var base = questionSourceBase(q);
+            if (base && !sources[base]) { sources[base] = true; sourceList.push(base); }
+          });
           var blocks = [];
-          var kicker = pdfTextBlock(version
-              ? "BANQUEST · PROVA · VERSÃO " + versionNumber + " DE " + prova.versions.length
-              : "BANQUEST · LISTA DE EXERCÍCIOS",
-            { font: "900 8.5px " + PDF_SANS, size: 8.5, lh: 12, color: PDF_GREEN, spaceAfter: 5 });
-          if (!isFirst) kicker.pageBreakBefore = true;
-          blocks.push(kicker);
-          blocks.push(pdfTextBlock(list.title,
+          blocks.push(pdfTextBlock("BANQUEST · FOLHA DO PROFESSOR — RETIRE ANTES DE ENTREGAR",
+            { font: "900 8.5px " + PDF_SANS, size: 8.5, lh: 12, color: PDF_GREEN, spaceAfter: 5 }));
+          blocks.push(pdfTextBlock("Gabarito — " + list.title,
             { font: "700 19px " + PDF_SERIF, size: 19, lh: 24, color: "#10201a", spaceAfter: 5 }));
-          blocks.push(pdfTextBlock(list.criteria + " · gerada em " + dateText +
-              (version ? " · marque as respostas na folha com QR no final" : ""),
+          blocks.push(pdfTextBlock(list.criteria + " · " + prova.versions.length +
+              (prova.versions.length === 1 ? " versão" : " versões") + " · gerada em " + dateText,
             { font: "9.5px " + PDF_SANS, size: 9.5, lh: 13.5, color: PDF_MUTED, spaceAfter: 4 }));
           blocks.push({
             height: 16,
@@ -6451,33 +6844,50 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               ctx.stroke();
             }
           });
-          if (listOpts.nameLine) {
-            blocks.push({
-              height: 40,
-              draw: function (ctx, y) {
-                ctx.font = "11px " + PDF_SERIF; ctx.fillStyle = PDF_INK;
-                ctx.textAlign = "left";
-                ctx.fillText("Nome:", PDF_MARGIN, y + 18);
-                var nameEnd = PDF_PAGE_W - PDF_MARGIN - 175;
-                ctx.strokeStyle = "#9db4aa"; ctx.lineWidth = 1.2;
-                ctx.beginPath();
-                ctx.moveTo(PDF_MARGIN + 44, y + 20); ctx.lineTo(nameEnd, y + 20);
-                ctx.stroke();
-                ctx.fillText("Data:", nameEnd + 18, y + 18);
-                ctx.beginPath();
-                ctx.moveTo(nameEnd + 58, y + 20);
-                ctx.lineTo(PDF_PAGE_W - PDF_MARGIN, y + 20);
-                ctx.stroke();
-              }
+          var subjectsText = Object.keys(subjectCounts).map(function (subject) {
+            return subject + " (" + subjectCounts[subject] + ")";
+          }).join(" · ");
+          if (subjectsText) blocks.push(pdfTextBlock("Matérias: " + subjectsText,
+            { font: "10.5px " + PDF_SERIF, size: 10.5, lh: 15, spaceAfter: 4 }));
+          if (sourceList.length) blocks.push(pdfTextBlock("Origem das questões: " + sourceList.join(" · "),
+            { font: "10.5px " + PDF_SERIF, size: 10.5, lh: 15, spaceAfter: 4 }));
+          blocks.push(pdfTextBlock("Folha de respostas: " + (prova.answerSheetMode === "padrao"
+              ? "padronizada A–E em todas as linhas (E em questão de 4 alternativas conta como inválida)."
+              : "fiel às alternativas (4 → A–D, 5 → A–E)."),
+            { font: "10.5px " + PDF_SERIF, size: 10.5, lh: 15, spaceAfter: 4 }));
+          blocks.push(pdfTextBlock("Questão anulada conta ponto para todo mundo. Para corrigir pela câmera, use Corrigir com QR no app e confira se a versão da folha é a mesma da prova do aluno.",
+            { font: "10.5px " + PDF_SERIF, size: 10.5, lh: 15, spaceAfter: 10 }));
+          var perRow = list.questions.length > 30 ? 10 : 5;
+          prova.versions.forEach(function (version, vi) {
+            var section = [pdfTextBlock("Versão " + (vi + 1) + " de " + prova.versions.length,
+              { font: "700 13px " + PDF_SERIF, size: 13, lh: 17, color: "#10201a", spaceAfter: 8 })];
+            var answers = version.key.map(function (key) {
+              return key === -1 ? "Anulada" : letterOf(key);
             });
-          }
+            for (var start = 0; start < answers.length; start += perRow) {
+              section.push(pdfKeyCellsBlock(answers.slice(start, start + perRow), start, perRow));
+            }
+            section.push(pdfSpacer(10));
+            var total = section.reduce(function (sum, b) { return sum + b.height; }, 0);
+            if (total <= PDF_BOTTOM - PDF_TOP) blocks.push(pdfComposite(section, 0));
+            else section.forEach(function (b) { blocks.push(b); });
+          });
+          blocks.push(pdfTextBlock("Folha do professor — não entregar aos alunos.",
+            { font: "9px " + PDF_SANS, size: 9, lh: 12, color: PDF_FAINT, align: "center" }));
+          return blocks;
+        }
+        function pdfVersionBlocks(list, images, versionNumber, isFirst) {
+          var prova = versionNumber ? list.prova : null;
+          var version = prova ? prova.versions[versionNumber - 1] : null;
+          var ordered = version
+            ? version.order.map(function (qIndex) { return list.questions[qIndex]; })
+            : list.questions;
+          var dateText = list.createdAt.toLocaleDateString("pt-BR",
+            { day: "2-digit", month: "long", year: "numeric" });
+          var blocks = [pdfCoverBlock(list, versionNumber, isFirst)];
           var firstPosByText = {};
           ordered.forEach(function (q, pos) {
-            var meta = (version
-              ? [q.subject, topicPathLabel(topicPathOf(q))]
-              : [q.subject, topicPathLabel(topicPathOf(q)),
-                  difficultyMeta[difficultyOf(q)].label]).filter(Boolean).join(" · ") +
-              (isAnnulled(q) ? " · anulada na prova original" : "");
+            var meta = questionSourceLabel(q);
             var qBlocks = [pdfQuestionHeadBlock(pos + 1, meta)];
             qBlocks = qBlocks.concat(pdfBaseBlocks(q, firstPosByText, images));
             [q.textId, q.alsoTextId].forEach(function (textId) {
@@ -6495,12 +6905,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               qBlocks.push(pdfOptionBlock(option, i, images));
             });
             if (listOpts.scratch) qBlocks.push(pdfScratchBlock());
-            var source = [q.pack, typeof q.number === "number" ? "questão " + q.number : ""]
-              .filter(Boolean).join(" · ");
-            if (source) {
-              qBlocks.push(pdfTextBlock("Fonte: " + source,
-                { font: "9px " + PDF_SANS, size: 9, lh: 12, color: PDF_FAINT, spaceAfter: 2 }));
-            }
             var total = qBlocks.reduce(function (sum, b) { return sum + b.height; }, 0);
             if (total <= PDF_BOTTOM - PDF_TOP) {
               blocks.push(pdfComposite(qBlocks, 6));
@@ -6538,9 +6942,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         }
         function pdfBuildBlocks(list, images) {
           if (!list.prova) return pdfVersionBlocks(list, images, 0, true);
-          var blocks = [];
+          var blocks = list.prova.style === "professor" ? pdfTeacherFrontBlocks(list) : [];
           list.prova.versions.forEach(function (_, i) {
-            blocks = blocks.concat(pdfVersionBlocks(list, images, i + 1, i === 0));
+            blocks = blocks.concat(pdfVersionBlocks(list, images, i + 1,
+              i === 0 && list.prova.style !== "professor"));
           });
           return blocks;
         }
@@ -6752,7 +7157,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             var diffBtn = event.target.closest("[data-list-diff]");
             if (diffBtn) { toggleIn(listOpts.difficulties, diffBtn.dataset.value); renderListBuilder(); return; }
             var modeBtn = event.target.closest("[data-list-mode]");
-            if (modeBtn) { toggleIn(listOpts.modes, modeBtn.dataset.value); renderListBuilder(); }
+            if (modeBtn) { toggleIn(listOpts.modes, modeBtn.dataset.value); renderListBuilder(); return; }
+            var altBtn = event.target.closest("[data-list-alt]");
+            if (altBtn) { setListAltCount(altBtn.dataset.value); return; }
+            var sheetModeBtn = event.target.closest("[data-answer-sheet-mode]");
+            if (sheetModeBtn) { setAnswerSheetMode(sheetModeBtn.dataset.answerSheetMode); }
           });
           ["subject", "topic"].forEach(function (field) {
             var input = listComboEls(field).input;
@@ -7259,6 +7668,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               title: String(prova.title || "Prova"),
               createdAt: prova.createdAt || new Date().toISOString(),
               style: prova.style === "aluno" ? "aluno" : "professor",
+              answerSheetMode: prova.answerSheetMode === "padrao" ? "padrao" : "fiel",
               criteria: String(prova.criteria || ""),
               questions: prova.questions.map(String),
               meta: Array.isArray(prova.meta) ? prova.meta : [],
@@ -7290,12 +7700,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           if ((state.provas || []).some(function (p) { return p.id === id; })) return newProvaId();
           return id;
         }
-        function createProva(questions, title, criteria, style, versionCount) {
+        function createProva(questions, title, criteria, style, versionCount, answerSheetMode) {
           var prova = {
             id: newProvaId(),
             title: title,
             createdAt: new Date().toISOString(),
             style: style,
+            answerSheetMode: answerSheetMode === "padrao" ? "padrao" : "fiel",
             criteria: criteria,
             questions: questions.map(function (q) { return q.id; }),
             // Resumo de cada questão guardado junto: a correção mostra
@@ -7332,13 +7743,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         function provaById(id) {
           return (state.provas || []).find(function (p) { return p.id === id; }) || null;
         }
-        function provaOptionsCounts(prova, version) {
-          return version.order.map(function (qIndex) {
+        // Alternativas que a questão realmente tem naquela versão
+        // (a permutação impressa manda — nunca diverge da prova).
+        function provaRealOptionsCounts(prova, version) {
+          return version.order.map(function (qIndex, pos) {
+            var perm = version.perms && version.perms[pos];
+            if (perm && perm.length) return perm.length;
             var meta = prova.meta[qIndex];
             if (meta && meta.options) return meta.options;
             var q = questionById(prova.questions[qIndex]);
-            return q ? (q.options || []).length : 4;
+            return q && (q.options || []).length ? q.options.length : 4;
           });
+        }
+        // Bolinhas impressas na folha: fiel = só as alternativas da
+        // questão (4 → A–D, 5 → A–E); padrao = A–E em todas as linhas.
+        function provaOptionsCounts(prova, version) {
+          var real = provaRealOptionsCounts(prova, version);
+          if (!prova || prova.answerSheetMode !== "padrao") return real;
+          return real.map(function (count) { return Math.max(5, count); });
         }
         // QR desenhado na própria página (biblioteca embutida, sem
         // serviço externo e funciona offline).
@@ -7408,7 +7830,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             prova.questions.length + " questões · " + esc(dateText) + "</p></div>" +
             '<div class="as-name"><span>Nome:</span><span class="fill"></span></div>' +
             '<p class="as-instructions">Pinte <strong>uma bolinha por questão</strong>, bem escura, sem sair do círculo. ' +
-            "Não dobre nem amasse os cantos da folha — é por eles que a câmera alinha a leitura.</p>" +
+            (prova.answerSheetMode === "padrao"
+              ? "A folha é padronizada A–E: em questão de 4 alternativas, <strong>não marque a letra E</strong>. "
+              : "Questões de 4 alternativas vão até <strong>D</strong>; as de 5, até <strong>E</strong>. ") +
+            "Não dobre os cantos da folha.</p>" +
             '<figure class="as-qr" style="margin:0">' + qrSvgHtml(qrPayload(prova.id, versionNumber)) +
             "<figcaption>V" + versionNumber + " · " + esc(prova.id.toUpperCase()) + "</figcaption></figure>" +
             cells +
@@ -7453,7 +7878,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           ctx.stroke();
           ctx.font = "3.9px Arial, Helvetica, sans-serif";
           ctx.fillStyle = "#222222";
-          pdfWrap("Pinte uma bolinha por questão, bem escura, sem sair do círculo. Não dobre nem amasse os cantos da folha — é por eles que a câmera alinha a leitura.",
+          pdfWrap("Pinte uma bolinha por questão, bem escura, sem sair do círculo. " +
+            (prova.answerSheetMode === "padrao"
+              ? "A folha é padronizada A–E: em questão de 4 alternativas, não marque a letra E. "
+              : "Questões de 4 alternativas vão até D; as de 5, até E. ") +
+            "Não dobre os cantos da folha.",
             "3.9px Arial, Helvetica, sans-serif", 118).forEach(function (line, i) {
             ctx.fillText(line, 28, 50 + i * 5);
           });
@@ -7552,7 +7981,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         }
         function openScanCamera() {
           if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-            scanStatusHtml("Este aparelho/navegador não deixou abrir a câmera dentro do app. Use <strong>Enviar foto da galeria</strong> — tire a foto com um app de câmera que funcione (ex.: Lightroom/GCam) e envie por aqui.", "warn");
+            scanStatusHtml("Este aparelho/navegador não deixou abrir a câmera dentro do app. Se você está no <strong>app</strong>, atualize o BanQuest para a versão mais nova e permita a câmera nas configurações do Android (Configurações → Apps → BanQuest → Permissões → Câmera). Enquanto isso, use <strong>Enviar foto da galeria</strong> — tire a foto com um app de câmera que funcione (ex.: Lightroom/GCam) e envie por aqui; a leitura é a mesma.", "warn");
             return;
           }
           scanStatusHtml("Abrindo a câmera dentro do app…");
@@ -7567,8 +7996,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             scanStatusHtml("Enquadre a folha inteira dentro da moldura, com os <strong>quatro quadradinhos dos cantos</strong> aparecendo, e toque em <strong>Fotografar a folha</strong>.");
             var playPromise = els.scanVideo.play();
             if (playPromise && playPromise.catch) playPromise.catch(function () {});
-          }).catch(function () {
-            scanStatusHtml("Não consegui abrir a câmera aqui dentro (permissão negada ou câmera ocupada). Você pode <strong>enviar uma foto da galeria</strong> — a leitura é a mesma.", "warn");
+          }).catch(function (err) {
+            var denied = err && (err.name === "NotAllowedError" || err.name === "SecurityError");
+            scanStatusHtml(denied
+              ? "A câmera foi <strong>bloqueada</strong> aqui dentro — é permissão, não defeito da folha. No app: atualize o BanQuest para a versão mais nova e permita a câmera nas configurações do Android (Configurações → Apps → BanQuest → Permissões → Câmera). No navegador: permita a câmera para este site. Enquanto isso, <strong>envie uma foto da galeria</strong> — a leitura é a mesma."
+              : "Não consegui abrir a câmera aqui dentro agora (ela pode estar ocupada por outro app). Feche outros apps de câmera e tente de novo; se continuar no app, atualize o BanQuest e permita a câmera nas configurações do Android. Ou <strong>envie uma foto da galeria</strong> — a leitura é a mesma.", "warn");
           });
         }
         function imageSourceToData(source, sourceW, sourceH) {
@@ -7714,13 +8146,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           var prova = scanState.prova;
           var version = prova.versions[scanState.version - 1];
           var counts = provaOptionsCounts(prova, version);
+          var realCounts = provaRealOptionsCounts(prova, version);
           els.scanCheckGrid.innerHTML = version.order.map(function (qIndex, pos) {
             var meta = prova.meta[qIndex] || {};
             var letters = "";
             for (var i = 0; i < counts[pos]; i++) {
-              letters += '<button class="check-letter" type="button" data-check-pos="' + pos +
+              var invalid = i >= realCounts[pos];
+              letters += '<button class="check-letter' + (invalid ? " invalid" : "") +
+                '" type="button" data-check-pos="' + pos +
                 '" data-check-letter="' + i + '" aria-pressed="' + (scanState.answers[pos] === i) +
-                '" aria-label="Questão ' + (pos + 1) + ", letra " + letterOf(i) + '">' + letterOf(i) + "</button>";
+                '" aria-label="Questão ' + (pos + 1) + ", letra " + letterOf(i) +
+                (invalid ? " (não existe nesta questão — conta como inválida)" : "") + '">' + letterOf(i) + "</button>";
             }
             letters += '<button class="check-letter blank" type="button" data-check-pos="' + pos +
               '" data-check-letter="-1" aria-pressed="' + (scanState.answers[pos] === null) +
@@ -7728,7 +8164,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             return '<div class="check-row' + (scanState.uncertain[pos] ? " uncertain" : "") + '">' +
               '<div class="check-meta"><strong>Questão ' + (pos + 1) +
               (scanState.uncertain[pos] ? " · leitura duvidosa" : "") + "</strong>" +
-              "<small>" + esc([meta.subject, meta.topic].filter(Boolean).join(" · ")) + "</small></div>" +
+              "<small>" + esc([meta.subject, meta.topic].filter(Boolean).join(" · ")) +
+              (counts[pos] > realCounts[pos]
+                ? " · questão de " + realCounts[pos] + " alternativas — letra além disso é inválida" : "") +
+              "</small></div>" +
               '<div class="check-letters">' + letters + "</div></div>";
           }).join("");
           updateScanConfirmLabel();
@@ -7747,13 +8186,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           var correct = 0;
           var answersByQuestion = {};
           var queue = [];
+          var realCounts = provaRealOptionsCounts(prova, version);
           version.order.forEach(function (qIndex, pos) {
             var questionId = prova.questions[qIndex];
             var meta = prova.meta[qIndex] || {};
             var printed = scanState.answers[pos];
             var perm = version.perms[pos] || [];
-            var original = printed === null || printed === undefined ? null : perm[printed];
-            var isCorrect = version.key[pos] === -1 || printed === version.key[pos];
+            // Letra que a questão não tem (ex.: E em questão de 4, na
+            // folha padronizada): resposta inválida — conta como
+            // errada e nunca quebra a correção.
+            var invalid = printed !== null && printed !== undefined && printed >= realCounts[pos];
+            var original = printed === null || printed === undefined || invalid
+              ? null : perm[printed];
+            var isCorrect = version.key[pos] === -1 || (!invalid && printed === version.key[pos]);
             if (isCorrect) correct++;
             answersByQuestion[questionId] = original;
             queue.push(questionId);
@@ -7761,6 +8206,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               questionId: questionId,
               subject: meta.subject || "",
               selected: original,
+              invalid: invalid,
               correct: isCorrect,
               at: at,
               mode: "simulado",
@@ -7796,6 +8242,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           var version = prova.versions[scanState.version - 1];
           var pct = record.total ? Math.round(record.correct / record.total * 100) : 0;
           var blanks = scanState.answers.filter(function (a) { return a === null; }).length;
+          var realCounts = provaRealOptionsCounts(prova, version);
+          var invalids = scanState.answers.filter(function (a, pos) {
+            return a !== null && a !== undefined && a >= realCounts[pos];
+          }).length;
           var subjects = unique(version.order.map(function (qIndex) {
             return (prova.meta[qIndex] || {}).subject || "Sem matéria";
           }));
@@ -7827,7 +8277,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             wrongRows.push('<details class="review-item"><summary><span class="no">✗</span> Questão ' +
               (pos + 1) + " da folha · " + esc(meta.subject || "") +
               (meta.topic ? " · " + esc(meta.topic) : "") +
-              " — marcada: " + (printed === null ? "em branco" : letterOf(printed)) +
+              " — marcada: " + (printed === null ? "em branco"
+                : letterOf(printed) + (printed >= realCounts[pos]
+                  ? " (inválida — questão de " + realCounts[pos] + " alternativas)" : "")) +
               " · gabarito: " + letterOf(key) + "</summary>" +
               '<div class="review-body">' + body + "</div></details>");
           });
@@ -7838,6 +8290,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             '<div class="scan-result-score">' + record.correct + "/" + record.total +
             ' <span style="font-size:1.3rem;color:var(--muted)">(' + pct + "%)</span></div>" +
             '<p class="muted" style="margin:0">' + (blanks ? blanks + " em branco · " : "") +
+            (invalids ? invalids + " inválida(s) (letra que a questão não tem) · " : "") +
             "registrado na Evolução como simulado, com matéria e assunto de cada erro.</p>" +
             subjects.map(function (subject) {
               var positions = version.order.map(function (qIndex, pos) { return pos; })
@@ -7886,7 +8339,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             return '<article class="saved-prova"><div><strong>' + esc(prova.title) + "</strong>" +
               '<div class="muted small">' + prova.questions.length + " questões · " +
               prova.versions.length + (prova.versions.length === 1 ? " versão" : " versões") +
-              " · estilo " + (prova.style === "aluno" ? "Aluno" : "Professor") + " · gerada em " +
+              " · estilo " + (prova.style === "aluno" ? "Aluno" : "Professor") +
+              " · folha " + (prova.answerSheetMode === "padrao" ? "padronizada A–E" : "fiel às alternativas") +
+              " · gerada em " +
               formatDate(prova.createdAt) + " · código " + esc(prova.id.toUpperCase()) +
               (corrected ? " · " + corrected + " folha(s) já corrigida(s)" : "") + "</div></div>" +
               '<div class="actions">' +
@@ -8007,6 +8462,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           }
           state.settings.printStyle = prova.style;
           state.settings.printVersions = prova.versions.length;
+          state.settings.answerSheetMode = prova.answerSheetMode === "padrao" ? "padrao" : "fiel";
           syncPrintStyleControls();
           currentList = {
             questions: questions, title: prova.title,
@@ -8038,7 +8494,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           if (els.listTitleInput) els.listTitleInput.value = pack;
           if (state.settings.printStyle === "simples") state.settings.printStyle = "professor";
           syncPrintStyleControls();
+          // Pacote inteiro: o filtro de alternativas da Lista não corta
+          // a prova do simulado (a escolha lembrada volta ao montar lista).
           switchView("list");
+          listOpts.altCount = "all";
           generateList(true);
         }
         function syncPrintStyleControls() {
@@ -8050,6 +8509,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           document.querySelectorAll("[data-print-style]").forEach(function (btn) {
             btn.setAttribute("aria-pressed", String(btn.dataset.printStyle === listOpts.style));
           });
+          listOpts.answerSheetMode = state.settings.answerSheetMode === "padrao" ? "padrao" : "fiel";
+          document.querySelectorAll("[data-answer-sheet-mode]").forEach(function (btn) {
+            btn.setAttribute("aria-pressed", String(btn.dataset.answerSheetMode === listOpts.answerSheetMode));
+          });
+          listOpts.altCount = state.settings.listAltCount === 4 || state.settings.listAltCount === 5
+            ? state.settings.listAltCount : "all";
           if (els.listVersionsBlock) els.listVersionsBlock.hidden = listOpts.style === "simples";
           renderVersionsChips();
         }
@@ -8070,6 +8535,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           state.unsavedProgress = true;
           syncPrintStyleControls();
           persistNow();
+        }
+        function setAnswerSheetMode(mode) {
+          listOpts.answerSheetMode = mode === "padrao" ? "padrao" : "fiel";
+          state.settings.answerSheetMode = listOpts.answerSheetMode;
+          state.unsavedProgress = true;
+          syncPrintStyleControls();
+          persistNow();
+        }
+        function setListAltCount(value) {
+          var n = Number(value);
+          listOpts.altCount = n === 4 || n === 5 ? n : "all";
+          state.settings.listAltCount = listOpts.altCount;
+          state.unsavedProgress = true;
+          persistNow();
+          renderListBuilder();
         }
         function setPrintVersions(count) {
           listOpts.versions = Math.min(60, Math.max(1, Math.round(count) || 1));
@@ -9498,6 +9978,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               ? data.settings.printStyle : "simples";
           state.settings.printVersions =
             Math.min(60, Math.max(1, Math.round(Number(data.settings && data.settings.printVersions)) || 3));
+          state.settings.answerSheetMode =
+            data.settings && data.settings.answerSheetMode === "padrao" ? "padrao" : "fiel";
+          state.settings.listAltCount =
+            data.settings && (Number(data.settings.listAltCount) === 4 || Number(data.settings.listAltCount) === 5)
+              ? Number(data.settings.listAltCount) : "all";
           if (typeof syncPrintStyleControls === "function") syncPrintStyleControls();
           state.savedFilters = sanitizeSavedFilters(data.savedFilters);
           state.lastAutoBackupAt = data.autoBackup && data.autoBackup.lastAt ? data.autoBackup.lastAt : null;
