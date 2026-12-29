@@ -1153,8 +1153,6 @@
       .key-grid.compact { grid-template-columns: repeat(10, minmax(0, 1fr)); }
       .key-grid.compact .key-cell { padding: 6px 2px; }
       @media (max-width: 560px) { .key-grid.compact { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-      .sheet-mode-styles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
-      @media (max-width: 720px) { .sheet-mode-styles { grid-template-columns: minmax(0, 1fr); } }
       .check-letter.invalid { border-style: dashed; color: var(--muted); }
       .sheet-q { padding: 22px 0 20px; border-bottom: 1px solid #dde7e1; break-inside: avoid; }
       .sheet-q:last-of-type { border-bottom: 0; }
@@ -1608,6 +1606,11 @@
         </section>
 
         <section id="view-simulados" class="view" aria-labelledby="simuladosTitle">
+          <div class="panel" id="myProvasPanel">
+            <h2>Minhas provas</h2>
+            <p class="muted" style="margin:0">Toda lista ou prova que você gera na aba <strong>Lista</strong> fica salva aqui — com as questões, as versões embaralhadas, o gabarito de cada versão e o estilo de impressão. Feche o app e volte quando quiser: dá para <strong>reabrir e reimprimir</strong> a mesma prova, <strong>corrigir</strong> (pelo QR ou marcando na tela) ou apagar.</p>
+            <div id="savedProvasSim" class="saved-provas"></div>
+          </div>
           <div class="panel" id="simListPanel">
             <h2 id="simuladosTitle">Simulado por prova</h2>
             <p class="muted" style="margin:0">A prova inteira, na ordem, sem mostrar o gabarito no caminho. Você pode voltar, pular e marcar questões para revisar — a correção só aparece quando entregar. Entram só as questões objetivas que estão no banco. Se precisar parar no meio, pause: respostas, questão atual e tempo ficam guardados para continuar depois, com o relógio parado enquanto estiver pausado.</p>
@@ -1641,7 +1644,7 @@
         <section id="view-list" class="view" aria-labelledby="listTitle">
           <div class="panel" id="listFormPanel">
             <h2 id="listTitle">Lista de exercícios pra imprimir</h2>
-            <p class="muted list-intro" style="margin:0">Monte a lista do seu jeito — por exemplo, <strong>15 questões fáceis e médias</strong> de um assunto — escolha o <strong>estilo de impressão</strong> (simples, professor ou aluno, com versões embaralhadas e QR na folha de respostas), confira a prévia e toque em <strong>Imprimir / Salvar PDF</strong>. Prova, ano, banca e palavra-chave que estiverem no filtro do <strong>Praticar</strong> também valem aqui.</p>
+            <p class="muted list-intro" style="margin:0">Monte a lista do seu jeito — por exemplo, <strong>15 questões fáceis e médias</strong> de um assunto — escolha o <strong>estilo de impressão</strong> (simples, professor ou aluno, com versões embaralhadas e QR na folha de respostas), confira a prévia e toque em <strong>Imprimir / Salvar PDF</strong>. A lista gerada fica salva em <strong>Simulado → Minhas provas</strong>, para reabrir, reimprimir e corrigir depois. Prova, ano, banca e palavra-chave que estiverem no filtro do <strong>Praticar</strong> também valem aqui.</p>
             <div class="list-builder" style="margin-top:20px">
               <div class="list-grid">
                 <div class="field-block">
@@ -1727,17 +1730,7 @@
                     </label>
                     <span class="muted small">versões da mesma prova, com questões e alternativas embaralhadas em cada uma</span>
                   </div>
-                  <span class="field-label" id="listSheetModeLabel" style="margin-top:16px">Folha de respostas</span>
-                  <div class="sheet-mode-styles" role="group" aria-labelledby="listSheetModeLabel">
-                    <button class="print-style" type="button" data-answer-sheet-mode="fiel" aria-pressed="true">
-                      <strong>Fiel às alternativas</strong>
-                      <small>Questão de 4 alternativas mostra A–D; a de 5 mostra A–E.</small>
-                    </button>
-                    <button class="print-style" type="button" data-answer-sheet-mode="padrao" aria-pressed="false">
-                      <strong>Padronizada A–E</strong>
-                      <small>Todas as linhas com A–E, mesmo nas questões de 4 alternativas. Marcar E numa delas conta como resposta inválida.</small>
-                    </button>
-                  </div>
+                  <p class="muted small" style="margin:12px 0 0">A folha de respostas mostra só as alternativas que cada questão tem: questão de 4 vai de A a D, a de 5 vai de A a E. Para a prova inteira num padrão só, use <strong>Alternativas por questão</strong> (só 4 ou só 5) aqui em cima.</p>
                 </div>
                 <div class="field-block">
                   <span class="field-label">Na folha</span>
@@ -1834,8 +1827,8 @@
           <div class="panel" id="scanResultPanel" hidden></div>
 
           <div class="panel">
-            <h2>Provas guardadas neste aparelho</h2>
-            <p class="muted" style="margin:0">Toda prova com QR que você gera na aba <strong>Lista</strong> fica guardada aqui (e no save), com as versões embaralhadas e o gabarito de cada uma — dá pra corrigir depois, mesmo fechando o app.</p>
+            <h2>Minhas provas guardadas</h2>
+            <p class="muted" style="margin:0">As mesmas provas salvas em <strong>Simulado → Minhas provas</strong> (e no save), com as versões embaralhadas e o gabarito de cada uma — dá pra corrigir depois, mesmo fechando o app.</p>
             <div id="savedProvas" class="saved-provas"></div>
           </div>
         </section>
@@ -2032,15 +2025,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           texts: [],
           attempts: [],
           simulados: [],
-          // Provas impressas com QR (estilos Professor/Aluno): cada uma
-          // guarda as versões embaralhadas e o gabarito, para corrigir
-          // pela câmera depois — vai junto no save.
+          // Minhas provas: toda lista/prova gerada (Simples, Professor
+          // ou Aluno) fica salva aqui — questões, versões embaralhadas,
+          // gabarito de cada versão e estilo/opções de impressão — para
+          // reabrir, reimprimir e corrigir depois. Vai junto no save e
+          // aparece em Simulado → Minhas provas.
           provas: [],
           pausedSims: {},
           // progressHiddenSubjects: null = automático (barrinhas só das
           // matérias já feitas); lista = matérias que a pessoa escondeu
           // no seletor da Evolução ([] mostra todas).
-          settings: { autoBackup: true, intervalDays: 2, progressHiddenSubjects: null, dailyGoal: 10, printStyle: "simples", printVersions: 3, answerSheetMode: "fiel", listAltCount: "all" },
+          settings: { autoBackup: true, intervalDays: 2, progressHiddenSubjects: null, dailyGoal: 10, printStyle: "simples", printVersions: 3, listAltCount: "all" },
           savedFilters: [],
           mainSave: null,
           snapshots: [],
@@ -2081,6 +2076,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           dificil: { label: "Difícil", level: 3 }
         };
         function difficultyOf(q) {
+          if (q && q._diff) return q._diff;
           return q && difficultyMeta[q.difficulty] ? q.difficulty : "medio";
         }
         function diffBarsHtml(key) {
@@ -2156,11 +2152,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           if (/s$/.test(token) && !/(ss|us|is)$/.test(token)) return token.slice(0, -1);
           return token;
         }
+        var topicKeyCache = Object.create(null);
+        var topicKeyCacheSize = 0;
         function topicKeyOf(name) {
-          return normalizeText(name)
+          var raw = String(name == null ? "" : name);
+          var hit = topicKeyCache[raw];
+          if (hit !== undefined) return hit;
+          var key = normalizeText(raw)
             .replace(/\s*\([^)]*\)\s*$/, "")
             .replace(/[^a-z0-9 ]/g, " ")
             .split(" ").filter(Boolean).map(topicSingular).join(" ");
+          if (topicKeyCacheSize > 6000) { topicKeyCache = Object.create(null); topicKeyCacheSize = 0; }
+          topicKeyCache[raw] = key;
+          topicKeyCacheSize++;
+          return key;
         }
         // Matéria com dois nomes no banco vira uma só já na carga.
         var SUBJECT_SYNONYMS = { "lingua inglesa": "Inglês" };
@@ -2541,8 +2546,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         }
         // Caminho básico normalizado (camadas 1–3), ainda sem o pai
         // canônico: é dele que saem as estatísticas de maioria.
+        var basicTopicPathCache = Object.create(null);
+        var basicTopicPathCacheSize = 0;
         function basicTopicPath(subject, path) {
           var subjectName = canonicalSubjectName(subject);
+          var cacheKey = JSON.stringify([subjectName, Array.isArray(path) ? path : []]);
+          var cached = basicTopicPathCache[cacheKey];
+          if (cached) return cached.slice();
           var subjectKey = topicKeyOf(subjectName);
           var parts = (Array.isArray(path) ? path : []).map(cleanTopicPart)
             .filter(function (part) { return !!part; });
@@ -2565,7 +2575,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 topicKeyOf(deduped[deduped.length - 1]) === topicKeyOf(part)) return;
             deduped.push(part);
           });
-          return deduped;
+          if (basicTopicPathCacheSize > 8000) {
+            basicTopicPathCache = Object.create(null); basicTopicPathCacheSize = 0;
+          }
+          basicTopicPathCache[cacheKey] = deduped;
+          basicTopicPathCacheSize++;
+          return deduped.slice();
         }
         // Caminho cru da questão: o caminhoAssunto, ou o assunto solto
         // quando o caminho não diz nada além da matéria/guarda-chuva.
@@ -2594,29 +2609,43 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           if (topicCanonCache.questions === state.questions) return topicCanonCache;
           var subjects = {}, subjectCounts = {};
           var displayCounts = {}, parents = {}, totals = {};
-          var basicPaths = [];
+          // Agrupa questões com a mesma matéria+caminho cru e conta com
+          // peso: o banco tem 24 mil+ questões, mas só alguns milhares
+          // de caminhos distintos. As contagens finais são as mesmas.
+          var groups = {};
           state.questions.forEach(function (q) {
             var subject = canonicalSubjectName(q && q.subject);
             if (!subject) return;
+            var raw = rawTopicPathOf(q);
+            var groupKey = JSON.stringify([subject, raw]);
+            var group = groups[groupKey];
+            if (group) group.count++;
+            else groups[groupKey] = { subject: subject, raw: raw, count: 1 };
+          });
+          var basicPaths = [];
+          Object.keys(groups).forEach(function (groupKey) {
+            var group = groups[groupKey];
+            var subject = group.subject, count = group.count;
             var subjectNorm = normalizeText(subject);
             subjectCounts[subjectNorm] = subjectCounts[subjectNorm] || {};
             subjectCounts[subjectNorm][subject] =
-              (subjectCounts[subjectNorm][subject] || 0) + 1;
+              (subjectCounts[subjectNorm][subject] || 0) + count;
             var subjectKey = topicKeyOf(subject);
-            var keyPath = basicTopicPath(subject, rawTopicPathOf(q))
+            var keyPath = basicTopicPath(subject, group.raw)
               .map(function (part) { return { key: topicKeyOf(part), name: part }; });
             basicPaths.push({
               subjectKey: subjectKey,
-              keys: keyPath.map(function (n) { return n.key; })
+              keys: keyPath.map(function (n) { return n.key; }),
+              count: count
             });
             keyPath.forEach(function (node, i) {
               var id = subjectKey + "|" + node.key;
               displayCounts[id] = displayCounts[id] || {};
-              displayCounts[id][node.name] = (displayCounts[id][node.name] || 0) + 1;
-              totals[id] = (totals[id] || 0) + 1;
+              displayCounts[id][node.name] = (displayCounts[id][node.name] || 0) + count;
+              totals[id] = (totals[id] || 0) + count;
               var parentKey = JSON.stringify(keyPath.slice(0, i).map(function (n) { return n.key; }));
               parents[id] = parents[id] || {};
-              parents[id][parentKey] = (parents[id][parentKey] || 0) + 1;
+              parents[id][parentKey] = (parents[id][parentKey] || 0) + count;
             });
           });
           Object.keys(subjectCounts).forEach(function (norm) {
@@ -2670,10 +2699,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             var resolved = resolveTopicKeyPath(entry.subjectKey, entry.keys, {}, canonParent);
             resolved.forEach(function (key, i) {
               var id = entry.subjectKey + "|" + key;
-              resolvedTotals[id] = (resolvedTotals[id] || 0) + 1;
+              resolvedTotals[id] = (resolvedTotals[id] || 0) + entry.count;
               var parentKey = JSON.stringify(resolved.slice(0, i));
               resolvedParents[id] = resolvedParents[id] || {};
-              resolvedParents[id][parentKey] = (resolvedParents[id][parentKey] || 0) + 1;
+              resolvedParents[id][parentKey] = (resolvedParents[id][parentKey] || 0) + entry.count;
             });
           });
           applyMajorityParents(resolvedParents, resolvedTotals);
@@ -2683,10 +2712,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           };
           return topicCanonCache;
         }
+        var canonicalSubjectCache = { questions: null, map: Object.create(null) };
         function canonicalSubject(subject) {
           var name = canonicalSubjectName(subject);
           if (!name) return "";
-          return topicCanon().subjects[normalizeText(name)] || name;
+          if (canonicalSubjectCache.questions !== state.questions) {
+            canonicalSubjectCache = { questions: state.questions, map: Object.create(null) };
+          }
+          var hit = canonicalSubjectCache.map[name];
+          if (hit !== undefined) return hit;
+          var out = topicCanon().subjects[normalizeText(name)] || name;
+          canonicalSubjectCache.map[name] = out;
+          return out;
         }
         // Resolve o pai canônico nível a nível: ao chegar num nó com
         // pai fixo/majoritário, o caminho até aqui vira esse pai.
@@ -2715,10 +2752,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         // Caminho final normalizado, com nome de exibição único por
         // nível — é o que faz os formatos de pacote caírem no mesmo
         // nó, com contador somado, na árvore e no filtro.
+        var canonicalTopicPathCache = { questions: null, map: Object.create(null) };
         function canonicalTopicPath(subject, path) {
           var subjectName = canonicalSubjectName(subject);
+          if (canonicalTopicPathCache.questions !== state.questions) {
+            canonicalTopicPathCache = { questions: state.questions, map: Object.create(null) };
+          }
+          var cacheKey = JSON.stringify([subjectName, Array.isArray(path) ? path : []]);
+          var cachedPath = canonicalTopicPathCache.map[cacheKey];
+          if (cachedPath) return cachedPath.slice();
           var basic = basicTopicPath(subjectName, path);
-          if (!basic.length) return [];
+          if (!basic.length) {
+            canonicalTopicPathCache.map[cacheKey] = [];
+            return [];
+          }
           var subjectKey = topicKeyOf(subjectName);
           var display = topicCanon().display;
           var fallback = {};
@@ -2726,10 +2773,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             var key = topicKeyOf(part);
             if (!fallback[key]) fallback[key] = part;
           });
-          return resolveTopicKeyPath(subjectKey, basic.map(topicKeyOf), {})
+          var resolvedPath = resolveTopicKeyPath(subjectKey, basic.map(topicKeyOf), {})
             .map(function (key) {
               return display[subjectKey + "|" + key] || fallback[key] || key;
             });
+          canonicalTopicPathCache.map[cacheKey] = resolvedPath;
+          return resolvedPath.slice();
         }
         function topicPathOf(q) {
           if (!q) return [];
@@ -2743,6 +2792,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           }
           var path = canonicalTopicPath(q.subject, rawTopicPathOf(q));
           q._topicPath = path;
+          q._topicKeys = path.map(topicKeyOf);
+          q._topicNodeKeys = path.map(function (_, i) {
+            return topicNodeKey(canonicalSubject(q.subject), path.slice(0, i + 1));
+          });
+          q._canonSubject = canonicalSubject(q.subject);
+          q._canonSubjectNorm = normalizeText(q._canonSubject);
           q._topicPathQuestions = state.questions;
           q._topicPathSubject = q.subject;
           q._topicPathRaw = q.caminhoAssunto;
@@ -2807,28 +2862,28 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         };
         function topicNodeMatchesQuery(node, query) {
           if (!query || !node) return false;
-          var name = normalizeText(node.name);
+          var name = node.normName || normalizeText(node.name);
           if (query.split(" ").every(function (token) {
             return !token || name.indexOf(token) >= 0;
           })) return true;
           var queryKey = topicKeyOf(query);
-          var subjectKey = topicKeyOf(node.subject);
+          var subjectKey = node.subjectKey || topicKeyOf(node.subject);
           var bySubject = TOPIC_SYNONYMS_BY_SUBJECT[subjectKey];
           var synonym = (bySubject && bySubject[queryKey]) || TOPIC_SYNONYMS[queryKey];
           if (synonym) {
             var target = Array.isArray(synonym) ? synonym[synonym.length - 1] : synonym;
-            if (topicKeyOf(target) === topicKeyOf(node.name)) return true;
+            if (topicKeyOf(target) === (node.nameKey || topicKeyOf(node.name))) return true;
           }
           var aliases = TOPIC_SEARCH_ALIASES[subjectKey];
           return !!(aliases && aliases[queryKey] &&
-            aliases[queryKey].indexOf(topicKeyOf(node.name)) >= 0);
+            aliases[queryKey].indexOf(node.nameKey || topicKeyOf(node.name)) >= 0);
         }
         function topicSubjectMatchesQuery(subject, query) {
           return !!query && normalizeText(subject).indexOf(query) >= 0;
         }
 
         var els = {};
-        ["themeToggle","themeToggleLabel","dailyGoal","dailyGoalText","dailyGoalTrack","dailyGoalBar","dailyGoalRing","dailyGoalStatus","dailyGoalStreak","goalWeek","dailyGoalEdit","dailyGoalEditor","dailyGoalCustom","dailyGoalSave","dailyGoalCancel","homeStatus","statQuestions","statAnswered","statAccuracy","statReview","filterPanel","filterForm","difficultyChips","modeChips","contentChips","qtyFilter","orderFilter","searchFilter","activeFilterChips","savedFilterChips","saveFilterBtn","saveFilterForm","saveFilterName","confirmSaveFilter","cancelSaveFilter","filterCount","filterSummary","clearFilters","startSession","sessionPanel","simTime","simSearch","simFilter","simResultCount","examList","simPanel","weekChart","chartDesc","chartPeriodSelect","chartSummary","chartDetail","subjectChart","subjectPickerSummary","subjectPickerList","subjectPickerAuto","subjectPickerAll","simHistory","journeySummary","reviewWrong","saveTab","saveTabBadge","autoBackupNotice","autoBackupNoticeText","autoBackupSaveNow","saveSlot","saveGame","loadSave","saveFileStatus","storageStatus","autoBackupToggle","autoBackupStatus","backupInterval","lastBackup","backupNow","backupFile","snapshotList","toast","confirmDialog","confirmTitle","confirmText","confirmYes","confirmNo","imageDialog","imageDialogImg","imageDialogCaption","imageDialogClose","simListPanel","updateApp","heroPackTitle","heroPackDesc","offlineNotice","appUpdateBanner","appUpdateTitle","appUpdateText","appUpdateDownload","appUpdateLater","packLoading","packLoadingTitle","packLoadingText","packLoadingBar","packLoadingCount","packLoadingRetry","goListFromFilter","listQtyChips","listQtyCustom","listDiffChips","listSubjectInput","listSubjectList","listSubjectChips","listTopicInput","listTopicList","listTopicChips","listModeChips","listAltChips","listOrder","listTitleInput","listKeyToggle","listKeyCommentsToggle","listNameToggle","listScratchToggle","listAnnulledToggle","listAvailability","generateList","listPreviewPanel","listPreviewMeta","printList","downloadList","shareList","regenList","listSheetHost","printRoot","menuBtn","navClose","navBackdrop","topbarPage","listVersionsBlock","listVersionsChips","listVersionsCustom","versionPreviewBar","scanCameraBtn","scanGalleryBtn","scanFileInput","scanVideoWrap","scanVideo","scanCameraActions","scanCaptureBtn","scanCameraCloseBtn","scanStatus","scanManualPick","scanProvaSelect","scanVersionSelect","scanManualUseBtn","scanManualMarkBtn","scanCheckPanel","scanCheckMeta","scanCheckGrid","scanConfirmBtn","scanCancelBtn","scanResultPanel","savedProvas"].forEach(function (id) {
+        ["themeToggle","themeToggleLabel","dailyGoal","dailyGoalText","dailyGoalTrack","dailyGoalBar","dailyGoalRing","dailyGoalStatus","dailyGoalStreak","goalWeek","dailyGoalEdit","dailyGoalEditor","dailyGoalCustom","dailyGoalSave","dailyGoalCancel","homeStatus","statQuestions","statAnswered","statAccuracy","statReview","filterPanel","filterForm","difficultyChips","modeChips","contentChips","qtyFilter","orderFilter","searchFilter","activeFilterChips","savedFilterChips","saveFilterBtn","saveFilterForm","saveFilterName","confirmSaveFilter","cancelSaveFilter","filterCount","filterSummary","clearFilters","startSession","sessionPanel","simTime","simSearch","simFilter","simResultCount","examList","simPanel","weekChart","chartDesc","chartPeriodSelect","chartSummary","chartDetail","subjectChart","subjectPickerSummary","subjectPickerList","subjectPickerAuto","subjectPickerAll","simHistory","journeySummary","reviewWrong","saveTab","saveTabBadge","autoBackupNotice","autoBackupNoticeText","autoBackupSaveNow","saveSlot","saveGame","loadSave","saveFileStatus","storageStatus","autoBackupToggle","autoBackupStatus","backupInterval","lastBackup","backupNow","backupFile","snapshotList","toast","confirmDialog","confirmTitle","confirmText","confirmYes","confirmNo","imageDialog","imageDialogImg","imageDialogCaption","imageDialogClose","simListPanel","updateApp","heroPackTitle","heroPackDesc","offlineNotice","appUpdateBanner","appUpdateTitle","appUpdateText","appUpdateDownload","appUpdateLater","packLoading","packLoadingTitle","packLoadingText","packLoadingBar","packLoadingCount","packLoadingRetry","goListFromFilter","listQtyChips","listQtyCustom","listDiffChips","listSubjectInput","listSubjectList","listSubjectChips","listTopicInput","listTopicList","listTopicChips","listModeChips","listAltChips","listOrder","listTitleInput","listKeyToggle","listKeyCommentsToggle","listNameToggle","listScratchToggle","listAnnulledToggle","listAvailability","generateList","listPreviewPanel","listPreviewMeta","printList","downloadList","shareList","regenList","listSheetHost","printRoot","menuBtn","navClose","navBackdrop","topbarPage","listVersionsBlock","listVersionsChips","listVersionsCustom","versionPreviewBar","scanCameraBtn","scanGalleryBtn","scanFileInput","scanVideoWrap","scanVideo","scanCameraActions","scanCaptureBtn","scanCameraCloseBtn","scanStatus","scanManualPick","scanProvaSelect","scanVersionSelect","scanManualUseBtn","scanManualMarkBtn","scanCheckPanel","scanCheckMeta","scanCheckGrid","scanConfirmBtn","scanCancelBtn","scanResultPanel","savedProvas","savedProvasSim"].forEach(function (id) {
           els[id] = document.getElementById(id);
         });
 
@@ -2888,8 +2943,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             return true;
           });
         }
+        var normalizeCache = Object.create(null);
+        var normalizeCacheSize = 0;
         function normalizeText(value) {
-          return String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+          var raw = String(value || "");
+          // Só texto curto entra no cache (matéria, assunto, banca...):
+          // enunciado de questão nunca fica guardado aqui.
+          if (raw.length > 80) {
+            return raw.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+          }
+          var hit = normalizeCache[raw];
+          if (hit !== undefined) return hit;
+          var out = raw.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+          if (normalizeCacheSize > 6000) { normalizeCache = Object.create(null); normalizeCacheSize = 0; }
+          normalizeCache[raw] = out;
+          normalizeCacheSize++;
+          return out;
         }
         function isLegacyDemoQuestion(q) {
           return !!q && (/^(ex-|sim25-|sim26-)/.test(q.id || "") || /exemplo/i.test(q.pack || ""));
@@ -3093,9 +3162,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           state.questions.forEach(function (q, i) {
             if (q.id && !byId[q.id]) byId[q.id] = q;
             if (q.subject) subjectsSeen[q.subject] = true;
-            var year = packYearOf(q);
+            // Campos baratos pré-calculados uma vez: o filtro consulta
+            // estes em vez de recalcular ano/banca/dificuldade a cada
+            // varredura das 24 mil+ questões.
+            q._year = packYearOf(q);
+            q._institution = institutionOf(q);
+            q._diff = difficultyMeta[q.difficulty] ? q.difficulty : "medio";
+            q._hasImage = !!(q.image && q.image.src);
+            q._hasText = !!q.textId || !!q.excerpt;
+            q._altCount = (q.options || []).length;
+            var year = q._year;
             if (year) yearsSeen[year] = true;
-            var institution = institutionOf(q);
+            var institution = q._institution;
             if (institution) institutionsSeen[institution] = true;
             if (!byPackRaw[q.pack]) {
               byPackRaw[q.pack] = [];
@@ -3173,15 +3251,42 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           var correct = isAnnulled(q) ? "anulada"
             : (typeof q.answer === "number" && q.options && q.options[q.answer] != null
               ? fingerprintText(optionText(q.options[q.answer])) : "");
-          return JSON.stringify([
-            fingerprintText(q.subject), fingerprintText(q.text), options, correct
-          ]);
+          var parts = [fingerprintText(q.subject), fingerprintText(q.text)]
+            .concat(options);
+          parts.push(correct);
+          // Hash curto (cyrb53 duplo) em vez do texto inteiro: a
+          // identidade é a mesma, mas contadores e deduplicação param
+          // de usar strings de centenas de caracteres como chave.
+          var h1 = 0xdeadbeef, h2 = 0x41c6ce57, totalLength = 0;
+          parts.forEach(function (part) {
+            totalLength += part.length;
+            for (var i = 0; i < part.length; i++) {
+              var ch = part.charCodeAt(i);
+              h1 = Math.imul(h1 ^ ch, 2654435761);
+              h2 = Math.imul(h2 ^ ch, 1597334677);
+            }
+            h1 = Math.imul(h1 ^ 0x1f, 2654435761);
+            h2 = Math.imul(h2 ^ 0x1f, 1597334677);
+          });
+          h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^
+            Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+          h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^
+            Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+          return (h2 >>> 0).toString(36) + "-" + (h1 >>> 0).toString(36) +
+            "-" + totalLength;
+        }
+        function dedupeKey(q) {
+          return q._fpId != null ? q._fpId : ("id:" + q.id);
         }
         function indexQuestionFingerprints() {
           fingerprintByQuestionId = {};
+          var idByHash = {}, nextId = 1;
           state.questions.forEach(function (q) {
-            q._fp = questionFingerprint(q);
-            fingerprintByQuestionId[q.id] = q._fp;
+            var hash = questionFingerprint(q);
+            var id = idByHash[hash];
+            if (!id) { id = nextId++; idByHash[hash] = id; }
+            q._fpId = id;
+            fingerprintByQuestionId[q.id] = id;
           });
           buildQuestionIndex();
           questionsVersion++;
@@ -3192,7 +3297,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         function dedupeQuestions(list) {
           var seen = {}, out = [];
           list.forEach(function (q) {
-            var key = q._fp || ("id:" + q.id);
+            var key = dedupeKey(q);
             if (seen[key]) return;
             seen[key] = true;
             out.push(q);
@@ -3209,7 +3314,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           var byFingerprint = {};
           state.attempts.forEach(function (attempt) {
             var fp = fingerprintByQuestionId[attempt.questionId];
-            if (fp) byFingerprint[fp] = attempt;
+            if (fp != null) byFingerprint[fp] = attempt;
           });
           attemptFingerprintCache = {
             attempts: state.attempts, length: state.attempts.length,
@@ -3223,8 +3328,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         // escreve nada nos simulados dos outros cargos.
         function latestSharedAttempt(q) {
           if (!q) return null;
-          if (!q._fp) return latestAttempt(q.id);
-          return latestAttemptByFingerprint()[q._fp] || null;
+          if (q._fpId == null) return latestAttempt(q.id);
+          return latestAttemptByFingerprint()[q._fpId] || null;
         }
         var statsCountCache = { attempts: null, length: -1, version: -1, answered: 0, review: 0 };
         function refreshStatsCounts() {
@@ -3234,7 +3339,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               cache.version === questionsVersion) return cache;
           var seen = {}, answered = 0;
           state.attempts.forEach(function (attempt) {
-            var key = fingerprintByQuestionId[attempt.questionId] || ("id:" + attempt.questionId);
+            var attemptFp = fingerprintByQuestionId[attempt.questionId];
+            var key = attemptFp != null ? attemptFp : ("id:" + attempt.questionId);
             if (seen[key]) return;
             seen[key] = true;
             answered++;
@@ -3632,6 +3738,36 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             });
           });
         }
+        // Pré-aquece em segundo plano (pedaços pequenos, só quando o
+        // aparelho está ocioso) o caminho de assunto e o texto de
+        // busca de cada questão: quando a pessoa abre o Praticar/Lista,
+        // o filtro já encontra tudo pronto em vez de travar na hora.
+        var prewarmToken = 0;
+        function prewarmQuestionIndex() {
+          var token = ++prewarmToken;
+          var qs = state.questions;
+          var i = 0;
+          function schedule() {
+            if (window.requestIdleCallback) {
+              window.requestIdleCallback(step, { timeout: 1200 });
+            } else {
+              setTimeout(step, 30);
+            }
+          }
+          function step() {
+            if (token !== prewarmToken || qs !== state.questions) return;
+            var end = Math.min(qs.length, i + 800);
+            for (; i < end; i++) {
+              var q = qs[i];
+              if (!q._topicKeys || q._topicPathQuestions !== state.questions) topicPathOf(q);
+              questionSearchHay(q);
+            }
+            if (i < qs.length) { schedule(); return; }
+            buildTopicTree();
+            topicNodeKeys();
+          }
+          if (qs.length) schedule();
+        }
         function refreshAfterPacks() {
           renderPackHero();
           renderStats();
@@ -3647,6 +3783,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           if (currentView === "backup") renderBackup();
           if (currentView === "simulados") renderExamList();
           if (currentView === "list") renderListBuilder();
+          prewarmQuestionIndex();
         }
 
         var VIEW_ORDER = ["home", "practice", "simulados", "list", "scan", "progress", "backup"];
@@ -3709,7 +3846,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           if (name === "practice") ensurePractice();
           if (name === "progress") renderProgress();
           if (name === "backup") renderBackup();
-          if (name === "simulados") renderExamList();
+          if (name === "simulados") { renderSavedProvas(); renderExamList(); }
           if (name === "list") renderListBuilder();
           if (name === "scan") renderScanPage();
         }
@@ -3824,11 +3961,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           closeNav();
           document.body.classList.add("sim-focus");
           els.simListPanel.hidden = true;
+          var myPanel = document.getElementById("myProvasPanel");
+          if (myPanel) myPanel.hidden = true;
           window.scrollTo({ top: 0 });
         }
         function exitSimFocus() {
           document.body.classList.remove("sim-focus");
           els.simListPanel.hidden = false;
+          var myPanel = document.getElementById("myProvasPanel");
+          if (myPanel) myPanel.hidden = false;
         }
 
         // Meta do dia: quem define é a pessoa (botão "Mudar meta" na
@@ -4006,21 +4147,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           { value: "plain", label: "Sem imagem nem texto" }
         ];
         function contentMatches(q, value) {
-          if (value === "image") return !!(q.image && q.image.src);
-          if (value === "text") return !!q.textId || !!q.excerpt;
-          if (value === "plain") return !(q.image && q.image.src) && !q.textId && !q.excerpt;
+          var hasImage = q._hasImage !== undefined ? q._hasImage : !!(q.image && q.image.src);
+          var hasText = q._hasText !== undefined ? q._hasText : (!!q.textId || !!q.excerpt);
+          if (value === "image") return hasImage;
+          if (value === "text") return hasText;
+          if (value === "plain") return !hasImage && !hasText;
           return true;
         }
         // Ano e instituição/banca derivados do pacote (sem inventar opção
         // sem questão): ano sai do nome da prova; IFRN é prova da Funcern.
         // Pacote futuro pode trazer year/ano e institution/instituicao/banca.
         function packYearOf(q) {
+          if (q && q._year !== undefined) return q._year;
           if (q && (q.year || q.ano)) return String(q.year || q.ano);
           var match = String((q && q.pack) || "").match(/(20\d{2})/);
           return match ? match[1] : "";
         }
         function institutionOf(q) {
           if (!q) return "";
+          if (q._institution !== undefined) return q._institution;
           if (q.institution || q.instituicao || q.banca) return String(q.institution || q.instituicao || q.banca);
           if (/\bIFRN\b/i.test(q.pack || "")) return "IFRN — Funcern";
           return "";
@@ -4159,8 +4304,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             // Caminho já normalizado (sem a matéria repetida, grafias
             // fundidas): o mesmo assunto dos dois formatos de pacote
             // cai no mesmo nó.
-            var path = topicPathOf(q);
-            var subject = canonicalSubject(q && q.subject);
+            var path = (q._topicPath && q._topicPathQuestions === state.questions)
+              ? q._topicPath : topicPathOf(q);
+            var subject = q._canonSubject || canonicalSubject(q && q.subject);
             if (!subject || !path.length) return;
             if (!bySubject[subject]) { bySubject[subject] = {}; subjectOrder.push(subject); }
             var level = bySubject[subject], prefix = [];
@@ -4175,7 +4321,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           function toArray(map) {
             return Object.keys(map).map(function (name) {
               var node = map[name];
-              return { subject: node.subject, name: node.name, path: node.path, children: toArray(node.childrenMap) };
+              return {
+                subject: node.subject, name: node.name, path: node.path,
+                key: topicNodeKey(node.subject, node.path),
+                normName: normalizeText(node.name),
+                nameKey: topicKeyOf(node.name),
+                subjectKey: topicKeyOf(node.subject),
+                parentLabel: topicPathLabel(node.path.slice(0, -1)),
+                children: toArray(node.childrenMap)
+              };
             }).sort(function (a, b) { return a.name.localeCompare(b.name, "pt-BR"); });
           }
           var tree = subjectOrder.sort(function (a, b) { return a.localeCompare(b, "pt-BR"); })
@@ -4191,7 +4345,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           buildTopicTree().forEach(function (group) {
             (function walk(nodes) {
               nodes.forEach(function (node) {
-                keys[topicNodeKey(node.subject, node.path)] = true;
+                keys[node.key || topicNodeKey(node.subject, node.path)] = true;
                 walk(node.children);
               });
             })(group.roots);
@@ -4203,7 +4357,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         // nó de assunto fora das matérias escolhidas sai. Assim o filtro
         // nunca fica preso numa combinação impossível por causa de um
         // campo dependente.
+        var lastPruneKey = "";
         function pruneFilters() {
+          var pruneKey = questionsVersion + "|" + JSON.stringify([
+            filters.subjects, filters.packs, filters.years,
+            filters.institutions, filters.topicNodes]);
+          if (pruneKey === lastPruneKey) return;
           var subjects = allSubjects(), packs = sortedPacks(), years = allYears(), institutions = allInstitutions();
           filters.subjects = filters.subjects.filter(function (value) { return subjects.indexOf(value) >= 0; });
           filters.packs = filters.packs.filter(function (value) { return packs.indexOf(value) >= 0; });
@@ -4223,6 +4382,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               return normalizeText(subject) === normalizeText(node.subject);
             });
           });
+          lastPruneKey = questionsVersion + "|" + JSON.stringify([
+            filters.subjects, filters.packs, filters.years,
+            filters.institutions, filters.topicNodes]);
         }
 
         // A questão passa nos filtros? E entre campos, OU dentro do campo.
@@ -4246,30 +4408,58 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           q._hayQuestions = state.questions;
           return hay;
         }
+        var topicMatcherCache = { key: "", matchers: [] };
+        function topicMatchers() {
+          var key = JSON.stringify(filters.topicNodes);
+          if (topicMatcherCache.key !== key) {
+            topicMatcherCache = {
+              key: key,
+              matchers: filters.topicNodes.map(function (node) {
+                return {
+                  subjectNorm: normalizeText(node.subject),
+                  pathKeys: node.path.map(topicKeyOf)
+                };
+              })
+            };
+          }
+          return topicMatcherCache.matchers;
+        }
         function filterFlags(q) {
           var topic = true;
           if (filters.topicNodes.length) {
-            var topicPath = topicPathOf(q);
-            var subject = canonicalSubject(q && q.subject);
-            topic = filters.topicNodes.some(function (node) {
+            if (!q._topicKeys || q._topicPathQuestions !== state.questions) topicPathOf(q);
+            var topicKeys = q._topicKeys || [];
+            var subjectNorm = q._canonSubjectNorm || "";
+            topic = topicMatchers().some(function (matcher) {
               // Nó de caminho vazio é a matéria inteira; os demais
               // casam pelo começo do caminho normalizado, pegando os
               // dois formatos de pacote.
-              return normalizeText(node.subject) === normalizeText(subject) &&
-                node.path.length <= topicPath.length &&
-                node.path.every(function (part, i) {
-                  return topicKeyOf(topicPath[i]) === topicKeyOf(part);
-                });
+              if (matcher.subjectNorm !== subjectNorm ||
+                  matcher.pathKeys.length > topicKeys.length) return false;
+              for (var i = 0; i < matcher.pathKeys.length; i++) {
+                if (topicKeys[i] !== matcher.pathKeys[i]) return false;
+              }
+              return true;
+            });
+          }
+          var mode = true;
+          if (filters.modes.length) {
+            var latest = latestSharedAttempt(q);
+            mode = filters.modes.some(function (modeValue) {
+              if (modeValue === "new") return !latest;
+              if (modeValue === "wrong") return !!latest && !latest.correct;
+              if (modeValue === "correct") return !!latest && latest.correct;
+              return true;
             });
           }
           return {
             subject: !filters.subjects.length || filters.subjects.indexOf(q.subject) >= 0,
             topic: topic,
             pack: !filters.packs.length || filters.packs.indexOf(q.pack) >= 0,
-            year: !filters.years.length || filters.years.indexOf(packYearOf(q)) >= 0,
-            institution: !filters.institutions.length || filters.institutions.indexOf(institutionOf(q)) >= 0,
+            year: !filters.years.length || filters.years.indexOf(q._year !== undefined ? q._year : packYearOf(q)) >= 0,
+            institution: !filters.institutions.length || filters.institutions.indexOf(q._institution !== undefined ? q._institution : institutionOf(q)) >= 0,
             difficulty: !filters.difficulties.length || filters.difficulties.indexOf(difficultyOf(q)) >= 0,
-            mode: !filters.modes.length || filters.modes.some(function (mode) { return modeMatches(q, mode); }),
+            mode: mode,
             annulled: !filters.excludeAnnulled || !isAnnulled(q),
             content: !filters.contents.length || filters.contents.some(function (value) { return contentMatches(q, value); }),
             search: !filters.search.trim() || questionSearchHay(q).indexOf(normalizedSearch()) >= 0
@@ -4287,25 +4477,60 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         // Resultado do filtro com cache: trocar de aba, voltar e
         // redesenhar contadores não refiltra as 16 mil+ questões.
         // Muda o filtro, responde uma questão ou troca o banco, refaz.
-        var filteredCache = { key: "", attempts: null, list: [], passing: 0 };
+        var filteredCache = { key: "", attempts: null, list: [], passing: 0, chipCounts: null };
         function filteredQuestionsInfo() {
           var key = questionsVersion + "|" + state.attempts.length + "|" + JSON.stringify(filters);
           if (filteredCache.key === key && filteredCache.attempts === state.attempts) {
             return filteredCache;
           }
-          // Deduplica depois de filtrar: com filtro de prova, fica a
-          // cópia daquela prova; sem filtro (ou com vários cargos),
-          // a questão comum aparece uma vez só nas avulsas.
+          // Uma passada só pelo banco: resultado deduplicado e os
+          // contadores dos chips (dificuldade/situação/conteúdo/
+          // anuladas) saem juntos — antes eram duas varreduras
+          // completas a cada tecla/toque no filtro.
           var seen = {}, list = [], passing = 0;
+          var diffSets = { facil: {}, medio: {}, dificil: {} };
+          var modeSets = { new: {}, wrong: {}, correct: {} };
+          var contentSets = { image: {}, text: {}, plain: {} };
+          var annulledSet = {};
           state.questions.forEach(function (q) {
-            if (!passesFilters(q, null)) return;
+            var flags = filterFlags(q);
+            var fp = dedupeKey(q);
+            if (flagsPass(flags, "difficulty")) diffSets[difficultyOf(q)][fp] = true;
+            if (flagsPass(flags, "annulled") && isAnnulled(q)) annulledSet[fp] = true;
+            if (flagsPass(flags, "mode")) {
+              var latest = latestSharedAttempt(q);
+              modeSets[!latest ? "new" : latest.correct ? "correct" : "wrong"][fp] = true;
+            }
+            if (flagsPass(flags, "content")) {
+              CONTENT_OPTIONS.forEach(function (item) {
+                if (contentMatches(q, item.value)) contentSets[item.value][fp] = true;
+              });
+            }
+            if (!flagsPass(flags, null)) return;
             passing++;
-            var fp = q._fp || ("id:" + q.id);
             if (seen[fp]) return;
             seen[fp] = true;
             list.push(q);
           });
-          filteredCache = { key: key, attempts: state.attempts, list: list, passing: passing };
+          function setCount(set) { return Object.keys(set).length; }
+          filteredCache = {
+            key: key, attempts: state.attempts, list: list, passing: passing,
+            chipCounts: {
+              difficulty: {
+                facil: setCount(diffSets.facil), medio: setCount(diffSets.medio),
+                dificil: setCount(diffSets.dificil)
+              },
+              mode: {
+                new: setCount(modeSets.new), wrong: setCount(modeSets.wrong),
+                correct: setCount(modeSets.correct)
+              },
+              content: {
+                image: setCount(contentSets.image), text: setCount(contentSets.text),
+                plain: setCount(contentSets.plain)
+              },
+              annulled: setCount(annulledSet)
+            }
+          };
           return filteredCache;
         }
         function filteredQuestions() {
@@ -4326,8 +4551,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             chips: root.querySelector("[data-combo-chips]")
           };
         }
+        var comboOptionsCache = { baseKey: "", byField: {} };
         function comboOptions(field) {
           if (field === "topic") return []; // árvore própria: renderTopicTreeList
+          var baseKey = questionsVersion + "|" + state.attempts.length + "|" + JSON.stringify(filters);
+          if (comboOptionsCache.baseKey !== baseKey) {
+            comboOptionsCache = { baseKey: baseKey, byField: {} };
+          }
+          if (comboOptionsCache.byField[field]) return comboOptionsCache.byField[field];
+          var options = comboOptionsUncached(field);
+          comboOptionsCache.byField[field] = options;
+          return options;
+        }
+        function comboOptionsUncached(field) {
           // Uma passada só contando questões distintas por opção
           // (antes era uma varredura do banco para cada opção —
           // 350 varreduras só na listinha de provas).
@@ -4336,10 +4572,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (!passesFilters(q, field)) return;
             var value = field === "subject" ? q.subject
               : field === "pack" ? q.pack
-              : field === "year" ? packYearOf(q)
-              : institutionOf(q);
+              : field === "year" ? (q._year !== undefined ? q._year : packYearOf(q))
+              : (q._institution !== undefined ? q._institution : institutionOf(q));
             if (!sets[value]) sets[value] = {};
-            sets[value][q._fp || ("id:" + q.id)] = true;
+            sets[value][dedupeKey(q)] = true;
           });
           function countOf(value) {
             return sets[value] ? Object.keys(sets[value]).length : 0;
@@ -4451,24 +4687,35 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             })(group.roots);
           });
         }
-        function renderTopicTreeList(parts) {
-          var query = normalizeText(parts.input.value);
+        var topicCountsCache = { key: "", counts: {} };
+        function practiceTopicCounts() {
+          var key = questionsVersion + "|" + state.attempts.length + "|" + JSON.stringify(filters);
+          if (topicCountsCache.key === key) return topicCountsCache.counts;
           // Contagem de cada nó (ele + descendentes) respeitando os
           // outros campos, sem o próprio campo Assunto se filtrar.
+          // Digitar na busca da árvore não refaz esta varredura.
           var counts = {};
-          var countedInNode = {};
+          var seenByNode = {};
           state.questions.forEach(function (q) {
             if (!passesFilters(q, "topic")) return;
-            var path = topicPathOf(q);
-            if (!q.subject || !path.length) return;
-            for (var d = 1; d <= path.length; d++) {
-              var k = topicNodeKey(canonicalSubject(q.subject), path.slice(0, d));
-              var seenKey = k + "\n" + (q._fp || ("id:" + q.id));
-              if (countedInNode[seenKey]) continue;
-              countedInNode[seenKey] = true;
+            if (!q.subject) return;
+            if (!q._topicNodeKeys || q._topicPathQuestions !== state.questions) topicPathOf(q);
+            var nodeKeys = q._topicNodeKeys || [];
+            var fp = dedupeKey(q);
+            nodeKeys.forEach(function (k) {
+              var seen = seenByNode[k] || (seenByNode[k] = {});
+              if (seen[fp]) return;
+              seen[fp] = true;
               counts[k] = (counts[k] || 0) + 1;
-            }
+            });
           });
+          topicCountsCache = { key: key, counts: counts };
+          return counts;
+        }
+        var topicShowLimit = 150;
+        function renderTopicTreeList(parts) {
+          var query = normalizeText(parts.input.value);
+          var counts = practiceTopicCounts();
           var tree = buildTopicTree().filter(function (group) {
             return !filters.subjects.length || filters.subjects.some(function (subject) {
               return normalizeText(subject) === normalizeText(group.subject);
@@ -4485,7 +4732,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 nodes.forEach(function (node) {
                   if (topicNodeMatchesQuery(node, query) ||
                       (subjectMatch && node.path.length === 1)) {
-                    shown[topicNodeKey(node.subject, node.path)] = true;
+                    shown[node.key || topicNodeKey(node.subject, node.path)] = true;
                     for (var d = 1; d < node.path.length; d++) {
                       shown[topicNodeKey(node.subject, node.path.slice(0, d))] = true;
                     }
@@ -4499,7 +4746,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           tree.forEach(function (group) {
             (function walk(nodes, depth, browse) {
               nodes.forEach(function (node) {
-                var key = topicNodeKey(node.subject, node.path);
+                var key = node.key || topicNodeKey(node.subject, node.path);
                 if (query && !browse && !shown[key]) return;
                 visible.push({ node: node, depth: depth, key: key });
                 if (node.children.length && topicExpanded[key]) {
@@ -4509,6 +4756,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               });
             })(group.roots, 0, false);
           });
+          var visibleTotal = visible.length;
+          if (visible.length > topicShowLimit) visible = visible.slice(0, topicShowLimit);
           if (comboActiveIndex >= visible.length) comboActiveIndex = Math.max(0, visible.length - 1);
           if (comboActiveIndex < 0) comboActiveIndex = 0;
           comboRenderedOptions.topic = visible.map(function (row) {
@@ -4551,13 +4800,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               (selState === "covered" ? ", já incluído pelo assunto acima" : "") + '">' +
               '<span class="check" aria-hidden="true">✓</span>' +
               '<span class="opt-main"><span class="opt-label">' + esc(node.name) + "</span>" +
-              (row.depth > 0 ? '<span class="opt-meta">' + esc(topicPathLabel(node.path.slice(0, -1))) + "</span>" : "") +
+              (row.depth > 0 ? '<span class="opt-meta">' + esc(node.parentLabel || topicPathLabel(node.path.slice(0, -1))) + "</span>" : "") +
               "</span>" +
               '<span class="n">' + count + "</span></button></div>";
           }).join("");
           return '<div class="combo-list-head"><span>Marque um ou mais — marcar inclui tudo abaixo dele</span>' +
             '<button class="combo-close" type="button" data-close-combo="1">Fechar</button></div>' +
-            (visible.length ? body
+            (visible.length ? body +
+              (visibleTotal > visible.length
+                ? '<button class="combo-option" type="button" data-topic-more="1"><span class="opt-main"><span class="opt-label">Mostrar mais assuntos (' +
+                  visible.length + " de " + visibleTotal + ')</span><span class="opt-meta">ou digite para estreitar a busca</span></span></button>'
+                : "")
               : '<p class="combo-empty">' + (query ? "Nenhum assunto com esse nome." : "Nenhum assunto neste recorte.") + "</p>");
         }
         // Depois de marcar/abrir na árvore, o foco volta para a mesma
@@ -4570,6 +4823,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           }
           return false;
         }
+        var comboShowLimit = 80;
         function renderComboList(field, opts) {
           if (!opts || typeof opts !== "object") opts = {};
           var parts = comboEls(field);
@@ -4589,6 +4843,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               options = options.filter(function (option) { return normalizeText(option.label).indexOf(query) === 0; })
                 .concat(options.filter(function (option) { return normalizeText(option.label).indexOf(query) !== 0; }));
             }
+            var optionsTotal = options.length;
+            if (options.length > comboShowLimit) options = options.slice(0, comboShowLimit);
             comboRenderedOptions[field] = options;
             if (comboActiveIndex >= options.length) comboActiveIndex = Math.max(0, options.length - 1);
             if (comboActiveIndex < 0) comboActiveIndex = 0;
@@ -4603,7 +4859,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                   '<span class="opt-main"><span class="opt-label">' + esc(option.label) + "</span>" +
                   (option.meta ? '<span class="opt-meta">' + esc(option.meta) + "</span>" : "") + "</span>" +
                   '<span class="n">' + option.count + "</span></button>";
-              }).join("")
+              }).join("") + (optionsTotal > options.length
+                ? '<button class="combo-option" type="button" data-combo-more="' + field + '"><span class="opt-main"><span class="opt-label">Mostrar mais (' +
+                  options.length + " de " + optionsTotal + ')</span><span class="opt-meta">ou digite para estreitar a busca</span></span></button>'
+                : "")
               : '<p class="combo-empty">Nada encontrado com esse nome neste campo.</p>');
           }
           // Marcar/abrir na árvore não pode fazer a listinha pular; só a
@@ -4639,41 +4898,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           COMBO_FIELDS.forEach(renderComboList);
         }
         function renderToggleChips() {
-          // Todos os contadores numa passada só pelo banco, contando
-          // questão repetida entre provas uma vez só, igual à lista
-          // de encontradas. Antes eram 10 varreduras completas.
-          var diffSets = { facil: {}, medio: {}, dificil: {} };
-          var modeSets = { new: {}, wrong: {}, correct: {} };
-          var contentSets = { image: {}, text: {}, plain: {} };
-          var annulledSet = {};
-          state.questions.forEach(function (q) {
-            var flags = filterFlags(q);
-            var fp = q._fp || ("id:" + q.id);
-            if (flagsPass(flags, "difficulty")) diffSets[difficultyOf(q)][fp] = true;
-            if (flagsPass(flags, "annulled") && isAnnulled(q)) annulledSet[fp] = true;
-            if (flagsPass(flags, "mode")) {
-              var latest = latestSharedAttempt(q);
-              modeSets[!latest ? "new" : latest.correct ? "correct" : "wrong"][fp] = true;
-            }
-            if (flagsPass(flags, "content")) {
-              CONTENT_OPTIONS.forEach(function (item) {
-                if (contentMatches(q, item.value)) contentSets[item.value][fp] = true;
-              });
-            }
-          });
-          function setCount(set) { return Object.keys(set).length; }
+          var counts = filteredQuestionsInfo().chipCounts;
           els.difficultyChips.innerHTML = Object.keys(difficultyMeta).map(function (key) {
-            return chipHtml(key, difficultyMeta[key].label, setCount(diffSets[key]),
+            return chipHtml(key, difficultyMeta[key].label, counts.difficulty[key],
               filters.difficulties.indexOf(key) >= 0, diffBarsHtml(key), 'data-toggle-group="difficulties"');
           }).join("");
           els.modeChips.innerHTML = MODE_OPTIONS.map(function (mode) {
-            return chipHtml(mode.value, mode.label, setCount(modeSets[mode.value]),
+            return chipHtml(mode.value, mode.label, counts.mode[mode.value],
               filters.modes.indexOf(mode.value) >= 0, "", 'data-toggle-group="modes"');
           }).join("") +
             '<button class="fchip exclude-chip" type="button" data-toggle-annulled="1" aria-pressed="' +
-            filters.excludeAnnulled + '"><span>Excluir anuladas</span><span class="n">' + setCount(annulledSet) + "</span></button>";
+            filters.excludeAnnulled + '"><span>Excluir anuladas</span><span class="n">' + counts.annulled + "</span></button>";
           els.contentChips.innerHTML = CONTENT_OPTIONS.map(function (item) {
-            return chipHtml(item.value, item.label, setCount(contentSets[item.value]),
+            return chipHtml(item.value, item.label, counts.content[item.value],
               filters.contents.indexOf(item.value) >= 0, "", 'data-toggle-group="contents"');
           }).join("");
         }
@@ -4818,6 +5055,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               }
               openComboField = field;
               comboActiveIndex = 0;
+              comboShowLimit = 80;
+              topicShowLimit = 150;
               COMBO_FIELDS.forEach(renderComboList);
             });
             input.addEventListener("click", function () {
@@ -4827,11 +5066,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 COMBO_FIELDS.forEach(renderComboList);
               }
             });
+            var comboInputTimer = null;
             input.addEventListener("input", function () {
               openComboField = field;
               comboActiveIndex = 0;
-              if (field === "topic") autoExpandTopicSearch();
-              renderComboList(field, { resetScroll: true });
+              comboShowLimit = 80;
+              topicShowLimit = 150;
+              // Espera a digitação assentar: redesenhar a listinha a
+              // cada tecla travava no banco grande.
+              clearTimeout(comboInputTimer);
+              comboInputTimer = setTimeout(function () {
+                if (field === "topic") autoExpandTopicSearch();
+                renderComboList(field, { resetScroll: true });
+              }, 110);
             });
             input.addEventListener("keydown", function (event) {
               var options = comboRenderedOptions[field] || [];
@@ -4869,6 +5116,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (openComboField && !event.target.closest(".combo")) closeCombos();
           });
           els.filterPanel.addEventListener("click", function (event) {
+            var comboMoreBtn = event.target.closest("[data-combo-more]");
+            if (comboMoreBtn) {
+              comboShowLimit += 160;
+              renderComboList(comboMoreBtn.dataset.comboMore);
+              return;
+            }
+            if (event.target.closest("[data-topic-more]")) {
+              topicShowLimit += 200;
+              renderComboList("topic");
+              return;
+            }
             var expandBtn = event.target.closest("[data-topic-expand]");
             if (expandBtn) {
               var expandKey = expandBtn.dataset.topicExpand;
@@ -4962,9 +5220,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               if (removed) toast("Filtro salvo “" + removed.name + "” apagado.");
             }
           });
+          var searchInputTimer = null;
           els.searchFilter.addEventListener("input", function () {
-            filters.search = els.searchFilter.value;
-            renderFilters();
+            clearTimeout(searchInputTimer);
+            searchInputTimer = setTimeout(function () {
+              filters.search = els.searchFilter.value;
+              renderFilters();
+            }, 200);
           });
           els.qtyFilter.addEventListener("change", function () {
             filters.qty = els.qtyFilter.value;
@@ -5364,12 +5626,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           qty: 15, difficulties: [], subjects: [], topicNodes: [], modes: [],
           order: "shuffle", includeKey: true, keyComments: false,
           nameLine: true, scratch: false, includeAnnulled: false, title: "",
-          style: "simples", versions: 3, altCount: "all", answerSheetMode: "fiel"
+          style: "simples", versions: 3, altCount: "all"
         };
         var openListCombo = null; // "subject" | "topic" | null
         var listComboActiveIndex = 0;
         var listComboRendered = {};
         var listTopicExpanded = {};
+        var listTopicShowLimit = 150;
         var currentList = null; // { questions, title, criteria, createdAt, wanted }
         var LIST_QTY_PRESETS = [10, 15, 20, 30];
 
@@ -5389,7 +5652,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           try {
             var pool = filteredQuestions();
             if (altCount === 4 || altCount === 5) {
-              pool = pool.filter(function (q) { return (q.options || []).length === altCount; });
+              pool = pool.filter(function (q) { return (q._altCount !== undefined ? q._altCount : (q.options || []).length) === altCount; });
             }
             return pool;
           } finally {
@@ -5399,6 +5662,94 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             filters.topicNodes = saved.topicNodes;
             filters.excludeAnnulled = saved.excludeAnnulled;
           }
+        }
+        // Contadores da Lista numa passada só pelo banco, com cache:
+        // antes cada contador (dificuldade, alternativas, situação,
+        // matéria, assunto, disponíveis) varria as 24 mil+ questões
+        // de novo a cada toque na tela da Lista.
+        var listStatsCache = { key: "", stats: null };
+        function listStats() {
+          var key = [questionsVersion, state.attempts.length,
+            JSON.stringify([listOpts.difficulties, listOpts.modes, listOpts.subjects,
+              listOpts.topicNodes, listOpts.altCount, listOpts.includeAnnulled]),
+            JSON.stringify([filters.search, filters.packs, filters.years,
+              filters.institutions, filters.contents])].join("|");
+          if (listStatsCache.key === key && listStatsCache.stats) return listStatsCache.stats;
+          var matchers = listOpts.topicNodes.map(function (node) {
+            return { subjectNorm: normalizeText(node.subject), pathKeys: node.path.map(topicKeyOf) };
+          });
+          var stats = {
+            diffCounts: {}, altCounts: { all: 0, 4: 0, 5: 0 },
+            modeCounts: { new: 0, wrong: 0, correct: 0 },
+            subjectCounts: {}, topicCounts: {}, available: 0
+          };
+          var seen = { diff: {}, alt: {}, mode: {}, subject: {}, topic: {}, avail: {} };
+          state.questions.forEach(function (q) {
+            var base = (!filters.packs.length || filters.packs.indexOf(q.pack) >= 0) &&
+              (!filters.years.length || filters.years.indexOf(q._year !== undefined ? q._year : packYearOf(q)) >= 0) &&
+              (!filters.institutions.length || filters.institutions.indexOf(q._institution !== undefined ? q._institution : institutionOf(q)) >= 0) &&
+              (!filters.contents.length || filters.contents.some(function (v) { return contentMatches(q, v); })) &&
+              (listOpts.includeAnnulled || !isAnnulled(q)) &&
+              (!filters.search.trim() || questionSearchHay(q).indexOf(normalizedSearch()) >= 0);
+            if (!base) return;
+            var diffOk = !listOpts.difficulties.length ||
+              listOpts.difficulties.indexOf(difficultyOf(q)) >= 0;
+            var subjectOk = !listOpts.subjects.length ||
+              listOpts.subjects.indexOf(q.subject) >= 0;
+            var altN = q._altCount !== undefined ? q._altCount : (q.options || []).length;
+            var altOk = !(listOpts.altCount === 4 || listOpts.altCount === 5) ||
+              altN === listOpts.altCount;
+            var topicOk = true;
+            if (matchers.length) {
+              if (!q._topicKeys || q._topicPathQuestions !== state.questions) topicPathOf(q);
+              var topicKeys = q._topicKeys || [];
+              topicOk = matchers.some(function (matcher) {
+                if (matcher.subjectNorm !== (q._canonSubjectNorm || "") ||
+                    matcher.pathKeys.length > topicKeys.length) return false;
+                for (var i = 0; i < matcher.pathKeys.length; i++) {
+                  if (topicKeys[i] !== matcher.pathKeys[i]) return false;
+                }
+                return true;
+              });
+            }
+            var latest = latestSharedAttempt(q);
+            var modeStatus = !latest ? "new" : latest.correct ? "correct" : "wrong";
+            var modeOk = !listOpts.modes.length || listOpts.modes.indexOf(modeStatus) >= 0;
+            var fp = dedupeKey(q);
+            if (modeOk && subjectOk && topicOk && altOk && !seen.diff[fp]) {
+              seen.diff[fp] = true;
+              var diffKey = difficultyOf(q);
+              stats.diffCounts[diffKey] = (stats.diffCounts[diffKey] || 0) + 1;
+            }
+            if (diffOk && modeOk && subjectOk && topicOk && !seen.alt[fp]) {
+              seen.alt[fp] = true;
+              stats.altCounts.all++;
+              if (altN === 4 || altN === 5) stats.altCounts[altN]++;
+            }
+            if (diffOk && subjectOk && topicOk && altOk && !seen.mode[fp]) {
+              seen.mode[fp] = true;
+              stats.modeCounts[modeStatus]++;
+            }
+            if (diffOk && modeOk && topicOk && altOk && !seen.subject[fp]) {
+              seen.subject[fp] = true;
+              stats.subjectCounts[q.subject] = (stats.subjectCounts[q.subject] || 0) + 1;
+            }
+            if (diffOk && modeOk && subjectOk && altOk && !seen.topic[fp]) {
+              seen.topic[fp] = true;
+              if (q.subject) {
+                if (!q._topicNodeKeys || q._topicPathQuestions !== state.questions) topicPathOf(q);
+                (q._topicNodeKeys || []).forEach(function (nodeKey) {
+                  stats.topicCounts[nodeKey] = (stats.topicCounts[nodeKey] || 0) + 1;
+                });
+              }
+            }
+            if (diffOk && modeOk && subjectOk && topicOk && altOk && !seen.avail[fp]) {
+              seen.avail[fp] = true;
+              stats.available++;
+            }
+          });
+          listStatsCache = { key: key, stats: stats };
+          return stats;
         }
         function listCriteriaText(wanted, got) {
           var parts = [got + (got === 1 ? " questão" : " questões")];
@@ -5451,21 +5802,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           if (document.activeElement !== els.listQtyCustom) {
             els.listQtyCustom.value = LIST_QTY_PRESETS.indexOf(listOpts.qty) >= 0 ? "" : listOpts.qty;
           }
-          var diffCounts = {};
-          listPool({ difficulties: [] }).forEach(function (q) {
-            var key = difficultyOf(q);
-            diffCounts[key] = (diffCounts[key] || 0) + 1;
-          });
+          var stats = listStats();
+          var diffCounts = stats.diffCounts;
           els.listDiffChips.innerHTML = Object.keys(difficultyMeta).map(function (key) {
             return chipHtml(key, difficultyMeta[key].label, diffCounts[key] || 0,
               listOpts.difficulties.indexOf(key) >= 0, diffBarsHtml(key), 'data-list-diff="1"');
           }).join("");
-          var altBase = listPool({ altCount: "all" });
-          var altCounts = { all: altBase.length, 4: 0, 5: 0 };
-          altBase.forEach(function (q) {
-            var n = (q.options || []).length;
-            if (n === 4 || n === 5) altCounts[n]++;
-          });
+          var altCounts = stats.altCounts;
           if (els.listAltChips) {
             els.listAltChips.innerHTML = [
               ["all", "Todas"], [4, "Só 4 (A–D)"], [5, "Só 5 (A–E)"]
@@ -5475,11 +5818,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             }).join("");
           }
           renderListComboFields();
-          var modeCounts = { new: 0, wrong: 0, correct: 0 };
-          listPool({ modes: [] }).forEach(function (q) {
-            var latest = latestSharedAttempt(q);
-            modeCounts[!latest ? "new" : latest.correct ? "correct" : "wrong"]++;
-          });
+          var modeCounts = stats.modeCounts;
           els.listModeChips.innerHTML = MODE_OPTIONS.map(function (mode) {
             return chipHtml(mode.value, mode.label, modeCounts[mode.value],
               listOpts.modes.indexOf(mode.value) >= 0, "", 'data-list-mode="1"');
@@ -5491,7 +5830,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           els.listNameToggle.setAttribute("aria-pressed", String(listOpts.nameLine));
           els.listScratchToggle.setAttribute("aria-pressed", String(listOpts.scratch));
           els.listAnnulledToggle.setAttribute("aria-pressed", String(listOpts.includeAnnulled));
-          var available = listPool().length;
+          var available = stats.available;
           var enough = available >= listOpts.qty;
           els.listAvailability.className = "list-availability" + (enough ? "" : " warn");
           var altNote = (listOpts.altCount === 4 || listOpts.altCount === 5)
@@ -5526,10 +5865,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           };
         }
         function listSubjectOptions() {
-          var counts = {};
-          listPool({ subjects: [] }).forEach(function (q) {
-            counts[q.subject] = (counts[q.subject] || 0) + 1;
-          });
+          var counts = listStats().subjectCounts;
           return allSubjects().map(function (subject) {
             return {
               key: subject, label: subject,
@@ -5568,15 +5904,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         }
         function renderListTopicTreeList(parts) {
           var query = normalizeText(parts.input.value);
-          var counts = {};
-          listPool({ topicNodes: [] }).forEach(function (q) {
-            var path = topicPathOf(q);
-            if (!q.subject || !path.length) return;
-            for (var d = 1; d <= path.length; d++) {
-              var k = topicNodeKey(canonicalSubject(q.subject), path.slice(0, d));
-              counts[k] = (counts[k] || 0) + 1;
-            }
-          });
+          var counts = listStats().topicCounts;
           var tree = buildTopicTree().filter(function (group) {
             return !listOpts.subjects.length || listOpts.subjects.some(function (subject) {
               return normalizeText(subject) === normalizeText(group.subject);
@@ -5591,7 +5919,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 nodes.forEach(function (node) {
                   if (topicNodeMatchesQuery(node, query) ||
                       (subjectMatch && node.path.length === 1)) {
-                    shown[topicNodeKey(node.subject, node.path)] = true;
+                    shown[node.key || topicNodeKey(node.subject, node.path)] = true;
                     for (var d = 1; d < node.path.length; d++) {
                       shown[topicNodeKey(node.subject, node.path.slice(0, d))] = true;
                     }
@@ -5605,7 +5933,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           tree.forEach(function (group) {
             (function walk(nodes, depth, browse) {
               nodes.forEach(function (node) {
-                var key = topicNodeKey(node.subject, node.path);
+                var key = node.key || topicNodeKey(node.subject, node.path);
                 if (query && !browse && !shown[key]) return;
                 visible.push({ node: node, depth: depth, key: key });
                 if (node.children.length && listTopicExpanded[key]) {
@@ -5615,6 +5943,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               });
             })(group.roots, 0, false);
           });
+          var visibleTotal = visible.length;
+          if (visible.length > listTopicShowLimit) visible = visible.slice(0, listTopicShowLimit);
           if (listComboActiveIndex >= visible.length) listComboActiveIndex = Math.max(0, visible.length - 1);
           if (listComboActiveIndex < 0) listComboActiveIndex = 0;
           listComboRendered.topic = visible.map(function (row) {
@@ -5657,13 +5987,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               (selState === "covered" ? ", já incluído pelo assunto acima" : "") + '">' +
               '<span class="check" aria-hidden="true">✓</span>' +
               '<span class="opt-main"><span class="opt-label">' + esc(node.name) + "</span>" +
-              (row.depth > 0 ? '<span class="opt-meta">' + esc(topicPathLabel(node.path.slice(0, -1))) + "</span>" : "") +
+              (row.depth > 0 ? '<span class="opt-meta">' + esc(node.parentLabel || topicPathLabel(node.path.slice(0, -1))) + "</span>" : "") +
               "</span>" +
               '<span class="n">' + count + "</span></button></div>";
           }).join("");
           return '<div class="combo-list-head"><span>Marque um ou mais — marcar inclui tudo abaixo dele</span>' +
             '<button class="combo-close" type="button" data-list-close-combo="1">Fechar</button></div>' +
-            (visible.length ? body
+            (visible.length ? body +
+              (visibleTotal > visible.length
+                ? '<button class="combo-option" type="button" data-list-topic-more="1"><span class="opt-main"><span class="opt-label">Mostrar mais assuntos (' +
+                  visible.length + " de " + visibleTotal + ')</span><span class="opt-meta">ou digite para estreitar a busca</span></span></button>'
+                : "")
               : '<p class="combo-empty">' + (query ? "Nenhum assunto com esse nome." : "Nenhum assunto neste recorte.") + "</p>");
         }
         function focusListTopicRowButton(key, selector) {
@@ -5807,14 +6141,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         }
 
         // Identificação enxuta da questão na folha: só banca/instituição
-        // e ano (ex.: "IFFar 2027 · questão 12") — sem caminho de
-        // assunto e sem a palavra "Fonte:".
+        // e o número (ex.: "IFFar · questão 12") — sem ano, sem caminho
+        // de assunto e sem a palavra "Fonte:". O ano pode vir grudado no
+        // nome do pacote/instituição ("IFRN 2026"), então sai daqui.
         function questionSourceBase(q) {
           var name = String((q && (q.instituicao || q.banca)) || "").trim();
           if (!name && q && q.institution) name = String(q.institution).split(/\s+—\s+/)[0].trim();
           if (!name && q && q.pack) name = String(q.pack).split(/\s+—\s+/)[0].trim();
-          var year = packYearOf(q);
-          if (name && year && name.indexOf(year) < 0) name += " " + year;
+          name = name.replace(/\b(19|20)\d{2}\b/g, " ")
+            .replace(/\s*[\-–—·/]\s*$/g, "").replace(/^\s*[\-–—·/]\s*/g, "")
+            .replace(/\s+/g, " ").trim();
           return name;
         }
         function questionSourceLabel(q) {
@@ -5840,6 +6176,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         // Professor = detalhada (escola/professor/disciplina/...);
         // Simples/Aluno = simples (aluno(a), turma, data, assinatura).
         function sheetCoverHtml(list, versionNumber) {
+          var opts = list.printOpts || listOpts;
           var prova = versionNumber ? list.prova : null;
           var style = prova ? prova.style : (list.style || "simples");
           var detailed = style === "professor";
@@ -5851,7 +6188,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               ? "Versão " + versionNumber + " de " + prova.versions.length + " · " : "") +
             list.questions.length + (list.questions.length === 1 ? " questão" : " questões");
           var fields = "";
-          if (listOpts.nameLine) {
+          if (opts.nameLine) {
             fields = '<div class="cover-fields">' + (detailed
               ? coverFieldHtml("Escola:", true) +
                 coverFieldHtml("Professor(a):", false) +
@@ -5889,7 +6226,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             '<div class="cover-instructions"><h3>Instruções</h3><ul>' +
             instructions.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("") +
             "</ul></div>" +
-            (listOpts.nameLine
+            (opts.nameLine
               ? '<div class="cover-signature"><div class="line"></div>' +
                 "<small>Assinatura do(a) aluno(a)</small></div>"
               : "") +
@@ -5942,6 +6279,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         // embaralhada daquela versão, sem gabarito impresso, e a folha
         // de respostas com QR no final. O QR nunca vai nesta folha.
         function buildSheetHtml(list, versionNumber) {
+          var opts = list.printOpts || listOpts;
           var prova = versionNumber ? list.prova : null;
           var version = prova ? prova.versions[versionNumber - 1] : null;
           var ordered = version
@@ -5972,11 +6310,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 return "<li><span class=\"letter\">" + letterOf(i) + '</span><span class="opt-body">' +
                   esc(optionText(option)) + optImage + "</span></li>";
               }).join("") + "</ol>" +
-              (listOpts.scratch ? '<div class="sheet-scratch" aria-hidden="true"><i></i><i></i></div>' : "") +
+              (opts.scratch ? '<div class="sheet-scratch" aria-hidden="true"><i></i><i></i></div>' : "") +
               "</article>";
           }).join("");
           var keyHtml = "";
-          if (!version && listOpts.includeKey) {
+          if (!version && opts.includeKey) {
             keyHtml = '<section class="sheet-key"><h3>Gabarito</h3>' +
               '<p class="sheet-meta">' + esc(list.title) + " · " + esc(dateText) + "</p>" +
               '<div class="key-grid">' + list.questions.map(function (q, pos) {
@@ -5984,7 +6322,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                   : (typeof q.answer === "number" ? letterOf(q.answer) : "—");
                 return '<div class="key-cell"><span>Questão ' + (pos + 1) + "</span><b>" + esc(answer) + "</b></div>";
               }).join("") + "</div>" +
-              (listOpts.keyComments ? '<div class="key-comments">' + list.questions.map(function (q, pos) {
+              (opts.keyComments ? '<div class="key-comments">' + list.questions.map(function (q, pos) {
                 if (!q.explanation) return "";
                 var answer = isAnnulled(q) ? "anulada"
                   : (typeof q.answer === "number" ? "letra " + letterOf(q.answer) : "sem gabarito");
@@ -6033,9 +6371,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               " embaralhada(s) · " + (prova.style === "professor"
                 ? "folha do professor com gabarito na frente do maço · capa detalhada em cada versão"
                 : "capa simples na frente de cada versão") +
-              " · folha de respostas " + (prova.answerSheetMode === "padrao" ? "padronizada A–E" : "fiel às alternativas") +
-              " com QR no final de cada versão · prova guardada em Corrigir com QR"
-            : " · capa simples na frente" + (listOpts.includeKey ? " · gabarito na última página" : " · sem gabarito"));
+              " · folha de respostas com QR no final de cada versão" +
+              " · guardada em Simulado → Minhas provas"
+            : " · capa simples na frente" + ((currentList.printOpts || listOpts).includeKey ? " · gabarito na última página" : " · sem gabarito") +
+              " · guardada em Simulado → Minhas provas");
           syncPrintRoot();
         }
         function generateList(scrollToPreview) {
@@ -6064,6 +6403,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             ("Lista de exercícios" + (subjects.length ? " — " + subjects.join(", ") : ""));
           var criteria = listCriteriaText(listOpts.qty, picked.length);
           var prova = null;
+          var savedProva = null;
           if (listOpts.style !== "simples") {
             // Prova com QR: só entra questão com gabarito conhecido
             // (anulada entra — conta ponto para todo mundo).
@@ -6080,24 +6420,34 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             }
             picked = valid;
             criteria = listCriteriaText(listOpts.qty, picked.length);
-            prova = createProva(picked, title, criteria, listOpts.style, listOpts.versions, listOpts.answerSheetMode);
           }
+          // Toda lista/prova gerada fica salva em Minhas provas
+          // (Simulado), inclusive a Simples: fechar a lista não perde
+          // questões, ordem, gabarito nem estilo.
+          savedProva = createProva(picked, title, criteria, listOpts.style,
+            listOpts.style === "simples" ? 1 : listOpts.versions, {
+              includeKey: listOpts.includeKey, keyComments: listOpts.keyComments,
+              nameLine: listOpts.nameLine, scratch: listOpts.scratch,
+              altCount: listOpts.altCount
+            });
+          prova = listOpts.style === "simples" ? null : savedProva;
           currentList = {
             questions: picked, title: title,
             criteria: criteria,
-            createdAt: new Date(), wanted: listOpts.qty,
-            style: listOpts.style, prova: prova
+            createdAt: new Date(savedProva.createdAt), wanted: listOpts.qty,
+            style: listOpts.style, prova: prova, savedProva: savedProva,
+            printOpts: savedProva.printOpts
           };
           previewVersionIndex = 0;
           renderListPreview();
           if (prova) {
-            toast("Prova gerada: " + picked.length + " questões em " + prova.versions.length +
+            toast("Prova gerada e salva em Simulado → Minhas provas: " + picked.length + " questões em " + prova.versions.length +
               (prova.versions.length === 1 ? " versão" : " versões") +
-              " embaralhada(s), guardada para corrigir pelo QR. Confira a prévia e imprima.");
+              " embaralhada(s). Confira a prévia e imprima — dá para voltar nela e corrigir pelo QR depois.");
           } else if (picked.length < listOpts.qty) {
-            toast("Só achei " + picked.length + " questões com esses critérios — a lista saiu com " + picked.length + ".");
+            toast("Só achei " + picked.length + " questões com esses critérios — a lista saiu com " + picked.length + " e ficou salva em Simulado → Minhas provas.");
           } else {
-            toast("Lista gerada com " + picked.length + " questões. Confira a prévia e imprima.");
+            toast("Lista gerada com " + picked.length + " questões e salva em Simulado → Minhas provas. Confira a prévia e imprima.");
           }
           if (scrollToPreview) {
             els.listPreviewPanel.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -6663,6 +7013,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         // página inteira, com título/critérios truncados se preciso —
         // nunca estoura para a página seguinte.
         function pdfCoverBlock(list, versionNumber, isFirst) {
+          var opts = list.printOpts || listOpts;
           var prova = versionNumber ? list.prova : null;
           var style = prova ? prova.style : (list.style || "simples");
           var detailed = style === "professor";
@@ -6720,7 +7071,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 ctx.beginPath(); ctx.moveTo(lineX, fy + 4); ctx.lineTo(x + fw2, fy + 4); ctx.stroke();
               }
               var half = (w - 28) / 2;
-              if (listOpts.nameLine) {
+              if (opts.nameLine) {
                 cy += detailed ? 46 : 64;
                 if (detailed) {
                   field(x0, cy, w, "Escola:"); cy += 40;
@@ -6760,7 +7111,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                   .forEach(function (line) { bulletLines.push(line); });
               });
               cy += 30;
-              var maxBoxH = (y + H - (listOpts.nameLine ? 112 : 36)) - cy;
+              var maxBoxH = (y + H - (opts.nameLine ? 112 : 36)) - cy;
               var maxBulletLines = Math.max(2, Math.floor((maxBoxH - 46) / 15));
               if (bulletLines.length > maxBulletLines) {
                 bulletLines = bulletLines.slice(0, maxBulletLines);
@@ -6776,7 +7127,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               bulletLines.forEach(function (line, i) {
                 ctx.fillText(line, x0 + 18, cy + 46 + i * 15);
               });
-              if (listOpts.nameLine) {
+              if (opts.nameLine) {
                 var sigY = y + H - 78;
                 ctx.strokeStyle = "#7d8f86"; ctx.lineWidth = 1.1;
                 ctx.beginPath(); ctx.moveTo(cx - 150, sigY); ctx.lineTo(cx + 150, sigY); ctx.stroke();
@@ -6877,6 +7228,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           return blocks;
         }
         function pdfVersionBlocks(list, images, versionNumber, isFirst) {
+          var opts = list.printOpts || listOpts;
           var prova = versionNumber ? list.prova : null;
           var version = prova ? prova.versions[versionNumber - 1] : null;
           var ordered = version
@@ -6904,7 +7256,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             options.forEach(function (option, i) {
               qBlocks.push(pdfOptionBlock(option, i, images));
             });
-            if (listOpts.scratch) qBlocks.push(pdfScratchBlock());
+            if (opts.scratch) qBlocks.push(pdfScratchBlock());
             var total = qBlocks.reduce(function (sum, b) { return sum + b.height; }, 0);
             if (total <= PDF_BOTTOM - PDF_TOP) {
               blocks.push(pdfComposite(qBlocks, 6));
@@ -6913,7 +7265,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             }
             if (pos < ordered.length - 1) blocks.push(pdfSeparatorBlock());
           });
-          if (!version && listOpts.includeKey) {
+          if (!version && opts.includeKey) {
             var keyTitle = pdfTextBlock("Gabarito",
               { font: "700 16px " + PDF_SERIF, size: 16, lh: 20, spaceAfter: 3 });
             keyTitle.pageBreakBefore = true;
@@ -6923,7 +7275,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             for (var start = 0; start < list.questions.length; start += 5) {
               blocks.push(pdfKeyRowBlock(list.questions.slice(start, start + 5), start));
             }
-            if (listOpts.keyComments) {
+            if (opts.keyComments) {
               blocks.push(pdfSpacer(12));
               list.questions.forEach(function (q, pos) {
                 if (!q.explanation) return;
@@ -7113,6 +7465,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (i >= 0) list.splice(i, 1); else list.push(value);
           }
           document.getElementById("view-list").addEventListener("click", function (event) {
+            if (event.target.closest("[data-list-topic-more]")) {
+              listTopicShowLimit += 200;
+              renderListComboList("topic");
+              return;
+            }
             var expandBtn = event.target.closest("[data-list-topic-expand]");
             if (expandBtn) {
               var expandKey = expandBtn.dataset.listTopicExpand;
@@ -7160,8 +7517,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (modeBtn) { toggleIn(listOpts.modes, modeBtn.dataset.value); renderListBuilder(); return; }
             var altBtn = event.target.closest("[data-list-alt]");
             if (altBtn) { setListAltCount(altBtn.dataset.value); return; }
-            var sheetModeBtn = event.target.closest("[data-answer-sheet-mode]");
-            if (sheetModeBtn) { setAnswerSheetMode(sheetModeBtn.dataset.answerSheetMode); }
           });
           ["subject", "topic"].forEach(function (field) {
             var input = listComboEls(field).input;
@@ -7175,6 +7530,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               closeCombos();
               openListCombo = field;
               listComboActiveIndex = 0;
+              listTopicShowLimit = 150;
               ["subject", "topic"].forEach(renderListComboList);
             });
             input.addEventListener("click", function () {
@@ -7182,14 +7538,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 closeCombos();
                 openListCombo = field;
                 listComboActiveIndex = 0;
+                listTopicShowLimit = 150;
                 ["subject", "topic"].forEach(renderListComboList);
               }
             });
+            var listComboInputTimer = null;
             input.addEventListener("input", function () {
               openListCombo = field;
               listComboActiveIndex = 0;
-              if (field === "topic") autoExpandListTopicSearch();
-              renderListComboList(field, { resetScroll: true });
+              listTopicShowLimit = 150;
+              clearTimeout(listComboInputTimer);
+              listComboInputTimer = setTimeout(function () {
+                if (field === "topic") autoExpandListTopicSearch();
+                renderListComboList(field, { resetScroll: true });
+              }, 110);
             });
             input.addEventListener("keydown", function (event) {
               var options = listComboRendered[field] || [];
@@ -7662,13 +8024,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                   Array.isArray(version.perms) && Array.isArray(version.key) &&
                   version.order.length === prova.questions.length;
               });
-          }).slice(0, 60).map(function (prova) {
+          }).slice(0, 80).map(function (prova) {
             return {
               id: String(prova.id).toLowerCase(),
               title: String(prova.title || "Prova"),
               createdAt: prova.createdAt || new Date().toISOString(),
-              style: prova.style === "aluno" ? "aluno" : "professor",
+              style: ["simples", "aluno", "professor"].indexOf(prova.style) >= 0 ? prova.style : "professor",
+              // Prova antiga impressa com a folha antiga continua
+              // legível pelo QR do jeito que foi impressa; prova nova
+              // é sempre fiel às alternativas de cada questão.
               answerSheetMode: prova.answerSheetMode === "padrao" ? "padrao" : "fiel",
+              printOpts: sanitizePrintOpts(prova.printOpts),
               criteria: String(prova.criteria || ""),
               questions: prova.questions.map(String),
               meta: Array.isArray(prova.meta) ? prova.meta : [],
@@ -7683,6 +8049,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               })
             };
           });
+        }
+        function sanitizePrintOpts(raw) {
+          raw = raw && typeof raw === "object" ? raw : {};
+          return {
+            includeKey: raw.includeKey !== false,
+            keyComments: raw.keyComments === true,
+            nameLine: raw.nameLine !== false,
+            scratch: raw.scratch === true,
+            altCount: Number(raw.altCount) === 4 || Number(raw.altCount) === 5
+              ? Number(raw.altCount) : "all"
+          };
         }
         function shuffledIndices(count) {
           var arr = [];
@@ -7700,13 +8077,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           if ((state.provas || []).some(function (p) { return p.id === id; })) return newProvaId();
           return id;
         }
-        function createProva(questions, title, criteria, style, versionCount, answerSheetMode) {
+        function createProva(questions, title, criteria, style, versionCount, printOpts) {
           var prova = {
             id: newProvaId(),
             title: title,
             createdAt: new Date().toISOString(),
             style: style,
-            answerSheetMode: answerSheetMode === "padrao" ? "padrao" : "fiel",
+            answerSheetMode: "fiel",
+            printOpts: sanitizePrintOpts(printOpts),
             criteria: criteria,
             questions: questions.map(function (q) { return q.id; }),
             // Resumo de cada questão guardado junto: a correção mostra
@@ -7724,18 +8102,34 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             }),
             versions: []
           };
-          for (var v = 0; v < versionCount; v++) {
-            var order = shuffledIndices(questions.length);
-            var perms = [], key = [];
-            order.forEach(function (qIndex) {
-              var q = questions[qIndex];
-              var perm = shuffledIndices((q.options || []).length);
-              perms.push(perm);
-              key.push(isAnnulled(q) ? -1 : perm.indexOf(q.answer));
+          if (style === "simples") {
+            // Lista simples: uma "versão" só, na ordem impressa, com o
+            // gabarito na ordem das questões (-1 anulada, -2 sem
+            // gabarito conhecido) — para reabrir e corrigir depois.
+            prova.versions.push({
+              order: questions.map(function (_, i) { return i; }),
+              perms: questions.map(function (q) {
+                return (q.options || []).map(function (_, i) { return i; });
+              }),
+              key: questions.map(function (q) {
+                return isAnnulled(q) ? -1
+                  : (typeof q.answer === "number" ? q.answer : -2);
+              })
             });
-            prova.versions.push({ order: order, perms: perms, key: key });
+          } else {
+            for (var v = 0; v < versionCount; v++) {
+              var order = shuffledIndices(questions.length);
+              var perms = [], key = [];
+              order.forEach(function (qIndex) {
+                var q = questions[qIndex];
+                var perm = shuffledIndices((q.options || []).length);
+                perms.push(perm);
+                key.push(isAnnulled(q) ? -1 : perm.indexOf(q.answer));
+              });
+              prova.versions.push({ order: order, perms: perms, key: key });
+            }
           }
-          state.provas = [prova].concat(state.provas || []).slice(0, 60);
+          state.provas = [prova].concat(state.provas || []).slice(0, 80);
           state.unsavedProgress = true;
           persistNow();
           return prova;
@@ -7755,8 +8149,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             return q && (q.options || []).length ? q.options.length : 4;
           });
         }
-        // Bolinhas impressas na folha: fiel = só as alternativas da
-        // questão (4 → A–D, 5 → A–E); padrao = A–E em todas as linhas.
+        // Bolinhas impressas na folha: só as alternativas que a questão
+        // tem (4 → A–D, 5 → A–E). O modo antigo só sobrevive em prova
+        // salva antes desta mudança, para a folha já impressa dela
+        // continuar corrigível pelo QR.
         function provaOptionsCounts(prova, version) {
           var real = provaRealOptionsCounts(prova, version);
           if (!prova || prova.answerSheetMode !== "padrao") return real;
@@ -8049,7 +8445,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           return Promise.resolve(withJsQr());
         }
         function fillScanManualPick(preferProvaId, preferVersion) {
-          var provas = state.provas || [];
+          // Só prova Professor/Aluno imprimiu folha com QR; a Simples
+          // corrige marcando na tela, em Minhas provas.
+          var provas = (state.provas || []).filter(function (p) { return p.style !== "simples"; });
           els.scanProvaSelect.innerHTML = provas.map(function (prova) {
             return '<option value="' + esc(prova.id) + '">' + esc(prova.title) + " · " +
               prova.questions.length + " questões · " + prova.versions.length +
@@ -8214,7 +8612,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             });
           });
           var record = {
-            pack: prova.title + " · Versão " + scanState.version + " (folha QR)",
+            pack: prova.style === "simples"
+              ? prova.title + " (lista corrigida na tela)"
+              : prova.title + " · Versão " + scanState.version + " (folha QR)",
             at: at,
             correct: correct,
             total: prova.questions.length,
@@ -8325,31 +8725,56 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           });
           els.scanResultPanel.scrollIntoView({ behavior: "smooth", block: "start" });
         }
-        function renderSavedProvas() {
-          if (!els.savedProvas) return;
-          var provas = state.provas || [];
+        function provaCanCorrectOnScreen(prova) {
+          return Array.isArray(prova.meta) && prova.meta.length === prova.questions.length &&
+            prova.meta.every(function (m) {
+              return m && (m.annulled || typeof m.answer === "number");
+            });
+        }
+        var savedProvasShowAll = false;
+        function savedProvasHtml() {
+          var allProvas = state.provas || [];
+          var provas = savedProvasShowAll ? allProvas : allProvas.slice(0, 10);
           if (!provas.length) {
-            els.savedProvas.innerHTML = '<div class="notice info">Nenhuma prova com QR guardada ainda. Monte uma na aba <strong>Lista</strong> escolhendo o estilo <strong>Professor</strong> ou <strong>Aluno</strong> — ela aparece aqui para corrigir depois.</div>';
-            return;
+            return '<div class="notice info">Nenhuma prova salva ainda. Monte uma na aba <strong>Lista</strong> (qualquer estilo: Simples, Professor ou Aluno) — ao gerar, ela fica salva aqui para reabrir, reimprimir e corrigir depois, mesmo fechando o app.</div>';
           }
-          els.savedProvas.innerHTML = provas.map(function (prova) {
+          var styleLabel = { simples: "Simples", professor: "Professor", aluno: "Aluno" };
+          return provas.map(function (prova) {
             var corrected = (state.simulados || []).filter(function (s) {
               return s.provaId === prova.id;
             }).length;
+            var isQr = prova.style !== "simples";
+            var canScreen = provaCanCorrectOnScreen(prova);
             return '<article class="saved-prova"><div><strong>' + esc(prova.title) + "</strong>" +
               '<div class="muted small">' + prova.questions.length + " questões · " +
-              prova.versions.length + (prova.versions.length === 1 ? " versão" : " versões") +
-              " · estilo " + (prova.style === "aluno" ? "Aluno" : "Professor") +
-              " · folha " + (prova.answerSheetMode === "padrao" ? "padronizada A–E" : "fiel às alternativas") +
-              " · gerada em " +
-              formatDate(prova.createdAt) + " · código " + esc(prova.id.toUpperCase()) +
-              (corrected ? " · " + corrected + " folha(s) já corrigida(s)" : "") + "</div></div>" +
+              (isQr
+                ? prova.versions.length + (prova.versions.length === 1 ? " versão embaralhada" : " versões embaralhadas") + " · "
+                : "") +
+              "estilo " + (styleLabel[prova.style] || "Professor") +
+              " · gerada em " + formatDate(prova.createdAt) +
+              (isQr ? " · código " + esc(prova.id.toUpperCase()) : "") +
+              (prova.criteria ? "<br />" + esc(prova.criteria) : "") +
+              (corrected ? "<br />" + corrected + " correção(ões) já registrada(s)" : "") +
+              (!canScreen ? "<br />Tem questão sem gabarito conhecido — correção na tela indisponível." : "") +
+              "</div></div>" +
               '<div class="actions">' +
-              '<button class="btn btn-primary" type="button" data-prova-correct="' + esc(prova.id) + '">Corrigir folha</button>' +
-              '<button class="btn btn-secondary" type="button" data-prova-reprint="' + esc(prova.id) + '">Reimprimir</button>' +
+              '<button class="btn btn-primary" type="button" data-prova-reprint="' + esc(prova.id) + '">Abrir / reimprimir</button>' +
+              (isQr
+                ? '<button class="btn btn-secondary" type="button" data-prova-correct="' + esc(prova.id) + '">Corrigir por QR</button>'
+                : (canScreen
+                  ? '<button class="btn btn-secondary" type="button" data-prova-manual="' + esc(prova.id) + '">Corrigir na tela</button>'
+                  : "")) +
               '<button class="btn btn-secondary" type="button" data-prova-delete="' + esc(prova.id) + '">Apagar</button>' +
               "</div></article>";
-          }).join("");
+          }).join("") + (!savedProvasShowAll && allProvas.length > provas.length
+            ? '<button class="btn btn-secondary" type="button" data-prova-show-all="1">Mostrar todas as ' +
+              allProvas.length + " provas salvas</button>"
+            : "");
+        }
+        function renderSavedProvas() {
+          var html = savedProvasHtml();
+          if (els.savedProvas) els.savedProvas.innerHTML = html;
+          if (els.savedProvasSim) els.savedProvasSim.innerHTML = html;
         }
         function renderScanPage() {
           renderSavedProvas();
@@ -8422,16 +8847,35 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             scanState.prova = null;
             scanStatusHtml("");
           });
-          els.savedProvas.addEventListener("click", function (event) {
+          function handleSavedProvaClick(event) {
+            if (event.target.closest("[data-prova-show-all]")) {
+              savedProvasShowAll = true;
+              renderSavedProvas();
+              return;
+            }
             var correctBtn = event.target.closest("[data-prova-correct]");
+            var manualBtn = event.target.closest("[data-prova-manual]");
             var reprintBtn = event.target.closest("[data-prova-reprint]");
             var deleteBtn = event.target.closest("[data-prova-delete]");
             if (correctBtn) {
+              switchView("scan");
               fillScanManualPick(correctBtn.dataset.provaCorrect, 1);
               scanStatusHtml("Prova escolhida: <strong>" +
                 esc((provaById(correctBtn.dataset.provaCorrect) || {}).title || "") +
                 "</strong>. Agora fotografe a folha ou envie a foto — o QR confirma a versão sozinho.");
               window.scrollTo({ top: 0, behavior: "smooth" });
+              return;
+            }
+            if (manualBtn) {
+              var manualProva = provaById(manualBtn.dataset.provaManual);
+              if (!manualProva) return;
+              switchView("scan");
+              els.scanManualPick.hidden = true;
+              scanStatusHtml("");
+              startScanCheck(manualProva, 1,
+                manualProva.questions.map(function () { return null; }),
+                manualProva.questions.map(function () { return false; }),
+                "Marque o que o aluno respondeu em cada questão, na ordem da lista impressa.");
               return;
             }
             if (reprintBtn) {
@@ -8442,8 +8886,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             if (deleteBtn) {
               var target = provaById(deleteBtn.dataset.provaDelete);
               if (!target) return;
-              confirmDialog("Apagar esta prova guardada?",
-                "“" + target.title + "” sai do aparelho e do save. Folhas impressas dela não poderão mais ser corrigidas pelo QR aqui. As notas já registradas continuam na Evolução.",
+              confirmDialog("Apagar esta prova salva?",
+                "\u201c" + target.title + "\u201d sai do aparelho e do save" +
+                (target.style === "simples"
+                  ? " e não dá mais para reabrir nem corrigir esta lista por aqui."
+                  : ". Folhas impressas dela não poderão mais ser corrigidas pelo QR aqui.") +
+                " As notas já registradas continuam na Evolução.",
                 function () {
                   state.provas = (state.provas || []).filter(function (p) { return p.id !== target.id; });
                   state.unsavedProgress = true;
@@ -8452,7 +8900,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                   toast("Prova apagada.");
                 });
             }
-          });
+          }
+          if (els.savedProvas) els.savedProvas.addEventListener("click", handleSavedProvaClick);
+          if (els.savedProvasSim) els.savedProvasSim.addEventListener("click", handleSavedProvaClick);
         }
         function reprintProva(prova) {
           var questions = prova.questions.map(function (id) { return questionById(id); });
@@ -8461,20 +8911,29 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             return;
           }
           state.settings.printStyle = prova.style;
-          state.settings.printVersions = prova.versions.length;
-          state.settings.answerSheetMode = prova.answerSheetMode === "padrao" ? "padrao" : "fiel";
+          if (prova.style !== "simples") state.settings.printVersions = prova.versions.length;
           syncPrintStyleControls();
+          var opts = sanitizePrintOpts(prova.printOpts);
+          state.settings.listAltCount = opts.altCount;
+          listOpts.altCount = opts.altCount;
+          listOpts.includeKey = opts.includeKey;
+          listOpts.keyComments = opts.keyComments;
+          listOpts.nameLine = opts.nameLine;
+          listOpts.scratch = opts.scratch;
+          listOpts.title = prova.title;
           currentList = {
             questions: questions, title: prova.title,
             criteria: prova.criteria || (questions.length + " questões"),
             createdAt: new Date(prova.createdAt), wanted: questions.length,
-            style: prova.style, prova: prova
+            style: prova.style,
+            prova: prova.style === "simples" ? null : prova,
+            savedProva: prova, printOpts: opts
           };
           previewVersionIndex = 0;
           switchView("list");
           renderListPreview();
           els.listPreviewPanel.scrollIntoView({ behavior: "smooth", block: "start" });
-          toast("Prova carregada na prévia — imprima as versões de novo quando quiser.");
+          toast("Prova reaberta na prévia, do jeito que foi gerada — imprima de novo quando quiser.");
         }
         // Imprimir um pacote de simulado como prova com QR: leva a
         // prova inteira para a Lista já no estilo Professor.
@@ -8509,10 +8968,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           document.querySelectorAll("[data-print-style]").forEach(function (btn) {
             btn.setAttribute("aria-pressed", String(btn.dataset.printStyle === listOpts.style));
           });
-          listOpts.answerSheetMode = state.settings.answerSheetMode === "padrao" ? "padrao" : "fiel";
-          document.querySelectorAll("[data-answer-sheet-mode]").forEach(function (btn) {
-            btn.setAttribute("aria-pressed", String(btn.dataset.answerSheetMode === listOpts.answerSheetMode));
-          });
           listOpts.altCount = state.settings.listAltCount === 4 || state.settings.listAltCount === 5
             ? state.settings.listAltCount : "all";
           if (els.listVersionsBlock) els.listVersionsBlock.hidden = listOpts.style === "simples";
@@ -8532,13 +8987,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         function setPrintStyle(style) {
           listOpts.style = style;
           state.settings.printStyle = style;
-          state.unsavedProgress = true;
-          syncPrintStyleControls();
-          persistNow();
-        }
-        function setAnswerSheetMode(mode) {
-          listOpts.answerSheetMode = mode === "padrao" ? "padrao" : "fiel";
-          state.settings.answerSheetMode = listOpts.answerSheetMode;
           state.unsavedProgress = true;
           syncPrintStyleControls();
           persistNow();
@@ -8628,6 +9076,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         // Assinatura do que a lista de simulados mostra: voltar pra aba
         // sem nada ter mudado não reconstrói os 350 cards.
         var examListRenderedSignature = "";
+        var examShowLimit = 48;
         function examListSignature() {
           var sims = (state.simulados || []).map(function (sim) {
             return [sim.pack, sim.correct, sim.total, sim.at].join(":");
@@ -8642,7 +9091,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               (item && item.limitSec) || 0, (item && item.pausedAt) || ""].join(":");
           }).join(";");
           return [questionsVersion, loadedPacks.length, simSearchQuery,
-            simFilterValue, sims, paused].join("|");
+            simFilterValue, examShowLimit, sims, paused].join("|");
         }
         function renderExamList() {
           // Com a aba fechada ou no meio de um simulado, a lista espera:
@@ -8656,11 +9105,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           var allPacks = examPacks();
           var query = normalizeText(simSearchQuery);
           var packs = allPacks.filter(function (pack) { return simMatches(pack, query); });
+          var shownPacks = packs.slice(0, examShowLimit);
           if (els.simResultCount) {
             els.simResultCount.textContent = !allPacks.length ? ""
-              : packs.length === allPacks.length
+              : shownPacks.length === packs.length && packs.length === allPacks.length
                 ? allPacks.length + (allPacks.length === 1 ? " simulado" : " simulados")
-                : "Mostrando " + packs.length + " de " + allPacks.length + " simulados";
+                : "Mostrando " + shownPacks.length + " de " + packs.length + " simulados" +
+                  (packs.length !== allPacks.length ? " (de " + allPacks.length + " no banco)" : "");
           }
           if (!allPacks.length) {
             els.examList.innerHTML = '<div class="notice info">Nenhuma prova no banco ainda. Quando um pacote novo entrar no banco, ele aparece aqui como simulado.</div>';
@@ -8722,15 +9173,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               '<button class="btn btn-secondary" type="button" data-print-pack="' + esc(pack) + '">Imprimir prova com QR</button>' +
               "</div></article>";
           }
-          // Lista corrida de provas, como era: a busca e o filtro
-          // acima estreitam, e nenhuma prova fica escondida recolhida.
-          els.examList.innerHTML = '<div class="exam-grid">' + packs.map(examCardHtml).join("") + "</div>";
+          // Cards em lotes: montar os 530 de uma vez travava o celular
+          // ao abrir a página. Busca/filtro estreitam; o botão mostra
+          // o próximo lote.
+          els.examList.innerHTML = '<div class="exam-grid">' + shownPacks.map(examCardHtml).join("") + "</div>" +
+            (packs.length > shownPacks.length
+              ? '<div class="actions" style="justify-content:center;margin-top:16px">' +
+                '<button class="btn btn-secondary" type="button" data-exam-more="1">Mostrar mais simulados (' +
+                shownPacks.length + " de " + packs.length + ")</button></div>"
+              : "");
         }
 
         var simSearchTimer = null;
         if (els.simSearch) {
           els.simSearch.addEventListener("input", function () {
             simSearchQuery = els.simSearch.value;
+            examShowLimit = 48;
             clearTimeout(simSearchTimer);
             simSearchTimer = setTimeout(renderExamList, 120);
           });
@@ -8738,11 +9196,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         if (els.simFilter) {
           els.simFilter.addEventListener("change", function () {
             simFilterValue = els.simFilter.value;
+            examShowLimit = 48;
             renderExamList();
           });
         }
         // Um ouvinte só para todos os cards (antes eram 350+).
         els.examList.addEventListener("click", function (event) {
+          if (event.target.closest("[data-exam-more]")) {
+            examShowLimit += 48;
+            renderExamList();
+            return;
+          }
           var startButton = event.target.closest("[data-start-sim]");
           if (startButton) { startSim(startButton.dataset.startSim); return; }
           var printButton = event.target.closest("[data-print-pack]");
@@ -8752,6 +9216,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           if (!event.target.closest("[data-clear-sim-filter]")) return;
           simSearchQuery = "";
           simFilterValue = "";
+          examShowLimit = 48;
           if (els.simSearch) els.simSearch.value = "";
           if (els.simFilter) els.simFilter.value = "";
           renderExamList();
@@ -9978,8 +10443,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               ? data.settings.printStyle : "simples";
           state.settings.printVersions =
             Math.min(60, Math.max(1, Math.round(Number(data.settings && data.settings.printVersions)) || 3));
-          state.settings.answerSheetMode =
-            data.settings && data.settings.answerSheetMode === "padrao" ? "padrao" : "fiel";
           state.settings.listAltCount =
             data.settings && (Number(data.settings.listAltCount) === 4 || Number(data.settings.listAltCount) === 5)
               ? Number(data.settings.listAltCount) : "all";
@@ -9997,6 +10460,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           if (currentView === "backup") renderBackup();
           if (currentView === "simulados") renderExamList();
           if (currentView === "list") renderListBuilder();
+          renderSavedProvas();
           if (practiceReady && currentView === "practice") startSession();
           else if (practiceReady) practiceSessionDirty = true;
           persistNow();
@@ -10137,6 +10601,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             renderAutoBackupNotice();
             persistNow();
             maybeAutoBackup("abertura do app");
+            prewarmQuestionIndex();
           }, function () {
             showPackLoading("Não consegui baixar as questões",
               "Parece que você está sem internet e as provas ainda não estão guardadas neste aparelho. Conecte-se uma vez para baixar — depois funciona até offline. Seu progresso não foi apagado.",
