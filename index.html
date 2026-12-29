@@ -276,7 +276,7 @@
       .tab[aria-selected="true"] svg { color: var(--on-brand); }
       .tab[aria-selected="true"] small { color: var(--on-brand); opacity: .85; }
       [hidden] { display: none !important; }
-      body.sim-focus .tabs, body.sim-focus .topbar, body.sim-focus .nav-backdrop,
+      body.sim-focus .tabs, body.sim-focus .topbar, body.sim-focus .nav-backdrop, body.sim-focus .sim-tabs,
       body.sim-focus footer, body.sim-focus .app-update-banner, body.sim-focus .offline-notice { display: none; }
       body.sim-focus .app { padding-top: 14px; padding-bottom: 42px; }
       .view { display: none; }
@@ -750,10 +750,31 @@
       .sim-toolbar { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: end; margin-top: 16px; }
       .sim-toolbar .field { min-width: 0; }
       .sim-count { margin: 12px 0 0; color: var(--muted); font-weight: 750; font-size: .92rem; }
+      /* Abas internas do Simulado: Do banco / Minhas provas /
+         Em andamento (esta só aparece quando há simulado pausado). */
+      .sim-tabs {
+        display: flex; gap: 6px; margin-bottom: 16px; padding: 6px;
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 16px; box-shadow: 0 8px 28px rgba(13, 60, 48, .06);
+      }
+      .sim-tab {
+        flex: 1 1 0; min-width: 0; min-height: 2.9rem; padding: 9px 8px;
+        border: 0; border-radius: 11px; background: transparent;
+        color: var(--muted); font-weight: 850; line-height: 1.15; overflow-wrap: break-word;
+        display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      }
+      .sim-tab[aria-selected="true"] { background: var(--brand); color: var(--on-brand); }
+      .sim-tab-badge {
+        flex: 0 0 auto; min-width: 22px; height: 22px; padding: 0 6px;
+        display: grid; place-items: center;
+        border-radius: 999px; background: var(--accent); color: #2b1a02;
+        font-size: .76rem; font-weight: 900; line-height: 1;
+      }
       @media (max-width: 640px) {
         .sim-toolbar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
         .sim-search-field { grid-column: 1 / -1; }
         .exam-card { padding: 16px; }
+        .sim-tab { font-size: .92rem; padding: 9px 4px; }
       }
       .base-text { border: 1px solid var(--line); border-radius: 16px; background: var(--surface-2); margin: 18px 0; overflow: hidden; }
       .base-text summary { cursor: pointer; padding: 13px 16px; font-weight: 850; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -1605,13 +1626,13 @@
           <div class="panel" id="sessionPanel"></div>
         </section>
 
-        <section id="view-simulados" class="view" aria-labelledby="simuladosTitle">
-          <div class="panel" id="myProvasPanel">
-            <h2>Minhas provas</h2>
-            <p class="muted" style="margin:0">Toda lista ou prova que você gera na aba <strong>Lista</strong> fica salva aqui — com as questões, as versões embaralhadas, o gabarito de cada versão e o estilo de impressão. Feche o app e volte quando quiser: dá para <strong>reabrir e reimprimir</strong> a mesma prova, <strong>corrigir</strong> (pelo QR ou marcando na tela) ou apagar.</p>
-            <div id="savedProvasSim" class="saved-provas"></div>
+        <section id="view-simulados" class="view" aria-label="Simulado">
+          <div class="sim-tabs" id="simTabs" role="tablist" aria-label="Partes do Simulado">
+            <button class="sim-tab" type="button" role="tab" id="simTabBanco" data-sim-tab="banco" aria-selected="true" aria-controls="simListPanel">Do banco</button>
+            <button class="sim-tab" type="button" role="tab" id="simTabMinhas" data-sim-tab="minhas" aria-selected="false" aria-controls="myProvasPanel" tabindex="-1">Minhas provas</button>
+            <button class="sim-tab" type="button" role="tab" id="simTabAndamento" data-sim-tab="andamento" aria-selected="false" aria-controls="simPausedPanel" tabindex="-1" hidden>Em andamento <span class="sim-tab-badge" id="simTabAndamentoBadge" hidden></span></button>
           </div>
-          <div class="panel" id="simListPanel">
+          <div class="panel" id="simListPanel" role="tabpanel" aria-labelledby="simTabBanco">
             <h2 id="simuladosTitle">Simulado por prova</h2>
             <p class="muted" style="margin:0">A prova inteira, na ordem, sem mostrar o gabarito no caminho. Você pode voltar, pular e marcar questões para revisar — a correção só aparece quando entregar. Entram só as questões objetivas que estão no banco. Se precisar parar no meio, pause: respostas, questão atual e tempo ficam guardados para continuar depois, com o relógio parado enquanto estiver pausado.</p>
             <div class="sim-toolbar">
@@ -1637,6 +1658,16 @@
             </div>
             <p class="sim-count" id="simResultCount" aria-live="polite"></p>
             <div id="examList"></div>
+          </div>
+          <div class="panel" id="myProvasPanel" role="tabpanel" aria-labelledby="simTabMinhas" hidden>
+            <h2>Minhas provas</h2>
+            <p class="muted" style="margin:0">Toda lista ou prova que você gera na aba <strong>Lista</strong> fica salva aqui — com as questões, as versões embaralhadas, o gabarito de cada versão e o estilo de impressão. Feche o app e volte quando quiser: dá para <strong>reabrir e reimprimir</strong> a mesma prova, <strong>corrigir</strong> (pelo QR ou marcando na tela) ou apagar.</p>
+            <div id="savedProvasSim" class="saved-provas"></div>
+          </div>
+          <div class="panel" id="simPausedPanel" role="tabpanel" aria-labelledby="simTabAndamento" hidden>
+            <h2>Em andamento</h2>
+            <p class="muted" style="margin:0">Simulados pausados esperando você continuar — respostas, questão atual e tempo ficam guardados, com o relógio parado enquanto estiverem aqui.</p>
+            <div id="pausedSimList"></div>
           </div>
           <div class="panel" id="simPanel" hidden aria-live="polite"></div>
         </section>
@@ -2046,7 +2077,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           // progressHiddenSubjects: null = automático (barrinhas só das
           // matérias já feitas); lista = matérias que a pessoa escondeu
           // no seletor da Evolução ([] mostra todas).
-          settings: { autoBackup: true, intervalDays: 2, progressHiddenSubjects: null, dailyGoal: 10, printStyle: "simples", printVersions: 3, listAltCount: "all" },
+          // simTab: última aba interna do Simulado aberta
+          // ("banco" | "minhas" | "andamento") — lembrada ao voltar,
+          // se ela continuar existindo.
+          settings: { autoBackup: true, intervalDays: 2, progressHiddenSubjects: null, dailyGoal: 10, printStyle: "simples", printVersions: 3, listAltCount: "all", simTab: "banco" },
           savedFilters: [],
           mainSave: null,
           snapshots: [],
@@ -2907,7 +2941,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         }
 
         var els = {};
-        ["themeToggle","themeToggleLabel","dailyGoal","dailyGoalText","dailyGoalTrack","dailyGoalBar","dailyGoalRing","dailyGoalStatus","dailyGoalStreak","goalWeek","dailyGoalEdit","dailyGoalEditor","dailyGoalCustom","dailyGoalSave","dailyGoalCancel","homeStatus","statQuestions","statAnswered","statAccuracy","statReview","filterPanel","filterForm","difficultyChips","modeChips","contentChips","qtyFilter","orderFilter","searchFilter","activeFilterChips","savedFilterChips","saveFilterBtn","saveFilterForm","saveFilterName","confirmSaveFilter","cancelSaveFilter","filterCount","filterSummary","clearFilters","startSession","sessionPanel","simTime","simSearch","simFilter","simResultCount","examList","simPanel","weekChart","chartDesc","chartPeriodSelect","chartSummary","chartDetail","subjectChart","subjectPickerSummary","subjectPickerList","subjectPickerAuto","subjectPickerAll","simHistory","journeySummary","reviewWrong","saveTab","saveTabBadge","autoBackupNotice","autoBackupNoticeText","autoBackupSaveNow","saveSlot","saveGame","loadSave","saveFileStatus","storageStatus","autoBackupToggle","autoBackupStatus","backupInterval","lastBackup","backupNow","backupFile","snapshotList","toast","confirmDialog","confirmTitle","confirmText","confirmYes","confirmNo","imageDialog","imageDialogImg","imageDialogCaption","imageDialogClose","simListPanel","updateApp","heroPackTitle","heroPackDesc","offlineNotice","appUpdateBanner","appUpdateTitle","appUpdateText","appUpdateDownload","appUpdateLater","packLoading","packLoadingTitle","packLoadingText","packLoadingBar","packLoadingCount","packLoadingRetry","goListFromFilter","listInherited","listQtyChips","listQtyCustom","listDiffChips","listSubjectInput","listSubjectList","listSubjectChips","listTopicInput","listTopicList","listTopicChips","listModeChips","listAltChips","listOrder","listTitleInput","listKeyToggle","listKeyCommentsToggle","listNameToggle","listScratchToggle","listAnnulledToggle","listAvailability","generateList","listPreviewPanel","listPreviewMeta","printList","downloadList","shareList","regenList","listSheetHost","printRoot","menuBtn","navClose","navBackdrop","topbarPage","listVersionsBlock","listVersionsChips","listVersionsCustom","versionPreviewBar","scanCameraBtn","scanGalleryBtn","scanFileInput","scanVideoWrap","scanVideo","scanCameraActions","scanCaptureBtn","scanCameraCloseBtn","scanStatus","scanManualPick","scanProvaSelect","scanVersionSelect","scanManualUseBtn","scanManualMarkBtn","scanCheckPanel","scanCheckMeta","scanDuplicateWarn","scanRegisterHint","scanCheckGrid","scanConfirmBtn","scanCancelBtn","scanResultPanel","savedProvas","savedProvasSim"].forEach(function (id) {
+        ["themeToggle","themeToggleLabel","dailyGoal","dailyGoalText","dailyGoalTrack","dailyGoalBar","dailyGoalRing","dailyGoalStatus","dailyGoalStreak","goalWeek","dailyGoalEdit","dailyGoalEditor","dailyGoalCustom","dailyGoalSave","dailyGoalCancel","homeStatus","statQuestions","statAnswered","statAccuracy","statReview","filterPanel","filterForm","difficultyChips","modeChips","contentChips","qtyFilter","orderFilter","searchFilter","activeFilterChips","savedFilterChips","saveFilterBtn","saveFilterForm","saveFilterName","confirmSaveFilter","cancelSaveFilter","filterCount","filterSummary","clearFilters","startSession","sessionPanel","simTime","simSearch","simFilter","simResultCount","examList","simPanel","weekChart","chartDesc","chartPeriodSelect","chartSummary","chartDetail","subjectChart","subjectPickerSummary","subjectPickerList","subjectPickerAuto","subjectPickerAll","simHistory","journeySummary","reviewWrong","saveTab","saveTabBadge","autoBackupNotice","autoBackupNoticeText","autoBackupSaveNow","saveSlot","saveGame","loadSave","saveFileStatus","storageStatus","autoBackupToggle","autoBackupStatus","backupInterval","lastBackup","backupNow","backupFile","snapshotList","toast","confirmDialog","confirmTitle","confirmText","confirmYes","confirmNo","imageDialog","imageDialogImg","imageDialogCaption","imageDialogClose","simListPanel","updateApp","heroPackTitle","heroPackDesc","offlineNotice","appUpdateBanner","appUpdateTitle","appUpdateText","appUpdateDownload","appUpdateLater","packLoading","packLoadingTitle","packLoadingText","packLoadingBar","packLoadingCount","packLoadingRetry","goListFromFilter","listInherited","listQtyChips","listQtyCustom","listDiffChips","listSubjectInput","listSubjectList","listSubjectChips","listTopicInput","listTopicList","listTopicChips","listModeChips","listAltChips","listOrder","listTitleInput","listKeyToggle","listKeyCommentsToggle","listNameToggle","listScratchToggle","listAnnulledToggle","listAvailability","generateList","listPreviewPanel","listPreviewMeta","printList","downloadList","shareList","regenList","listSheetHost","printRoot","menuBtn","navClose","navBackdrop","topbarPage","listVersionsBlock","listVersionsChips","listVersionsCustom","versionPreviewBar","scanCameraBtn","scanGalleryBtn","scanFileInput","scanVideoWrap","scanVideo","scanCameraActions","scanCaptureBtn","scanCameraCloseBtn","scanStatus","scanManualPick","scanProvaSelect","scanVersionSelect","scanManualUseBtn","scanManualMarkBtn","scanCheckPanel","scanCheckMeta","scanDuplicateWarn","scanRegisterHint","scanCheckGrid","scanConfirmBtn","scanCancelBtn","scanResultPanel","savedProvas","savedProvasSim","simTabs","simTabBanco","simTabMinhas","simTabAndamento","simTabAndamentoBadge","myProvasPanel","simPausedPanel","pausedSimList"].forEach(function (id) {
           els[id] = document.getElementById(id);
         });
 
@@ -3915,7 +3949,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           if (name === "practice") ensurePractice();
           if (name === "progress") renderProgress();
           if (name === "backup") renderBackup();
-          if (name === "simulados") { renderSavedProvas(); renderExamList(); }
+          if (name === "simulados") { syncSimTabs(); renderSavedProvas(); renderExamList(); }
           if (name === "list") renderListBuilder();
           if (name === "scan") renderScanPage();
         }
@@ -4026,19 +4060,162 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         // Sem arrastar pro lado: trocar de página é só pelo menu
         // lateral (botão ☰ no topo), como o Madson pediu.
 
+        // Simulado dividido em três abas internas: "Do banco" (as
+        // provas prontas, com busca/filtro), "Minhas provas" (as que
+        // a pessoa cria na Lista) e "Em andamento" (simulados
+        // pausados). Em andamento só aparece quando há algo pausado,
+        // com selo de quantidade. A última aba aberta fica lembrada
+        // nas settings (vai junto no save); se Em andamento sumir
+        // com ela aberta, volta pra Do banco.
+        var SIM_TAB_ORDER = ["banco", "minhas", "andamento"];
+        function pausedSimPacks() {
+          return Object.keys(state.pausedSims || {}).sort(function (a, b) {
+            var pa = state.pausedSims[a], pb = state.pausedSims[b];
+            return String((pb && pb.pausedAt) || "").localeCompare(String((pa && pa.pausedAt) || ""));
+          });
+        }
+        function renderPausedSims(packs) {
+          if (!els.pausedSimList) return;
+          packs = packs || pausedSimPacks();
+          if (!packs.length) { els.pausedSimList.innerHTML = ""; return; }
+          els.pausedSimList.innerHTML = '<div class="exam-grid">' + packs.map(function (pack) {
+            var paused = state.pausedSims[pack] || {};
+            var queue = Array.isArray(paused.queue) ? paused.queue : [];
+            var answers = paused.answers || {};
+            var answered = queue.filter(function (id) { return typeof answers[id] === "number"; }).length;
+            var pct = queue.length ? Math.round(answered / queue.length * 100) : 0;
+            var atQuestion = queue.length
+              ? Math.min(queue.length, Math.max(1, (Number(paused.index) || 0) + 1)) : 0;
+            var time = paused.limitSec
+              ? "restam " + formatClock(Math.max(0, paused.limitSec - (paused.accumulatedSec || 0)))
+              : "tempo até aqui " + formatClock(paused.accumulatedSec || 0);
+            var pausedWhen = paused.pausedAt && !isNaN(new Date(paused.pausedAt).getTime())
+              ? " · pausado em " + formatDate(paused.pausedAt) : "";
+            // Pausado de prova ainda não baixada neste aparelho fica
+            // guardado, mas só continua depois de baixar o pacote —
+            // tentar retomar sem as questões descartaria o pausado.
+            var loaded = loadedPacks.some(function (meta) { return meta.nome === pack; });
+            return '<article class="exam-card"><h3>' + esc(pack) + "</h3>" +
+              '<div class="exam-meta"><span class="chip warn">Pausado</span>' +
+              '<span class="chip">' + queue.length + " questões</span>" +
+              '<span class="chip">' + answered + " respondida(s)</span></div>" +
+              '<p class="exam-last" style="margin:0">Parou na <strong>questão ' + atQuestion +
+              " de " + queue.length + "</strong> · " + time + pausedWhen +
+              ". O relógio ficou parado.</p>" +
+              '<div class="meter" aria-hidden="true"><div style="width:' + pct + '%"></div></div>' +
+              (loaded ? ""
+                : '<p class="exam-last" style="margin:0">Esta prova ainda não foi baixada neste aparelho — toque em <strong>Atualizar</strong> na tela inicial para baixar e continuar.</p>') +
+              '<div class="actions" style="margin:0">' +
+              '<button class="btn btn-primary" type="button" data-resume-sim="' + esc(pack) + '"' +
+              (loaded ? "" : " disabled") + ">Continuar simulado</button>" +
+              '<button class="btn btn-secondary" type="button" data-start-sim="' + esc(pack) + '"' +
+              (loaded ? "" : " disabled") + ">Começar do zero</button>" +
+              '<button class="btn btn-secondary" type="button" data-discard-paused="' + esc(pack) + '">Descartar</button>' +
+              "</div></article>";
+          }).join("") + "</div>";
+        }
+        function syncSimTabs() {
+          var packs = pausedSimPacks();
+          var count = packs.length;
+          var remembered = state.settings && SIM_TAB_ORDER.indexOf(state.settings.simTab) >= 0
+            ? state.settings.simTab : "banco";
+          var tab = remembered === "andamento" && !count ? "banco" : remembered;
+          // Retomar o último pausado esconde a aba só durante o
+          // simulado: se pausar de novo, volta pra Em andamento.
+          // A troca lembrada pra Do banco só vale quando a lista
+          // reaparece sem nada pausado (entregou, descartou…).
+          var doingSim = !!(state.sim && !state.sim.finished);
+          if (!doingSim && state.settings && state.settings.simTab !== tab) {
+            state.settings.simTab = tab;
+          }
+          if (els.simTabAndamento) {
+            els.simTabAndamento.hidden = !count;
+            els.simTabAndamento.setAttribute("aria-label",
+              "Em andamento, " + count + (count === 1 ? " simulado pausado" : " simulados pausados"));
+          }
+          if (els.simTabAndamentoBadge) {
+            els.simTabAndamentoBadge.hidden = !count;
+            els.simTabAndamentoBadge.textContent = count ? String(count) : "";
+          }
+          var buttons = { banco: els.simTabBanco, minhas: els.simTabMinhas, andamento: els.simTabAndamento };
+          var panels = { banco: els.simListPanel, minhas: els.myProvasPanel, andamento: els.simPausedPanel };
+          var focused = document.body.classList.contains("sim-focus");
+          SIM_TAB_ORDER.forEach(function (key) {
+            if (buttons[key]) {
+              buttons[key].setAttribute("aria-selected", key === tab ? "true" : "false");
+              buttons[key].tabIndex = key === tab ? 0 : -1;
+            }
+            if (panels[key]) panels[key].hidden = focused || key !== tab;
+          });
+          renderPausedSims(packs);
+          return tab;
+        }
+        function setSimTab(tab) {
+          if (SIM_TAB_ORDER.indexOf(tab) < 0) return;
+          if (tab === "andamento" && !pausedSimPacks().length) tab = "banco";
+          state.settings.simTab = tab;
+          syncSimTabs();
+          if (tab === "banco") renderExamList();
+          if (tab === "minhas") renderSavedProvas();
+          persistNow();
+        }
+        if (els.simTabs) {
+          els.simTabs.addEventListener("click", function (event) {
+            var button = event.target.closest("[data-sim-tab]");
+            if (button) setSimTab(button.dataset.simTab);
+          });
+          els.simTabs.addEventListener("keydown", function (event) {
+            if (["ArrowLeft", "ArrowRight", "Home", "End"].indexOf(event.key) < 0) return;
+            var visible = SIM_TAB_ORDER.filter(function (key) {
+              return key !== "andamento" || pausedSimPacks().length;
+            });
+            var current = visible.indexOf(state.settings.simTab);
+            if (current < 0) current = 0;
+            var next = event.key === "Home" ? visible[0]
+              : event.key === "End" ? visible[visible.length - 1]
+              : visible[(current + (event.key === "ArrowRight" ? 1 : -1) + visible.length) % visible.length];
+            event.preventDefault();
+            setSimTab(next);
+            var buttons = { banco: els.simTabBanco, minhas: els.simTabMinhas, andamento: els.simTabAndamento };
+            if (buttons[next]) buttons[next].focus();
+          });
+        }
+        if (els.pausedSimList) {
+          els.pausedSimList.addEventListener("click", function (event) {
+            var resumeButton = event.target.closest("[data-resume-sim]");
+            if (resumeButton) { resumeSim(resumeButton.dataset.resumeSim); return; }
+            var startButton = event.target.closest("[data-start-sim]");
+            if (startButton) { startSim(startButton.dataset.startSim); return; }
+            var discardButton = event.target.closest("[data-discard-paused]");
+            if (!discardButton) return;
+            var pack = discardButton.dataset.discardPaused;
+            confirmDialog("Descartar o simulado pausado?",
+              "As respostas guardadas de " + pack + " serão apagadas e nada entra no seu progresso.",
+              function () {
+                delete state.pausedSims[pack];
+                state.unsavedProgress = true;
+                // Se era o último, a aba Em andamento some e a tela
+                // volta pra Do banco (syncSimTabs cuida disso).
+                syncSimTabs();
+                renderExamList();
+                persistNow();
+                toast("Simulado pausado descartado.");
+              });
+          });
+        }
+        syncSimTabs();
+
         function enterSimFocus() {
           closeNav();
           document.body.classList.add("sim-focus");
-          els.simListPanel.hidden = true;
-          var myPanel = document.getElementById("myProvasPanel");
-          if (myPanel) myPanel.hidden = true;
+          if (els.simTabs) els.simTabs.hidden = true;
+          syncSimTabs();
           window.scrollTo({ top: 0 });
         }
         function exitSimFocus() {
           document.body.classList.remove("sim-focus");
-          els.simListPanel.hidden = false;
-          var myPanel = document.getElementById("myProvasPanel");
-          if (myPanel) myPanel.hidden = false;
+          if (els.simTabs) els.simTabs.hidden = false;
+          syncSimTabs();
         }
 
         // Meta do dia: quem define é a pessoa (botão "Mudar meta" na
@@ -9551,6 +9728,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             simFilterValue, examShowLimit, sims, paused].join("|");
         }
         function renderExamList() {
+          // Aba Em andamento/selo acompanham os pausados mesmo quando
+          // a lista do banco não redesenha (outra tela, simulado aberto).
+          syncSimTabs();
           // Com a aba fechada ou no meio de um simulado, a lista espera:
           // ela redesenha ao voltar, se algo tiver mudado.
           if (currentView !== "simulados" ||
@@ -10939,6 +11119,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           state.settings.listAltCount =
             data.settings && (Number(data.settings.listAltCount) === 4 || Number(data.settings.listAltCount) === 5)
               ? Number(data.settings.listAltCount) : "all";
+          // Última aba do Simulado: save antigo não tem, cai em
+          // Do banco; "andamento" sem nada pausado também (syncSimTabs).
+          state.settings.simTab =
+            ["banco", "minhas", "andamento"].indexOf(data.settings && data.settings.simTab) >= 0
+              ? data.settings.simTab : "banco";
           if (typeof syncPrintStyleControls === "function") syncPrintStyleControls();
           if (Array.isArray(data.savedFilters) && data.savedFilters.length > SAVED_FILTER_LIMIT) {
             toast("Este save tinha " + data.savedFilters.length + " filtros salvos — o limite é " +
@@ -10958,6 +11143,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           if (currentView === "simulados") renderExamList();
           if (currentView === "list") renderListBuilder();
           renderSavedProvas();
+          syncSimTabs();
           if (practiceReady && currentView === "practice") startSession();
           else if (practiceReady) practiceSessionDirty = true;
           persistNow();
@@ -11094,6 +11280,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             packsReady = true;
             renderPackHero();
             loadPersistedState();
+            syncSimTabs();
             renderStats();
             renderAutoBackupNotice();
             persistNow();
