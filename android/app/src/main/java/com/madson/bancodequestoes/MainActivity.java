@@ -24,6 +24,7 @@ import android.webkit.PermissionRequest;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -33,9 +34,16 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.Map;
 
 /**
  * Banco de Questões em APK: uma WebView em tela cheia abrindo o site
@@ -47,6 +55,8 @@ public class MainActivity extends Activity {
 
     private static final String SITE_URL = "https://madsonxp.github.io/banco-de-quest-es-/";
     private static final String SITE_HOST = "madsonxp.github.io";
+    private static final String SITE_PATH = "/banco-de-quest-es-/";
+    private static final String OFFLINE_PAGE_FILE = "pagina-offline.html";
     private static final int FILE_CHOOSER_REQUEST = 1001;
     private static final int STORAGE_PERMISSION_REQUEST = 1002;
     private static final int CAMERA_PERMISSION_REQUEST = 1003;
@@ -56,6 +66,9 @@ public class MainActivity extends Activity {
     private ValueCallback<Uri[]> filePathCallback;
     private boolean updating;
     private PermissionRequest pendingCameraRequest;
+    // Serializa leitura/escrita da cópia offline (interceptação roda em
+    // thread de fundo).
+    private final Object offlinePageLock = new Object();
 
     // Download de blob: aguardando permissão de armazenamento (Android <= 9).
     private String pendingFilename;
@@ -95,7 +108,8 @@ public class MainActivity extends Activity {
         // O progresso do app vive no localStorage: sem DOM storage ele some.
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
-        // Cache ligado: abre rápido e mostra a última versão mesmo offline.
+        // Cache HTTP normal para os recursos; a página em si abre offline
+        // pela cópia guardada na interceptação do documento principal.
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
         settings.setLoadWithOverviewMode(true);
         settings.setUseWideViewPort(true);
@@ -110,6 +124,18 @@ public class MainActivity extends Activity {
         webView.addJavascriptInterface(new SaveBridge(), "AndroidSave");
 
         webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(
+                    WebView view, WebResourceRequest request) {
+                // Só o documento principal: os demais recursos (questões,
+                // versao-app.json) o próprio app já trata offline via
+                // IndexedDB, e interceptá-los poderia quebrar o Atualizar.
+                if (!isMainDocumentRequest(request)) {
+                    return null;
+                }
+                return loadMainDocument(request);
+            }
+
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri url = request.getUrl();
@@ -224,6 +250,123 @@ public class MainActivity extends Activity {
         });
     }
 
+    private boolean isMainDocumentRequest(WebResourceRequest request) {
+        if (request == null || !request.isForMainFrame()) {
+            return false;
+        }
+        if (!"GET".equalsIgnoreCase(request.getMethod())) {
+            return false;
+        }
+        Uri url = request.getUrl();
+        if (url == null || !"https".equals(url.getScheme())
+                || !SITE_HOST.equals(url.getHost())) {
+            return false;
+        }
+        String path = url.getPath();
+        return SITE_PATH.equals(path) || (SITE_PATH + "index.html").equals(path);
+    }
+
+    /**
+     * Documento principal com cópia offline: online, baixa a página da
+     * rede, guarda uma cópia no armazenamento interno do app e serve essa
+     * resposta; sem rede, serve a cópia guardada. A URL continua sendo a
+     * do site (mesma origem), então localStorage/IndexedDB — progresso e
+     * questões — são os mesmos de sempre. Sem cópia e sem rede, retorna
+     * null e o fluxo normal mostra a tela de erro existente.
+     * Roda em thread de fundo: nada de UI aqui.
+     */
+    private WebResourceResponse loadMainDocument(WebResourceRequest request) {
+        byte[] fresh = downloadMainDocument(request);
+        if (fresh != null && fresh.length > 0) {
+            saveOfflinePage(fresh);
+            return htmlResponse(fresh);
+        }
+        byte[] saved = readOfflinePage();
+        if (saved != null && saved.length > 0) {
+            return htmlResponse(saved);
+        }
+        return null;
+    }
+
+    private byte[] downloadMainDocument(WebResourceRequest request) {
+        HttpURLConnection connection = null;
+        try {
+            URL url = new URL(request.getUrl().toString());
+            connection = (HttpURLConnection) url.openConnection();
+            connection.setConnectTimeout(8000);
+            connection.setReadTimeout(8000);
+            connection.setInstanceFollowRedirects(true);
+            connection.setRequestProperty("Accept", "text/html");
+            Map<String, String> headers = request.getRequestHeaders();
+            if (headers != null) {
+                String userAgent = headers.get("User-Agent");
+                if (userAgent != null && !userAgent.isEmpty()) {
+                    connection.setRequestProperty("User-Agent", userAgent);
+                }
+            }
+            if (connection.getResponseCode() != HttpURLConnection.HTTP_OK) {
+                return null;
+            }
+            try (InputStream in = connection.getInputStream()) {
+                return readAllBytes(in);
+            }
+        } catch (Exception e) {
+            // Sem rede ou erro de leitura: quem chama cai para a cópia.
+            return null;
+        } finally {
+            if (connection != null) {
+                connection.disconnect();
+            }
+        }
+    }
+
+    private void saveOfflinePage(byte[] bytes) {
+        synchronized (offlinePageLock) {
+            File target = new File(getFilesDir(), OFFLINE_PAGE_FILE);
+            File temp = new File(getFilesDir(), OFFLINE_PAGE_FILE + ".tmp");
+            try (FileOutputStream out = new FileOutputStream(temp)) {
+                out.write(bytes);
+            } catch (Exception e) {
+                temp.delete();
+                return;
+            }
+            // Troca atômica: nunca fica uma cópia pela metade se o app
+            // fechar no meio da gravação.
+            if (!temp.renameTo(target)) {
+                temp.delete();
+            }
+        }
+    }
+
+    private byte[] readOfflinePage() {
+        synchronized (offlinePageLock) {
+            File file = new File(getFilesDir(), OFFLINE_PAGE_FILE);
+            if (!file.isFile() || file.length() == 0) {
+                return null;
+            }
+            try (InputStream in = new FileInputStream(file)) {
+                return readAllBytes(in);
+            } catch (Exception e) {
+                return null;
+            }
+        }
+    }
+
+    private byte[] readAllBytes(InputStream in) throws java.io.IOException {
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        byte[] chunk = new byte[16384];
+        int read;
+        while ((read = in.read(chunk)) != -1) {
+            buffer.write(chunk, 0, read);
+        }
+        return buffer.toByteArray();
+    }
+
+    private WebResourceResponse htmlResponse(byte[] bytes) {
+        return new WebResourceResponse(
+                "text/html", "UTF-8", new ByteArrayInputStream(bytes));
+    }
+
     /**
      * Intercepta cliques em links de download blob: (é assim que o botão
      * Salvar gera o banco-de-questoes-save.json) e entrega o conteúdo ao
@@ -284,7 +427,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public int versaoApp() {
-            return 4;
+            return 5;
         }
 
         @JavascriptInterface
@@ -415,9 +558,10 @@ public class MainActivity extends Activity {
     private void updateApp() {
         updating = true;
         toast("Atualizando…");
-        // Limpa só o cache de arquivos: o localStorage (progresso, gráfico,
-        // simulado pausado) NÃO é apagado.
-        webView.clearCache(true);
+        // Sem clearCache: a cópia offline da página fica guardada e é
+        // renovada pela interceptação ao carregar online; o localStorage
+        // (progresso, gráfico, simulado pausado) também não é apagado.
+        // LOAD_NO_CACHE faz esta carga buscar tudo novo da rede.
         webView.getSettings().setCacheMode(WebSettings.LOAD_NO_CACHE);
         errorLayout.setVisibility(View.GONE);
         webView.setVisibility(View.VISIBLE);
